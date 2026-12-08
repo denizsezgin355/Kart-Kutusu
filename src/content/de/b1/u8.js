@@ -1,0 +1,125 @@
+// B1 · Ünite 8 · Spor ve sağlık
+export default {
+  id: 'b1-8', level: 'B1', n: 8, v: 1,
+  title: 'Spor ve sağlık',
+  can: 'Tartışmada argümanları dengeli sıralar, iki parçalı bağlaçları kullanır, sağlık sistemiyle ilgili metinleri anlar.',
+  topics: ['konnektoren-2teilig', 'n-deklination'],
+
+  words: [
+    { de: 'die Sportart', pl: 'die Sportarten', tr: 'spor dalı', pos: 'isim' },
+    { de: 'der Verein', pl: 'die Vereine', tr: 'kulüp, dernek', pos: 'isim' },
+    { de: 'die Mannschaft', pl: 'die Mannschaften', tr: 'takım', pos: 'isim' },
+    { de: 'das Training', pl: 'die Trainings', tr: 'antrenman', pos: 'isim' },
+    { de: 'der Wettkampf', pl: 'die Wettkämpfe', tr: 'yarışma', pos: 'isim' },
+    { de: 'der Sieg', pl: 'die Siege', tr: 'zafer', pos: 'isim' },
+    { de: 'die Niederlage', pl: 'die Niederlagen', tr: 'yenilgi', pos: 'isim' },
+    { de: 'die Verletzung', pl: 'die Verletzungen', tr: 'sakatlık, yaralanma', pos: 'isim' },
+    { de: 'die Krankenkasse', pl: 'die Krankenkassen', tr: 'sağlık sigortası kurumu', pos: 'isim' },
+    { de: 'die Versicherung', pl: 'die Versicherungen', tr: 'sigorta', pos: 'isim' },
+    { de: 'die Vorsorge', tr: 'önleyici bakım, tedbir', pos: 'isim' },
+    { de: 'der Patient', pl: 'die Patienten', tr: 'hasta', pos: 'isim' },
+    { de: 'der Kollege', pl: 'die Kollegen', tr: 'iş arkadaşı', pos: 'isim' },
+    { de: 'der Mensch', pl: 'die Menschen', tr: 'insan', pos: 'isim' },
+    { de: 'der Nachbar', pl: 'die Nachbarn', tr: 'komşu', pos: 'isim' },
+    { de: 'der Junge', pl: 'die Jungen', tr: 'erkek çocuk', pos: 'isim' },
+    { de: 'der Student', pl: 'die Studenten', tr: 'üniversite öğrencisi', pos: 'isim' },
+    { de: 'der Polizist', pl: 'die Polizisten', tr: 'polis', pos: 'isim' },
+    { de: 'der Herr', pl: 'die Herren', tr: 'bay, beyefendi', pos: 'isim' },
+    { de: 'gewinnen', tr: 'kazanmak', pos: 'fiil' },
+    { de: 'verlieren', tr: 'kaybetmek', pos: 'fiil' },
+    { de: 'trainieren', tr: 'antrenman yapmak', pos: 'fiil' },
+    { de: 'sich verletzen', tr: 'yaralanmak, sakatlanmak', pos: 'fiil' },
+    { de: 'sich erholen', tr: 'dinlenip toparlanmak', pos: 'fiil' },
+    { de: 'übertreiben', tr: 'abartmak', pos: 'fiil' },
+    { de: 'sowohl … als auch', tr: 'hem … hem de', pos: 'bağlaç' },
+    { de: 'weder … noch', tr: 'ne … ne de', pos: 'bağlaç' },
+    { de: 'entweder … oder', tr: 'ya … ya da', pos: 'bağlaç' },
+    { de: 'nicht nur … sondern auch', tr: 'sadece … değil, aynı zamanda', pos: 'bağlaç' },
+    { de: 'zwar … aber', tr: 'gerçi … ama', pos: 'bağlaç' },
+    { de: 'je … desto', tr: 'ne kadar … o kadar', pos: 'bağlaç' },
+  ],
+
+  grammar: [
+    {
+      topic: 'konnektoren-2teilig', title: 'İki parçalı bağlaçlar',
+      text: [
+        'İki öğeyi birbirine bağlar ve vurgular. Fiilin yeri bağlaca göre değişir; aşağıdaki örneklere dikkat et.',
+        '**sowohl … als auch** (hem … hem), **weder … noch** (ne … ne; olumsuz, *nicht* eklenmez!), **entweder … oder** (ya … ya), **nicht nur … sondern auch** (sadece … değil, … de), **zwar … aber** (gerçi … ama).',
+      ],
+      table: { head: ['Bağlaç', 'Örnek', 'Türkçe'], rows: [
+        ['sowohl … als auch', 'Ich spiele sowohl Fußball als auch Tennis.', 'Hem futbol hem tenis oynarım.'],
+        ['weder … noch', 'Er raucht weder, noch trinkt er Alkohol.', 'Ne sigara içer ne alkol.'],
+        ['entweder … oder', 'Entweder gehen wir schwimmen oder wir joggen.', 'Ya yüzmeye gideriz ya da koşarız.'],
+        ['nicht nur … sondern auch', 'Sport ist nicht nur gesund, sondern macht auch Spaß.', 'Spor sadece sağlıklı değil, aynı zamanda eğlenceli.'],
+        ['zwar … aber', 'Das Training ist zwar hart, aber es lohnt sich.', 'Antrenman gerçi zor ama buna değer.'],
+      ] },
+      mistake: '*Ich habe weder keine Zeit noch kein Geld.* ✗ → *Ich habe weder Zeit noch Geld.* ✓',
+    },
+    {
+      topic: 'konnektoren-2teilig', title: 'je … desto',
+      text: [
+        '**je** + karşılaştırma + yan cümle (fiil sonda), **desto** + karşılaştırma + ana cümle (fiil hemen arkada):',
+        '*Je mehr man trainiert, desto fitter wird man.* (Ne kadar çok antrenman yaparsan o kadar formda olursun.)',
+      ],
+      mistake: '*Je mehr man trainiert, desto man wird fitter.* ✗ → *desto fitter wird man* ✓',
+    },
+    {
+      topic: 'n-deklination', title: 'N-çekimi',
+      text: [
+        'Bazı **eril** isimler Nominativ dışındaki tüm hâllerde **-(e)n** alır: *der Kollege → den/dem/des Kolleg**en***.',
+        'Hangileri? *-e* ile biten canlılar (*der Junge, der Kunde, der Kollege, der Neffe*), *-ent, -ant, -ist* (*der Student, der Praktikant, der Polizist*) ve bazı tek heceliler (*der Mensch, der Herr, der Nachbar, der Bär*).',
+        '*der Herr* tekilde *-n*, çoğulda *-en* alır: *Herrn Becker*, *die Herren*.',
+      ],
+      table: { head: ['Hâl', 'der Kollege', 'der Student', 'der Herr'], rows: [
+        ['Nom.', 'der Kollege', 'der Student', 'der Herr'], ['Akk.', 'den Kollegen', 'den Studenten', 'den Herrn'], ['Dat.', 'dem Kollegen', 'dem Studenten', 'dem Herrn'], ['Gen.', 'des Kollegen', 'des Studenten', 'des Herrn'],
+      ] },
+      mistake: '*Ich frage den Polizist.* ✗ → *den Polizisten* ✓ · *Ich schreibe Herr Wolf.* ✗ → *Herrn Wolf* ✓',
+    },
+  ],
+
+  exercises: [
+    { type: 'mc', topic: 'konnektoren-2teilig', q: 'Sie spielt ___ Tennis als auch Volleyball.', a: ['sowohl', 'weder', 'entweder', 'zwar'], tr: 'Hem tenis hem de voleybol oynuyor.' },
+    { type: 'mc', topic: 'konnektoren-2teilig', q: 'Ich habe ___ Zeit noch Lust.', a: ['weder', 'sowohl', 'entweder', 'nicht'], tr: 'Ne vaktim ne de isteğim var.' },
+    { type: 'mc', topic: 'konnektoren-2teilig', q: '___ trainieren wir heute, oder wir gehen morgen.', a: ['Entweder', 'Weder', 'Sowohl', 'Zwar'], tr: 'Ya bugün antrenman yaparız ya da yarın gideriz.' },
+    { type: 'mc', topic: 'konnektoren-2teilig', q: 'Sport ist nicht nur gesund, ___ auch gut für die Seele.', a: ['sondern', 'aber', 'oder', 'als'], tr: 'Spor sadece sağlıklı değil, aynı zamanda ruha da iyi gelir.' },
+    { type: 'mc', topic: 'konnektoren-2teilig', q: 'Der Lauf war zwar anstrengend, ___ ich bin stolz.', a: ['aber', 'sondern', 'oder', 'noch'], tr: 'Koşu gerçi yorucuydu ama gururluyum.' },
+    { type: 'mc', topic: 'konnektoren-2teilig', q: 'Je öfter du trainierst, ___ besser wirst du.', a: ['desto', 'je', 'als', 'so dass'], tr: 'Ne kadar sık antrenman yaparsan o kadar iyi olursun.' },
+    { type: 'gap', topic: 'konnektoren-2teilig', q: 'Je länger ich schlafe, ___ müder bin ich.', a: ['desto', 'umso'], tr: 'Ne kadar uzun uyursam o kadar yorgun oluyorum.' },
+    { type: 'mc', topic: 'n-deklination', q: 'Ich habe den ___ nach dem Weg gefragt.', a: ['Polizisten', 'Polizist', 'Polizists', 'Polizistes'], tr: 'Polise yolu sordum.' },
+    { type: 'mc', topic: 'n-deklination', q: 'Kennst du den neuen ___?', a: ['Kollegen', 'Kollege', 'Kolleges', 'Kollegem'], tr: 'Yeni iş arkadaşını tanıyor musun?' },
+    { type: 'gap', topic: 'n-deklination', q: 'Ich schreibe eine E-Mail an Herr___ Wolf.', a: ['n'], why: 'an + Akk. → Herrn', tr: 'Bay Wolf\'a bir e-posta yazıyorum.' },
+    { type: 'gap', topic: 'n-deklination', q: 'Das ist das Fahrrad des ___. (Nachbar)', a: ['Nachbarn'], tr: 'Bu, komşunun bisikleti.' },
+    { type: 'mc', topic: 'n-deklination', q: 'Der Arzt hilft dem ___.', a: ['Patienten', 'Patient', 'Patientem', 'Patients'], tr: 'Doktor hastaya yardım ediyor.' },
+    { type: 'order', topic: 'konnektoren-2teilig', q: 'Ne futbol ne tenis oynuyorum.', a: ['Ich', 'spiele', 'weder', 'Fußball', 'noch', 'Tennis.'] },
+    { type: 'mc', topic: 'wortschatz', q: '„Niederlage" kelimesinin zıt anlamlısı:', a: ['Sieg', 'Wettkampf', 'Verletzung', 'Training'] },
+    { type: 'mc', topic: 'wortschatz', q: '„übertreiben" ne demek?', a: ['abartmak', 'kazanmak', 'antrenman yapmak', 'dinlenmek'] },
+  ],
+
+  reading: {
+    title: 'Pro und Contra: Fitness-Tracker',
+    text: ['Immer mehr Menschen tragen eine Uhr, die Schritte, Puls und Schlaf misst.', 'Befürworter sagen: Solche Geräte motivieren nicht nur, sich mehr zu bewegen, sondern helfen auch, Krankheiten früh zu erkennen.', 'Manche Krankenkassen bieten sogar einen Bonus an, wenn man regelmäßig Sport macht.', 'Kritiker warnen jedoch: Die Daten sind zwar praktisch, aber sie könnten von Firmen missbraucht werden.', 'Außerdem fühlen sich manche Nutzer gestresst, wenn sie ihr Tagesziel weder erreichen noch verstehen, warum.', 'Je mehr man misst, desto wichtiger ist es also, bewusst mit den Daten umzugehen.'],
+    gloss: { 'Schritte': 'adımlar', 'Puls': 'nabız', 'misst': 'ölçer', 'Befürworter': 'savunucular', 'erkennen': 'fark etmek, teşhis etmek', 'missbraucht': 'kötüye kullanılmış', 'Nutzer': 'kullanıcı', 'bewusst umgehen mit': 'bilinçli kullanmak' },
+    questions: [
+      { type: 'mc', q: 'Was misst ein Fitness-Tracker?', a: ['Schritte, Puls und Schlaf', 'nur Schritte', 'Gewicht und Größe', 'Kalorien im Essen'] },
+      { type: 'tf', q: 'Manche Krankenkassen geben einen Bonus.', a: true },
+      { type: 'mc', q: 'Wovor warnen Kritiker?', a: ['Missbrauch der Daten', 'zu viel Sport', 'hohen Preisen', 'Verletzungen'] },
+      { type: 'tf', q: 'Laut Text ist es egal, wie man mit den Daten umgeht.', a: false },
+    ],
+  },
+
+  listening: {
+    title: 'Nach dem Spiel', scene: 'park', cast: { A: 'jonas', B: 'max' },
+    lines: [
+      ['A', 'Was für ein Spiel! Wir haben sowohl gut verteidigt als auch schöne Tore geschossen.', 'Ne maçtı! Hem iyi savunma yaptık hem de güzel goller attık.'],
+      ['B', 'Ja, aber ich habe mich am Knie verletzt. Ich kann es weder strecken noch beugen.', 'Evet, ama dizimden sakatlandım. Ne düzeltebiliyorum ne de bükebiliyorum.'],
+      ['A', 'Oh nein! Du solltest entweder heute noch zum Arzt gehen oder es wenigstens kühlen.', 'Olamaz! Ya bugün doktora gitmelisin ya da en azından buz koymalısın.'],
+      ['B', 'Der Trainer hat mich schon zum Sanitäter geschickt. Zum Glück ist es nur eine Prellung.', 'Antrenör beni sağlık görevlisine gönderdi bile. Neyse ki sadece bir ezik.'],
+      ['A', 'Dann erhol dich gut. Je schneller du gesund wirst, desto früher spielst du wieder!', 'O zaman iyi dinlen. Ne kadar çabuk iyileşirsen o kadar erken tekrar oynarsın!'],
+    ],
+    questions: [
+      { type: 'mc', q: 'Was ist Max passiert?', a: ['Er hat sich am Knie verletzt.', 'Er hat ein Tor geschossen.', 'Er hat verloren.', 'Er ist krank.'] },
+      { type: 'mc', q: 'Wer hat ihn zum Sanitäter geschickt?', a: ['der Trainer', 'Jonas', 'der Arzt', 'niemand'] },
+      { type: 'tf', q: 'Max hat eine schwere Verletzung.', a: false },
+    ],
+  },
+};

@@ -1,0 +1,122 @@
+// B1 · Ünite 4 · İlişkiler
+export default {
+  id: 'b1-4', level: 'B1', n: 4, v: 1,
+  title: 'İlişkiler',
+  can: 'Hayallerini ve dileklerini anlatır, varsayımlı durumlardan söz eder, kibarca rica eder ve tavsiye verir.',
+  topics: ['konjunktiv2', 'reflexiv'],
+
+  words: [
+    { de: 'die Beziehung', pl: 'die Beziehungen', tr: 'ilişki', pos: 'isim' },
+    { de: 'die Freundschaft', pl: 'die Freundschaften', tr: 'arkadaşlık', pos: 'isim' },
+    { de: 'die Liebe', tr: 'aşk, sevgi', pos: 'isim' },
+    { de: 'das Vertrauen', tr: 'güven', pos: 'isim' },
+    { de: 'der Streit', tr: 'kavga, tartışma', pos: 'isim' },
+    { de: 'das Missverständnis', pl: 'die Missverständnisse', tr: 'yanlış anlama', pos: 'isim' },
+    { de: 'das Gefühl', pl: 'die Gefühle', tr: 'duygu', pos: 'isim' },
+    { de: 'die Eifersucht', tr: 'kıskançlık', pos: 'isim' },
+    { de: 'der Partner', pl: 'die Partner', tr: 'partner, eş', pos: 'isim' },
+    { de: 'die Ehe', pl: 'die Ehen', tr: 'evlilik', pos: 'isim' },
+    { de: 'die Trennung', pl: 'die Trennungen', tr: 'ayrılık', pos: 'isim' },
+    { de: 'der Wunsch', pl: 'die Wünsche', tr: 'dilek, istek', pos: 'isim' },
+    { de: 'sich verlieben in', tr: '-e âşık olmak (+ Akk.)', pos: 'fiil', ex: ['Sie hat sich in ihren Kollegen verliebt.', 'İş arkadaşına âşık oldu.', 'kk'] },
+    { de: 'sich streiten', tr: 'tartışmak, kavga etmek', pos: 'fiil' },
+    { de: 'sich versöhnen', tr: 'barışmak', pos: 'fiil' },
+    { de: 'sich trennen', tr: 'ayrılmak', pos: 'fiil' },
+    { de: 'sich verstehen', tr: 'anlaşmak', pos: 'fiil', ex: ['Wir verstehen uns sehr gut.', 'Çok iyi anlaşıyoruz.', 'kk'] },
+    { de: 'sich verlassen auf', tr: '-e güvenmek (+ Akk.)', pos: 'fiil' },
+    { de: 'sich kümmern um', tr: 'ilgilenmek, bakmak (+ Akk.)', pos: 'fiil' },
+    { de: 'vermissen', tr: 'özlemek', pos: 'fiil' },
+    { de: 'vertrauen', tr: 'güvenmek (+ Dat.)', pos: 'fiil' },
+    { de: 'zuhören', tr: 'dinlemek (+ Dat.)', pos: 'fiil' },
+    { de: 'eifersüchtig', tr: 'kıskanç', pos: 'sıfat' },
+    { de: 'ehrlich', tr: 'dürüst', pos: 'sıfat' },
+    { de: 'geduldig', tr: 'sabırlı', pos: 'sıfat' },
+    { de: 'treu', tr: 'sadık', pos: 'sıfat' },
+    { de: 'einsam', tr: 'yalnız (duygu)', pos: 'sıfat' },
+    { de: 'verliebt', tr: 'âşık', pos: 'sıfat' },
+    { de: 'zufrieden', tr: 'memnun', pos: 'sıfat' },
+    { de: 'würde', tr: '-erdi (Konjunktiv II yardımcısı)', pos: 'fiil' },
+  ],
+
+  grammar: [
+    {
+      topic: 'konjunktiv2', title: 'Konjunktiv II: würde + mastar',
+      text: [
+        'Gerçek olmayan, hayalî ya da kibar durumlar **Konjunktiv II** ile söylenir. Türkçedeki "-erdi / -saydı" gibi.',
+        'Çoğu fiil için: **würde** (2. sırada) + **mastar** (sonda): *Ich **würde** gern in Wien **leben**.* (Viyana\'da yaşamak isterdim.)',
+        '*würde* çekimi: *ich würde, du würdest, er würde, wir würden, ihr würdet, sie würden*.',
+      ],
+      examples: [['Was würdest du an meiner Stelle machen?', 'Benim yerimde olsan ne yapardın?'], ['Ich würde mit ihm sprechen.', 'Onunla konuşurdum.']],
+      mistake: '*Ich würde gern reisen machen.* ✗ → *Ich würde gern reisen.* ✓',
+    },
+    {
+      topic: 'konjunktiv2', title: 'hätte, wäre ve modal fiiller',
+      text: [
+        '*haben, sein* ve modal fiillerde *würde* kullanılmaz; özel biçimleri vardır: **hätte, wäre, könnte, müsste, dürfte, sollte, wollte**.',
+        'Präteritum köküne umlaut eklenir: *hatte → hätte, war → wäre, konnte → könnte* (*sollte, wollte* umlautsuz).',
+      ],
+      table: { head: ['', 'haben', 'sein', 'können'], rows: [
+        ['ich', 'hätte', 'wäre', 'könnte'], ['du', 'hättest', 'wär(e)st', 'könntest'], ['er / sie / es', 'hätte', 'wäre', 'könnte'], ['wir', 'hätten', 'wären', 'könnten'], ['ihr', 'hättet', 'wär(e)t', 'könntet'], ['sie / Sie', 'hätten', 'wären', 'könnten'],
+      ] },
+      examples: [['Wenn ich mehr Zeit hätte, würde ich dich öfter besuchen.', 'Daha çok vaktim olsa seni daha sık ziyaret ederdim.'], ['Ich wäre gern bei dir.', 'Yanında olmak isterdim.'], ['Könnten Sie mir bitte helfen?', 'Bana yardım edebilir misiniz lütfen?']],
+      mistake: '*Wenn ich Zeit habe würde …* ✗ → *Wenn ich Zeit hätte, würde …* ✓',
+    },
+    {
+      topic: 'konjunktiv2', title: 'Dilek ve koşul cümleleri',
+      text: [
+        'Gerçek dışı koşul: **Wenn** + Konj. II (yan cümle, fiil sonda), ana cümle Konj. II: *Wenn ich reich **wäre**, **würde** ich ein Haus **kaufen**.*',
+        'Dilek: *Wenn ich doch nur mehr Zeit **hätte**!* / *Ich wünschte, du **wärst** hier.*',
+        'Kibar rica: *Könntest du …? Würden Sie …? Hätten Sie Zeit?* Tavsiye: *Du solltest … / An deiner Stelle würde ich …*',
+      ],
+      examples: [['Wenn er ehrlicher wäre, würde ich ihm vertrauen.', 'Daha dürüst olsa ona güvenirdim.'], ['Wenn ich doch nur nicht so eifersüchtig wäre!', 'Keşke bu kadar kıskanç olmasaydım!']],
+      mistake: '*Wenn ich wäre reich, …* ✗ → *Wenn ich reich wäre, …* ✓',
+    },
+  ],
+
+  exercises: [
+    { type: 'mc', topic: 'konjunktiv2', q: 'Wenn ich mehr Geld ___, würde ich reisen.', a: ['hätte', 'habe', 'hatte', 'würde haben'], tr: 'Daha çok param olsaydı seyahat ederdim.' },
+    { type: 'mc', topic: 'konjunktiv2', q: 'Ich ___ gern in Wien wohnen.', a: ['würde', 'werde', 'wurde', 'wird'], tr: 'Viyana\'da oturmayı isterdim.' },
+    { type: 'mc', topic: 'konjunktiv2', q: '___ Sie mir bitte das Salz geben?', a: ['Könnten', 'Können', 'Konnten', 'Kannst'], why: 'Kibar rica → Konj. II', tr: 'Bana tuzu verebilir misiniz lütfen?' },
+    { type: 'mc', topic: 'konjunktiv2', q: 'Wenn ich du ___, würde ich mich entschuldigen.', a: ['wäre', 'war', 'bin', 'würde'], tr: 'Senin yerinde olsam özür dilerdim.' },
+    { type: 'gap', topic: 'konjunktiv2', q: 'Was ___ du an meiner Stelle machen? (würde)', a: ['würdest'], tr: 'Benim yerimde olsan ne yapardın?' },
+    { type: 'gap', topic: 'konjunktiv2', q: 'Wenn wir Zeit ___, würden wir kommen. (haben)', a: ['hätten'], tr: 'Vaktimiz olsaydı gelirdik.' },
+    { type: 'gap', topic: 'konjunktiv2', q: 'Du ___ ehrlicher sein. (sollen, tavsiye)', a: ['solltest'], tr: 'Daha dürüst olmalısın.' },
+    { type: 'mc', topic: 'konjunktiv2', q: 'Hangisi gerçek dışı koşul?', a: ['Wenn ich reich wäre, würde ich helfen.', 'Wenn ich Zeit habe, helfe ich.', 'Als ich Zeit hatte, half ich.', 'Weil ich Zeit habe, helfe ich.'] },
+    { type: 'order', topic: 'konjunktiv2', q: 'Keşke burada olsan!', a: ['Ich', 'wünschte,', 'du', 'wärst', 'hier!'] },
+    { type: 'order', topic: 'konjunktiv2', q: 'Daha sabırlı olsa onunla daha iyi anlaşırdım.', a: ['Wenn', 'er', 'geduldiger', 'wäre,', 'würde', 'ich', 'mich', 'besser', 'mit', 'ihm', 'verstehen.'] },
+    { type: 'mc', topic: 'reflexiv', q: 'Wir haben ___ gestern gestritten.', a: ['uns', 'sich', 'euch', 'wir'], tr: 'Dün tartıştık.' },
+    { type: 'mc', topic: 'reflexiv', q: 'Sie hat sich ___ ihren Nachbarn verliebt.', a: ['in', 'an', 'auf', 'für'], tr: 'Komşusuna âşık oldu.' },
+    { type: 'mc', topic: 'reflexiv', q: 'Auf ihn kann ich mich immer ___.', a: ['verlassen', 'vertrauen', 'verstehen', 'versöhnen'], tr: 'Ona her zaman güvenebilirim.' },
+    { type: 'mc', topic: 'wortschatz', q: '„sich versöhnen" ne demek?', a: ['barışmak', 'ayrılmak', 'tartışmak', 'evlenmek'] },
+    { type: 'mc', topic: 'wortschatz', q: '„Ich vermisse dich." ne demek?', a: ['Seni özlüyorum.', 'Seni kaybettim.', 'Seni anlamıyorum.', 'Seni bekliyorum.'] },
+  ],
+
+  reading: {
+    title: 'Leserbrief: Fernbeziehung',
+    text: ['Liebe Frau Dr. Koch, mein Freund lebt seit einem Jahr in Kanada, ich in Hamburg.', 'Wir telefonieren jeden Tag, aber ich fühle mich oft einsam.', 'Manchmal bin ich eifersüchtig, wenn er mit Kolleginnen ausgeht. Dann streiten wir.', 'Wenn wir in derselben Stadt wohnen würden, wäre alles einfacher.', 'Was würden Sie mir raten? Ihre Aylin', 'Antwort: Liebe Aylin, Vertrauen ist das Wichtigste. Sprechen Sie offen über Ihre Gefühle und planen Sie gemeinsam, wann Sie zusammenziehen könnten.'],
+    gloss: { 'Leserbrief': 'okur mektubu', 'Fernbeziehung': 'uzak mesafe ilişkisi', 'ausgeht': 'dışarı çıkıyor', 'derselben': 'aynı', 'raten': 'tavsiye etmek', 'offen': 'açıkça', 'gemeinsam': 'birlikte', 'zusammenziehen': 'birlikte yaşamaya başlamak' },
+    questions: [
+      { type: 'tf', q: 'Aylins Freund lebt in Hamburg.', a: false },
+      { type: 'tf', q: 'Aylin fühlt sich manchmal einsam.', a: true },
+      { type: 'mc', q: 'Wann streiten sie?', a: ['wenn er mit Kolleginnen ausgeht', 'wenn sie telefonieren', 'jeden Tag', 'am Wochenende'] },
+      { type: 'mc', q: 'Was ist laut Dr. Koch das Wichtigste?', a: ['Vertrauen', 'Geld', 'Eifersucht', 'Telefonieren'] },
+    ],
+  },
+
+  listening: {
+    title: 'Was würdest du tun?', scene: 'cafe', cast: { A: 'selin', B: 'elif' },
+    lines: [
+      ['A', 'Elif, ich brauche deinen Rat. Mein Mann bekommt ein Jobangebot in München.', 'Elif, tavsiyene ihtiyacım var. Kocama Münih\'te bir iş teklifi geldi.'],
+      ['B', 'Das ist doch toll! Oder nicht?', 'Bu harika değil mi! Yoksa değil mi?'],
+      ['A', 'Für ihn schon. Aber wenn wir umziehen würden, müsste ich meine Arbeit hier aufgeben.', 'Onun için evet. Ama taşınırsak buradaki işimi bırakmam gerekir.'],
+      ['B', 'Hm. Wenn ich du wäre, würde ich zuerst in München nach einer Stelle suchen.', 'Hmm. Senin yerinde olsam önce Münih\'te bir iş arardım.'],
+      ['A', 'Gute Idee. Und wenn ich nichts finde?', 'İyi fikir. Peki bir şey bulamazsam?'],
+      ['B', 'Dann könntet ihr vielleicht eine Fernbeziehung für ein paar Monate probieren.', 'O zaman belki birkaç ay uzak mesafe ilişkisi deneyebilirsiniz.'],
+    ],
+    questions: [
+      { type: 'mc', q: 'Wo hat Selins Mann ein Jobangebot?', a: ['in München', 'in Hamburg', 'in Wien', 'in Kanada'] },
+      { type: 'mc', q: 'Was ist Selins Problem?', a: ['Sie müsste ihre Arbeit aufgeben.', 'Sie mag München nicht.', 'Ihr Mann will nicht umziehen.', 'Sie hat keine Arbeit.'] },
+      { type: 'mc', q: 'Was rät Elif zuerst?', a: ['In München eine Stelle suchen.', 'In Hamburg bleiben.', 'Sich trennen.', 'Den Job ablehnen.'] },
+    ],
+  },
+};

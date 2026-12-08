@@ -1,0 +1,122 @@
+// B1 · Ünite 3 · Çevre
+export default {
+  id: 'b1-3', level: 'B1', n: 3, v: 1,
+  title: 'Çevre',
+  can: 'Süreçleri ve yapılan işleri edilgen yapıyla anlatır, çevre haberlerini anlar, fikrini gerekçesiyle söyler.',
+  topics: ['passiv'],
+
+  words: [
+    { de: 'die Umwelt', tr: 'çevre', pos: 'isim' },
+    { de: 'der Umweltschutz', tr: 'çevre koruma', pos: 'isim' },
+    { de: 'das Klima', tr: 'iklim', pos: 'isim' },
+    { de: 'der Klimawandel', tr: 'iklim değişikliği', pos: 'isim' },
+    { de: 'die Energie', pl: 'die Energien', tr: 'enerji', pos: 'isim' },
+    { de: 'der Strom', tr: 'elektrik (akım)', pos: 'isim' },
+    { de: 'die Verschmutzung', tr: 'kirlilik', pos: 'isim' },
+    { de: 'der Abfall', pl: 'die Abfälle', tr: 'atık, çöp', pos: 'isim' },
+    { de: 'die Verpackung', pl: 'die Verpackungen', tr: 'ambalaj', pos: 'isim' },
+    { de: 'das Plastik', tr: 'plastik', pos: 'isim' },
+    { de: 'die Luft', tr: 'hava (soluduğumuz)', pos: 'isim' },
+    { de: 'die Natur', tr: 'doğa', pos: 'isim' },
+    { de: 'der Wald', pl: 'die Wälder', tr: 'orman', pos: 'isim' },
+    { de: 'die Tierart', pl: 'die Tierarten', tr: 'hayvan türü', pos: 'isim' },
+    { de: 'die Ursache', pl: 'die Ursachen', tr: 'sebep', pos: 'isim' },
+    { de: 'die Folge', pl: 'die Folgen', tr: 'sonuç', pos: 'isim' },
+    { de: 'die Lösung', pl: 'die Lösungen', tr: 'çözüm', pos: 'isim' },
+    { de: 'schützen', tr: 'korumak', pos: 'fiil' },
+    { de: 'sparen', tr: 'tasarruf etmek', pos: 'fiil' },
+    { de: 'verbrauchen', tr: 'tüketmek', pos: 'fiil' },
+    { de: 'wegwerfen', tr: 'atmak (çöpe)', pos: 'fiil' },
+    { de: 'recyceln', tr: 'geri dönüştürmek', pos: 'fiil', ex: ['Glas und Papier werden recycelt.', 'Cam ve kâğıt geri dönüştürülür.', 'kk'] },
+    { de: 'verschmutzen', tr: 'kirletmek', pos: 'fiil' },
+    { de: 'zerstören', tr: 'yok etmek', pos: 'fiil' },
+    { de: 'produzieren', tr: 'üretmek', pos: 'fiil' },
+    { de: 'verbieten', tr: 'yasaklamak', pos: 'fiil' },
+    { de: 'nachhaltig', tr: 'sürdürülebilir', pos: 'sıfat' },
+    { de: 'umweltfreundlich', tr: 'çevre dostu', pos: 'sıfat' },
+    { de: 'erneuerbar', tr: 'yenilenebilir', pos: 'sıfat' },
+    { de: 'giftig', tr: 'zehirli', pos: 'sıfat' },
+    { de: 'weltweit', tr: 'dünya çapında', pos: 'sıfat' },
+  ],
+
+  grammar: [
+    {
+      topic: 'passiv', title: 'Edilgen (Vorgangspassiv): werden + Partizip II',
+      text: [
+        'Edilgen yapıda **kimin yaptığı değil, ne yapıldığı** önemlidir: *Der Müll **wird** getrennt.* (Çöp ayrıştırılıyor.)',
+        'Yapı: **werden** (2. sırada, çekimli) + **Partizip II** (sonda).',
+        'Etken cümlenin Akkusativ nesnesi edilgen cümlenin öznesi (Nominativ) olur: *Man trennt **den** Müll.* → ***Der** Müll wird getrennt.*',
+      ],
+      table: { head: ['Zaman', 'Yapı', 'Örnek'], rows: [
+        ['Präsens', 'wird + Partizip II', 'Das Haus wird gebaut.'], ['Präteritum', 'wurde + Partizip II', 'Das Haus wurde 1950 gebaut.'], ['Perfekt', 'ist + Partizip II + worden', 'Das Haus ist renoviert worden.'],
+      ] },
+      examples: [['Jeden Tag werden Millionen Plastiktüten weggeworfen.', 'Her gün milyonlarca plastik poşet atılıyor.'], ['Der Wald wurde zerstört.', 'Orman yok edildi.']],
+      mistake: '*Der Müll ist getrennt.* (durum) ≠ *Der Müll wird getrennt.* (süreç) · Perfekt\'te *geworden* ✗ → *worden* ✓',
+    },
+    {
+      topic: 'passiv', title: 'von + Dativ ve modal edilgen',
+      text: [
+        'Yapanı söylemek istersen **von + Dativ**: *Die Bäume werden **von den** Kindern gepflanzt.* (Ağaçlar çocuklar tarafından dikiliyor.)',
+        'Modal fiille: modal (2. sırada) + Partizip II + **werden** (sonda): *Der Müll **muss** getrennt **werden**.* (Çöp ayrıştırılmalı.)',
+        'Kurallar ve yasaklarda çok sık: *Hier darf nicht geraucht werden.*',
+      ],
+      examples: [['Plastik sollte weniger verwendet werden.', 'Plastik daha az kullanılmalı.'], ['Das Problem kann gelöst werden.', 'Sorun çözülebilir.']],
+      mistake: '*Der Müll muss getrennt wird.* ✗ → *getrennt werden* ✓',
+    },
+    {
+      topic: 'passiv', title: 'Ne zaman edilgen?',
+      text: [
+        'Süreç, kural, talimat, haber ve bilimsel metinlerde: *Zuerst wird das Papier gesammelt, dann wird es gereinigt.*',
+        'Özne belirsiz ya da önemsiz olduğunda etken alternatif: **man** + etken fiil: *Man recycelt Glas.* = *Glas wird recycelt.*',
+        'Nesnesi olmayan fiiller de edilgen olabilir (özne yok, *es* ya da başka bir öğe 1. sırada): *Hier wird viel gearbeitet.*',
+      ],
+    },
+  ],
+
+  exercises: [
+    { type: 'mc', topic: 'passiv', q: 'Der Müll ___ in Deutschland getrennt.', a: ['wird', 'ist', 'hat', 'werden'], tr: 'Almanya\'da çöp ayrıştırılır.' },
+    { type: 'mc', topic: 'passiv', q: 'Die Fabrik ___ 1970 gebaut.', a: ['wurde', 'wird', 'hat', 'würde'], why: 'Geçmiş edilgen → wurde', tr: 'Fabrika 1970\'te inşa edildi.' },
+    { type: 'mc', topic: 'passiv', q: 'Viele Wälder ___ zerstört.', a: ['werden', 'wird', 'sind worden', 'werdet'], why: 'Çoğul özne → werden', tr: 'Pek çok orman yok ediliyor.' },
+    { type: 'mc', topic: 'passiv', q: 'Das Gesetz ist im Mai beschlossen ___.', a: ['worden', 'geworden', 'werden', 'wurde'], why: 'Edilgen Perfekt → worden', tr: 'Yasa mayısta kabul edildi.' },
+    { type: 'gap', topic: 'passiv', q: 'Plastik muss reduziert ___.', a: ['werden'], tr: 'Plastik azaltılmalı.' },
+    { type: 'gap', topic: 'passiv', q: 'Glas ___ recycelt. (Präsens)', a: ['wird'], tr: 'Cam geri dönüştürülür.' },
+    { type: 'gap', topic: 'passiv', q: 'Die Bäume wurden ___ den Schülern gepflanzt.', a: ['von'], tr: 'Ağaçlar öğrenciler tarafından dikildi.' },
+    { type: 'mc', topic: 'passiv', q: '„Man schützt die Natur." edilgen:', a: ['Die Natur wird geschützt.', 'Die Natur ist schützen.', 'Die Natur hat geschützt.', 'Die Natur wurde schützen.'] },
+    { type: 'mc', topic: 'passiv', q: 'Hier darf nicht geraucht ___.', a: ['werden', 'wird', 'worden', 'wurde'], tr: 'Burada sigara içilmez.' },
+    { type: 'mc', topic: 'passiv', q: 'Hangisi doğru?', a: ['Strom kann gespart werden.', 'Strom kann gespart wird.', 'Strom wird gespart können.', 'Strom kann werden gespart.'] },
+    { type: 'order', topic: 'passiv', q: 'Ambalajlar ayrı toplanmalı.', a: ['Verpackungen', 'müssen', 'getrennt', 'gesammelt', 'werden.'] },
+    { type: 'order', topic: 'passiv', q: 'Her yıl milyonlarca ton plastik üretiliyor.', a: ['Jedes', 'Jahr', 'werden', 'Millionen', 'Tonnen', 'Plastik', 'produziert.'] },
+    { type: 'mc', topic: 'wortschatz', q: '„nachhaltig" ne demek?', a: ['sürdürülebilir', 'zehirli', 'yenilenebilir', 'pahalı'] },
+    { type: 'mc', topic: 'wortschatz', q: '„Ursache" kelimesinin karşıtı:', a: ['Folge', 'Lösung', 'Problem', 'Grund'] },
+    { type: 'mc', topic: 'wortschatz', q: '„erneuerbare Energien" örneği:', a: ['Sonne und Wind', 'Kohle und Öl', 'Plastik und Glas', 'Atomkraft'] },
+  ],
+
+  reading: {
+    title: 'Der Weg einer Plastikflasche',
+    text: ['In Deutschland wird für viele Flaschen Pfand bezahlt: 25 Cent pro Flasche.', 'Die leere Flasche wird in den Supermarkt zurückgebracht und in einen Automaten gelegt.', 'Danach werden die Flaschen gesammelt und zu einer Recyclingfirma transportiert.', 'Dort werden sie sortiert, gewaschen und klein gemacht.', 'Aus dem Material werden neue Flaschen oder sogar Kleidung produziert.', 'Kritiker sagen aber: Am besten wäre es, wenn weniger Plastik verwendet würde.'],
+    gloss: { 'Pfand': 'depozito', 'leer': 'boş', 'Automat': 'otomat', 'transportiert': 'taşınır', 'sortiert': 'ayrıştırılır', 'sogar': 'hatta', 'Kritiker': 'eleştirmenler', 'verwendet': 'kullanılır' },
+    questions: [
+      { type: 'mc', q: 'Wie viel Pfand gibt es pro Flasche?', a: ['25 Cent', '15 Cent', '50 Cent', '1 Euro'] },
+      { type: 'tf', q: 'Die Flaschen werden in der Recyclingfirma gewaschen.', a: true },
+      { type: 'tf', q: 'Aus dem Material kann man nur Flaschen machen.', a: false },
+      { type: 'mc', q: 'Was sagen Kritiker?', a: ['Man sollte weniger Plastik verwenden.', 'Das Pfand ist zu hoch.', 'Recycling ist perfekt.', 'Glas ist schlechter.'] },
+    ],
+  },
+
+  listening: {
+    title: 'Müll trennen', scene: 'home', cast: { A: 'aylin', B: 'anna' },
+    lines: [
+      ['A', 'Anna, wohin kommt eigentlich der Joghurtbecher?', 'Anna, yoğurt kabı aslında nereye atılıyor?'],
+      ['B', 'In die gelbe Tonne. Dort werden alle Verpackungen aus Plastik und Metall gesammelt.', 'Sarı çöp kutusuna. Plastik ve metal ambalajların hepsi orada toplanıyor.'],
+      ['A', 'Und das Papier?', 'Ya kâğıt?'],
+      ['B', 'Das kommt in die blaue Tonne. Bioabfall wird in der braunen Tonne gesammelt.', 'O mavi kutuya. Organik atık kahverengi kutuda toplanıyor.'],
+      ['A', 'Das ist ja kompliziert! In Istanbul wurde bei uns alles zusammen weggeworfen.', 'Ne kadar karmaşık! İstanbul\'da bizde her şey birlikte atılıyordu.'],
+      ['B', 'Man gewöhnt sich daran. Und Glasflaschen werden zum Container gebracht – nach Farben sortiert!', 'İnsan alışıyor. Cam şişeler de konteynere götürülüyor – renklere göre ayrılarak!'],
+    ],
+    questions: [
+      { type: 'mc', q: 'Wohin kommt Plastikverpackung?', a: ['in die gelbe Tonne', 'in die blaue Tonne', 'in die braune Tonne', 'in den Container'] },
+      { type: 'mc', q: 'Was kommt in die blaue Tonne?', a: ['Papier', 'Glas', 'Bioabfall', 'Metall'] },
+      { type: 'tf', q: 'In Istanbul hat Aylin den Müll getrennt.', a: false },
+    ],
+  },
+};

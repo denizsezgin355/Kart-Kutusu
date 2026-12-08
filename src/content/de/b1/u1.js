@@ -1,0 +1,127 @@
+// B1 · Ünite 1 · Eğitim ve öğrenme
+export default {
+  id: 'b1-1', level: 'B1', n: 1, v: 1,
+  title: 'Eğitim ve öğrenme',
+  can: 'Okul hayatını ve öğrenme deneyimlerini yazılı ve sözlü anlatır, olayların sırasını geçmişte gösterir.',
+  topics: ['praeteritum', 'plusquamperfekt', 'temporal'],
+
+  words: [
+    { de: 'die Bildung', tr: 'eğitim (genel)', pos: 'isim' },
+    { de: 'die Grundschule', pl: 'die Grundschulen', tr: 'ilkokul', pos: 'isim' },
+    { de: 'das Gymnasium', pl: 'die Gymnasien', tr: 'lise (üniversiteye hazırlayan)', pos: 'isim' },
+    { de: 'das Abitur', pl: 'die Abiture', tr: 'lise bitirme sınavı/diploması', pos: 'isim' },
+    { de: 'die Universität', pl: 'die Universitäten', tr: 'üniversite', pos: 'isim' },
+    { de: 'das Fach', pl: 'die Fächer', tr: 'ders, branş', pos: 'isim' },
+    { de: 'die Note', pl: 'die Noten', tr: 'not', pos: 'isim', ex: ['In Mathe hatte ich immer gute Noten.', 'Matematikte hep iyi notlarım vardı.', 'kk'] },
+    { de: 'der Abschluss', pl: 'die Abschlüsse', tr: 'mezuniyet, diploma', pos: 'isim' },
+    { de: 'die Hausaufgabe', pl: 'die Hausaufgaben', tr: 'ödev', pos: 'isim' },
+    { de: 'der Unterricht', tr: 'ders (işlenen)', pos: 'isim' },
+    { de: 'die Vorlesung', pl: 'die Vorlesungen', tr: '(üniversitede) ders, konferans', pos: 'isim' },
+    { de: 'das Stipendium', pl: 'die Stipendien', tr: 'burs', pos: 'isim' },
+    { de: 'die Weiterbildung', pl: 'die Weiterbildungen', tr: 'mesleki gelişim eğitimi', pos: 'isim' },
+    { de: 'der Erfolg', pl: 'die Erfolge', tr: 'başarı', pos: 'isim' },
+    { de: 'die Fähigkeit', pl: 'die Fähigkeiten', tr: 'yetenek, beceri', pos: 'isim' },
+    { de: 'die Kenntnis', pl: 'die Kenntnisse', tr: 'bilgi (Deutschkenntnisse)', pos: 'isim' },
+    { de: 'sich anmelden', tr: 'kaydolmak', pos: 'fiil' },
+    { de: 'wiederholen', tr: 'tekrarlamak', pos: 'fiil' },
+    { de: 'durchfallen', tr: '(sınavdan) kalmak', pos: 'fiil', ex: ['Er ist durch die Prüfung gefallen.', 'Sınavdan kaldı.', 'kk'] },
+    { de: 'abschließen', tr: 'bitirmek (eğitimi)', pos: 'fiil' },
+    { de: 'beibringen', tr: 'öğretmek (birine bir şeyi)', pos: 'fiil' },
+    { de: 'sich konzentrieren', tr: 'konsantre olmak', pos: 'fiil' },
+    { de: 'begreifen', tr: 'kavramak', pos: 'fiil' },
+    { de: 'auswendig lernen', tr: 'ezberlemek', pos: 'ifade' },
+    { de: 'streng', tr: 'sert, katı', pos: 'sıfat' },
+    { de: 'fleißig', tr: 'çalışkan', pos: 'sıfat' },
+    { de: 'faul', tr: 'tembel', pos: 'sıfat' },
+    { de: 'begabt', tr: 'yetenekli', pos: 'sıfat' },
+    { de: 'langweilig', tr: 'sıkıcı', pos: 'sıfat' },
+    { de: 'bevor', tr: '…meden önce', pos: 'bağlaç' },
+    { de: 'nachdem', tr: '…dikten sonra', pos: 'bağlaç' },
+    { de: 'als', tr: '…dığında (geçmişte bir kez)', pos: 'bağlaç' },
+  ],
+
+  grammar: [
+    {
+      topic: 'praeteritum', title: 'Präteritum: yazılı anlatımın zamanı',
+      text: [
+        'B1\'de Präteritum\'u aktif kullanırsın: biyografi, hikâye, rapor, e-posta. Konuşmada *sein, haben*, modal fiiller ve birkaç sık fiil (*gab es, ging, kam, wusste*) Präteritum; geri kalanı çoğunlukla Perfekt.',
+        'Düzensiz fiillerin 3 biçimi birlikte ezberlenir: **mastar – Präteritum – Partizip II**.',
+      ],
+      table: { head: ['Mastar', 'Präteritum', 'Partizip II'], rows: [
+        ['beginnen', 'begann', 'begonnen'], ['bleiben', 'blieb', 'ist geblieben'], ['fallen', 'fiel', 'ist gefallen'], ['lesen', 'las', 'gelesen'],
+        ['schreiben', 'schrieb', 'geschrieben'], ['verstehen', 'verstand', 'verstanden'], ['ziehen', 'zog', 'gezogen'], ['bringen', 'brachte', 'gebracht'],
+      ] },
+      examples: [['Mit sechs Jahren kam ich in die Grundschule.', 'Altı yaşında ilkokula başladım.'], ['Der Lehrer war streng, aber wir verstanden ihn gut.', 'Öğretmen sertti ama onu iyi anlıyorduk.']],
+      mistake: '*Ich gehte zur Schule.* ✗ → *Ich ging zur Schule.* ✓',
+    },
+    {
+      topic: 'plusquamperfekt', title: 'Plusquamperfekt: geçmişin geçmişi',
+      text: [
+        'Geçmişteki bir olaydan **daha önce** olan şey **Plusquamperfekt** ile anlatılır: *hatte / war* + Partizip II. Türkçedeki "-mıştı" gibi.',
+        '*Als ich ankam, **war** der Kurs schon **zu Ende gegangen**.* (Vardığımda kurs çoktan bitmişti.)',
+        'Haben/sein seçimi Perfekt\'teki ile aynıdır.',
+      ],
+      table: { head: ['Perfekt', 'Plusquamperfekt', 'Türkçe'], rows: [
+        ['Ich habe gelernt.', 'Ich hatte gelernt.', 'Öğrenmiştim.'], ['Sie ist gegangen.', 'Sie war gegangen.', 'Gitmişti.'], ['Wir haben gegessen.', 'Wir hatten gegessen.', 'Yemiştik.'],
+      ] },
+      mistake: '*Nachdem ich gegessen habe, ging ich.* ✗ → *Nachdem ich gegessen hatte, ging ich.* ✓',
+    },
+    {
+      topic: 'temporal', title: 'als, wenn, bevor, nachdem',
+      text: [
+        '**als**: geçmişte **bir kez** olan durum/olay: *Als ich zehn war, …* — **wenn**: tekrarlanan olay (her …-dığında) ya da şimdiki/gelecek: *Immer wenn ich Ferien hatte, …*',
+        '**nachdem** (…dikten sonra): yan cümle **bir zaman öncedir**: nachdem + Plusquamperfekt → ana cümle Präteritum; nachdem + Perfekt → ana cümle şimdiki zaman.',
+        '**bevor** (…meden önce): iki cümle genelde aynı zamandadır: *Bevor ich studierte, arbeitete ich ein Jahr.*',
+      ],
+      examples: [['Als ich das Abitur hatte, zog ich nach Ankara.', 'Lise diplomamı aldığımda Ankara\'ya taşındım.'], ['Nachdem ich die Prüfung bestanden hatte, feierten wir.', 'Sınavı geçtikten sonra kutladık.'], ['Bevor du gehst, mach das Licht aus!', 'Gitmeden önce ışığı kapat!']],
+      mistake: '*Wenn ich ein Kind war, …* ✗ → *Als ich ein Kind war, …* ✓',
+    },
+  ],
+
+  exercises: [
+    { type: 'mc', topic: 'praeteritum', q: 'Mit sechs Jahren ___ ich in die Schule.', a: ['kam', 'kommte', 'kamte', 'komme'], tr: 'Altı yaşında okula başladım.' },
+    { type: 'mc', topic: 'praeteritum', q: 'Der Unterricht ___ um acht Uhr.', a: ['begann', 'beginnte', 'begonn', 'beginn'], tr: 'Ders saat sekizde başlardı.' },
+    { type: 'gap', topic: 'praeteritum', q: 'Wir ___ jeden Tag viele Bücher. (lesen, Präteritum)', a: ['lasen'], tr: 'Her gün çok kitap okurduk.' },
+    { type: 'gap', topic: 'praeteritum', q: 'Damals ___ ich nicht, warum Mathe wichtig ist. (verstehen, Präteritum)', a: ['verstand'], tr: 'O zamanlar matematiğin neden önemli olduğunu anlamıyordum.' },
+    { type: 'mc', topic: 'plusquamperfekt', q: 'Als ich ankam, ___ der Kurs schon begonnen.', a: ['hatte', 'war', 'hat', 'ist'], why: 'beginnen → haben; geçmişin geçmişi → hatte', tr: 'Vardığımda kurs çoktan başlamıştı.' },
+    { type: 'mc', topic: 'plusquamperfekt', q: 'Sie ___ schon nach Hause gegangen.', a: ['war', 'hatte', 'ist', 'wurde'], tr: 'Çoktan eve gitmişti.' },
+    { type: 'mc', topic: 'plusquamperfekt', q: 'Nachdem er das Abitur ___, studierte er Medizin.', a: ['gemacht hatte', 'gemacht hat', 'machte', 'hatte gemacht'], why: 'nachdem + Plusquamperfekt, fiil sonda', tr: 'Lise diplomasını aldıktan sonra tıp okudu.' },
+    { type: 'gap', topic: 'plusquamperfekt', q: 'Ich war müde, weil ich die ganze Nacht gelernt ___.', a: ['hatte'], tr: 'Yorgundum çünkü bütün gece ders çalışmıştım.' },
+    { type: 'mc', topic: 'temporal', q: '___ ich zehn Jahre alt war, zogen wir um.', a: ['Als', 'Wenn', 'Wann', 'Ob'], tr: 'On yaşındayken taşındık.' },
+    { type: 'mc', topic: 'temporal', q: 'Immer ___ ich Ferien hatte, besuchte ich meine Oma.', a: ['wenn', 'als', 'wann', 'nachdem'], why: 'Tekrarlanan → wenn', tr: 'Ne zaman tatilim olsa büyükannemi ziyaret ederdim.' },
+    { type: 'mc', topic: 'temporal', q: '___ du die Prüfung schreibst, solltest du gut schlafen.', a: ['Bevor', 'Nachdem', 'Als', 'Seit'], tr: 'Sınava girmeden önce iyi uyumalısın.' },
+    { type: 'order', topic: 'temporal', q: 'Okulu bitirdikten sonra bir yıl seyahat ettim.', a: ['Nachdem', 'ich', 'die', 'Schule', 'abgeschlossen', 'hatte,', 'reiste', 'ich', 'ein', 'Jahr.'] },
+    { type: 'mc', topic: 'wortschatz', q: '„durchfallen" ne demek?', a: ['sınavdan kalmak', 'sınavı geçmek', 'düşmek', 'devamsızlık yapmak'] },
+    { type: 'mc', topic: 'wortschatz', q: '„fleißig" kelimesinin zıt anlamlısı:', a: ['faul', 'streng', 'begabt', 'langweilig'] },
+    { type: 'mc', topic: 'wortschatz', q: 'Üniversitede okumak için verilen para:', a: ['das Stipendium', 'das Gehalt', 'die Note', 'der Abschluss'] },
+  ],
+
+  reading: {
+    title: 'Meine Schulzeit (Frau Weber)',
+    text: ['Als ich 1985 in die Schule kam, war vieles anders als heute.', 'Wir hatten keine Computer; wir schrieben alles mit der Hand und lernten viele Gedichte auswendig.', 'Meine Lehrerin in der Grundschule war sehr streng. Wenn jemand seine Hausaufgaben vergessen hatte, musste er nach der Schule bleiben.', 'Trotzdem liebte ich die Schule, vor allem Sprachen.', 'Nachdem ich das Abitur gemacht hatte, studierte ich Germanistik und Türkisch in Hamburg.', 'Heute unterrichte ich Deutsch als Fremdsprache – und ich bin nie streng!'],
+    gloss: { 'vieles': 'pek çok şey', 'anders': 'farklı', 'Gedichte': 'şiirler', 'jemand': 'birisi', 'Trotzdem': 'buna rağmen', 'vor allem': 'özellikle', 'unterrichten': 'ders vermek', 'Fremdsprache': 'yabancı dil' },
+    questions: [
+      { type: 'tf', q: 'Frau Weber hatte in der Schule einen Computer.', a: false },
+      { type: 'tf', q: 'Wer die Hausaufgaben vergessen hatte, musste länger bleiben.', a: true },
+      { type: 'mc', q: 'Was mochte Frau Weber besonders?', a: ['Sprachen', 'Mathe', 'Sport', 'Musik'] },
+      { type: 'mc', q: 'Was hat sie studiert?', a: ['Germanistik und Türkisch', 'Mathe', 'Medizin', 'Englisch'] },
+    ],
+  },
+
+  listening: {
+    title: 'Die Einstufung', scene: 'kurs', cast: { A: 'weber', B: 'elif' },
+    lines: [
+      ['A', 'Frau Yılmaz, Sie haben den A2-Kurs mit sehr guten Noten abgeschlossen. Herzlichen Glückwunsch!', 'Yılmaz Hanım, A2 kursunu çok iyi notlarla bitirdiniz. Tebrikler!'],
+      ['B', 'Danke! Bevor ich nach Hamburg kam, hatte ich nur ein paar Monate Deutsch gelernt.', 'Teşekkürler! Hamburg\'a gelmeden önce sadece birkaç ay Almanca öğrenmiştim.'],
+      ['A', 'Dann haben Sie sehr schnell gelernt. Wie haben Sie das gemacht?', 'O zaman çok hızlı öğrenmişsiniz. Bunu nasıl yaptınız?'],
+      ['B', 'Ich habe jeden Tag mit Karteikarten geübt und viel mit meinen Nachbarn gesprochen.', 'Her gün kelime kartlarıyla çalıştım ve komşularımla çok konuştum.'],
+      ['A', 'Sehr gut. Möchten Sie sich für den B1-Kurs anmelden? Er beginnt am 1. März.', 'Çok iyi. B1 kursuna kaydolmak ister misiniz? 1 Mart\'ta başlıyor.'],
+      ['B', 'Ja, sehr gern! Nach dem B1-Kurs will ich die Prüfung machen.', 'Evet, çok isterim! B1 kursundan sonra sınava girmek istiyorum.'],
+    ],
+    questions: [
+      { type: 'mc', q: 'Wie lange hatte Elif vor Hamburg Deutsch gelernt?', a: ['ein paar Monate', 'zwei Jahre', 'gar nicht', 'ein Jahr'] },
+      { type: 'mc', q: 'Wie hat Elif gelernt?', a: ['mit Karteikarten und Gesprächen', 'nur im Kurs', 'mit Filmen', 'mit einer App'] },
+      { type: 'mc', q: 'Wann beginnt der B1-Kurs?', a: ['am 1. März', 'am 1. Mai', 'nächste Woche', 'im Januar'] },
+    ],
+  },
+};

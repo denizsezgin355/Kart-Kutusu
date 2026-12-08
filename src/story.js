@@ -15,6 +15,10 @@ export const CAST = {
   anna:   { name: 'Anna',        skin: '#f6d5bd', hair: '#e2b04a', style: 'long',  shirt: '#00a3a3', pitch: 1.1 },
   max:    { name: 'Max',         skin: '#f0c7a2', hair: '#6b3d1f', style: 'curly', shirt: '#d42a2a', pitch: 0.95 },
   lena:   { name: 'Dr. Lena Koch', skin: '#efc6a6', hair: '#3b2a20', style: 'bun', shirt: '#ffffff', pitch: 1.05 },
+  wolf:   { name: 'Herr Wolf',   skin: '#eac3a0', hair: '#7a7a80', style: 'short', shirt: '#3b4a6b', pitch: 0.82 },
+  klein:  { name: 'Frau Klein',  skin: '#f2cdb0', hair: '#8b3a1e', style: 'bob',   shirt: '#c2185b', pitch: 1.12 },
+  schmidt:{ name: 'Prof. Schmidt', skin: '#e6bf9c', hair: '#d8d8d8', style: 'bald', shirt: '#4e342e', pitch: 0.8 },
+  aylin:  { name: 'Aylin',       skin: '#d6a27a', hair: '#3a2418', style: 'curly', shirt: '#2e7d32', pitch: 1.18 },
   verk:   { name: 'Verkäufer',   skin: '#dcae88', hair: '#2a2a2a', style: 'short', shirt: '#14161c', pitch: 0.88 },
 };
 

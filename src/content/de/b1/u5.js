@@ -1,0 +1,120 @@
+// B1 · Ünite 5 · Teknoloji
+export default {
+  id: 'b1-5', level: 'B1', n: 5, v: 1,
+  title: 'Teknoloji',
+  can: 'Cihazların kullanımını tarif eder, amaç bildirir, teknolojinin artı ve eksilerini tartışır.',
+  topics: ['infinitiv-zu'],
+
+  words: [
+    { de: 'das Gerät', pl: 'die Geräte', tr: 'cihaz, alet', pos: 'isim' },
+    { de: 'die Technik', pl: 'die Techniken', tr: 'teknik, teknoloji', pos: 'isim' },
+    { de: 'die Erfindung', pl: 'die Erfindungen', tr: 'icat', pos: 'isim' },
+    { de: 'die Entwicklung', pl: 'die Entwicklungen', tr: 'gelişme, geliştirme', pos: 'isim' },
+    { de: 'die Digitalisierung', tr: 'dijitalleşme', pos: 'isim' },
+    { de: 'die Software', tr: 'yazılım', pos: 'isim' },
+    { de: 'die Daten', tr: 'veriler (yalnız çoğul)', pos: 'isim' },
+    { de: 'der Datenschutz', tr: 'veri koruma', pos: 'isim' },
+    { de: 'die Anleitung', pl: 'die Anleitungen', tr: 'kullanım kılavuzu', pos: 'isim' },
+    { de: 'der Akku', pl: 'die Akkus', tr: 'şarjlı pil, batarya', pos: 'isim' },
+    { de: 'das Ladegerät', pl: 'die Ladegeräte', tr: 'şarj aleti', pos: 'isim' },
+    { de: 'der Vorteil', pl: 'die Vorteile', tr: 'avantaj', pos: 'isim' },
+    { de: 'der Nachteil', pl: 'die Nachteile', tr: 'dezavantaj', pos: 'isim' },
+    { de: 'die künstliche Intelligenz', tr: 'yapay zekâ', pos: 'isim' },
+    { de: 'der Roboter', pl: 'die Roboter', tr: 'robot', pos: 'isim' },
+    { de: 'einschalten', tr: 'açmak (cihaz)', pos: 'fiil' },
+    { de: 'ausschalten', tr: 'kapatmak (cihaz)', pos: 'fiil' },
+    { de: 'aufladen', tr: 'şarj etmek', pos: 'fiil' },
+    { de: 'installieren', tr: 'kurmak, yüklemek', pos: 'fiil' },
+    { de: 'bedienen', tr: 'kullanmak (cihaz)', pos: 'fiil' },
+    { de: 'erfinden', tr: 'icat etmek', pos: 'fiil' },
+    { de: 'entwickeln', tr: 'geliştirmek', pos: 'fiil' },
+    { de: 'ersetzen', tr: 'yerine geçmek', pos: 'fiil' },
+    { de: 'funktionieren', tr: 'çalışmak (cihaz)', pos: 'fiil' },
+    { de: 'versuchen', tr: 'denemek', pos: 'fiil' },
+    { de: 'vorhaben', tr: 'niyetinde olmak', pos: 'fiil' },
+    { de: 'praktisch', tr: 'pratik', pos: 'sıfat' },
+    { de: 'abhängig', tr: 'bağımlı', pos: 'sıfat' },
+    { de: 'kaputt', tr: 'bozuk', pos: 'sıfat' },
+    { de: 'um … zu', tr: '…mek için (amaç, aynı özne)', pos: 'bağlaç' },
+    { de: 'damit', tr: '…sın diye (amaç)', pos: 'bağlaç' },
+  ],
+
+  grammar: [
+    {
+      topic: 'infinitiv-zu', title: 'zu\'lu mastar',
+      text: [
+        'Bazı fiil, sıfat ve isimlerden sonra ikinci fiil **zu + mastar** biçiminde, cümlenin **sonunda** gelir: *Ich versuche, mehr **zu lernen**.*',
+        'Sık kalıplar: *versuchen, vergessen, anfangen, aufhören, vorhaben, Lust haben, Zeit haben, es ist wichtig/schwer/leicht …*',
+        'Ayrılabilen fiillerde *zu* araya girer: *ein**zu**schalten, auf**zu**laden*. Modal fiillerden sonra *zu* kullanılmaz!',
+      ],
+      examples: [['Vergiss nicht, das Handy aufzuladen!', 'Telefonu şarj etmeyi unutma!'], ['Es ist nicht leicht, die Anleitung zu verstehen.', 'Kılavuzu anlamak kolay değil.'], ['Hast du Lust, einen Film zu sehen?', 'Film izlemek ister misin?']],
+      mistake: '*Ich kann gut zu kochen.* ✗ → *Ich kann gut kochen.* ✓ · *zu einschalten* ✗ → *einzuschalten* ✓',
+    },
+    {
+      topic: 'infinitiv-zu', title: 'Amaç: um … zu / damit',
+      text: [
+        '**um … zu** + mastar: iki cümlenin öznesi **aynıysa**: *Ich lerne Deutsch, **um** in Deutschland **zu arbeiten**.*',
+        '**damit** + yan cümle: özneler **farklıysa** (aynıysa da kullanılabilir): *Ich erkläre es langsam, **damit** du es **verstehst**.*',
+        'Soru: *Wozu?* (Ne için?) — Cevap: *um … zu / damit*.',
+      ],
+      table: { head: ['Özne', 'Bağlaç', 'Örnek'], rows: [
+        ['aynı', 'um … zu', 'Ich kaufe einen Laptop, um zu Hause zu arbeiten.'], ['farklı', 'damit', 'Ich kaufe einen Laptop, damit meine Tochter lernen kann.'],
+      ] },
+      mistake: '*Ich spare, um ich ein Auto kaufe.* ✗ → *um ein Auto zu kaufen* ✓',
+    },
+    {
+      topic: 'infinitiv-zu', title: 'ohne … zu / statt … zu',
+      text: [
+        '**ohne … zu**: "…meden": *Er kauft das Gerät, **ohne** die Bewertungen **zu lesen**.*',
+        '**(an)statt … zu**: "…eceğine": *Statt zu telefonieren, schreibt sie Nachrichten.*',
+      ],
+      examples: [['Sie ging, ohne sich zu verabschieden.', 'Vedalaşmadan gitti.'], ['Anstatt das Handy zu reparieren, kauft er ein neues.', 'Telefonu tamir ettireceğine yenisini alıyor.']],
+    },
+  ],
+
+  exercises: [
+    { type: 'mc', topic: 'infinitiv-zu', q: 'Vergiss nicht, den Computer ___.', a: ['auszuschalten', 'zu ausschalten', 'ausschalten', 'ausgeschaltet'], tr: 'Bilgisayarı kapatmayı unutma.' },
+    { type: 'mc', topic: 'infinitiv-zu', q: 'Ich habe keine Lust, die Anleitung ___.', a: ['zu lesen', 'lesen', 'liest', 'zu liest'], tr: 'Kılavuzu okumaya hiç hevesim yok.' },
+    { type: 'mc', topic: 'infinitiv-zu', q: 'Er kann die Software ___.', a: ['installieren', 'zu installieren', 'installiert', 'zu installiert'], why: 'Modal fiilden sonra zu yok', tr: 'Yazılımı kurabiliyor.' },
+    { type: 'mc', topic: 'infinitiv-zu', q: 'Ich lerne Deutsch, ___ in Deutschland zu studieren.', a: ['um', 'damit', 'dass', 'weil'], tr: 'Almanya\'da okumak için Almanca öğreniyorum.' },
+    { type: 'mc', topic: 'infinitiv-zu', q: 'Ich erkläre es dir, ___ du es verstehst.', a: ['damit', 'um', 'um zu', 'ob'], why: 'Farklı özne → damit', tr: 'Anlayasın diye sana açıklıyorum.' },
+    { type: 'gap', topic: 'infinitiv-zu', q: 'Es ist wichtig, das Handy regelmäßig ___. (aufladen)', a: ['aufzuladen'], tr: 'Telefonu düzenli şarj etmek önemli.' },
+    { type: 'gap', topic: 'infinitiv-zu', q: 'Er kauft ein neues Gerät, ohne lange ___ überlegen.', a: ['zu'], tr: 'Uzun uzun düşünmeden yeni bir cihaz alıyor.' },
+    { type: 'gap', topic: 'infinitiv-zu', q: 'Ich spare Geld, ___ einen Laptop zu kaufen.', a: ['um'], tr: 'Dizüstü bilgisayar almak için para biriktiriyorum.' },
+    { type: 'mc', topic: 'infinitiv-zu', q: 'Hangisi doğru?', a: ['Ich habe vor, einen Roboter zu bauen.', 'Ich habe vor, zu einen Roboter bauen.', 'Ich habe vor, einen Roboter bauen.', 'Ich habe vor zu bauen einen Roboter.'] },
+    { type: 'mc', topic: 'infinitiv-zu', q: '___ zu telefonieren, schreibt sie lieber Nachrichten.', a: ['Statt', 'Ohne', 'Um', 'Damit'], tr: 'Telefonla konuşacağına mesaj yazmayı tercih ediyor.' },
+    { type: 'order', topic: 'infinitiv-zu', q: 'Telefonu daha az kullanmaya çalışıyorum.', a: ['Ich', 'versuche,', 'das', 'Handy', 'weniger', 'zu', 'benutzen.'] },
+    { type: 'order', topic: 'infinitiv-zu', q: 'Daha hızlı çalışmak için yeni bir bilgisayar alıyorum.', a: ['Ich', 'kaufe', 'einen', 'neuen', 'Computer,', 'um', 'schneller', 'zu', 'arbeiten.'] },
+    { type: 'mc', topic: 'wortschatz', q: '„einschalten" kelimesinin zıt anlamlısı:', a: ['ausschalten', 'aufladen', 'installieren', 'bedienen'] },
+    { type: 'mc', topic: 'wortschatz', q: '„abhängig vom Handy" ne demek?', a: ['telefona bağımlı', 'telefondan bağımsız', 'telefonu bozuk', 'telefonla meşgul'] },
+    { type: 'mc', topic: 'wortschatz', q: '„Vorteil" kelimesinin zıt anlamlısı:', a: ['Nachteil', 'Erfindung', 'Lösung', 'Folge'] },
+  ],
+
+  reading: {
+    title: 'Kann KI Lehrer ersetzen?',
+    text: ['Immer mehr Schüler benutzen künstliche Intelligenz, um ihre Hausaufgaben zu machen.', 'Manche Lehrer haben Angst, dass Computer sie in Zukunft ersetzen könnten.', 'Andere sehen einen großen Vorteil: KI-Programme können jedem Schüler helfen, in seinem eigenen Tempo zu lernen.', 'Experten sagen, es ist wichtig, den Schülern beizubringen, Informationen kritisch zu prüfen.', 'Denn KI macht auch Fehler – und klingt dabei oft sehr sicher.', 'Fazit: KI kann helfen, aber gute Lehrer bleiben unersetzlich.'],
+    gloss: { 'Angst haben': 'korkmak', 'eigenes Tempo': 'kendi hızı', 'kritisch': 'eleştirel', 'klingt': 'kulağa geliyor', 'sicher': 'emin', 'Fazit': 'sonuç', 'unersetzlich': 'yeri doldurulamaz' },
+    questions: [
+      { type: 'tf', q: 'Alle Lehrer haben Angst vor KI.', a: false },
+      { type: 'mc', q: 'Welchen Vorteil hat KI?', a: ['Jeder lernt in seinem Tempo.', 'Sie macht keine Fehler.', 'Sie ist kostenlos.', 'Sie ersetzt Hausaufgaben.'] },
+      { type: 'tf', q: 'KI macht manchmal Fehler.', a: true },
+      { type: 'mc', q: 'Was ist das Fazit?', a: ['Gute Lehrer bleiben wichtig.', 'KI ersetzt Lehrer.', 'Schüler sollten keine KI benutzen.', 'Computer sind gefährlich.'] },
+    ],
+  },
+
+  listening: {
+    title: 'Der Drucker streikt', scene: 'office', cast: { A: 'elif', B: 'max' },
+    lines: [
+      ['A', 'Max, kannst du mir helfen? Der Drucker funktioniert schon wieder nicht.', 'Max, bana yardım edebilir misin? Yazıcı yine çalışmıyor.'],
+      ['B', 'Hast du schon versucht, ihn aus- und wieder einzuschalten?', 'Kapatıp tekrar açmayı denedin mi?'],
+      ['A', 'Ja, zweimal. Ich brauche die Arbeitsblätter, um sie im Kurs zu verteilen.', 'Evet, iki kez. Çalışma kâğıtlarına kursta dağıtmak için ihtiyacım var.'],
+      ['B', 'Ah, ich sehe das Problem: Kein Papier! Und der Toner ist auch fast leer.', 'Ah, sorunu görüyorum: Kâğıt yok! Toner de neredeyse bitmiş.'],
+      ['A', 'Oh nein! Ich bestelle gleich neuen Toner, damit das nicht noch einmal passiert.', 'Olamaz! Bir daha olmasın diye hemen yeni toner sipariş ediyorum.'],
+    ],
+    questions: [
+      { type: 'mc', q: 'Wozu braucht Elif die Arbeitsblätter?', a: ['um sie im Kurs zu verteilen', 'um sie zu kopieren', 'um sie zu lesen', 'um sie Max zu geben'] },
+      { type: 'mc', q: 'Was war das Problem?', a: ['kein Papier', 'kein Strom', 'ein Virus', 'kein Internet'] },
+      { type: 'tf', q: 'Elif bestellt neuen Toner.', a: true },
+    ],
+  },
+};

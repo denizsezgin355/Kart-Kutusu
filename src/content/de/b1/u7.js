@@ -1,0 +1,122 @@
+// B1 · Ünite 7 · Kültür ve gezi
+export default {
+  id: 'b1-7', level: 'B1', n: 7, v: 1,
+  title: 'Kültür ve gezi',
+  can: 'Gezi deneyimlerini olay sırasını doğru vererek anlatır, kültürel farklılıkları karşılaştırır, rehberli turu anlar.',
+  topics: ['temporal', 'plusquamperfekt'],
+
+  words: [
+    { de: 'die Kultur', pl: 'die Kulturen', tr: 'kültür', pos: 'isim' },
+    { de: 'die Ausstellung', pl: 'die Ausstellungen', tr: 'sergi', pos: 'isim' },
+    { de: 'das Kunstwerk', pl: 'die Kunstwerke', tr: 'sanat eseri', pos: 'isim' },
+    { de: 'das Denkmal', pl: 'die Denkmäler', tr: 'anıt', pos: 'isim' },
+    { de: 'die Führung', pl: 'die Führungen', tr: 'rehberli tur', pos: 'isim' },
+    { de: 'der Reiseführer', pl: 'die Reiseführer', tr: 'rehber (kişi ya da kitap)', pos: 'isim' },
+    { de: 'die Altstadt', pl: 'die Altstädte', tr: 'eski şehir, tarihî merkez', pos: 'isim' },
+    { de: 'das Schloss', pl: 'die Schlösser', tr: 'şato, saray; kilit', pos: 'isim' },
+    { de: 'die Kirche', pl: 'die Kirchen', tr: 'kilise', pos: 'isim' },
+    { de: 'die Moschee', pl: 'die Moscheen', tr: 'cami', pos: 'isim' },
+    { de: 'die Geschichte', pl: 'die Geschichten', tr: 'tarih; hikâye', pos: 'isim' },
+    { de: 'die Sitte', pl: 'die Sitten', tr: 'gelenek, âdet', pos: 'isim' },
+    { de: 'das Vorurteil', pl: 'die Vorurteile', tr: 'önyargı', pos: 'isim' },
+    { de: 'der Unterschied', pl: 'die Unterschiede', tr: 'fark', pos: 'isim' },
+    { de: 'die Gemeinsamkeit', pl: 'die Gemeinsamkeiten', tr: 'ortak nokta', pos: 'isim' },
+    { de: 'die Sehnsucht', pl: 'die Sehnsüchte', tr: 'özlem', pos: 'isim' },
+    { de: 'das Heimweh', tr: 'sıla hasreti', pos: 'isim', ex: ['Am Anfang hatte ich oft Heimweh.', 'Başta sık sık sıla hasreti çekiyordum.', 'kk'] },
+    { de: 'entdecken', tr: 'keşfetmek', pos: 'fiil' },
+    { de: 'erkunden', tr: 'keşfetmek (yeri)', pos: 'fiil' },
+    { de: 'sich gewöhnen an', tr: '-e alışmak (+ Akk.)', pos: 'fiil' },
+    { de: 'sich wundern über', tr: '-e şaşırmak (+ Akk.)', pos: 'fiil' },
+    { de: 'beeindrucken', tr: 'etkilemek', pos: 'fiil' },
+    { de: 'stattfinden', tr: 'gerçekleşmek, yapılmak', pos: 'fiil' },
+    { de: 'gründen', tr: 'kurmak (şehir, şirket)', pos: 'fiil' },
+    { de: 'beeindruckend', tr: 'etkileyici', pos: 'sıfat' },
+    { de: 'fremd', tr: 'yabancı', pos: 'sıfat' },
+    { de: 'typisch', tr: 'tipik', pos: 'sıfat' },
+    { de: 'sobald', tr: '…r …mez', pos: 'bağlaç' },
+    { de: 'seitdem', tr: '…den beri (bağlaç)', pos: 'bağlaç' },
+    { de: 'bis', tr: '…e kadar (bağlaç)', pos: 'bağlaç' },
+    { de: 'während', tr: '…ken (bağlaç)', pos: 'bağlaç' },
+  ],
+
+  grammar: [
+    {
+      topic: 'temporal', title: 'Zaman bağlaçları: tam liste',
+      text: [
+        'Hepsi yan cümle kurar, fiil **sonda**: *als, wenn, während, bevor, nachdem, seit(dem), bis, sobald*.',
+        '**während** (…ken) iki eylem aynı anda; **seit(dem)** başlangıç noktası, hâlâ sürüyor; **bis** bitiş noktası; **sobald** hemen ardından.',
+      ],
+      table: { head: ['Bağlaç', 'Anlam', 'Örnek'], rows: [
+        ['als', 'geçmişte bir kez -dığında', 'Als ich in Rom war, sah ich das Kolosseum.'], ['wenn', 'her -dığında / -ınca', 'Wenn ich reise, schreibe ich Tagebuch.'],
+        ['während', '…ken', 'Während wir aßen, regnete es.'], ['bevor', '…meden önce', 'Bevor wir abfuhren, packten wir.'],
+        ['nachdem', '…dikten sonra', 'Nachdem wir gegessen hatten, gingen wir.'], ['seitdem', '…den beri', 'Seitdem ich hier wohne, fahre ich Rad.'],
+        ['bis', '…e kadar', 'Warte, bis ich komme!'], ['sobald', '…r …mez', 'Sobald ich ankomme, rufe ich dich an.'],
+      ] },
+      mistake: '*Wann ich in Rom war, …* ✗ → *Als ich in Rom war, …* ✓ (*wann* sadece soru!)',
+    },
+    {
+      topic: 'plusquamperfekt', title: 'nachdem ile zaman uyumu',
+      text: [
+        '*nachdem* cümlesindeki eylem, ana cümleden **bir zaman basamağı önce**dir:',
+        'Ana cümle **Präsens** → nachdem + **Perfekt**: *Nachdem ich gefrühstückt **habe**, gehe ich los.*',
+        'Ana cümle **Präteritum/Perfekt** → nachdem + **Plusquamperfekt**: *Nachdem wir das Museum besichtigt **hatten**, aßen wir zu Mittag.*',
+      ],
+      mistake: '*Nachdem ich ankam, rief ich an.* ✗ → *Nachdem ich angekommen war, rief ich an.* ✓',
+    },
+    {
+      topic: 'temporal', title: 'Zaman zarfları ile sıralama',
+      text: [
+        'Bağlaç değil, **zarf** olanlar ana cümlede 1. pozisyonu doldurur, fiil hemen arkadan gelir: *zuerst, dann, danach, vorher, inzwischen, später, schließlich, zum Schluss*.',
+        '*Danach* (zarf) ↔ *nachdem* (bağlaç): *Wir aßen. **Danach** gingen wir spazieren.* = *Nachdem wir gegessen hatten, gingen wir spazieren.*',
+      ],
+      mistake: '*Danach wir gingen ins Museum.* ✗ → *Danach gingen wir ins Museum.* ✓',
+    },
+  ],
+
+  exercises: [
+    { type: 'mc', topic: 'temporal', q: '___ ich in Wien war, besuchte ich die Oper.', a: ['Als', 'Wenn', 'Wann', 'Während dass'], tr: 'Viyana\'dayken operaya gittim.' },
+    { type: 'mc', topic: 'temporal', q: '___ wir im Museum waren, regnete es draußen.', a: ['Während', 'Bevor', 'Bis', 'Sobald'], tr: 'Biz müzedeyken dışarıda yağmur yağıyordu.' },
+    { type: 'mc', topic: 'temporal', q: 'Warte hier, ___ die Führung beginnt.', a: ['bis', 'seit', 'als', 'nachdem'], tr: 'Tur başlayana kadar burada bekle.' },
+    { type: 'mc', topic: 'temporal', q: '___ ich in Deutschland wohne, esse ich mehr Brot.', a: ['Seitdem', 'Bevor', 'Als', 'Bis'], tr: 'Almanya\'da oturduğumdan beri daha çok ekmek yiyorum.' },
+    { type: 'mc', topic: 'temporal', q: '___ ich ankomme, schicke ich dir eine Nachricht.', a: ['Sobald', 'Seitdem', 'Während', 'Als'], tr: 'Varır varmaz sana mesaj atarım.' },
+    { type: 'gap', topic: 'temporal', q: '___ du abfährst, solltest du das Ticket kaufen. (…meden önce)', a: ['Bevor'], tr: 'Yola çıkmadan önce bileti almalısın.' },
+    { type: 'mc', topic: 'plusquamperfekt', q: 'Nachdem wir das Schloss ___, gingen wir essen.', a: ['besichtigt hatten', 'besichtigt haben', 'besichtigten', 'hatten besichtigt'], tr: 'Şatoyu gezdikten sonra yemeğe gittik.' },
+    { type: 'mc', topic: 'plusquamperfekt', q: 'Nachdem ich gefrühstückt ___, gehe ich los.', a: ['habe', 'hatte', 'hätte', 'bin'], why: 'Ana cümle Präsens → Perfekt', tr: 'Kahvaltı ettikten sonra yola çıkıyorum.' },
+    { type: 'gap', topic: 'plusquamperfekt', q: 'Nachdem sie in Berlin angekommen ___, suchte sie ein Hotel.', a: ['war'], tr: 'Berlin\'e vardıktan sonra bir otel aradı.' },
+    { type: 'mc', topic: 'temporal', q: 'Wir besuchten zuerst die Kirche. ___ gingen wir in die Altstadt.', a: ['Danach', 'Nachdem', 'Bevor', 'Während'], why: 'Zarf → fiil hemen arkada', tr: 'Önce kiliseyi ziyaret ettik. Ondan sonra eski şehre gittik.' },
+    { type: 'order', topic: 'temporal', q: 'Türkiye\'ye geldiğimde her şey bana yabancı geliyordu.', a: ['Als', 'ich', 'in', 'die', 'Türkei', 'kam,', 'war', 'alles', 'fremd', 'für', 'mich.'] },
+    { type: 'order', topic: 'temporal', q: 'Seyahat ederken çok fotoğraf çekerim.', a: ['Wenn', 'ich', 'reise,', 'mache', 'ich', 'viele', 'Fotos.'] },
+    { type: 'mc', topic: 'wortschatz', q: '„Heimweh" ne demek?', a: ['sıla hasreti', 'ev işi', 'baş ağrısı', 'yol yorgunluğu'] },
+    { type: 'mc', topic: 'wortschatz', q: '„sich gewöhnen an" ne demek?', a: ['-e alışmak', '-e şaşırmak', '-i keşfetmek', '-i özlemek'] },
+    { type: 'mc', topic: 'wortschatz', q: '„stattfinden" ne demek?', a: ['gerçekleşmek', 'yer bulmak', 'durmak', 'iptal olmak'] },
+  ],
+
+  reading: {
+    title: 'Kulturschock?',
+    text: ['Als Aylin vor drei Jahren nach Deutschland kam, wunderte sie sich über vieles.', 'Die Geschäfte waren sonntags geschlossen, und während des Mittagessens sprach man wenig.', 'Bevor sie ihre deutschen Nachbarn besuchte, musste sie immer einen Termin ausmachen – in Istanbul klingelt man einfach.', 'Nachdem sie einige Monate hier gelebt hatte, verstand sie: Pünktlichkeit und Privatsphäre sind vielen Deutschen sehr wichtig.', 'Seitdem sie die Regeln kennt, fühlt sie sich wohler.', 'Und eine Gemeinsamkeit hat sie auch entdeckt: Sowohl Türken als auch Deutsche lieben ein langes Frühstück am Wochenende!'],
+    gloss: { 'Kulturschock': 'kültür şoku', 'geschlossen': 'kapalı', 'einen Termin ausmachen': 'randevu ayarlamak', 'klingelt': 'zili çalar', 'Pünktlichkeit': 'dakiklik', 'Privatsphäre': 'mahremiyet', 'wohler': 'daha rahat' },
+    questions: [
+      { type: 'tf', q: 'In Deutschland sind die Geschäfte sonntags offen.', a: false },
+      { type: 'mc', q: 'Was musste Aylin vor einem Besuch machen?', a: ['einen Termin ausmachen', 'Blumen kaufen', 'anrufen und absagen', 'pünktlich essen'] },
+      { type: 'mc', q: 'Was ist vielen Deutschen wichtig?', a: ['Pünktlichkeit und Privatsphäre', 'Sonntagsshopping', 'lange Mittagessen', 'spontane Besuche'] },
+      { type: 'tf', q: 'Türken und Deutsche frühstücken gern lange.', a: true },
+    ],
+  },
+
+  listening: {
+    title: 'Stadtführung in Lübeck', scene: 'street', cast: { A: 'schmidt', B: 'elif' },
+    lines: [
+      ['A', 'Herzlich willkommen in Lübeck! Die Stadt wurde 1143 gegründet.', 'Lübeck\'e hoş geldiniz! Şehir 1143\'te kuruldu.'],
+      ['A', 'Während des Mittelalters war Lübeck eine der wichtigsten Städte der Hanse.', 'Orta Çağ boyunca Lübeck, Hansa Birliği\'nin en önemli şehirlerinden biriydi.'],
+      ['B', 'Entschuldigung, was ist die Hanse?', 'Affedersiniz, Hansa nedir?'],
+      ['A', 'Ein Bund von Handelsstädten. Bevor es Eisenbahnen gab, transportierten die Kaufleute ihre Waren mit Schiffen.', 'Ticaret şehirlerinin bir birliği. Demiryolları olmadan önce tüccarlar mallarını gemilerle taşırdı.'],
+      ['A', 'Nachdem wir das Holstentor gesehen haben, probieren wir das berühmte Marzipan!', 'Holstentor\'u gördükten sonra meşhur badem ezmesini tadacağız!'],
+      ['B', 'Super, darauf freue ich mich schon!', 'Süper, şimdiden sabırsızlanıyorum!'],
+    ],
+    questions: [
+      { type: 'mc', q: 'Wann wurde Lübeck gegründet?', a: ['1143', '1431', '1314', '1341'] },
+      { type: 'mc', q: 'Was war die Hanse?', a: ['ein Bund von Handelsstädten', 'ein Schiff', 'eine Kirche', 'ein König'] },
+      { type: 'mc', q: 'Was machen sie nach dem Holstentor?', a: ['Marzipan probieren', 'ins Museum gehen', 'Schiff fahren', 'zu Mittag essen'] },
+    ],
+  },
+};

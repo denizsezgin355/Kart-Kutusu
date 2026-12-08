@@ -1,0 +1,123 @@
+// B1 · Ünite 2 · İş başvurusu
+export default {
+  id: 'b1-2', level: 'B1', n: 2, v: 1,
+  title: 'İş başvurusu',
+  can: 'İş ilanını ayrıntılı anlar, ilgi cümleleriyle kişi ve şeyleri tanımlar, resmî bir başvuru mektubu yazar, iş görüşmesine katılır.',
+  topics: ['relativsatz', 'register'],
+
+  words: [
+    { de: 'die Stellenanzeige', pl: 'die Stellenanzeigen', tr: 'iş ilanı', pos: 'isim' },
+    { de: 'der Lebenslauf', pl: 'die Lebensläufe', tr: 'özgeçmiş, CV', pos: 'isim' },
+    { de: 'das Anschreiben', pl: 'die Anschreiben', tr: 'ön yazı (başvuru mektubu)', pos: 'isim' },
+    { de: 'das Vorstellungsgespräch', pl: 'die Vorstellungsgespräche', tr: 'iş görüşmesi', pos: 'isim', ex: ['Morgen habe ich ein Vorstellungsgespräch.', 'Yarın bir iş görüşmem var.', 'kk'] },
+    { de: 'der Bewerber', pl: 'die Bewerber', tr: 'aday, başvuran', pos: 'isim' },
+    { de: 'der Arbeitgeber', pl: 'die Arbeitgeber', tr: 'işveren', pos: 'isim' },
+    { de: 'der Arbeitnehmer', pl: 'die Arbeitnehmer', tr: 'çalışan', pos: 'isim' },
+    { de: 'die Voraussetzung', pl: 'die Voraussetzungen', tr: 'ön koşul', pos: 'isim' },
+    { de: 'die Aufgabe', pl: 'die Aufgaben', tr: 'görev', pos: 'isim' },
+    { de: 'die Stärke', pl: 'die Stärken', tr: 'güçlü yön', pos: 'isim' },
+    { de: 'die Schwäche', pl: 'die Schwächen', tr: 'zayıf yön', pos: 'isim' },
+    { de: 'das Praktikum', pl: 'die Praktika', tr: 'staj', pos: 'isim' },
+    { de: 'die Berufserfahrung', tr: 'iş tecrübesi', pos: 'isim' },
+    { de: 'die Probezeit', pl: 'die Probezeiten', tr: 'deneme süresi', pos: 'isim' },
+    { de: 'der Vertrag', pl: 'die Verträge', tr: 'sözleşme', pos: 'isim' },
+    { de: 'die Unterlagen', tr: 'belgeler (yalnız çoğul)', pos: 'isim' },
+    { de: 'sich bewerben um', tr: '-e başvurmak (+ Akk.)', pos: 'fiil', ex: ['Ich bewerbe mich um die Stelle als Lehrerin.', 'Öğretmenlik pozisyonuna başvuruyorum.', 'kk'] },
+    { de: 'einstellen', tr: 'işe almak', pos: 'fiil' },
+    { de: 'entlassen', tr: 'işten çıkarmak', pos: 'fiil' },
+    { de: 'verantwortlich sein für', tr: '-den sorumlu olmak', pos: 'ifade' },
+    { de: 'zuständig', tr: 'yetkili, sorumlu', pos: 'sıfat' },
+    { de: 'flexibel', tr: 'esnek', pos: 'sıfat' },
+    { de: 'zuverlässig', tr: 'güvenilir', pos: 'sıfat' },
+    { de: 'teamfähig', tr: 'ekip çalışmasına yatkın', pos: 'sıfat' },
+    { de: 'belastbar', tr: 'strese dayanıklı', pos: 'sıfat' },
+    { de: 'selbstständig', tr: 'bağımsız (çalışan)', pos: 'sıfat' },
+    { de: 'mehrsprachig', tr: 'çok dilli', pos: 'sıfat' },
+    { de: 'Sehr geehrte Damen und Herren,', tr: 'Sayın yetkili, (resmî hitap)', pos: 'ifade' },
+    { de: 'Mit freundlichen Grüßen', tr: 'Saygılarımla (resmî kapanış)', pos: 'ifade' },
+  ],
+
+  grammar: [
+    {
+      topic: 'relativsatz', title: 'İlgi cümlesi (Relativsatz)',
+      text: [
+        'Bir ismi yan cümleyle açıklamak için **ilgi zamiri** kullanılır: *Das ist die Firma, **die** Software entwickelt.* (Yazılım geliştiren firma bu.)',
+        'İlgi zamirinin **cinsi ve sayısı** açıklanan isimden, **hâli** ise yan cümledeki görevinden gelir. Fiil yan cümlenin **sonundadır**.',
+        'Türkçedeki "-en / -dığı" sıfat-fiillerine karşılık gelir; Almancada ilgi cümlesi ismin **arkasına** gelir.',
+      ],
+      table: { head: ['', 'eril', 'dişil', 'nötr', 'çoğul'], rows: [
+        ['Nom.', 'der', 'die', 'das', 'die'], ['Akk.', 'den', 'die', 'das', 'die'], ['Dat.', 'dem', 'der', 'dem', 'denen'], ['Gen.', 'dessen', 'deren', 'dessen', 'deren'],
+      ] },
+      examples: [['Der Bewerber, der gestern hier war, spricht drei Sprachen.', 'Dün burada olan aday üç dil konuşuyor.'], ['Die Stelle, die ich gefunden habe, ist in Hamburg.', 'Bulduğum pozisyon Hamburg\'da.'], ['Die Kollegen, denen ich helfe, sind neu.', 'Yardım ettiğim iş arkadaşları yeni.'], ['Das ist die Chefin, deren Team sehr erfolgreich ist.', 'Bu, ekibi çok başarılı olan şef.']],
+      mistake: '*Der Mann, der ich kenne, …* ✗ → *den ich kenne* ✓ (Akk.) · *Die Kollegen, den ich helfe* ✗ → *denen ich helfe* ✓',
+    },
+    {
+      topic: 'relativsatz', title: 'Edatlı ilgi cümlesi ve was / wo',
+      text: [
+        'Fiil edat istiyorsa edat ilgi zamirinin **önüne** gelir: *Das ist die Stelle, **um die** ich mich bewerbe.* — *Der Kollege, **mit dem** ich arbeite, …*',
+        '*alles, etwas, nichts, das* ve tüm cümleye gönderme için **was**: *Das ist alles, **was** ich weiß.*',
+        'Yerler için **wo** da kullanılabilir: *die Stadt, **wo** ich wohne* (= in der ich wohne).',
+      ],
+      examples: [['Das ist das Projekt, für das ich verantwortlich bin.', 'Bu, sorumlu olduğum proje.'], ['Er hat die Stelle bekommen, was mich sehr freut.', 'Pozisyonu aldı, ki bu beni çok sevindiriyor.']],
+      mistake: '*Die Firma, die ich mich bewerbe, …* ✗ → *um die ich mich bewerbe* ✓',
+    },
+    {
+      topic: 'register', title: 'Resmî mektup: başvuru',
+      text: [
+        'Hitap: *Sehr geehrte Frau Klein,* / *Sehr geehrter Herr Wolf,* — kişi bilinmiyorsa *Sehr geehrte Damen und Herren,*. Virgülden sonra mektup **küçük harfle** başlar.',
+        'Kalıplar: *mit großem Interesse habe ich Ihre Anzeige gelesen …* — *Hiermit bewerbe ich mich um die Stelle als …* — *Über eine Einladung zu einem persönlichen Gespräch freue ich mich sehr.*',
+        'Kapanış: *Mit freundlichen Grüßen* (virgülsüz) + ad soyad. Resmî mektupta her zaman **Sie / Ihr** büyük harfle.',
+      ],
+      examples: [['Sehr geehrte Frau Klein, mit großem Interesse habe ich Ihre Anzeige gelesen.', 'Sayın Klein Hanım, ilanınızı büyük ilgiyle okudum.'], ['Meine Unterlagen finden Sie im Anhang.', 'Belgelerimi ekte bulabilirsiniz.']],
+      mistake: '*Hallo Frau Klein* (başvuruda) ✗ → *Sehr geehrte Frau Klein,* ✓ · *Mit freundlichen Grüßen,* ✗ (virgül yok)',
+    },
+  ],
+
+  exercises: [
+    { type: 'mc', topic: 'relativsatz', q: 'Der Bewerber, ___ gestern hier war, ist sehr gut.', a: ['der', 'den', 'dem', 'dessen'], why: 'Özne → Nom. der', tr: 'Dün burada olan aday çok iyi.' },
+    { type: 'mc', topic: 'relativsatz', q: 'Die Stelle, ___ ich gefunden habe, ist in Köln.', a: ['die', 'der', 'den', 'das'], why: 'die Stelle, Akk. → die', tr: 'Bulduğum pozisyon Köln\'de.' },
+    { type: 'mc', topic: 'relativsatz', q: 'Der Chef, ___ ich den Brief geschrieben habe, antwortet nicht.', a: ['dem', 'den', 'der', 'dessen'], why: 'jemandem schreiben → Dat. dem', tr: 'Mektup yazdığım şef cevap vermiyor.' },
+    { type: 'mc', topic: 'relativsatz', q: 'Die Kollegen, mit ___ ich arbeite, sind nett.', a: ['denen', 'den', 'die', 'deren'], why: 'mit + Dativ çoğul → denen', tr: 'Birlikte çalıştığım iş arkadaşları kibar.' },
+    { type: 'mc', topic: 'relativsatz', q: 'Das ist die Firma, ___ Chef sehr jung ist.', a: ['deren', 'dessen', 'der', 'die'], why: 'die Firma → Genitiv deren', tr: 'Bu, şefi çok genç olan firma.' },
+    { type: 'gap', topic: 'relativsatz', q: 'Das Praktikum, ___ ich gemacht habe, war interessant.', a: ['das'], tr: 'Yaptığım staj ilginçti.' },
+    { type: 'gap', topic: 'relativsatz', q: 'Der Kollege, ___ Auto kaputt ist, kommt heute mit dem Bus.', a: ['dessen'], tr: 'Arabası bozuk olan iş arkadaşı bugün otobüsle geliyor.' },
+    { type: 'gap', topic: 'relativsatz', q: 'Das ist die Stelle, um ___ ich mich bewerbe.', a: ['die'], why: 'um + Akk. die', tr: 'Başvurduğum pozisyon bu.' },
+    { type: 'mc', topic: 'relativsatz', q: 'Das ist alles, ___ ich über die Firma weiß.', a: ['was', 'das', 'die', 'dass'], tr: 'Firma hakkında bildiğim her şey bu.' },
+    { type: 'order', topic: 'relativsatz', q: 'Üç dil konuşan bir çalışan arıyoruz.', a: ['Wir', 'suchen', 'einen', 'Mitarbeiter,', 'der', 'drei', 'Sprachen', 'spricht.'] },
+    { type: 'mc', topic: 'register', q: 'Kişiyi bilmediğin resmî bir mektup nasıl başlar?', a: ['Sehr geehrte Damen und Herren,', 'Liebe Firma,', 'Hallo zusammen,', 'Guten Tag Firma,'] },
+    { type: 'mc', topic: 'register', q: 'Resmî mektubun kapanışı:', a: ['Mit freundlichen Grüßen', 'Liebe Grüße', 'Tschüss', 'Bis bald'] },
+    { type: 'mc', topic: 'register', q: 'Hangisi resmî bir başvuru cümlesi?', a: ['Hiermit bewerbe ich mich um die Stelle als Lehrerin.', 'Ich will den Job haben.', 'Hey, ich bin die Neue!', 'Gib mir bitte die Stelle.'] },
+    { type: 'mc', topic: 'wortschatz', q: '„zuverlässig" ne demek?', a: ['güvenilir', 'esnek', 'sorumlu', 'çalışkan'] },
+    { type: 'mc', topic: 'wortschatz', q: '„einstellen" (işyerinde) ne demek?', a: ['işe almak', 'işten çıkarmak', 'ayarlamak', 'başvurmak'] },
+  ],
+
+  reading: {
+    title: 'Anschreiben',
+    text: ['Sehr geehrte Frau Klein,', 'mit großem Interesse habe ich Ihre Anzeige gelesen, in der Sie eine Lehrkraft für Deutsch als Zweitsprache suchen.', 'Ich habe in der Türkei fünf Jahre als Englischlehrerin gearbeitet und habe dabei viel Erfahrung mit Erwachsenen gesammelt.', 'Seit einem Jahr lebe ich in Hamburg, wo ich einen Integrationskurs besucht und das Zertifikat B1 bestanden habe.', 'Ich bin teamfähig, flexibel und spreche Türkisch, Englisch und Deutsch – eine Fähigkeit, die für Ihre Kursteilnehmer nützlich sein kann.', 'Über eine Einladung zu einem persönlichen Gespräch freue ich mich sehr. Mit freundlichen Grüßen, Elif Yılmaz'],
+    gloss: { 'Lehrkraft': 'öğretici, öğretmen', 'Zweitsprache': 'ikinci dil', 'gesammelt': 'topladım (edindim)', 'Integrationskurs': 'uyum kursu', 'nützlich': 'yararlı', 'persönlich': 'yüz yüze, kişisel' },
+    questions: [
+      { type: 'tf', q: 'Elif hat in der Türkei Deutsch unterrichtet.', a: false },
+      { type: 'tf', q: 'Elif hat Erfahrung mit Erwachsenen.', a: true },
+      { type: 'mc', q: 'Welches Zertifikat hat sie?', a: ['B1', 'A2', 'B2', 'C1'] },
+      { type: 'mc', q: 'Warum ist ihre Mehrsprachigkeit nützlich?', a: ['Für die Kursteilnehmer.', 'Für den Chef.', 'Für Reisen.', 'Für das Gehalt.'] },
+    ],
+  },
+
+  listening: {
+    title: 'Das Vorstellungsgespräch', scene: 'office', cast: { A: 'klein', B: 'elif' },
+    lines: [
+      ['A', 'Frau Yılmaz, erzählen Sie doch kurz etwas über sich.', 'Yılmaz Hanım, bize kısaca kendinizden bahseder misiniz?'],
+      ['B', 'Gern. Ich bin Lehrerin und habe fünf Jahre an einer Sprachschule in İzmir gearbeitet, an der vor allem Erwachsene lernen.', 'Memnuniyetle. Öğretmenim ve İzmir\'de daha çok yetişkinlerin öğrendiği bir dil okulunda beş yıl çalıştım.'],
+      ['A', 'Was sind Ihre Stärken?', 'Güçlü yönleriniz neler?'],
+      ['B', 'Ich bin geduldig und kann gut erklären. Außerdem verstehe ich die Probleme, die Lernende mit der deutschen Grammatik haben – ich hatte sie ja selbst!', 'Sabırlıyım ve iyi açıklarım. Ayrıca öğrencilerin Almanca dilbilgisiyle yaşadığı sorunları anlıyorum – çünkü kendim de yaşadım!'],
+      ['A', 'Und Ihre Schwächen?', 'Peki zayıf yönleriniz?'],
+      ['B', 'Manchmal bin ich zu perfektionistisch. Aber ich arbeite daran.', 'Bazen fazla mükemmeliyetçiyim. Ama bunun üzerinde çalışıyorum.'],
+      ['A', 'Gut. Die Probezeit dauert sechs Monate. Wir melden uns bis Freitag bei Ihnen.', 'Güzel. Deneme süresi altı ay sürüyor. Cumaya kadar size dönüş yapacağız.'],
+    ],
+    questions: [
+      { type: 'mc', q: 'Wo hat Elif früher gearbeitet?', a: ['an einer Sprachschule', 'an einer Universität', 'in einem Café', 'in einem Büro'] },
+      { type: 'mc', q: 'Was ist eine Stärke von Elif?', a: ['Sie ist geduldig.', 'Sie ist perfektionistisch.', 'Sie ist flexibel.', 'Sie spricht Spanisch.'] },
+      { type: 'mc', q: 'Wie lange dauert die Probezeit?', a: ['sechs Monate', 'drei Monate', 'ein Jahr', 'bis Freitag'] },
+    ],
+  },
+};

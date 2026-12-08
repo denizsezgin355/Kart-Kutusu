@@ -1,0 +1,121 @@
+// B1 · Ünite 6 · Toplum
+export default {
+  id: 'b1-6', level: 'B1', n: 6, v: 1,
+  title: 'Toplum',
+  can: 'Toplumsal konularda fikrini gerekçelendirir, sahiplik ve ilişkiyi Genitiv ile ifade eder, haber dilini anlar.',
+  topics: ['genitiv', 'nebensatz-weil-dass'],
+
+  words: [
+    { de: 'die Gesellschaft', pl: 'die Gesellschaften', tr: 'toplum; şirket', pos: 'isim' },
+    { de: 'die Politik', tr: 'siyaset', pos: 'isim' },
+    { de: 'die Regierung', pl: 'die Regierungen', tr: 'hükümet', pos: 'isim' },
+    { de: 'die Wahl', pl: 'die Wahlen', tr: 'seçim', pos: 'isim' },
+    { de: 'der Bürger', pl: 'die Bürger', tr: 'vatandaş', pos: 'isim' },
+    { de: 'das Recht', pl: 'die Rechte', tr: 'hak; hukuk', pos: 'isim' },
+    { de: 'die Pflicht', pl: 'die Pflichten', tr: 'görev, yükümlülük', pos: 'isim' },
+    { de: 'die Meinung', pl: 'die Meinungen', tr: 'görüş, fikir', pos: 'isim', ex: ['Meiner Meinung nach ist das ungerecht.', 'Bence bu adaletsiz.', 'kk'] },
+    { de: 'das Ehrenamt', pl: 'die Ehrenämter', tr: 'gönüllü görev', pos: 'isim' },
+    { de: 'die Integration', tr: 'uyum, entegrasyon', pos: 'isim' },
+    { de: 'die Gleichberechtigung', tr: 'eşit haklar', pos: 'isim' },
+    { de: 'die Armut', tr: 'yoksulluk', pos: 'isim' },
+    { de: 'der Reichtum', pl: 'die Reichtümer', tr: 'zenginlik', pos: 'isim' },
+    { de: 'die Steuer', pl: 'die Steuern', tr: 'vergi', pos: 'isim' },
+    { de: 'der Einwohner', pl: 'die Einwohner', tr: 'sakin, (şehir) halkı', pos: 'isim' },
+    { de: 'die Mehrheit', pl: 'die Mehrheiten', tr: 'çoğunluk', pos: 'isim' },
+    { de: 'die Minderheit', pl: 'die Minderheiten', tr: 'azınlık', pos: 'isim' },
+    { de: 'wählen', tr: 'seçmek, oy vermek', pos: 'fiil' },
+    { de: 'demonstrieren', tr: 'gösteri yapmak', pos: 'fiil' },
+    { de: 'unterstützen', tr: 'desteklemek', pos: 'fiil' },
+    { de: 'diskutieren', tr: 'tartışmak', pos: 'fiil' },
+    { de: 'sich engagieren', tr: 'aktif katılmak, çaba göstermek', pos: 'fiil' },
+    { de: 'zustimmen', tr: 'katılmak, onaylamak (+ Dat.)', pos: 'fiil' },
+    { de: 'widersprechen', tr: 'itiraz etmek (+ Dat.)', pos: 'fiil' },
+    { de: 'gerecht', tr: 'adil', pos: 'sıfat' },
+    { de: 'ungerecht', tr: 'adaletsiz', pos: 'sıfat' },
+    { de: 'öffentlich', tr: 'kamusal, halka açık', pos: 'sıfat' },
+    { de: 'wegen', tr: '… yüzünden (+ Gen.)', pos: 'edat' },
+    { de: 'trotz', tr: '…e rağmen (+ Gen.)', pos: 'edat' },
+    { de: 'während', tr: '… sırasında (+ Gen.); -ken', pos: 'edat' },
+    { de: 'statt', tr: '… yerine (+ Gen.)', pos: 'edat' },
+  ],
+
+  grammar: [
+    {
+      topic: 'genitiv', title: 'Genitiv: kimin? neyin?',
+      text: [
+        'Genitiv iyelik ve aitlik bildirir; Türkçedeki "-in" tamlamasına benzer ama sıra **ters**tir: *das Auto **des Vaters*** (babanın arabası).',
+        'Artikeller: eril ve nötr **des** + isme **-(e)s**; dişil ve çoğul **der**: *der Name **der** Stadt*, *die Rechte **der** Bürger*.',
+        'Tek heceli eril/nötr isimler genelde *-es* alır: *des Mannes, des Kindes*. Özel isimlerde *-s*: *Elifs Buch*.',
+      ],
+      table: { head: ['', 'Belirli', 'Belirsiz / iyelik', 'Örnek'], rows: [
+        ['eril', 'des …(e)s', 'eines / meines …(e)s', 'die Meinung des Bürgers'], ['dişil', 'der', 'einer / meiner', 'die Politik der Regierung'], ['nötr', 'des …(e)s', 'eines / meines …(e)s', 'das Ende des Jahres'], ['çoğul', 'der', '— / meiner', 'die Rechte der Kinder'],
+      ] },
+      mistake: '*das Auto von meinem Vater* (konuşma dili, kabul edilir) → yazıda *das Auto meines Vaters* · *des Vater* ✗ → *des Vaters* ✓',
+    },
+    {
+      topic: 'genitiv', title: 'Genitiv edatları: wegen, trotz, während, statt',
+      text: [
+        '**wegen** (yüzünden), **trotz** (rağmen), **während** (sırasında), **(an)statt** (yerine), **innerhalb / außerhalb** (içinde / dışında) Genitiv alır.',
+        'Konuşma dilinde *wegen* ve *trotz* sıkça Dativ ile de duyulur (*wegen dem Wetter*); yazıda ve sınavda Genitiv kullan.',
+      ],
+      examples: [['Wegen des Streiks fahren heute keine Busse.', 'Grev yüzünden bugün otobüs çalışmıyor.'], ['Trotz des Regens gingen viele Menschen demonstrieren.', 'Yağmura rağmen birçok kişi gösteriye gitti.'], ['Während der Wahl darf nicht gestört werden.', 'Seçim sırasında rahatsız edilmemeli.']],
+      mistake: '*trotz das Wetter* ✗ → *trotz des Wetters* ✓',
+    },
+    {
+      topic: 'nebensatz-weil-dass', title: 'Fikir bildirmek ve gerekçelendirmek',
+      text: [
+        'Fikir: *Meiner Meinung nach …* (fiil hemen arkada!), *Ich bin der Meinung, dass …*, *Ich finde / denke / glaube, dass …*',
+        'Katılmak / karşı çıkmak: *Da stimme ich dir zu.* — *Da bin ich anderer Meinung.* — *Das sehe ich anders, weil …*',
+        'Gerekçe: *weil / da* (yan cümle), *denn* (ana cümle bağlacı, fiil yeri değişmez!): *Ich bin dagegen, **denn** das ist ungerecht.*',
+      ],
+      examples: [['Meiner Meinung nach sollte jeder wählen gehen.', 'Bence herkes oy vermeye gitmeli.'], ['Ich stimme dir zu, denn Bildung ist wichtig.', 'Sana katılıyorum, çünkü eğitim önemli.']],
+      mistake: '*Meiner Meinung nach ich finde …* ✗ → *Meiner Meinung nach ist …* ✓ · *…, denn das ungerecht ist.* ✗ → *denn das ist ungerecht* ✓',
+    },
+  ],
+
+  exercises: [
+    { type: 'mc', topic: 'genitiv', q: 'Das ist das Auto ___ Nachbarn.', a: ['meines', 'mein', 'meinem', 'meiner'], why: 'der Nachbar → Gen. meines Nachbarn (n-çekimi)', tr: 'Bu, komşumun arabası.' },
+    { type: 'mc', topic: 'genitiv', q: 'Die Meinung ___ Bürger ist wichtig.', a: ['der', 'des', 'den', 'dem'], why: 'Çoğul Genitiv → der', tr: 'Vatandaşların görüşü önemli.' },
+    { type: 'mc', topic: 'genitiv', q: 'Am Ende ___ Jahres gibt es Wahlen.', a: ['des', 'der', 'dem', 'das'], why: 'das Jahr → des Jahres', tr: 'Yıl sonunda seçimler var.' },
+    { type: 'gap', topic: 'genitiv', q: 'Die Politik ___ Regierung ist umstritten.', a: ['der'], tr: 'Hükümetin politikası tartışmalı.' },
+    { type: 'gap', topic: 'genitiv', q: 'Das ist der Name des ___. (Kind)', a: ['Kindes', 'Kinds'], tr: 'Bu, çocuğun adı.' },
+    { type: 'mc', topic: 'genitiv', q: '___ des Regens kamen viele Leute.', a: ['Trotz', 'Wegen', 'Statt', 'Während'], tr: 'Yağmura rağmen birçok kişi geldi.' },
+    { type: 'mc', topic: 'genitiv', q: '___ des Streiks fährt heute kein Zug.', a: ['Wegen', 'Trotz', 'Statt', 'Innerhalb'], tr: 'Grev yüzünden bugün tren yok.' },
+    { type: 'mc', topic: 'genitiv', q: 'Während ___ Diskussion war es sehr laut.', a: ['der', 'die', 'den', 'des'], why: 'die Diskussion → Gen. der', tr: 'Tartışma sırasında çok gürültü vardı.' },
+    { type: 'gap', topic: 'genitiv', q: 'Statt ___ Autos nehme ich das Fahrrad. (das)', a: ['des'], tr: 'Araba yerine bisikleti alıyorum.' },
+    { type: 'mc', topic: 'nebensatz-weil-dass', q: 'Hangisi doğru?', a: ['Meiner Meinung nach sollten alle Kinder die gleichen Chancen haben.', 'Meiner Meinung nach alle Kinder sollten die gleichen Chancen haben.', 'Meiner Meinung nach ich finde, alle Kinder sollten gleiche Chancen haben.', 'Meiner Meinung nach, dass alle Kinder die gleichen Chancen haben sollten.'], why: 'Meiner Meinung nach = 1. pozisyon → fiil hemen arkada' },
+    { type: 'mc', topic: 'nebensatz-weil-dass', q: 'Ich bin dagegen, ___ das ist ungerecht.', a: ['denn', 'weil', 'dass', 'da'], why: 'Fiil 2. sırada → denn', tr: 'Buna karşıyım, çünkü bu adaletsiz.' },
+    { type: 'order', topic: 'nebensatz-weil-dass', q: 'Bu konuda farklı düşünüyorum.', a: ['Da', 'bin', 'ich', 'anderer', 'Meinung.'] },
+    { type: 'order', topic: 'genitiv', q: 'Kötü hava yüzünden gösteri iptal edildi.', a: ['Wegen', 'des', 'schlechten', 'Wetters', 'wurde', 'die', 'Demonstration', 'abgesagt.'] },
+    { type: 'mc', topic: 'wortschatz', q: '„Ehrenamt" ne demek?', a: ['gönüllü görev', 'devlet memurluğu', 'onur ödülü', 'emeklilik'] },
+    { type: 'mc', topic: 'wortschatz', q: '„zustimmen" kelimesinin karşıtı:', a: ['widersprechen', 'unterstützen', 'diskutieren', 'wählen'] },
+  ],
+
+  reading: {
+    title: 'Ehrenamt in Deutschland',
+    text: ['Fast 30 Millionen Menschen in Deutschland engagieren sich ehrenamtlich – also ohne Bezahlung.', 'Sie helfen im Sportverein, bei der Feuerwehr, in der Flüchtlingshilfe oder in der Kirche.', 'Trotz des Zeitaufwands sagen die meisten, dass das Ehrenamt sie glücklich macht.', 'Wegen des demografischen Wandels wird die Hilfe der Freiwilligen immer wichtiger.', 'Kritiker meinen jedoch, der Staat sollte statt der Ehrenamtlichen mehr bezahlte Fachkräfte einstellen.', 'Herr Becker zum Beispiel liest jeden Mittwoch Kindern in der Bibliothek vor.'],
+    gloss: { 'ehrenamtlich': 'gönüllü olarak', 'Bezahlung': 'ödeme', 'Feuerwehr': 'itfaiye', 'Flüchtlingshilfe': 'mülteci yardımı', 'Zeitaufwand': 'harcanan zaman', 'demografischer Wandel': 'demografik değişim', 'Freiwillige': 'gönüllüler', 'Fachkräfte': 'uzman personel', 'vorlesen': 'sesli okumak' },
+    questions: [
+      { type: 'mc', q: 'Wie viele Menschen engagieren sich ehrenamtlich?', a: ['fast 30 Millionen', '3 Millionen', '13 Millionen', 'fast 50 Millionen'] },
+      { type: 'tf', q: 'Ehrenamtliche bekommen ein Gehalt.', a: false },
+      { type: 'mc', q: 'Was meinen Kritiker?', a: ['Der Staat sollte mehr Fachkräfte bezahlen.', 'Ehrenamt ist unnötig.', 'Ehrenamtliche arbeiten zu wenig.', 'Die Kirche sollte helfen.'] },
+      { type: 'tf', q: 'Herr Becker liest Kindern vor.', a: true },
+    ],
+  },
+
+  listening: {
+    title: 'Straßenumfrage', scene: 'street', cast: { A: 'klein', B: 'becker', C: 'aylin' },
+    lines: [
+      ['A', 'Guten Tag! Wir machen eine Umfrage: Sollte das Wahlalter auf 16 Jahre gesenkt werden?', 'İyi günler! Bir anket yapıyoruz: Seçme yaşı 16\'ya düşürülmeli mi?'],
+      ['B', 'Nein, meiner Meinung nach sind Jugendliche mit 16 noch nicht reif genug.', 'Hayır, bence gençler 16 yaşında henüz yeterince olgun değil.'],
+      ['C', 'Da bin ich anderer Meinung! Die Entscheidungen der Politik betreffen vor allem die Zukunft der Jugend.', 'Ben farklı düşünüyorum! Siyasetin kararları özellikle gençlerin geleceğini ilgilendiriyor.'],
+      ['B', 'Das stimmt, aber viele interessieren sich doch gar nicht für Politik.', 'Doğru, ama birçoğu siyasete hiç ilgi duymuyor ki.'],
+      ['C', 'Wegen dieses Vorurteils werden sie nicht ernst genommen! Ich engagiere mich seit zwei Jahren.', 'Bu önyargı yüzünden ciddiye alınmıyorlar! Ben iki yıldır aktif olarak katılıyorum.'],
+    ],
+    questions: [
+      { type: 'mc', q: 'Worum geht es in der Umfrage?', a: ['Wahlalter 16', 'Steuern', 'Ehrenamt', 'Umweltschutz'] },
+      { type: 'mc', q: 'Was denkt Herr Becker?', a: ['Jugendliche sind nicht reif genug.', 'Jugendliche sollten wählen.', 'Er hat keine Meinung.', 'Das Wahlalter sollte 14 sein.'] },
+      { type: 'tf', q: 'Aylin ist für das Wahlalter 16.', a: true },
+    ],
+  },
+};
