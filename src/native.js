@@ -41,3 +41,10 @@ export function setBarColor(color) {
   if (!isNative || Capacitor.getPlatform() !== 'android') return;
   StatusBar.setBackgroundColor({ color }).catch(() => {});
 }
+
+// Android geri tuşu: handler true dönerse uygulama içinde kalınır, yoksa uygulama kapanır.
+import { App } from '@capacitor/app';
+export function onBack(handler) {
+  if (!isNative) return;
+  App.addListener('backButton', () => { if (!handler()) App.exitApp(); }).catch?.(() => {});
+}

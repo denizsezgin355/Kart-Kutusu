@@ -11,6 +11,7 @@ Leitner kutusu mantığıyla çalışan bilgi kartı uygulaması. Aynı kod web,
 | `src/style.css` | Tüm görünüm (renkler en üstte, `:root` içinde) |
 | `src/storage.js` | Kalıcı kayıt (telefonda Preferences, tarayıcıda localStorage) |
 | `src/backup.js` | Yedeği dışa aktarma (telefonda paylaş menüsü) ve geri yükleme |
+| `src/catalog.js` | Hazır setler (Keşfet'te görünür). Yeni set eklemek için diziye bir nesne ekle |
 | `src/theme.js` | Renk temaları (Fosforlu, Okyanus, Mercan, Nane, Kâğıt) ve açık/koyu mod |
 | `src/translate.js` | Kelime yazınca çeviri önerileri (ücretsiz MyMemory servisi, 16 dil) |
 | `public/` | Web ikonu, ana ekrana ekleme ayarları |
@@ -52,4 +53,5 @@ Web kodunu değiştirdikten sonra telefona yansıtmak için: `npm run sync`.
 - [ ] iOS: Apple Developer hesabı, Xcode'da Signing & Capabilities → Team
 - [ ] Gizlilik politikası sayfası (uygulama veri toplamıyor; veriler cihazda)
 - [x] Yedekleme / dışa aktarma
+- [ ] Topluluk setleri: hesap + paylaşım (Supabase)
 - [ ] Premium (RevenueCat ile uygulama içi satın alma)
