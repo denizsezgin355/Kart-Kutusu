@@ -55,7 +55,7 @@ const SCENES = {
 };
 
 // Çizilmiş portreleri olan karakterler (public/art/char/<id>-<ifade>.webp)
-const PORTRAIT = new Set(['elif', 'jonas', 'selin', 'weber']);
+const PORTRAIT = new Set(['elif', 'jonas', 'selin', 'weber', 'mehmet']);
 const mood = t => /^(oh|was\?|wirklich|echt|wow|ach)\b|\?!|!\?/i.test(t) ? 'surprised'
   : /\?$|\bhm+\b|vielleicht|ich glaube|keine ahnung/i.test(t) ? 'thinking'
   : /!|danke|super|toll|gern|schön|prima|freut|genau/i.test(t) ? 'happy' : 'neutral';

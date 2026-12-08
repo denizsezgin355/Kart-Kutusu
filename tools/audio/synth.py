@@ -48,7 +48,10 @@ def main():
             voice.synthesize_wav(clean(it['t']), w, syn_config=SynthesisConfig(
                 speaker_id=cfg.get('speaker'), length_scale=cfg.get('speed', 1.0)))
         os.makedirs(os.path.dirname(dst), exist_ok=True)
-        subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-i', '-', '-af', 'silenceremove=start_periods=1:start_threshold=-50dB,areverse,silenceremove=start_periods=1:start_threshold=-50dB,areverse',
+        af = 'silenceremove=start_periods=1:start_threshold=-50dB,areverse,silenceremove=start_periods=1:start_threshold=-50dB,areverse'
+        if cfg.get('pitch'):  # yarım ton; formant korunur (doğal tını)
+            af = f"rubberband=pitch={2 ** (cfg['pitch'] / 12):.4f}:formant=preserved," + af
+        subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-i', '-', '-af', af,
                         '-ac', '1', '-ar', '22050', '-b:a', '32k', dst], input=buf.getvalue(), check=True)
         made += 1
         if made % 200 == 0: print('üretildi', made, flush=True)
