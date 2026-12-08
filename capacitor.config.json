@@ -1,0 +1,9 @@
+{
+  "appId": "com.kartkutusu.app",
+  "appName": "Kart Kutusu",
+  "webDir": "dist",
+  "plugins": {
+    "SplashScreen": { "launchAutoHide": false, "backgroundColor": "#ffd400" },
+    "LocalNotifications": { "iconColor": "#2f45ff" }
+  }
+}

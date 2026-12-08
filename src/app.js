@@ -1,0 +1,178 @@
+import { loadState, saveState } from './storage.js';
+import { isNative, tap, setReminder, initNative } from './native.js';
+
+async function start(){
+const KEY='kartkutusu.v1';
+const uid=()=>Math.random().toString(36).slice(2,9);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const norm=s=>String(s).toLocaleLowerCase('tr').replace(/[.,;:!?()"']/g,'').replace(/\s+/g,' ').trim();
+const mk=(title,pairs)=>({id:uid(),title,best:null,cards:pairs.map(([t,d],i)=>({id:uid(),t,d,box:i%5===0?3:i%3===0?2:1}))});
+const sample=()=>[
+ mk('İngilizce: Seyahat',[['departure','kalkış'],['arrival','varış'],['luggage','bagaj'],['boarding pass','biniş kartı'],['delay','rötar, gecikme'],['customs','gümrük'],['round trip','gidiş-dönüş'],['accommodation','konaklama'],['itinerary','seyahat planı'],['exchange rate','döviz kuru'],['layover','aktarma molası'],['sightseeing','gezip görme']]),
+ mk('Biyoloji: Hücre',[['Mitokondri','Hücrenin enerji (ATP) üreten organeli'],['Ribozom','Protein sentezinin yapıldığı yapı'],['Çekirdek','Kalıtım materyalini (DNA) taşıyan bölüm'],['Kloroplast','Bitki hücresinde fotosentezin gerçekleştiği organel'],['Golgi cisimciği','Maddeleri paketleyip salgılayan organel'],['Lizozom','Hücre içi sindirim yapan enzim kesesi'],['Hücre zarı','Madde giriş çıkışını denetleyen seçici geçirgen yapı'],['Koful','Su ve besin depolayan kese']])
+];
+let S=await loadState(KEY);
+if(!S||!Array.isArray(S.sets)){S={sets:sample(),cur:null,mode:'cards'};}
+if(!S.sets.length)S.sets=sample();
+if(!S.sets.find(s=>s.id===S.cur))S.cur=S.sets[0].id;
+const save=()=>saveState(KEY,S);
+const set=()=>S.sets.find(s=>s.id===S.cur);
+const $=id=>document.getElementById(id);
+const panel=$('panel');
+let run={};let tick=null;
+
+function renderTop(){
+  $('sets').innerHTML=S.sets.map(s=>`<button data-id="${esc(s.id)}" class="${s.id===S.cur?'on':''}">${esc(s.title||'Adsız set')}</button>`).join('');
+  const st=set();
+  $('title').textContent=st.title||'Adsız set';
+  const m=st.cards.filter(c=>c.box>=5).length;
+  $('sub').textContent=`${st.cards.length} kart · ${m} tanesi tam öğrenildi`;
+  for(const b of $('tabs').children)b.classList.toggle('on',b.dataset.m===S.mode);
+}
+const BOXN=['Her gün','2 günde bir','4 günde bir','Haftada bir','Öğrenildi'];
+function renderBox(){
+  const st=set(),n=st.cards.length||1;
+  const counts=[1,2,3,4,5].map(b=>st.cards.filter(c=>c.box===b).length);
+  $('box').innerHTML=`<h2>Kart kutusu</h2><div class="muted">Bildiğin kart bir sonraki bölmeye geçer, yanlışlar başa döner.</div>
+  <div class="slots">${counts.map((c,i)=>{const col=`color-mix(in oklab,var(--yel) ${i*25}%,var(--blu))`;const k=Math.min(c,10);
+   return `<div class="slot" style="--c:${col}"><b>Bölme ${i+1}<span>${BOXN[i]}</span></b><div class="pile">${Array.from({length:k},(_,j)=>`<i style="left:${j*9}px;background:${col};opacity:${.55+.45*(j+1)/k}"></i>`).join('')}</div><div class="cnt">${c}</div></div>`}).join('')}</div>
+  <div class="mast"><div class="row"><span>Ustalık</span><span class="sp"></span><b>${Math.round(st.cards.reduce((a,c)=>a+(c.box-1),0)/(n*4)*100)}%</b></div><div class="prog"><b style="width:${st.cards.reduce((a,c)=>a+(c.box-1),0)/(n*4)*100}%"></b></div></div>
+  <div class="row" style="margin-top:14px"><button class="btn" id="resetBox">Kutuyu sıfırla</button>${isNative?`<button class="btn ${S.remind?'yel':''}" id="remind">${S.remind?'Hatırlatma: 20:00':'Günlük hatırlatma'}</button>`:''}</div>`;
+  $('resetBox').onclick=()=>{st.cards.forEach(c=>c.box=1);save();render()};
+  if($('remind'))$('remind').onclick=async()=>{const on=!S.remind;const ok=await setReminder(on,S.sets.reduce((a,x)=>a+x.cards.filter(c=>c.box===1).length,0));if(ok||!on){S.remind=on;save();renderBox()}};
+}
+function move(c,ok){c.box=ok?Math.min(5,c.box+1):1;tap(ok);save();renderBox();renderTop()}
+const order=cards=>shuf(cards).sort((a,b)=>a.box-b.box);
+function need(n){
+  if(set().cards.length>=n)return false;
+  panel.innerHTML=`<div class="empty"><h2>Bu mod için en az ${n} kart gerekli</h2><p class="muted">Düzenle sekmesinden kart ekleyebilirsin.</p><button class="btn pri" data-go="edit">Kart ekle</button></div>`;
+  return true;
+}
+
+/* KARTLAR */
+function cards(reset){
+  if(need(1))return;
+  if(reset||run.m!=='cards')run={m:'cards',deck:order(set().cards),i:0,flip:false,swap:run.swap||false,known:0};
+  const {deck,i}=run;
+  if(i>=deck.length){panel.innerHTML=`<div class="empty"><div class="big">${run.known}/${deck.length}</div><h2>Tur bitti</h2><p class="muted">Bildiğin kartlar kutuda bir bölme ilerledi.</p><button class="btn pri" id="again">Yeni tur</button></div>`;$('again').onclick=()=>cards(true);return}
+  const c=deck[i],f=run.swap?c.d:c.t,b=run.swap?c.t:c.d;
+  panel.innerHTML=`<div class="row"><b>Kart ${i+1} / ${deck.length}</b><span class="sp"></span><label class="muted row" style="gap:6px"><input type="checkbox" id="swap" ${run.swap?'checked':''}> Önce tanımı göster</label></div>
+  <div class="prog"><b style="width:${i/deck.length*100}%"></b></div>
+  <div class="stage"><div class="fc ${run.flip?'flip':''}" id="fc" tabindex="0" role="button" aria-label="Kartı çevir"><div class="face"><small>${run.swap?'Tanım':'Terim'}</small><small class="bx">Bölme ${c.box}</small>${esc(f)}</div><div class="face back"><small>${run.swap?'Terim':'Tanım'}</small>${esc(b)}</div></div></div>
+  <div class="row"><button class="btn" id="prev" aria-label="Önceki">←</button><span class="sp"></span><button class="btn" id="no">Tekrar et</button><button class="btn pri" id="yes">Biliyorum</button><span class="sp"></span><button class="btn" id="next" aria-label="Sonraki">→</button></div>
+  <p class="muted" style="margin:12px 0 0">Boşluk: çevir · ← →: gezin · 1: tekrar · 2: biliyorum</p>`;
+  $('fc').onclick=()=>{run.flip=!run.flip;$('fc').classList.toggle('flip',run.flip)};
+  $('swap').onchange=e=>{run.swap=e.target.checked;run.flip=false;cards()};
+  $('prev').onclick=()=>{run.i=Math.max(0,i-1);run.flip=false;cards()};
+  $('next').onclick=()=>{run.i=i+1;run.flip=false;cards()};
+  $('no').onclick=()=>{move(c,false);run.i++;run.flip=false;cards()};
+  $('yes').onclick=()=>{move(c,true);run.known++;run.i++;run.flip=false;cards()};
+}
+document.addEventListener('keydown',e=>{
+  if(S.mode!=='cards'||/INPUT|TEXTAREA/.test(e.target.tagName)||!$('fc'))return;
+  const k={' ':'fc',ArrowLeft:'prev',ArrowRight:'next','1':'no','2':'yes'}[e.key];
+  if(k){e.preventDefault();$(k).click()}
+});
+
+/* ÖĞREN */
+function opts(c,all){return shuf([c,...shuf(all.filter(x=>x.id!==c.id)).slice(0,3)])}
+function learn(reset){
+  if(need(4))return;
+  const all=set().cards;
+  if(reset||run.m!=='learn')run={m:'learn',deck:order(all).slice(0,10),i:0,right:0};
+  const {deck,i}=run;
+  if(i>=deck.length){panel.innerHTML=`<div class="empty"><div class="big">${run.right}/${deck.length}</div><h2>Öğrenme turu tamam</h2><p class="muted">En zayıf kartlarından 10 tanesi soruldu.</p><button class="btn pri" id="again">Devam et</button></div>`;$('again').onclick=()=>learn(true);return}
+  const c=deck[i],o=opts(c,all);
+  panel.innerHTML=`<div class="row"><b>Soru ${i+1} / ${deck.length}</b><span class="sp"></span><span class="muted">Doğru: ${run.right}</span></div><div class="prog"><b style="width:${i/deck.length*100}%"></b></div>
+  <div class="q">${esc(c.t)}</div><div class="opts">${o.map((x,k)=>`<button class="opt" data-k="${k}">${esc(x.d)}</button>`).join('')}</div>
+  <div class="row" style="margin-top:14px"><span class="muted" id="lf"></span><span class="sp"></span><button class="btn pri" id="lnext" hidden>Sonraki</button></div>`;
+  panel.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{
+    if(run.done===i)return;run.done=i;
+    const ok=o[+b.dataset.k].id===c.id;
+    panel.querySelectorAll('.opt').forEach(x=>{if(o[+x.dataset.k].id===c.id)x.classList.add('ok')});
+    if(!ok)b.classList.add('no');else run.right++;
+    move(c,ok);
+    $('lf').textContent=ok?'Doğru! Kart bir bölme ilerledi.':'Yanlış. Kart 1. bölmeye döndü.';
+    const nb=$('lnext');nb.hidden=false;nb.focus();nb.onclick=()=>{run.i++;learn()};
+  });
+}
+
+/* EŞLEŞTİR */
+function match(reset){
+  if(need(3))return;
+  if(reset||run.m!=='match'){
+    const pick=shuf(set().cards).slice(0,6);
+    run={m:'match',tiles:shuf(pick.flatMap(c=>[{id:c.id,x:c.t,k:uid()},{id:c.id,x:c.d,k:uid()}])),sel:null,left:pick.length,start:null,end:null};
+  }
+  const st=set();
+  if(!run.start){
+    panel.innerHTML=`<div class="empty"><h2>Eşleştir</h2><p class="muted">Terimleri tanımlarıyla olabildiğince hızlı eşleştir.<br>En iyi süren: <b>${st.best?st.best.toFixed(1)+' sn':'henüz yok'}</b></p><button class="btn yel" id="go">Başla</button></div>`;
+    $('go').onclick=()=>{run.start=performance.now();match()};return;
+  }
+  if(run.end){
+    const t=(run.end-run.start)/1000,rec=!st.best||t<st.best;if(rec){st.best=t;save()}
+    panel.innerHTML=`<div class="empty"><div class="big">${t.toFixed(1)} sn</div><h2>${rec?'Yeni rekor!':'Tamamlandı'}</h2><p class="muted">En iyi süre: ${st.best.toFixed(1)} sn</p><button class="btn pri" id="again">Tekrar oyna</button></div>`;
+    $('again').onclick=()=>match(true);return;
+  }
+  panel.innerHTML=`<div class="row"><h2>Eşleştir</h2><span class="sp"></span><span class="timer" id="tm">0.0</span></div><div class="mg">${run.tiles.map((t,i)=>`<button class="tile" data-i="${i}">${esc(t.x)}</button>`).join('')}</div>`;
+  clearInterval(tick);tick=setInterval(()=>{const e=$('tm');if(!e||run.m!=='match'){clearInterval(tick);return}e.textContent=((performance.now()-run.start)/1000).toFixed(1)},100);
+  panel.querySelectorAll('.tile').forEach(b=>b.onclick=()=>{
+    const t=run.tiles[+b.dataset.i];
+    if(run.sel===null){run.sel=b;b.classList.add('sel');return}
+    const a=run.sel;run.sel=null;a.classList.remove('sel');
+    if(a===b)return;
+    if(run.tiles[+a.dataset.i].id===t.id){a.classList.add('gone');b.classList.add('gone');if(--run.left===0){run.end=performance.now();clearInterval(tick);setTimeout(()=>match(),350)}}
+    else{a.classList.add('bad');b.classList.add('bad');setTimeout(()=>{a.classList.remove('bad');b.classList.remove('bad')},400)}
+  });
+}
+
+/* TEST */
+function test(reset){
+  if(need(4))return;
+  const all=set().cards;
+  if(reset||run.m!=='test'){const d=shuf(all).slice(0,10);run={m:'test',qs:d.map((c,i)=>({c,type:i%2?'write':'mc',o:i%2?null:opts(c,all),a:null})),done:false}}
+  if(run.done){
+    const r=run.qs.filter(q=>q.ok).length;
+    panel.innerHTML=`<div class="row" style="align-items:end"><div><div class="big">%${Math.round(r/run.qs.length*100)}</div><p class="muted" style="margin:4px 0 0">${run.qs.length} sorudan ${r} doğru</p></div><span class="sp"></span><button class="btn pri" id="again">Yeni test</button></div>
+    ${run.qs.map((q,i)=>`<div class="tq"><p>${i+1}. ${esc(q.type==='mc'?q.c.t:q.c.d)}</p><div class="fb ${q.ok?'ok':'no'}">${q.ok?'✓ Doğru':'✗ Senin cevabın: '+esc(q.a||'(boş)')} · Doğru cevap: <b>${esc(q.type==='mc'?q.c.d:q.c.t)}</b></div></div>`).join('')}`;
+    $('again').onclick=()=>test(true);return;
+  }
+  panel.innerHTML=`<div class="row"><h2>Test</h2><span class="sp"></span><span class="muted">${run.qs.length} soru · çoktan seçmeli ve yazılı</span></div>
+  ${run.qs.map((q,i)=>q.type==='mc'?`<div class="tq"><p>${i+1}. ${esc(q.c.t)}</p><div class="opts">${q.o.map((x,k)=>`<button class="opt ${q.a===x.d?'ok':''}" data-q="${i}" data-k="${k}">${esc(x.d)}</button>`).join('')}</div></div>`
+   :`<div class="tq"><p>${i+1}. ${esc(q.c.d)}</p><input class="inp" id="w${i}" data-q="${i}" placeholder="Terimi yaz" autocomplete="off" value="${esc(q.a||'')}"></div>`).join('')}
+  <div class="row" style="margin-top:16px"><span class="sp"></span><button class="btn pri" id="finish">Testi bitir</button></div>`;
+  panel.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{const q=run.qs[+b.dataset.q];q.a=q.o[+b.dataset.k].d;b.parentNode.querySelectorAll('.opt').forEach(x=>x.classList.toggle('ok',x===b))});
+  panel.querySelectorAll('input.inp').forEach(n=>n.oninput=()=>{run.qs[+n.dataset.q].a=n.value});
+  $('finish').onclick=()=>{run.qs.forEach(q=>{q.ok=q.type==='mc'?q.a===q.c.d:!!q.a&&norm(q.a)===norm(q.c.t);move(q.c,q.ok)});run.done=true;test();panel.scrollIntoView({behavior:'smooth'})};
+}
+
+/* DÜZENLE */
+function edit(){
+  const st=set();run={m:'edit'};
+  panel.innerHTML=`<h2>Seti düzenle</h2><label class="muted" for="st">Set adı</label><input class="inp" id="st" value="${esc(st.title)}" style="margin:4px 0 14px">
+  <div id="rows">${st.cards.map((c,i)=>`<div class="er" data-id="${esc(c.id)}"><em>${i+1}</em><input class="inp" data-f="t" value="${esc(c.t)}" placeholder="Terim" aria-label="Terim ${i+1}"><input class="inp" data-f="d" value="${esc(c.d)}" placeholder="Tanım" aria-label="Tanım ${i+1}"><button class="del" aria-label="Kartı sil">×</button></div>`).join('')}</div>
+  <div class="row" style="margin-top:10px"><button class="btn pri" id="add">+ Kart ekle</button><span class="sp"></span><button class="btn" id="delSet">Seti sil</button></div>
+  <details><summary>Toplu içe aktar</summary><p class="muted">Her satıra bir kart: terim ve tanımı sekme, “ - ” veya “;” ile ayır.</p><textarea class="inp" id="bulk" placeholder="apple - elma&#10;book - kitap"></textarea><div class="row" style="margin-top:8px"><button class="btn" id="imp">Kartları ekle</button><span class="muted" id="impMsg"></span></div></details>
+  <div id="confirm"></div>`;
+  $('st').oninput=e=>{st.title=e.target.value;save();renderTop()};
+  $('rows').oninput=e=>{const r=e.target.closest('.er'),c=st.cards.find(x=>x.id===r.dataset.id);c[e.target.dataset.f]=e.target.value;save();renderTop()};
+  $('rows').onclick=e=>{if(!e.target.classList.contains('del'))return;const id=e.target.closest('.er').dataset.id;st.cards=st.cards.filter(c=>c.id!==id);save();edit();renderBox();renderTop()};
+  $('add').onclick=()=>{st.cards.push({id:uid(),t:'',d:'',box:1});save();edit();renderBox();renderTop();const ins=$('rows').querySelectorAll('input');ins[ins.length-2]?.focus()};
+  $('imp').onclick=()=>{let n=0;for(const l of $('bulk').value.split('\n')){const p=l.split(/\t| - |;/);if(p.length>=2&&p[0].trim()){st.cards.push({id:uid(),t:p[0].trim(),d:p.slice(1).join(' - ').trim(),box:1});n++}}save();edit();renderBox();renderTop();$('impMsg').textContent=n+' kart eklendi'};
+  $('delSet').onclick=()=>{$('confirm').innerHTML=`<div class="row" style="margin-top:14px;padding:14px;border-radius:12px;background:color-mix(in oklab,var(--bad) 10%,var(--card))"><span>“${esc(st.title)}” ve ${st.cards.length} kartı silinsin mi?</span><span class="sp"></span><button class="btn" id="cNo">Vazgeç</button><button class="btn pri" id="cYes" style="background:var(--bad);border-color:var(--bad)">Sil</button></div>`;
+    $('cNo').onclick=()=>$('confirm').innerHTML='';
+    $('cYes').onclick=()=>{S.sets=S.sets.filter(s=>s!==st);if(!S.sets.length)S.sets.push({id:uid(),title:'Yeni set',best:null,cards:[]});S.cur=S.sets[0].id;S.mode='cards';save();render(true)}};
+}
+
+const modes={cards,learn,match,test,edit};
+function render(reset){renderTop();renderBox();clearInterval(tick);modes[S.mode](reset)}
+$('tabs').onclick=e=>{const m=e.target.dataset.m;if(!m)return;S.mode=m;save();render(true)};
+$('sets').onclick=e=>{const id=e.target.dataset.id;if(!id)return;S.cur=id;save();render(true)};
+panel.addEventListener('click',e=>{const g=e.target.dataset.go;if(g){S.mode=g;save();render(true)}});
+$('newSet').onclick=()=>{const s={id:uid(),title:'Yeni set',best:null,cards:[{id:uid(),t:'',d:'',box:1}]};S.sets.push(s);S.cur=s.id;S.mode='edit';save();render(true);$('st').select()};
+render(true);
+}
+
+start();
+initNative();

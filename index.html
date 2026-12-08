@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#ffd400">
+<title>Kart Kutusu</title>
+</head>
+<body>
+<header class="top">
+  <div class="logo"><i></i>Kart Kutusu</div>
+  <nav class="sets" id="sets" aria-label="Setler"></nav>
+  <button class="new" id="newSet">+ Yeni set</button>
+</header>
+<main>
+  <div class="head">
+    <div><h1 id="title">Kart Kutusu</h1><p class="sub" id="sub"></p></div>
+    <div class="tabs" role="tablist" id="tabs">
+      <button data-m="cards">Kartlar</button><button data-m="learn">Öğren</button><button data-m="match">Eşleştir</button><button data-m="test">Test</button><button data-m="edit">Düzenle</button>
+    </div>
+  </div>
+  <div class="grid">
+    <section class="panel" id="panel" aria-live="polite"></section>
+    <aside class="box" id="box"></aside>
+  </div>
+  <p class="note">Başlangıçtaki iki set örnektir; düzenleyebilir ya da silebilirsin. Veriler bu cihazda saklanır.</p>
+</main>
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>
