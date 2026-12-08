@@ -82,3 +82,12 @@ create table if not exists public.reports (
 alter table public.reports enable row level security;
 drop policy if exists "giriş yapan bildirebilir" on public.reports;
 create policy "giriş yapan bildirebilir" on public.reports for insert to authenticated with check (reporter = auth.uid());
+
+-- İzinler
+grant usage on schema public to anon, authenticated;
+grant select on public.profiles to anon, authenticated;
+grant insert, update on public.profiles to authenticated;
+grant select on public.public_sets to anon, authenticated;
+grant insert, update, delete on public.public_sets to authenticated;
+grant insert on public.reports to authenticated;
+grant execute on function public.count_copy(uuid) to anon, authenticated;
