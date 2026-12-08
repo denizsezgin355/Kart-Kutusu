@@ -89,6 +89,7 @@ export function initLessons(ctx) {
     const finish = (it, ok, given, note = '') => {
       if (ok) right++; else wrong.push({ it, given });
       onAnswer && onAnswer(it, ok);
+      ctx.gain && ctx.gain(ok ? 2 : 1);
       if (feedback) { tap(ok); sfx(ok ? 'ok' : 'bad'); } else sfx('tap');
       if (!feedback) { i++; return step(); }
       box.querySelectorAll('.opt,#gapI,.gapf button,.ordP button,.ordA button,#ordX,#ordC,#idk').forEach(b => b.disabled = true);

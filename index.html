@@ -38,15 +38,18 @@
 </div>
 <header class="top">
   <div class="logo"><i></i>Kart Kutusu</div>
-  <nav class="sets" id="sets" aria-label="Setler"></nav>
-  <button class="new" id="newSet">+ Yeni set</button>
-  <button class="gear" id="openSettings" aria-label="Ayarlar"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v2.6M12 18.9v2.6M4.6 4.6l1.9 1.9M17.5 17.5l1.9 1.9M2.5 12h2.6M18.9 12h2.6M4.6 19.4l1.9-1.9M17.5 6.5l1.9-1.9"/></svg></button>
+  <span class="sp"></span>
+  <button class="fire" id="fire" aria-label="Günlük seri"><svg class="ring" viewBox="0 0 36 36" aria-hidden="true"><circle class="bg" cx="18" cy="18" r="15.5"/><circle class="fg" id="fireR" cx="18" cy="18" r="15.5" pathLength="100" stroke-dasharray="0 100"/></svg><span class="fl" aria-hidden="true">🔥</span><b id="fireN">0</b></button>
+  <button class="ava" id="openSettings" aria-label="Profil ve ayarlar"><span id="avaT">K</span></button>
 </header>
 <main>
 <section id="vHome" class="view" aria-label="Ana sayfa"></section>
 <section id="vLearn" class="view" aria-label="Dersler"></section>
 <section id="vExplore" class="view" aria-label="Keşfet"></section>
+<section id="vNotes" class="view" aria-label="Defter"></section>
+<section id="vProfile" class="view" aria-label="Profil"><div id="setBody"></div></section>
 <section id="vStudy" class="view" aria-label="Setlerim">
+  <div class="setbar"><nav class="sets" id="sets" aria-label="Setler"></nav><button class="new" id="newSet">+ Yeni set</button></div>
   <div class="head">
     <div><h1 id="title">Kart Kutusu</h1><p class="sub" id="sub"></p></div>
     <div class="tabs" role="tablist" id="tabs">
@@ -65,9 +68,11 @@
   <button data-v="learn"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 8.5 12 4l10 4.5-10 4.5z"/><path d="M6 10.5V16c0 1.5 2.7 3 6 3s6-1.5 6-3v-5.5"/><path d="M22 8.5V14"/></svg><span>Dersler</span></button>
   <button data-v="explore"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>Keşfet</span></button>
   <button data-v="study"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="9" width="18" height="12" rx="2"/><path d="M6 9V5.5A1.5 1.5 0 0 1 7.5 4h9A1.5 1.5 0 0 1 18 5.5V9"/><path d="M10 14h4"/></svg><span>Setlerim</span></button>
+  <button data-v="notes"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h11a2 2 0 0 1 2 2v16H7a2 2 0 0 1-2-2V4a1 1 0 0 1 1-1z"/><path d="M5 17a2 2 0 0 1 2-2h12"/><path d="M9 7h6M9 11h4"/></svg><span>Defter</span></button>
 </nav>
 <dialog id="preview" aria-labelledby="pvH"><div id="pvBody"></div></dialog>
-<dialog id="settings" aria-labelledby="setH"><div id="setBody"></div></dialog>
+<dialog id="settings"></dialog>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script type="module" src="./src/main.js"></script>
 </body>
 </html>

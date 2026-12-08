@@ -1,5 +1,8 @@
 import { loadState, saveState } from './storage.js';
-import { isNative, tap, setReminder, initNative, setBarColor } from './native.js';
+import { isNative, tap, scheduleReminders, remindPermission, initNative, setBarColor } from './native.js';
+import { initProg, addXP, streak, todayXP, doneToday, week, GOALS } from './progress.js';
+import { initNotes } from './notes.js';
+import { swipe } from './swipe.js';
 import { applyTheme, PALETTES, MODES } from './theme.js';
 import { LANGS, fetchSuggestions, langName } from './translate.js';
 import { CATALOG, CATEGORIES } from './catalog.js';
@@ -28,12 +31,23 @@ if(!S.sets.find(s=>s.id===S.cur))S.cur=S.sets[0].id;
 const save=()=>saveState(KEY,S);
 S.ui=Object.assign({theme:'system',pal:'sari',sfx:true},S.ui);
 setSfx(S.ui.sfx);
+initProg(S);
+S.rem=Object.assign({on:!!S.remind,h:20,m:0},S.rem);delete S.remind;
 const theme=()=>setBarColor(applyTheme(S.ui.theme,S.ui.pal));
 theme();
 const set=()=>S.sets.find(s=>s.id===S.cur);
 const $=id=>document.getElementById(id);
 const panel=$('panel');
 let run={};let tick=null;
+function toast(t){const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),2800)}
+function fire(){const s=streak(S),x=todayXP(S),g=S.prog.goal;$('fireN').textContent=s;$('fireR').setAttribute('stroke-dasharray',`${Math.min(100,x/g*100)} 100`);$('fire').classList.toggle('done',x>=g);$('fire').setAttribute('aria-label',`Seri ${s} gün, bugün ${Math.min(x,g)}/${g} puan`);const u=C.user&&C.user();$('avaT').textContent=(u&&u.username?u.username[0]:'K').toUpperCase()}
+function remind(){return scheduleReminders({...S.rem,streak:streak(S),skipToday:doneToday(S)})}
+function gain(n=1){if(addXP(S,n)){sfx('level');tap(true);toast(`🔥 Günlük hedef tamam! Seri: ${streak(S)} gün`);$('fire').classList.add('pop');setTimeout(()=>$('fire').classList.remove('pop'),900);remind()}save();fire()}
+function streakCard(){const w=week(S),s=streak(S),x=todayXP(S),g=S.prog.goal;
+  return `<div class="strk"><div class="sflame ${doneToday(S)?'on':''}"><span aria-hidden="true">🔥</span><b>${s}</b><small>günlük seri</small></div>
+  <div class="sbody"><div class="row"><b>${doneToday(S)?'Bugünkü hedef tamam!':`Bugün ${x}/${g} puan`}</b><span class="sp"></span><span class="muted">En iyi: ${S.prog.best} gün</span></div>
+  <div class="prog"><b style="width:${Math.min(100,x/g*100)}%"></b></div>
+  <div class="wk">${w.map(d=>`<span class="${d.met?'met':''} ${d.today?'td':''}" title="${d.k}: ${d.xp} puan"><i>${d.met?'🔥':''}</i>${d.label}</span>`).join('')}</div></div></div>`}
 
 function renderTop(){
   $('sets').innerHTML=S.sets.map(s=>`<button data-id="${esc(s.id)}" class="${s.id===S.cur?'on':''}">${esc(s.title||'Adsız set')}</button>`).join('');
@@ -59,16 +73,20 @@ function renderBox(){
 /* AYARLAR */
 const dlg=$('settings');
 function settings(msg=''){
-  $('setBody').innerHTML=`<div class="row"><h2 id="setH" style="margin:0">Ayarlar</h2><span class="sp"></span><button class="btn" id="closeSet">Kapat</button></div>
+  const u=C.user&&C.user();const words=S.sets.reduce((a,x)=>a+x.cards.filter(c=>c.box>=4).length,0);
+  $('setBody').innerHTML=`<div class="phead"><span class="ava big">${esc((u&&u.username?u.username[0]:'K').toUpperCase())}</span><div><h1 id="setH">${u&&u.username?'@'+esc(u.username):'Profil'}</h1><p class="muted">${S.de&&S.de.level?'Almanca seviyen: <b>'+esc(S.de.level)+'</b>':'Seviye testini henüz çözmedin'}</p></div></div>
+  <div class="pstats"><div><b>🔥 ${streak(S)}</b><span>günlük seri</span></div><div><b>${S.prog.best}</b><span>en uzun seri</span></div><div><b>${todayXP(S)}/${S.prog.goal}</b><span>bugünkü puan</span></div><div><b>${words}</b><span>iyi bilinen kart</span></div></div>
+  ${streakCard()}
+  <div class="sec"><h3>Günlük hedef</h3><p class="muted" style="margin:0 0 8px">Her doğru cevap 2, her kart 1 puan. Hedefi tamamladığın günler serini uzatır.</p><div class="seg">${GOALS.map(([n,t])=>`<button data-goal="${n}" class="${S.prog.goal===n?'on':''}">${t}<small>${n} puan</small></button>`).join('')}</div></div>
+  <div class="sec"><h3>Hatırlatma</h3>${isNative?`<div class="row"><span class="muted">Hedefini tamamlamadığın günlerde bildirim gönderir.</span><span class="sp"></span><input type="time" class="inp" id="remT" value="${String(S.rem.h).padStart(2,'0')}:${String(S.rem.m).padStart(2,'0')}" style="width:auto"><button class="btn ${S.rem.on?'yel':''}" id="remind">${S.rem.on?'Açık':'Kapalı'}</button></div>`:'<p class="muted" style="margin:0">Bildirimler telefon uygulamasında çalışır.</p>'}</div>
   <div class="sec"><h3>Görünüm</h3><div class="seg">${MODES.map(([k,n])=>`<button data-th="${k}" class="${S.ui.theme===k?'on':''}">${n}</button>`).join('')}</div></div>
   <div class="sec"><h3>Renk teması</h3><div class="sw">${Object.entries(PALETTES).map(([k,p])=>`<button data-pal="${k}" class="${S.ui.pal===k?'on':''}"><i><s style="background:${p.field}"></s><s style="background:${p.act[0]}"></s><s style="background:${p.acc}"></s></i>${p.name}</button>`).join('')}</div></div>
   <div class="sec"><h3>Ses efektleri</h3><div class="row"><span class="muted">Doğru/yanlış ve tamamlama sesleri.</span><span class="sp"></span><button class="btn ${S.ui.sfx?'yel':''}" id="sfxT">${S.ui.sfx?'Açık':'Kapalı'}</button></div></div>
-  ${isNative?`<div class="sec"><h3>Günlük hatırlatma</h3><div class="row"><span class="muted">Her akşam 20:00'de tekrar zamanını hatırlatır.</span><span class="sp"></span><button class="btn ${S.remind?'yel':''}" id="remind">${S.remind?'Açık':'Kapalı'}</button></div></div>`:''}
   <div class="sec"><h3>Yedek</h3><div class="muted">Tüm setlerini dosya olarak sakla ya da başka cihaza taşı.</div>
   <div class="row" style="margin-top:10px"><button class="btn" id="exp">Dışa aktar</button><label class="btn" for="impf" tabindex="0">Yedekten yükle</label><input type="file" id="impf" accept=".json,application/json" hidden></div><div id="bkmsg" class="muted" style="margin-top:8px">${esc(msg)}</div></div>
-  <div class="sec muted">Kart Kutusu · sürüm 0.7<br><small>Almanca sesler: Piper (Thorsten, Kerstin — CC0; Multilingual LibriSpeech, OpenSLR 94 — CC BY 4.0).</small></div>`;
+  <div class="sec muted">Kart Kutusu · sürüm 0.8<br><small>Almanca sesler: Piper (Thorsten, Kerstin — CC0).</small></div>`;
   if(C.enabled){$('setBody').querySelector('.sec').insertAdjacentHTML('beforebegin',`<div class="sec" id="acct" style="border:0;margin-top:8px;padding-top:0"></div>`);account()}
-  $('closeSet').onclick=()=>dlg.close();
+  $('setBody').querySelectorAll('[data-goal]').forEach(b=>b.onclick=()=>{S.prog.goal=+b.dataset.goal;save();fire();remind();settings()});
   $('sfxT').onclick=()=>{S.ui.sfx=!S.ui.sfx;setSfx(S.ui.sfx);save();sfx('ok');settings()};
   $('setBody').querySelectorAll('[data-th]').forEach(b=>b.onclick=()=>{S.ui.theme=b.dataset.th;save();theme();settings()});
   $('setBody').querySelectorAll('[data-pal]').forEach(b=>b.onclick=()=>{S.ui.pal=b.dataset.pal;save();theme();renderBox();settings()});
@@ -76,7 +94,8 @@ function settings(msg=''){
   $('impf').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const sets=await readBackup(f);if(!sets.length)throw new Error('Dosyada set yok.');
     const ids=new Set(S.sets.map(x=>x.id));let n=0;for(const x of sets){if(ids.has(x.id))S.sets=S.sets.map(y=>y.id===x.id?x:y);else S.sets.push(x);n++}
     save();render(true);settings(n+' set yüklendi.')}catch(err){$('bkmsg').textContent='Yüklenemedi: '+err.message}};
-  if($('remind'))$('remind').onclick=async()=>{const on=!S.remind;const ok=await setReminder(on,S.sets.reduce((a,x)=>a+x.cards.filter(c=>c.box===1).length,0));if(ok||!on){S.remind=on;save();settings()}else $('remind').textContent='İzin verilmedi'};
+  if($('remind'))$('remind').onclick=async()=>{const on=!S.rem.on;if(on&&!(await remindPermission())){$('remind').textContent='İzin verilmedi';return}S.rem.on=on;save();await remind();settings()};
+  if($('remT'))$('remT').onchange=e=>{const [h,m]=e.target.value.split(':').map(Number);if(isNaN(h))return;S.rem.h=h;S.rem.m=m||0;save();remind()};
 }
 
 /* HESAP */
@@ -109,11 +128,12 @@ function account(msg=''){
     }catch(err){$('amsg').textContent=err.message;btn.disabled=false}};
 }
 function refreshView(){if(S.view==='home')home();else if(S.view==='explore')explore();else if(S.mode==='edit')edit()}
-function needLogin(){settings();dlg.showModal();setTimeout(()=>$('acct')?.scrollIntoView({block:'start'}),50)}
-$('openSettings').onclick=()=>{settings();dlg.showModal()};
+function needLogin(){go('profile');setTimeout(()=>$('acct')?.scrollIntoView({block:'start'}),50)}
+$('openSettings').onclick=()=>go(S.view==='profile'?(S.prev||'home'):'profile');
+$('fire').onclick=()=>go('profile');
 dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
 
-function move(c,ok){c.box=ok?Math.min(5,c.box+1):1;tap(ok);save();renderBox();renderTop()}
+function move(c,ok){c.box=ok?Math.min(5,c.box+1):1;tap(ok);gain(1);renderBox();renderTop()}
 const order=cards=>shuf(cards).sort((a,b)=>a.box-b.box);
 function need(n){
   if(set().cards.length>=n)return false;
@@ -131,9 +151,10 @@ function cards(reset){
   const st=set(),fl=run.swap?st.to:st.from,bl=run.swap?st.from:st.to;
   panel.innerHTML=`<div class="row"><b>Kart ${i+1} / ${deck.length}</b><span class="sp"></span>${canSpeak?`<button class="btn ${run.auto?'yel':''}" id="auto" aria-pressed="${!!run.auto}">${run.auto?'■ Sesli tekrar':'▶ Sesli tekrar'}</button>`:''}<label class="muted row" style="gap:6px"><input type="checkbox" id="swap" ${run.swap?'checked':''}> Önce tanımı göster</label></div>
   <div class="prog"><b style="width:${i/deck.length*100}%"></b></div>
-  <div class="stage"><div class="fc ${run.flip?'flip':''}" id="fc" tabindex="0" role="button" aria-label="Kartı çevir"><div class="face"><small>${run.swap?'Tanım':'Terim'}</small><small class="bx">Bölme ${c.box}</small>${esc(f)}${canSpeak&&fl?`<button class="say fsay" data-sp="f" aria-label="Seslendir">🔊</button>`:''}</div><div class="face back"><small>${run.swap?'Terim':'Tanım'}</small>${esc(b)}${canSpeak&&bl?`<button class="say fsay" data-sp="b" aria-label="Seslendir">🔊</button>`:''}</div></div></div>
+  <div class="stage" id="stg"><span class="swl no" aria-hidden="true">↺ Tekrar</span><span class="swl yes" aria-hidden="true">Biliyorum ✓</span><div class="fc ${run.flip?'flip':''}" id="fc" tabindex="0" role="button" aria-label="Kartı çevir"><div class="face"><small>${run.swap?'Tanım':'Terim'}</small><small class="bx">Bölme ${c.box}</small>${esc(f)}${canSpeak&&fl?`<button class="say fsay" data-sp="f" aria-label="Seslendir">🔊</button>`:''}</div><div class="face back"><small>${run.swap?'Terim':'Tanım'}</small>${esc(b)}${canSpeak&&bl?`<button class="say fsay" data-sp="b" aria-label="Seslendir">🔊</button>`:''}</div></div></div>
   <div class="row ctl"><button class="btn sq" id="prev" aria-label="Önceki">←</button><span class="sp"></span><button class="btn" id="no">Tekrar et</button><button class="btn pri" id="yes">Biliyorum</button><span class="sp"></span><button class="btn sq" id="next" aria-label="Sonraki">→</button></div>
-  <p class="muted keys" style="margin:12px 0 0">Boşluk: çevir · ← →: gezin · 1: tekrar · 2: biliyorum</p>`;
+  <p class="muted keys" style="margin:12px 0 0">Boşluk: çevir · ← →: gezin · 1: tekrar · 2: biliyorum</p><p class="muted tkeys">Dokun: çevir · Sağa kaydır: biliyorum · Sola kaydır: tekrar</p>`;
+  swipe($('stg'),{onLeft:()=>$('no').click(),onRight:()=>$('yes').click()});
   $('fc').onclick=e=>{const sp=e.target.closest('[data-sp]');if(sp){e.stopPropagation();stopSpeak().then(()=>speak(sp.dataset.sp==='f'?f:b,0.9,sp.dataset.sp==='f'?fl:bl));return}
     run.flip=!run.flip;$('fc').classList.toggle('flip',run.flip);sfx('flip')};
   if($('auto'))$('auto').onclick=()=>{run.auto=!run.auto;if(!run.auto)stopSpeak();cards()};
@@ -281,9 +302,11 @@ function go(v){
   stopSpeak();if(run)run.tok=null;
   S.view=v;save();document.body.dataset.view=v;
   for(const b of $('bnav').children)b.classList.toggle('on',b.dataset.v===v);
-  for(const x of ['Home','Learn','Explore','Study'])$('v'+x).hidden=('v'+x)!=='v'+v[0].toUpperCase()+v.slice(1);
+  if(v!=='profile')S.prev=v;
+  for(const x of ['Home','Learn','Explore','Study','Notes','Profile'])$('v'+x).hidden=('v'+x)!=='v'+v[0].toUpperCase()+v.slice(1);
+  $('openSettings').classList.toggle('on',v==='profile');
   clearInterval(tick);
-  if(v==='home')home();else if(v==='explore')explore();else if(v==='learn')L.show();else render(true);
+  if(v==='home')home();else if(v==='explore')explore();else if(v==='learn')L.show();else if(v==='notes')N.show();else if(v==='profile')settings();else render(true);
   window.scrollTo(0,0);
 }
 function openSet(id,mode='cards'){S.cur=id;S.mode=mode;go('study')}
@@ -312,6 +335,7 @@ function home(){
   const feat=CATALOG.filter(c=>!owned(c.id)).slice(0,6);
   $('vHome').innerHTML=`<div class="hero"><p class="hi">${hi}</p><h1>Bugün ne öğreniyoruz?</h1>
   <form class="search" id="hs" role="search"><input id="hq" type="search" placeholder="Set, kelime ya da konu ara" aria-label="Ara" autocomplete="off"><button class="btn pri" aria-label="Ara">Ara</button></form></div>
+  ${streakCard()}
   <div class="today"><div><div class="big">${total}</div><p>${total?'kart bugün tekrar bekliyor':'Bugünlük tekrar yok. Yeni bir set keşfet!'}</p></div>
   ${next&&total?`<button class="btn" data-open="${esc(next.id)}">Devam et: ${esc(next.title)}</button>`:`<button class="btn" id="toEx">Keşfet</button>`}</div>
   <button class="lpromo" data-v2="learn"><span class="lvb">${S.de&&S.de.level?esc(S.de.level):'A1–C1'}</span><span><b>Almanca dersleri</b><span class="meta">${S.de&&S.de.level?'Ders yoluna devam et':'Seviye testini çöz, sana uygun yoldan başla'}</span></span><span aria-hidden="true">→</span></button>
@@ -419,6 +443,8 @@ onBack(()=>{
   if(pv.open){pv.close();return true}
   if(dlg.open){dlg.close();return true}
   if(S.view==='learn'&&L.back())return true;
+  if(S.view==='notes'&&N.back())return true;
+  if(S.view==='profile'){go(S.prev&&S.prev!=='profile'?S.prev:'home');return true}
   if(S.view!=='home'){go('home');return true}
   return false;
 });
@@ -443,10 +469,12 @@ $('tabs').onclick=e=>{const m=e.target.dataset.m;if(!m)return;S.mode=m;save();re
 $('sets').onclick=e=>{const id=e.target.dataset.id;if(!id)return;S.cur=id;save();render(true)};
 panel.addEventListener('click',e=>{const g=e.target.dataset.go;if(g){S.mode=g;save();render(true)}});
 $('newSet').onclick=()=>{const s={id:uid(),title:'Yeni set',from:'en',to:'tr',best:null,cards:[{id:uid(),t:'',d:'',box:1}]};S.sets.push(s);S.cur=s.id;S.mode='edit';go('study');$('st').select()};
-C.init(()=>{if(dlg.open)account();refreshView()}).then(()=>{if(C.enabled)refreshView()}).catch(()=>{});
-const L=initLessons({$,esc,shuf,S,save,tap,openSet,go,owned:id=>S.sets.find(s=>s.catalogId===id),
+C.init(()=>{if(S.view==='profile')account();fire();refreshView()}).then(()=>{if(C.enabled)refreshView()}).catch(()=>{});
+const N=initNotes({$,esc,S,save,uid,toast,gain});
+const L=initLessons({$,esc,shuf,S,save,tap,openSet,go,gain,owned:id=>S.sets.find(s=>s.catalogId===id),
   addSet:({catalogId,title,from,to,cards})=>{const st={id:uid(),catalogId,title,from,to,best:null,cards:cards.map(([t,d])=>({id:uid(),t,d,box:1}))};S.sets.push(st);save();return st}});
-if(!['home','learn','explore','study'].includes(S.view))S.view='home';
+if(!['home','learn','explore','study','notes'].includes(S.view))S.view='home';
+fire();remind();
 go(S.view);
 const intro=$('intro');
 setTimeout(()=>{intro.classList.add('out');intro.addEventListener('transitionend',()=>intro.remove(),{once:true});setTimeout(()=>intro.remove(),800)},matchMedia('(prefers-reduced-motion: reduce)').matches?150:1500);
