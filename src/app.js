@@ -6,6 +6,7 @@ import { CATALOG, CATEGORIES } from './catalog.js';
 import * as C from './community.js';
 import { onBack } from './native.js';
 import { exportBackup, readBackup } from './backup.js';
+import { initLessons } from './lessons.js';
 
 async function start(){
 const KEY='kartkutusu.v1';
@@ -61,7 +62,7 @@ function settings(msg=''){
   ${isNative?`<div class="sec"><h3>Günlük hatırlatma</h3><div class="row"><span class="muted">Her akşam 20:00'de tekrar zamanını hatırlatır.</span><span class="sp"></span><button class="btn ${S.remind?'yel':''}" id="remind">${S.remind?'Açık':'Kapalı'}</button></div></div>`:''}
   <div class="sec"><h3>Yedek</h3><div class="muted">Tüm setlerini dosya olarak sakla ya da başka cihaza taşı.</div>
   <div class="row" style="margin-top:10px"><button class="btn" id="exp">Dışa aktar</button><label class="btn" for="impf" tabindex="0">Yedekten yükle</label><input type="file" id="impf" accept=".json,application/json" hidden></div><div id="bkmsg" class="muted" style="margin-top:8px">${esc(msg)}</div></div>
-  <div class="sec muted">Kart Kutusu · sürüm 0.4</div>`;
+  <div class="sec muted">Kart Kutusu · sürüm 0.5</div>`;
   if(C.enabled){$('setBody').querySelector('.sec').insertAdjacentHTML('beforebegin',`<div class="sec" id="acct" style="border:0;margin-top:8px;padding-top:0"></div>`);account()}
   $('closeSet').onclick=()=>dlg.close();
   $('setBody').querySelectorAll('[data-th]').forEach(b=>b.onclick=()=>{S.ui.theme=b.dataset.th;save();theme();settings()});
@@ -266,9 +267,9 @@ let exQ='',exCat='all';
 function go(v){
   S.view=v;save();document.body.dataset.view=v;
   for(const b of $('bnav').children)b.classList.toggle('on',b.dataset.v===v);
-  for(const x of ['Home','Explore','Study'])$('v'+x).hidden=('v'+x)!=='v'+v[0].toUpperCase()+v.slice(1);
+  for(const x of ['Home','Learn','Explore','Study'])$('v'+x).hidden=('v'+x)!=='v'+v[0].toUpperCase()+v.slice(1);
   clearInterval(tick);
-  if(v==='home')home();else if(v==='explore')explore();else render(true);
+  if(v==='home')home();else if(v==='explore')explore();else if(v==='learn')L.show();else render(true);
   window.scrollTo(0,0);
 }
 function openSet(id,mode='cards'){S.cur=id;S.mode=mode;go('study')}
@@ -299,6 +300,7 @@ function home(){
   <form class="search" id="hs" role="search"><input id="hq" type="search" placeholder="Set, kelime ya da konu ara" aria-label="Ara" autocomplete="off"><button class="btn pri" aria-label="Ara">Ara</button></form></div>
   <div class="today"><div><div class="big">${total}</div><p>${total?'kart bugün tekrar bekliyor':'Bugünlük tekrar yok. Yeni bir set keşfet!'}</p></div>
   ${next&&total?`<button class="btn" data-open="${esc(next.id)}">Devam et: ${esc(next.title)}</button>`:`<button class="btn" id="toEx">Keşfet</button>`}</div>
+  <button class="lpromo" data-v2="learn"><span class="lvb">${S.de&&S.de.level?esc(S.de.level):'A1–C1'}</span><span><b>Almanca dersleri</b><span class="meta">${S.de&&S.de.level?'Ders yoluna devam et':'Seviye testini çöz, sana uygun yoldan başla'}</span></span><span aria-hidden="true">→</span></button>
   <div class="shead"><h2>Setlerim</h2><button class="lnk" data-v2="study">Tümü</button></div>
   <div class="hscroll">${S.sets.map(mineCard).join('')}<button class="mc add" id="hNew"><b>+ Yeni set</b><span class="meta">Kendi kartlarını yaz</span></button></div>
   ${feat.length?`<div class="shead"><h2>Hazır setler</h2><button class="lnk" data-v2="explore">Tümünü keşfet</button></div><div class="cgrid">${feat.map(c=>catCard(c)).join('')}</div>`:''}
@@ -394,6 +396,7 @@ $('bnav').onclick=e=>{const b=e.target.closest('[data-v]');if(b)go(b.dataset.v)}
 onBack(()=>{
   if(pv.open){pv.close();return true}
   if(dlg.open){dlg.close();return true}
+  if(S.view==='learn'&&L.back())return true;
   if(S.view!=='home'){go('home');return true}
   return false;
 });
@@ -419,7 +422,9 @@ $('sets').onclick=e=>{const id=e.target.dataset.id;if(!id)return;S.cur=id;save()
 panel.addEventListener('click',e=>{const g=e.target.dataset.go;if(g){S.mode=g;save();render(true)}});
 $('newSet').onclick=()=>{const s={id:uid(),title:'Yeni set',from:'en',to:'tr',best:null,cards:[{id:uid(),t:'',d:'',box:1}]};S.sets.push(s);S.cur=s.id;S.mode='edit';go('study');$('st').select()};
 C.init(()=>{if(dlg.open)account();refreshView()}).then(()=>{if(C.enabled)refreshView()}).catch(()=>{});
-if(!['home','explore','study'].includes(S.view))S.view='home';
+const L=initLessons({$,esc,shuf,S,save,tap,openSet,owned:id=>S.sets.find(s=>s.catalogId===id),
+  addSet:({catalogId,title,from,to,cards})=>{const st={id:uid(),catalogId,title,from,to,best:null,cards:cards.map(([t,d])=>({id:uid(),t,d,box:1}))};S.sets.push(st);save();return st}});
+if(!['home','learn','explore','study'].includes(S.view))S.view='home';
 go(S.view);
 const intro=$('intro');
 setTimeout(()=>{intro.classList.add('out');intro.addEventListener('transitionend',()=>intro.remove(),{once:true});setTimeout(()=>intro.remove(),800)},matchMedia('(prefers-reduced-motion: reduce)').matches?150:1500);
