@@ -66,7 +66,7 @@ function settings(msg=''){
   ${isNative?`<div class="sec"><h3>Günlük hatırlatma</h3><div class="row"><span class="muted">Her akşam 20:00'de tekrar zamanını hatırlatır.</span><span class="sp"></span><button class="btn ${S.remind?'yel':''}" id="remind">${S.remind?'Açık':'Kapalı'}</button></div></div>`:''}
   <div class="sec"><h3>Yedek</h3><div class="muted">Tüm setlerini dosya olarak sakla ya da başka cihaza taşı.</div>
   <div class="row" style="margin-top:10px"><button class="btn" id="exp">Dışa aktar</button><label class="btn" for="impf" tabindex="0">Yedekten yükle</label><input type="file" id="impf" accept=".json,application/json" hidden></div><div id="bkmsg" class="muted" style="margin-top:8px">${esc(msg)}</div></div>
-  <div class="sec muted">Kart Kutusu · sürüm 0.6</div>`;
+  <div class="sec muted">Kart Kutusu · sürüm 0.7<br><small>Almanca sesler: Piper (Thorsten, Kerstin — CC0; Multilingual LibriSpeech, OpenSLR 94 — CC BY 4.0).</small></div>`;
   if(C.enabled){$('setBody').querySelector('.sec').insertAdjacentHTML('beforebegin',`<div class="sec" id="acct" style="border:0;margin-top:8px;padding-top:0"></div>`);account()}
   $('closeSet').onclick=()=>dlg.close();
   $('sfxT').onclick=()=>{S.ui.sfx=!S.ui.sfx;setSfx(S.ui.sfx);save();sfx('ok');settings()};

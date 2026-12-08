@@ -1,0 +1,17 @@
+{
+  "n":       { "model": "de_DE-thorsten-high", "speed": 1.08 },
+  "elif":    { "model": "de_DE-kerstin-medium", "speed": 1.05 },
+  "jonas":   { "model": "de_DE-thorsten-high", "speed": 1.0 },
+  "weber":   { "model": "de_DE-mls-medium", "speaker": 33 },
+  "selin":   { "model": "de_DE-mls-medium", "speaker": 104 },
+  "mehmet":  { "model": "de_DE-mls-medium", "speaker": 7 },
+  "anna":    { "model": "de_DE-mls-medium", "speaker": 211 },
+  "max":     { "model": "de_DE-mls-medium", "speaker": 3 },
+  "becker":  { "model": "de_DE-mls-medium", "speaker": 189 },
+  "lena":    { "model": "de_DE-mls-medium", "speaker": 125 },
+  "wolf":    { "model": "de_DE-mls-medium", "speaker": 24 },
+  "klein":   { "model": "de_DE-mls-medium", "speaker": 48 },
+  "schmidt": { "model": "de_DE-mls-medium", "speaker": 16 },
+  "aylin":   { "model": "de_DE-mls-medium", "speaker": 151 },
+  "verk":    { "model": "de_DE-mls-medium", "speaker": 149 }
+}

@@ -352,6 +352,9 @@ mark.gl{background:transparent;color:inherit;text-decoration:underline dotted va
 .stage2 svg{display:block;width:100%;height:100%}
 .bub{position:absolute;top:8px;left:8px;max-width:72%;background:#fff;color:#14161c;border:2px solid #14161c;border-radius:16px;padding:8px 12px;font-size:clamp(14px,2.6vw,18px);font-weight:600;line-height:1.35;box-shadow:0 4px 0 #14161c33;display:grid}
 .bub.r{left:auto;right:8px}
+.bub.hasav{grid-template-columns:52px 1fr;column-gap:10px;max-width:80%}
+.bub.hasav>*:not(.bav){grid-column:2}
+.bav{grid-row:1/span 3;width:52px;height:52px;border-radius:50%;object-fit:cover;border:2px solid #14161c;background:#eee;align-self:start}
 .bub small{font-size:11px;color:#5b6070;font-weight:700}
 .bub em{font-size:.8em;color:#5b6070;font-weight:400}
 .scount{margin:0}

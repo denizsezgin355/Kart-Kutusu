@@ -54,6 +54,13 @@ const SCENES = {
   doctor: `<rect width="360" height="220" fill="#eefaf6"/><rect x="250" y="30" width="80" height="80" fill="#fff" stroke="#14161c" stroke-width="2"/><path d="M290 48v44M268 70h44" stroke="#d42a2a" stroke-width="10"/><rect y="186" width="360" height="34" fill="#cfe6dd"/>`,
 };
 
+// Çizilmiş portreleri olan karakterler (public/art/char/<id>-<ifade>.webp)
+const PORTRAIT = new Set(['elif', 'jonas', 'selin', 'weber']);
+const mood = t => /^(oh|was\?|wirklich|echt|wow|ach)\b|\?!|!\?/i.test(t) ? 'surprised'
+  : /\?$|\bhm+\b|vielleicht|ich glaube|keine ahnung/i.test(t) ? 'thinking'
+  : /!|danke|super|toll|gern|schön|prima|freut|genau/i.test(t) ? 'happy' : 'neutral';
+const portrait = (id, t) => PORTRAIT.has(id) ? `<img class="bav" alt="" src="${import.meta.env.BASE_URL}art/char/${id}-${mood(t)}.webp">` : '';
+
 /** box: kapsayıcı · L: {title, scene, cast:{A:'elif',…}, lines:[[A, de, tr?]]} */
 export function storyPlayer(box, L, { onEnd } = {}) {
   const speakers = [...new Set(L.lines.map(l => l[0]))];
@@ -71,13 +78,14 @@ export function storyPlayer(box, L, { onEnd } = {}) {
     if (i < 0) { b.hidden = true; } else {
       const [s, de, tr] = L.lines[i];
       b.hidden = false;
-      b.className = 'bub' + (pos[s] > 180 ? ' r' : '');
-      b.innerHTML = `<small>${esc((CAST[ch(s)] || { name: s }).name)}</small><span lang="de">${esc(de)}</span>${showTr && tr ? `<em>(${esc(tr)})</em>` : ''}`;
+      const av = portrait(ch(s), de);
+      b.className = 'bub' + (pos[s] > 180 ? ' r' : '') + (av ? ' hasav' : '');
+      b.innerHTML = `${av}<small>${esc((CAST[ch(s)] || { name: s }).name)}</small><span lang="de">${esc(de)}</span>${showTr && tr ? `<em>(${esc(tr)})</em>` : ''}`;
       b.style.animation = 'none'; void b.offsetWidth; b.style.animation = '';
     }
     document.getElementById('sCnt').textContent = i < 0 ? `${L.lines.length} replik · ${canSpeak ? 'Oynat\'a bas ya da okları kullan' : 'okları kullan'}` : `${i + 1} / ${L.lines.length}`;
   };
-  const say = async () => { const [s, de] = L.lines[i]; await stop(); await speak(de, 0.9 * ((CAST[ch(s)] || {}).pitch > 1 ? 1 : 0.97)); };
+  const say = async () => { const [s, de] = L.lines[i]; await stop(); await speak(de, 0.9 * ((CAST[ch(s)] || {}).pitch > 1 ? 1 : 0.97), 'de', ch(s)); };
   const go = async d => { i = Math.max(0, Math.min(L.lines.length - 1, i + d)); draw(); if (canSpeak && !playing) say(); };
   document.getElementById('sNext').onclick = () => { playing = false; go(1); if (i === L.lines.length - 1 && onEnd) onEnd(); };
   document.getElementById('sPrev').onclick = () => { playing = false; go(-1); };
