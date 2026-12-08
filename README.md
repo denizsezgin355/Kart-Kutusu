@@ -14,6 +14,7 @@ Leitner kutusu mantığıyla çalışan bilgi kartı uygulaması. Aynı kod web,
 | `src/catalog.js` | Hazır setler (Keşfet'te görünür). Yeni set eklemek için diziye bir nesne ekle |
 | `src/community.js` | Hesap, set paylaşma, topluluk araması (Supabase) |
 | `src/config.js` | Supabase adresi ve herkese açık anahtar |
+| `supabase/moderation.sql` | Otomatik denetim: kelime filtresi, 3 bildirimde gizleme, `moderation_queue` görünümü |
 | `supabase/schema.sql` | Veritabanı tabloları ve erişim kuralları (Supabase SQL Editor'da çalıştırılır) |
 | `src/theme.js` | Renk temaları (Fosforlu, Okyanus, Mercan, Nane, Kâğıt) ve açık/koyu mod |
 | `src/translate.js` | Kelime yazınca çeviri önerileri (ücretsiz MyMemory servisi, 16 dil) |

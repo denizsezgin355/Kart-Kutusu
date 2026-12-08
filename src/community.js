@@ -102,7 +102,7 @@ export async function share(set, description = '') {
   return must(await sb.from('public_sets').upsert({
     local_id: set.id, title: set.title || 'Adsız set', description,
     from_lang: set.from || '', to_lang: set.to || '', cards,
-  }, { onConflict: 'owner,local_id' }).select('id').single());
+  }, { onConflict: 'owner,local_id' }).select('id,hidden,hidden_reason').single());
 }
 
 export async function unshare(localId) {

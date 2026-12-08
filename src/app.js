@@ -409,7 +409,7 @@ function shareBox(st,msg=''){
   <div class="row" style="margin-top:8px"><button class="btn pri" id="sbtn">${st.sharedId?'Paylaşımı güncelle':'Paylaş'}</button>${st.sharedId?'<button class="btn" id="sdel">Paylaşımdan kaldır</button>':''}<span class="muted" id="smsg">${esc(msg)}</span></div>`;
   $('sdesc').oninput=e=>{st.desc=e.target.value;save()};
   $('sbtn').onclick=async()=>{$('sbtn').disabled=true;$('smsg').textContent='Gönderiliyor…';
-    try{const r=await C.share(st,st.desc||'');st.sharedId=r.id;save();tap(true);shareBox(st,'Yayında ✓')}catch(e){$('smsg').textContent=e.message;$('sbtn').disabled=false}};
+    try{const r=await C.share(st,st.desc||'');st.sharedId=r.id;st.sharedHidden=!!r.hidden;save();tap(!r.hidden);shareBox(st,r.hidden?(r.hidden_reason==='otomatik'?'Sette uygunsuz bir ifade bulundu, set gizlendi. Düzeltip yeniden güncellediğinde otomatik açılır.':'Bu set bildirimler nedeniyle incelemede.'):'Yayında ✓')}catch(e){$('smsg').textContent=e.message;$('sbtn').disabled=false}};
   if($('sdel'))$('sdel').onclick=async()=>{try{await C.unshare(st.id);delete st.sharedId;save();shareBox(st,'Paylaşımdan kaldırıldı.')}catch(e){$('smsg').textContent=e.message}};
 }
 const modes={cards,learn,match,test,edit};
