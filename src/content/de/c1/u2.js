@@ -1,0 +1,116 @@
+// C1 · Ünite 2 · Tartışma
+export default {
+  id: 'c1-2', level: 'C1', n: 2, v: 1,
+  title: 'Tartışma',
+  can: 'Karmaşık bir konuda ayrıntılı argüman kurar, karşı görüşü kabul edip çürütür; ileri bağlayıcılarla (zwar … doch, insofern, wenngleich, geschweige denn) akıcı tartışır.',
+  topics: ['konnektoren'],
+
+  words: [
+    { de: 'das Argument', pl: 'die Argumente', tr: 'argüman', pos: 'isim' },
+    { de: 'der Einwand', pl: 'die Einwände', tr: 'itiraz', pos: 'isim' },
+    { de: 'der Standpunkt', pl: 'die Standpunkte', tr: 'bakış açısı', pos: 'isim' },
+    { de: 'die These', pl: 'die Thesen', tr: 'tez', pos: 'isim' },
+    { de: 'die Gegenthese', pl: 'die Gegenthesen', tr: 'karşı tez', pos: 'isim' },
+    { de: 'der Kompromiss', pl: 'die Kompromisse', tr: 'uzlaşma', pos: 'isim' },
+    { de: 'die Abwägung', pl: 'die Abwägungen', tr: 'tartma, değerlendirme', pos: 'isim' },
+    { de: 'der Konsens', tr: 'görüş birliği', pos: 'isim' },
+    { de: 'der Widerspruch', pl: 'die Widersprüche', tr: 'çelişki / itiraz', pos: 'isim' },
+    { de: 'die Stichhaltigkeit', tr: 'sağlamlık (argüman)', pos: 'isim' },
+    { de: 'einräumen', tr: 'kabul etmek (karşı görüşü)', pos: 'fiil' },
+    { de: 'entkräften', tr: 'çürütmek, geçersiz kılmak', pos: 'fiil' },
+    { de: 'abwägen', tr: 'tartmak, karşılaştırmak', pos: 'fiil' },
+    { de: 'vertreten', tr: '(bir görüşü) savunmak', pos: 'fiil' },
+    { de: 'untermauern', tr: 'desteklemek (kanıtla)', pos: 'fiil' },
+    { de: 'relativieren', tr: 'göreceli kılmak, yumuşatmak', pos: 'fiil' },
+    { de: 'stichhaltig', tr: 'sağlam, geçerli', pos: 'sıfat' },
+    { de: 'fragwürdig', tr: 'şüpheli, sorgulanabilir', pos: 'sıfat' },
+    { de: 'nachvollziehbar', tr: 'anlaşılır, makul', pos: 'sıfat' },
+    { de: 'einleuchtend', tr: 'ikna edici, akla yatkın', pos: 'sıfat' },
+    { de: 'wenngleich', tr: '-se de, her ne kadar', pos: 'bağlaç' },
+    { de: 'insofern', tr: 'bu bakımdan; (… als) -dığı ölçüde', pos: 'bağlaç' },
+    { de: 'geschweige denn', tr: 'nerede kaldı ki', pos: 'bağlaç' },
+    { de: 'vielmehr', tr: 'aksine, daha ziyade', pos: 'zarf' },
+    { de: 'allerdings', tr: 'ancak, gerçi', pos: 'zarf' },
+    { de: 'gleichwohl', tr: 'yine de', pos: 'zarf' },
+    { de: 'demnach', tr: 'buna göre', pos: 'zarf' },
+    { de: 'ausschlaggebend', tr: 'belirleyici', pos: 'sıfat' },
+  ],
+
+  grammar: [
+    {
+      topic: 'konnektoren', title: 'Kabul et, sonra çürüt',
+      text: [
+        'İyi bir argüman önce karşı görüşü kabul eder (**Konzession**), sonra kendi tezini güçlendirir.',
+        '**zwar … doch/aber**: *Das Argument ist **zwar** nachvollziehbar, **doch** es übersieht die Kosten.*',
+        '**wenngleich / obgleich** (yan cümle, resmî "obwohl"): *…, **wenngleich** die Kosten hoch **sind**.*',
+        '**gleichwohl / allerdings** (zarf, 1. sırada → fiil arkada): ***Gleichwohl muss** man bedenken, dass …*',
+        'Kalıplar: *Man kann nicht leugnen, dass … · Es ist unbestritten, dass … · Dem ist entgegenzuhalten, dass …*',
+      ],
+      table: { head: ['Bağlayıcı', 'Tür', 'Örnek'], rows: [
+        ['zwar … doch', 'iki parçalı', 'Zwar sind die Kosten hoch, doch der Nutzen ist größer.'],
+        ['wenngleich', 'yan cümle (fiil sonda)', 'Er stimmte zu, wenngleich er Zweifel hatte.'],
+        ['gleichwohl', 'zarf (fiil 2.)', 'Gleichwohl bleibt ein Risiko.'],
+      ] },
+      mistake: '*Gleichwohl es bleibt ein Risiko.* ✗ → *Gleichwohl bleibt ein Risiko.* ✓',
+    },
+    {
+      topic: 'konnektoren', title: 'İnce anlam bağlayıcıları',
+      text: [
+        '**nicht …, sondern vielmehr**: düzeltme → *Es geht nicht um Geld, **vielmehr** geht es um Vertrauen.*',
+        '**insofern … als**: sınırlama → *Die Reform ist **insofern** sinnvoll, **als** sie Bürokratie abbaut.* (bürokrasiyi azalttığı ölçüde)',
+        '**geschweige denn**: olumsuz cümleden sonra "nerede kaldı ki" → *Er kann kaum Englisch, **geschweige denn** Chinesisch.*',
+        '**demnach / folglich**: sonuç; **wohingegen**: karşılaştırma.',
+      ],
+      table: { head: ['Bağlayıcı', 'Türkçe'], rows: [
+        ['vielmehr', 'aksine, daha ziyade'], ['insofern … als', '… olduğu ölçüde'], ['geschweige denn', 'nerede kaldı ki'], ['demnach', 'buna göre'],
+      ] },
+      mistake: '*geschweige denn* yalnız **olumsuz** cümleden sonra gelir.',
+    },
+  ],
+
+  exercises: [
+    { type: 'mc', topic: 'konnektoren', q: 'Das Argument ist ___ einleuchtend, doch es fehlen Belege.', a: ['zwar', 'weder', 'sowohl', 'insofern'], tr: 'Argüman gerçi akla yatkın, ama kanıtlar eksik.' },
+    { type: 'mc', topic: 'konnektoren', q: 'Sie stimmte dem Plan zu, ___ sie Bedenken hatte.', a: ['wenngleich', 'gleichwohl', 'vielmehr', 'demnach'], tr: 'Endişeleri olsa da plana onay verdi.' },
+    { type: 'mc', topic: 'konnektoren', q: 'Gleichwohl ___ man die Risiken nicht ignorieren.', a: ['darf', 'man darf', 'dürfe man', 'zu dürfen'], tr: 'Yine de riskler göz ardı edilmemeli.' },
+    { type: 'mc', topic: 'konnektoren', q: 'Er hat kein Auto, ___ ein Haus.', a: ['geschweige denn', 'sondern auch', 'vielmehr', 'wenngleich'], tr: 'Arabası yok, nerede kaldı ki evi olsun.' },
+    { type: 'mc', topic: 'konnektoren', q: 'Es handelt sich nicht um ein technisches, ___ um ein politisches Problem.', a: ['sondern vielmehr', 'geschweige denn', 'gleichwohl', 'zwar'], tr: 'Bu teknik değil, daha ziyade siyasi bir sorun.' },
+    { type: 'mc', topic: 'konnektoren', q: 'Die Maßnahme ist insofern sinnvoll, ___ sie Kosten spart.', a: ['als', 'dass', 'wie', 'ob'], tr: 'Önlem maliyetten tasarruf ettiği ölçüde anlamlı.' },
+    { type: 'mc', topic: 'konnektoren', q: 'Die Daten zeigen einen Anstieg. ___ ist die These widerlegt.', a: ['Demnach', 'Wenngleich', 'Geschweige denn', 'Zwar'], tr: 'Veriler bir artış gösteriyor. Buna göre tez çürütülmüş.' },
+    { type: 'gap', topic: 'konnektoren', q: 'Ich kann kaum schwimmen, ___ denn tauchen.', a: ['geschweige'], tr: 'Zar zor yüzebiliyorum, nerede kaldı ki dalmak.' },
+    { type: 'gap', topic: 'konnektoren', q: 'Dem ist entgegen___, dass die Studie veraltet ist.', a: ['zuhalten'], tr: 'Buna karşı, çalışmanın eskimiş olduğu öne sürülebilir.' },
+    { type: 'mc', topic: 'wortschatz', q: 'Karşı görüşü kabul etmek → ___', a: ['einräumen', 'entkräften', 'widersprechen', 'untermauern'] },
+    { type: 'mc', topic: 'wortschatz', q: 'Bir argümanı çürütmek → ein Argument ___', a: ['entkräften', 'vertreten', 'einräumen', 'abwägen'] },
+    { type: 'mc', topic: 'wortschatz', q: '„ausschlaggebend" ne demek?', a: ['belirleyici', 'şüpheli', 'tartışmalı', 'gereksiz'] },
+    { type: 'mc', topic: 'wortschatz', q: 'Ich ___ Ihnen in diesem Punkt zu.', a: ['stimme', 'widerspreche', 'vertrete', 'räume'], tr: 'Bu noktada size katılıyorum.' },
+    { type: 'order', topic: 'konnektoren', q: 'Yine de bir risk kalıyor.', a: ['Gleichwohl', 'bleibt', 'ein', 'gewisses', 'Risiko.'] },
+    { type: 'order', topic: 'konnektoren', q: 'Maliyetler yüksek olsa da proje anlamlı.', a: ['Das', 'Projekt', 'ist', 'sinnvoll,', 'wenngleich', 'die', 'Kosten', 'hoch', 'sind.'] },
+  ],
+
+  reading: {
+    title: 'Sollte das Wahlalter auf 16 gesenkt werden?',
+    text: ['Befürworter argumentieren, Jugendliche seien von politischen Entscheidungen – etwa zum Klima – besonders lange betroffen.', 'Zwar ist dieses Argument nachvollziehbar, doch Kritiker wenden ein, vielen 16-Jährigen fehle das nötige politische Wissen.', 'Dem ist entgegenzuhalten, dass auch viele Erwachsene kaum informiert sind, geschweige denn Parteiprogramme lesen.', 'Studien aus Österreich, wo seit 2007 ab 16 gewählt wird, zeigen zudem: Die Wahlbeteiligung junger Menschen ist dort keineswegs gesunken.', 'Die Senkung ist insofern sinnvoll, als sie Jugendliche früh an Demokratie heranführt – wenngleich politische Bildung in der Schule gleichzeitig gestärkt werden müsste.', 'Ausschlaggebend ist demnach nicht das Alter, sondern vielmehr die Vorbereitung.'],
+    gloss: { 'Wahlalter': 'seçmen yaşı', 'betroffen': 'etkilenen', 'Wahlbeteiligung': 'seçime katılım', 'keineswegs': 'asla, hiç de', 'heranführen': 'tanıştırmak, alıştırmak' },
+    questions: [
+      { type: 'mc', q: 'Was ist das Hauptargument der Befürworter?', a: ['Jugendliche sind lange von Entscheidungen betroffen.', 'Jugendliche wissen mehr als Erwachsene.', 'Es spart Geld.', 'Österreich hat es verboten.'] },
+      { type: 'tf', q: 'In Österreich ist die Wahlbeteiligung junger Menschen gesunken.', a: false },
+      { type: 'mc', q: 'Was ist laut Autor ausschlaggebend?', a: ['die Vorbereitung', 'das Alter', 'das Geld', 'die Partei'] },
+      { type: 'tf', q: 'Der Autor räumt ein, dass politische Bildung gestärkt werden müsste.', a: true },
+    ],
+  },
+
+  listening: {
+    title: 'Podiumsdiskussion: Tempolimit', scene: 'kurs', cast: { A: 'becker', B: 'wolf', C: 'lena' },
+    lines: [
+      ['A', 'Herr Wolf, Sie sind gegen ein Tempolimit auf Autobahnen. Warum?', 'Bay Wolf, otoyollarda hız sınırına karşısınız. Neden?'],
+      ['B', 'Ich räume ein, dass es etwas CO₂ spart. Gleichwohl ist der Effekt im Vergleich zum Gesamtverkehr gering.', 'Biraz CO₂ tasarrufu sağladığını kabul ediyorum. Yine de etkisi toplam trafiğe kıyasla küçük.'],
+      ['C', 'Dem muss ich widersprechen. Es geht nicht nur um CO₂, sondern vielmehr um Sicherheit.', 'Buna itiraz etmeliyim. Mesele sadece CO₂ değil, daha ziyade güvenlik.'],
+      ['B', 'Zwar gibt es Unfälle, doch die meisten passieren auf Landstraßen, nicht auf Autobahnen.', 'Kazalar var gerçi, ama çoğu otoyollarda değil şehirlerarası yollarda oluyor.'],
+      ['C', 'Das Argument ist insofern fragwürdig, als die Unfälle auf Autobahnen bei hohem Tempo besonders schwer sind.', 'Bu argüman, otoyoldaki kazaların yüksek hızda özellikle ağır olması bakımından tartışmalı.'],
+    ],
+    questions: [
+      { type: 'mc', q: 'Was räumt Herr Wolf ein?', a: ['Ein Tempolimit spart etwas CO₂.', 'Autobahnen sind gefährlich.', 'Er fährt zu schnell.', 'Lena hat recht.'] },
+      { type: 'mc', q: 'Worum geht es Lena vor allem?', a: ['um Sicherheit', 'um Geld', 'um Zeit', 'um Arbeitsplätze'] },
+      { type: 'tf', q: 'Laut Herrn Wolf passieren die meisten Unfälle auf Autobahnen.', a: false },
+    ],
+  },
+};
