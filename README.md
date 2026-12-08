@@ -12,6 +12,9 @@ Leitner kutusu mantığıyla çalışan bilgi kartı uygulaması. Aynı kod web,
 | `src/storage.js` | Kalıcı kayıt (telefonda Preferences, tarayıcıda localStorage) |
 | `src/backup.js` | Yedeği dışa aktarma (telefonda paylaş menüsü) ve geri yükleme |
 | `src/catalog.js` | Hazır setler (Keşfet'te görünür). Yeni set eklemek için diziye bir nesne ekle |
+| `src/community.js` | Hesap, set paylaşma, topluluk araması (Supabase) |
+| `src/config.js` | Supabase adresi ve herkese açık anahtar |
+| `supabase/schema.sql` | Veritabanı tabloları ve erişim kuralları (Supabase SQL Editor'da çalıştırılır) |
 | `src/theme.js` | Renk temaları (Fosforlu, Okyanus, Mercan, Nane, Kâğıt) ve açık/koyu mod |
 | `src/translate.js` | Kelime yazınca çeviri önerileri (ücretsiz MyMemory servisi, 16 dil) |
 | `public/` | Web ikonu, ana ekrana ekleme ayarları |

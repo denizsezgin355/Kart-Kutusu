@@ -3,6 +3,7 @@ import { isNative, tap, setReminder, initNative, setBarColor } from './native.js
 import { applyTheme, PALETTES, MODES } from './theme.js';
 import { LANGS, fetchSuggestions, langName } from './translate.js';
 import { CATALOG, CATEGORIES } from './catalog.js';
+import * as C from './community.js';
 import { onBack } from './native.js';
 import { exportBackup, readBackup } from './backup.js';
 
@@ -60,7 +61,8 @@ function settings(msg=''){
   ${isNative?`<div class="sec"><h3>Günlük hatırlatma</h3><div class="row"><span class="muted">Her akşam 20:00'de tekrar zamanını hatırlatır.</span><span class="sp"></span><button class="btn ${S.remind?'yel':''}" id="remind">${S.remind?'Açık':'Kapalı'}</button></div></div>`:''}
   <div class="sec"><h3>Yedek</h3><div class="muted">Tüm setlerini dosya olarak sakla ya da başka cihaza taşı.</div>
   <div class="row" style="margin-top:10px"><button class="btn" id="exp">Dışa aktar</button><label class="btn" for="impf" tabindex="0">Yedekten yükle</label><input type="file" id="impf" accept=".json,application/json" hidden></div><div id="bkmsg" class="muted" style="margin-top:8px">${esc(msg)}</div></div>
-  <div class="sec muted">Kart Kutusu · sürüm 0.3</div>`;
+  <div class="sec muted">Kart Kutusu · sürüm 0.4</div>`;
+  if(C.enabled){$('setBody').querySelector('.sec').insertAdjacentHTML('beforebegin',`<div class="sec" id="acct" style="border:0;margin-top:8px;padding-top:0"></div>`);account()}
   $('closeSet').onclick=()=>dlg.close();
   $('setBody').querySelectorAll('[data-th]').forEach(b=>b.onclick=()=>{S.ui.theme=b.dataset.th;save();theme();settings()});
   $('setBody').querySelectorAll('[data-pal]').forEach(b=>b.onclick=()=>{S.ui.pal=b.dataset.pal;save();theme();renderBox();settings()});
@@ -70,6 +72,38 @@ function settings(msg=''){
     save();render(true);settings(n+' set yüklendi.')}catch(err){$('bkmsg').textContent='Yüklenemedi: '+err.message}};
   if($('remind'))$('remind').onclick=async()=>{const on=!S.remind;const ok=await setReminder(on,S.sets.reduce((a,x)=>a+x.cards.filter(c=>c.box===1).length,0));if(ok||!on){S.remind=on;save();settings()}else $('remind').textContent='İzin verilmedi'};
 }
+
+/* HESAP */
+let authMode='in';
+function account(msg=''){
+  const box=$('acct');if(!box)return;const u=C.user();
+  if(u&&u.username){
+    box.innerHTML=`<h3>Hesap</h3><div class="row"><div><b>@${esc(u.username)}</b><div class="muted">${esc(u.email||'')}</div></div><span class="sp"></span><button class="btn" id="out">Çıkış yap</button></div>`;
+    $('out').onclick=async()=>{await C.signOut();account();refreshView()};return;
+  }
+  if(u&&!u.username){
+    box.innerHTML=`<h3>Kullanıcı adını seç</h3><p class="muted" style="margin:0 0 8px">Paylaştığın setlerde bu ad görünür.</p><form id="unf" class="row"><input class="inp" id="un" style="flex:1" placeholder="ör. deniz.ogrenci" autocomplete="username"><button class="btn pri">Kaydet</button></form><div class="muted amsg" id="amsg"></div>`;
+    $('unf').onsubmit=async e=>{e.preventDefault();try{await C.setUsername($('un').value);account();refreshView()}catch(err){$('amsg').textContent=err.message}};return;
+  }
+  box.innerHTML=`<h3>Hesap</h3><p class="muted" style="margin:0 0 10px">Setlerini paylaşmak için hesap aç. Topluluk setlerine göz atmak için hesap gerekmez.</p>
+  <div class="seg" style="margin-bottom:10px"><button data-am="in" class="${authMode==='in'?'on':''}">Giriş yap</button><button data-am="up" class="${authMode==='up'?'on':''}">Kayıt ol</button></div>
+  <form id="af" class="af">
+    ${authMode==='up'?`<label>Kullanıcı adı<input class="inp" id="au" required minlength="3" maxlength="24" autocomplete="username" placeholder="ör. deniz.ogrenci"></label>`:''}
+    <label>E-posta<input class="inp" id="ae" type="email" required autocomplete="email"></label>
+    <label>Şifre<input class="inp" id="ap" type="password" required minlength="6" autocomplete="${authMode==='up'?'new-password':'current-password'}"></label>
+    <button class="btn pri" id="asub">${authMode==='up'?'Hesap oluştur':'Giriş yap'}</button>
+  </form><div class="muted amsg" id="amsg">${esc(msg)}</div>`;
+  box.querySelectorAll('[data-am]').forEach(b=>b.onclick=()=>{authMode=b.dataset.am;account()});
+  $('af').onsubmit=async e=>{e.preventDefault();const btn=$('asub');btn.disabled=true;$('amsg').textContent='Bekle…';
+    try{
+      if(authMode==='up'){const r=await C.signUp($('ae').value,$('ap').value,$('au').value);
+        if(r.confirm){authMode='in';account('Hesabın oluşturuldu. E-postana gelen onay bağlantısına tıkla, sonra burada giriş yap.');return}}
+      else await C.signIn($('ae').value,$('ap').value);
+      account();refreshView();
+    }catch(err){$('amsg').textContent=err.message;btn.disabled=false}};
+}
+function refreshView(){if(S.view==='home')home();else if(S.view==='explore')explore();else if(S.mode==='edit')edit()}
+function needLogin(){settings();dlg.showModal();setTimeout(()=>$('acct')?.scrollIntoView({block:'start'}),50)}
 $('openSettings').onclick=()=>{settings();dlg.showModal()};
 dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
 
@@ -188,7 +222,8 @@ function edit(){
   <div id="rows">${st.cards.map((c,i)=>`<div class="er" data-id="${esc(c.id)}"><em>${i+1}</em><input class="inp" data-f="t" value="${esc(c.t)}" placeholder="Terim" aria-label="Terim ${i+1}"><input class="inp" data-f="d" value="${esc(c.d)}" placeholder="Tanım" aria-label="Tanım ${i+1}"><button class="del" aria-label="Kartı sil">×</button><div class="sug"></div></div>`).join('')}</div>
   <div class="row" style="margin-top:10px"><button class="btn pri" id="add">+ Kart ekle</button><span class="sp"></span><button class="btn" id="delSet">Seti sil</button></div>
   <details><summary>Toplu içe aktar</summary><p class="muted">Her satıra bir kart: terim ve tanımı sekme, “ - ” veya “;” ile ayır.</p><textarea class="inp" id="bulk" placeholder="apple - elma&#10;book - kitap"></textarea><div class="row" style="margin-top:8px"><button class="btn" id="imp">Kartları ekle</button><span class="muted" id="impMsg"></span></div></details>
-  <div id="confirm"></div>`;
+  <div id="confirm"></div>${C.enabled?'<div class="sec" id="shr"></div>':''}`;
+  if(C.enabled)shareBox(st);
   $('st').oninput=e=>{st.title=e.target.value;save();renderTop()};
   const langChange=()=>{st.from=$('lf').value;st.to=$('lt').value;save();$('lhint').textContent=st.from&&st.to&&st.from!==st.to?'Bir kelime yazınca çeviri önerileri altında belirir; dokunarak seç.':'Çeviri önerileri için iki farklı dil seç.'};
   $('lf').onchange=langChange;$('lt').onchange=langChange;
@@ -266,7 +301,9 @@ function home(){
   ${next&&total?`<button class="btn" data-open="${esc(next.id)}">Devam et: ${esc(next.title)}</button>`:`<button class="btn" id="toEx">Keşfet</button>`}</div>
   <div class="shead"><h2>Setlerim</h2><button class="lnk" data-v2="study">Tümü</button></div>
   <div class="hscroll">${S.sets.map(mineCard).join('')}<button class="mc add" id="hNew"><b>+ Yeni set</b><span class="meta">Kendi kartlarını yaz</span></button></div>
-  ${feat.length?`<div class="shead"><h2>Hazır setler</h2><button class="lnk" data-v2="explore">Tümünü keşfet</button></div><div class="cgrid">${feat.map(c=>catCard(c)).join('')}</div>`:''}`;
+  ${feat.length?`<div class="shead"><h2>Hazır setler</h2><button class="lnk" data-v2="explore">Tümünü keşfet</button></div><div class="cgrid">${feat.map(c=>catCard(c)).join('')}</div>`:''}
+  ${C.enabled?`<div class="shead"><h2>Toplulukta yeni</h2><button class="lnk" data-v2="explore">Tümü</button></div><div id="hcomm" class="cgrid"><p class="muted">Yükleniyor…</p></div>`:''}`;
+  if(C.enabled)loadComm($('hcomm'),'',6);
   bindCards($('vHome'));
   $('hs').onsubmit=e=>{e.preventDefault();exQ=$('hq').value;go('explore')};
   $('hNew').onclick=()=>$('newSet').click();
@@ -288,7 +325,8 @@ function explore(){
     $('res').innerHTML=`${mine.length?`<div class="shead"><h2>Setlerinde (${mine.length})</h2></div><div class="hscroll">${mine.map(mineCard).join('')}</div>`:''}
     <div class="shead"><h2>Hazır setler (${cats.length})</h2></div>
     ${cats.length?`<div class="cgrid">${cats.map(c=>catCard(c,q)).join('')}</div>`:`<div class="empty"><h2>Sonuç yok</h2><p class="muted">Başka bir kelime dene ya da kendi setini oluştur.</p><button class="btn pri" id="exNew">+ Yeni set</button></div>`}
-    <div class="soon"><b>Topluluk setleri yakında</b><span>Diğer kullanıcıların paylaştığı setler burada görünecek.</span></div>`;
+    ${C.enabled?`<div class="shead"><h2>Topluluk setleri</h2></div><div id="comm" class="cgrid"><p class="muted">Yükleniyor…</p></div>`:`<div class="soon"><b>Topluluk setleri yakında</b><span>Diğer kullanıcıların paylaştığı setler burada görünecek.</span></div>`}`;
+    if(C.enabled)loadComm($('comm'),exQ);
     bindCards($('res'));$('exNew')&&($('exNew').onclick=()=>$('newSet').click());
   };
   draw();
@@ -298,6 +336,43 @@ function explore(){
 }
 
 const pv=$('preview');
+/* TOPLULUK */
+let commReq=0;
+function commCard(x){
+  const local=S.sets.find(s=>s.communityId===x.id);
+  return `<button class="sc" data-cpv="${esc(x.id)}"><b>${esc(x.title)}</b>
+  <span class="meta">${esc([pair({from:x.from_lang,to:x.to_lang}),x.card_count+' kart'].filter(Boolean).join(' · '))}</span>
+  ${x.description?`<span class="ds">${esc(x.description)}</span>`:''}
+  <span class="ft"><em>@${esc(x.author_name||'anonim')}</em>${x.copies?`<em>${x.copies} kez eklendi</em>`:''}${local?'<em class="ok">✓ Kütüphanende</em>':''}</span></button>`;
+}
+async function loadComm(el,q,limit=24){
+  const n=++commReq;
+  try{const list=await C.search(q,limit);if(n!==commReq&&q!=='')return;
+    el.innerHTML=list.length?list.map(commCard).join(''):`<p class="muted">${q?'Toplulukta bu aramaya uyan set yok.':'Henüz paylaşılan set yok. İlk paylaşan sen ol!'}</p>`;
+    el.querySelectorAll('[data-cpv]').forEach(b=>b.onclick=()=>commPreview(b.dataset.cpv));
+  }catch(e){el.innerHTML=`<p class="muted">${esc(e.message)}</p>`}
+}
+async function commPreview(id){
+  $('pvBody').innerHTML='<p class="muted" style="padding:20px 0">Yükleniyor…</p>';pv.showModal();
+  let x;try{x=await C.getSet(id)}catch(e){$('pvBody').innerHTML=`<div class="pvh"><span></span><button class="btn" id="pvX">Kapat</button></div><p>${esc(e.message)}</p>`;$('pvX').onclick=()=>pv.close();return}
+  const local=S.sets.find(s=>s.communityId===id);
+  const cards=Array.isArray(x.cards)?x.cards.filter(c=>Array.isArray(c)):[];
+  $('pvBody').innerHTML=`<div class="pvh"><span class="lv">Topluluk</span><button class="btn" id="pvX">Kapat</button></div>
+  <h2 id="pvH">${esc(x.title)}</h2><p class="meta">${esc(['@'+(x.author_name||'anonim'),pair({from:x.from_lang,to:x.to_lang}),cards.length+' kart',x.copies?x.copies+' kez eklendi':''].filter(Boolean).join(' · '))}</p>
+  ${x.description?`<p>${esc(x.description)}</p>`:''}
+  <ol class="pvl">${cards.map(([t,d])=>`<li><b>${esc(t)}</b><span>${esc(d)}</span></li>`).join('')}</ol>
+  <div class="pvf"><button class="lnk" id="pvRep">Bildir</button><span class="sp"></span>${local?`<button class="btn pri" id="pvGo">Çalışmaya başla</button>`:`<button class="btn pri" id="pvAdd">Kütüphaneme ekle</button>`}</div>`;
+  $('pvX').onclick=()=>pv.close();
+  $('pvRep').onclick=async()=>{if(!C.user()){pv.close();needLogin();return}
+    const b=$('pvRep');try{await C.report(id,'uygunsuz içerik');b.textContent='Bildirildi, teşekkürler';b.disabled=true}catch(e){b.textContent=e.message}};
+  if($('pvGo'))$('pvGo').onclick=()=>{pv.close();openSet(local.id)};
+  if($('pvAdd'))$('pvAdd').onclick=()=>{
+    const st={id:uid(),communityId:id,title:String(x.title),from:x.from_lang||'',to:x.to_lang||'',best:null,cards:cards.map(([t,d])=>({id:uid(),t:String(t??''),d:String(d??''),box:1}))};
+    S.sets.push(st);save();tap(true);C.countCopy(id);pv.close();openSet(st.id);
+  };
+  $('pvBody').scrollTop=0;
+}
+
 function preview(id){
   const c=CATALOG.find(x=>x.id===id);if(!c)return;
   const mine=owned(id);
@@ -323,12 +398,27 @@ onBack(()=>{
   return false;
 });
 
+
+/* PAYLAŞ */
+function shareBox(st,msg=''){
+  const box=$('shr');if(!box)return;const u=C.user();
+  if(!u||!u.username){box.innerHTML=`<h3>Toplulukla paylaş</h3><div class="row"><span class="muted">Setini başkaları da kullansın. Bunun için giriş yapman gerekiyor.</span><span class="sp"></span><button class="btn" id="lgn">Giriş yap</button></div>`;$('lgn').onclick=needLogin;return}
+  box.innerHTML=`<h3>Toplulukla paylaş</h3>
+  <p class="muted" style="margin:0 0 8px">${st.sharedId?'Bu set toplulukta yayında. Değişikliklerini yayınlamak için güncelle.':'Paylaşınca herkes Keşfet\'te görüp kendi kütüphanesine ekleyebilir.'}</p>
+  <textarea class="inp" id="sdesc" maxlength="500" placeholder="Kısa açıklama (isteğe bağlı): kime, hangi sınav için…" style="min-height:70px">${esc(st.desc||'')}</textarea>
+  <div class="row" style="margin-top:8px"><button class="btn pri" id="sbtn">${st.sharedId?'Paylaşımı güncelle':'Paylaş'}</button>${st.sharedId?'<button class="btn" id="sdel">Paylaşımdan kaldır</button>':''}<span class="muted" id="smsg">${esc(msg)}</span></div>`;
+  $('sdesc').oninput=e=>{st.desc=e.target.value;save()};
+  $('sbtn').onclick=async()=>{$('sbtn').disabled=true;$('smsg').textContent='Gönderiliyor…';
+    try{const r=await C.share(st,st.desc||'');st.sharedId=r.id;save();tap(true);shareBox(st,'Yayında ✓')}catch(e){$('smsg').textContent=e.message;$('sbtn').disabled=false}};
+  if($('sdel'))$('sdel').onclick=async()=>{try{await C.unshare(st.id);delete st.sharedId;save();shareBox(st,'Paylaşımdan kaldırıldı.')}catch(e){$('smsg').textContent=e.message}};
+}
 const modes={cards,learn,match,test,edit};
 function render(reset){renderTop();renderBox();clearInterval(tick);modes[S.mode](reset)}
 $('tabs').onclick=e=>{const m=e.target.dataset.m;if(!m)return;S.mode=m;save();render(true)};
 $('sets').onclick=e=>{const id=e.target.dataset.id;if(!id)return;S.cur=id;save();render(true)};
 panel.addEventListener('click',e=>{const g=e.target.dataset.go;if(g){S.mode=g;save();render(true)}});
 $('newSet').onclick=()=>{const s={id:uid(),title:'Yeni set',from:'en',to:'tr',best:null,cards:[{id:uid(),t:'',d:'',box:1}]};S.sets.push(s);S.cur=s.id;S.mode='edit';go('study');$('st').select()};
+C.init(()=>{if(dlg.open)account();refreshView()}).then(()=>{if(C.enabled)refreshView()}).catch(()=>{});
 if(!['home','explore','study'].includes(S.view))S.view='home';
 go(S.view);
 const intro=$('intro');
