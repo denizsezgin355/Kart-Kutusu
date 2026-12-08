@@ -6,7 +6,7 @@ export const PATH = {
        'Oda arıyorum', 'Mahallem', 'Mehmet\'in bakkalı', 'Eczanede', 'Hafta sonu', 'Kursta bir gün', 'Hava nasıl?', 'İlk davet'],
   A2: ['Hayat hikâyem', 'İş ve meslek', 'Seyahat', 'Bayramlar ve hediyeler', 'Alışveriş ve moda', 'Sağlıklı yaşam', 'Medya', 'Komşular ve gelecek',
        'Bürgeramt\'ta', 'Bankada', 'Özgeçmiş ve staj', 'Telefonda', 'İlk iş günü', 'Sipariş ve şikâyet', 'Tatil planı', 'Noel pazarı'],
-  B1: ['Eğitim ve öğrenme', 'İş başvurusu', 'Çevre', 'İlişkiler', 'Teknoloji', 'Toplum', 'Kültür ve gezi', 'Spor ve sağlık'],
+  B1: ['Eğitim ve öğrenme', 'İş başvurusu', 'Çevre', 'İlişkiler', 'Teknoloji', 'Toplum', 'Kültür ve gezi', 'Spor ve sağlık', 'Gönüllülük', 'Spor kulübü', 'Taşınma', 'Kültür farkları', 'Lübeck gezisi', 'Tartışma', 'İzmir ziyareti', 'Karar'],
   B2: ['Kariyer', 'Bilim ve teknik', 'Medya ve görüş', 'Ekonomi', 'Gelecek', 'Sanat', 'Psikoloji', 'Toplum'],
   C1: ['Bilim dili', 'Tartışma', 'İletişim', 'Hukuk ve iş', 'Medya', 'Edebiyat', 'Küreselleşme', 'Etik'],
 };
