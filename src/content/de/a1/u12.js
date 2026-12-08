@@ -35,7 +35,6 @@ export default {
     { de: 'die Apothekerin', pl: 'die Apothekerinnen', tr: 'eczacı (kadın)', pos: 'isim' },
     { de: 'husten', tr: 'öksürmek', pos: 'fiil' },
     { de: 'niesen', tr: 'hapşırmak', pos: 'fiil' },
-    { de: 'bleiben', tr: 'kalmak', pos: 'fiil', ex: ['Bleiben Sie zwei Tage im Bett.', 'İki gün yatakta kalın.', 'kk'] },
     { de: 'untersuchen', tr: 'muayene etmek', pos: 'fiil' },
     { de: 'verschreiben', tr: 'reçeteye yazmak', pos: 'fiil' },
     { de: 'schlecht', tr: 'kötü', pos: 'sıfat' },
