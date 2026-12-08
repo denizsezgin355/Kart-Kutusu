@@ -1,17 +1,70 @@
 {
-  "n":       { "model": "de_DE-thorsten-high", "speed": 1.08 },
-  "elif":    { "model": "de_DE-kerstin-medium", "speed": 1.05 },
-  "jonas":   { "model": "de_DE-thorsten_emotional-medium", "speaker": 4, "pitch": 1.5 },
-  "max":     { "model": "de_DE-thorsten_emotional-medium", "speaker": 0, "pitch": 2.5 },
-  "mehmet":  { "model": "de_DE-thorsten-high", "pitch": -2.5, "speed": 1.05 },
-  "becker":  { "model": "de_DE-thorsten_emotional-medium", "speaker": 4, "pitch": -3.5 },
-  "wolf":    { "model": "de_DE-thorsten-high", "pitch": -1.5, "speed": 1.1 },
-  "schmidt": { "model": "de_DE-thorsten_emotional-medium", "speaker": 4, "pitch": -5, "speed": 1.12 },
-  "verk":    { "model": "de_DE-thorsten-high", "pitch": 1 },
-  "weber":   { "model": "de_DE-mls-medium", "speaker": 131 },
-  "selin":   { "model": "de_DE-mls-medium", "speaker": 30 },
-  "anna":    { "model": "de_DE-mls-medium", "speaker": 130 },
-  "lena":    { "model": "de_DE-mls-medium", "speaker": 125 },
-  "klein":   { "model": "de_DE-mls-medium", "speaker": 183 },
-  "aylin":   { "model": "de_DE-mls-medium", "speaker": 117 }
+ "n": {
+  "model": "de_DE-thorsten-high",
+  "speed": 1.08
+ },
+ "elif": {
+  "model": "de_DE-kerstin-medium",
+  "speed": 1.05
+ },
+ "jonas": {
+  "model": "de_DE-thorsten_emotional-medium",
+  "speaker": 4,
+  "pitch": 1.5
+ },
+ "max": {
+  "model": "de_DE-thorsten_emotional-medium",
+  "speaker": 4,
+  "pitch": 2.5,
+  "speed": 0.95
+ },
+ "mehmet": {
+  "model": "de_DE-thorsten-high",
+  "pitch": -2.5,
+  "speed": 1.05
+ },
+ "becker": {
+  "model": "de_DE-thorsten_emotional-medium",
+  "speaker": 4,
+  "pitch": -1.5,
+  "speed": 1.05
+ },
+ "wolf": {
+  "model": "de_DE-thorsten-high",
+  "pitch": -1,
+  "speed": 1.12
+ },
+ "schmidt": {
+  "model": "de_DE-thorsten-high",
+  "pitch": -2,
+  "speed": 1.18
+ },
+ "verk": {
+  "model": "de_DE-thorsten-high",
+  "pitch": 1
+ },
+ "weber": {
+  "model": "de_DE-mls-medium",
+  "speaker": 131
+ },
+ "selin": {
+  "model": "de_DE-mls-medium",
+  "speaker": 30
+ },
+ "anna": {
+  "model": "de_DE-mls-medium",
+  "speaker": 130
+ },
+ "lena": {
+  "model": "de_DE-mls-medium",
+  "speaker": 125
+ },
+ "klein": {
+  "model": "de_DE-mls-medium",
+  "speaker": 183
+ },
+ "aylin": {
+  "model": "de_DE-mls-medium",
+  "speaker": 117
+ }
 }

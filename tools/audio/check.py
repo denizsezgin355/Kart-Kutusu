@@ -1,7 +1,8 @@
 # Üretilen sesleri Whisper ile yazıya çevirip asıl metinle karşılaştırır.
 # Kullanım: python3 tools/audio/check.py items.json [ses kimlikleri...]
 # Çıktı: benzerliği düşük olanlar (bozuk / anlaşılmaz ses adayları).
-import json, os, re, sys, difflib
+import json, os, re, sys, difflib, subprocess
+import numpy as np
 from faster_whisper import WhisperModel
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '../..'))
@@ -16,7 +17,9 @@ for it in items:
     if only and it['v'] not in only: continue
     f = os.path.join(ROOT, 'public/audio', it['v'], cyrb53(it['v'] + '|' + it['t']) + '.mp3')
     if not os.path.exists(f): continue
-    segs, _ = model.transcribe(f, language='de', beam_size=1, vad_filter=False)
+    pcm = subprocess.run(['ffmpeg', '-loglevel', 'error', '-i', f, '-f', 's16le', '-ac', '1', '-ar', '16000', '-'], capture_output=True, check=True).stdout
+    audio = np.frombuffer(pcm, np.int16).astype(np.float32) / 32768
+    segs, _ = model.transcribe(audio, language='de', beam_size=1, vad_filter=False)
     heard = ' '.join(s.text for s in segs)
     r = difflib.SequenceMatcher(None, norm(it['t']), norm(heard)).ratio()
     scores.append(r)
