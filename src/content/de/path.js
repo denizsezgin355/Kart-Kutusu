@@ -7,6 +7,8 @@ export const PATH = {
   B2: ['Kariyer', 'Bilim ve teknik', 'Medya ve görüş', 'Ekonomi', 'Gelecek', 'Sanat', 'Psikoloji', 'Toplum'],
   C1: ['Bilim dili', 'Tartışma', 'İletişim', 'Hukuk ve iş', 'Medya', 'Edebiyat', 'Küreselleşme', 'Etik'],
 };
-export const UNITS = {
-  'a1-1': () => import('./a1/u1.js'),
-};
+// Klasördeki her uX.js dosyası otomatik kaydolur: a1/u2.js → 'a1-2'
+const files = import.meta.glob('./*/u*.js');
+export const UNITS = Object.fromEntries(Object.entries(files)
+  .map(([p, f]) => { const m = p.match(/\.\/(\w\d)\/u(\d+)\.js$/); return [`${m[1]}-${m[2]}`, f]; })
+  .sort(([a], [b]) => a.localeCompare(b, 'en', { numeric: true })));
