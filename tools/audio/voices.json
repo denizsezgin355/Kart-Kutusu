@@ -44,27 +44,33 @@
   "pitch": 1
  },
  "weber": {
-  "model": "de_DE-mls-medium",
-  "speaker": 131
+  "model": "de_DE-kerstin-medium",
+  "pitch": -2,
+  "speed": 1.1
  },
  "selin": {
-  "model": "de_DE-mls-medium",
-  "speaker": 30
+  "model": "de_DE-kerstin-medium",
+  "pitch": 1.5,
+  "speed": 0.98
  },
  "anna": {
-  "model": "de_DE-mls-medium",
-  "speaker": 130
+  "model": "de_DE-kerstin-medium",
+  "pitch": 2.5,
+  "speed": 0.95
  },
  "lena": {
-  "model": "de_DE-mls-medium",
-  "speaker": 125
+  "model": "de_DE-kerstin-medium",
+  "pitch": -1,
+  "speed": 1.04
  },
  "klein": {
-  "model": "de_DE-mls-medium",
-  "speaker": 183
+  "model": "de_DE-kerstin-medium",
+  "pitch": -1.5,
+  "speed": 0.99
  },
  "aylin": {
-  "model": "de_DE-mls-medium",
-  "speaker": 117
+  "model": "de_DE-kerstin-medium",
+  "pitch": 3,
+  "speed": 0.93
  }
 }

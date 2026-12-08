@@ -39,14 +39,15 @@ def main():
         cfg = VOICES[v]; h = cyrb53(v + '|' + it['t'])
         man.setdefault(v, []).append(h)
         dst = os.path.join(OUT, v, h + '.mp3')
-        if os.path.exists(dst) or idx % nsh != shard: continue
+        if (os.path.exists(dst) and not os.environ.get('FORCE')) or idx % nsh != shard: continue
         if cfg['model'] not in loaded:
             loaded[cfg['model']] = PiperVoice.load(os.path.join(mdir, cfg['model'] + '.onnx'))
         voice = loaded[cfg['model']]
         buf = io.BytesIO()
         with wave.open(buf, 'wb') as w:
             voice.synthesize_wav(clean(it['t']), w, syn_config=SynthesisConfig(
-                speaker_id=cfg.get('speaker'), length_scale=cfg.get('speed', 1.0)))
+                speaker_id=cfg.get('speaker'), length_scale=cfg.get('speed', 1.0),
+                noise_scale=cfg.get('noise', 0.4), noise_w_scale=cfg.get('noise', 0.4)))
         os.makedirs(os.path.dirname(dst), exist_ok=True)
         af = 'silenceremove=start_periods=1:start_threshold=-50dB,areverse,silenceremove=start_periods=1:start_threshold=-50dB,areverse'
         if cfg.get('pitch'):  # yarım ton; formant korunur (doğal tını)
