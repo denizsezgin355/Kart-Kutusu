@@ -3,7 +3,7 @@
 export const SUB = 8;
 export const PATH = {
   A1: ['Merhaba! Tanışma', 'Aile ve arkadaşlar', 'Yemek ve alışveriş', 'Ev', 'Günüm ve saat', 'Boş zaman', 'Şehirde yol bulma', 'Sağlık ve giyim',
-       'Oda arıyorum', 'Mahallem', 'Mehmet\'in bakkalı', 'Eczanede', 'Hafta sonu', 'Renkler ve zevkler', 'Hava nasıl?', 'İlk davet'],
+       'Oda arıyorum', 'Mahallem', 'Mehmet\'in bakkalı', 'Eczanede', 'Hafta sonu', 'Kursta bir gün', 'Hava nasıl?', 'İlk davet'],
   A2: ['Hayat hikâyem', 'İş ve meslek', 'Seyahat', 'Bayramlar ve hediyeler', 'Alışveriş ve moda', 'Sağlıklı yaşam', 'Medya', 'Komşular ve gelecek'],
   B1: ['Eğitim ve öğrenme', 'İş başvurusu', 'Çevre', 'İlişkiler', 'Teknoloji', 'Toplum', 'Kültür ve gezi', 'Spor ve sağlık'],
   B2: ['Kariyer', 'Bilim ve teknik', 'Medya ve görüş', 'Ekonomi', 'Gelecek', 'Sanat', 'Psikoloji', 'Toplum'],
