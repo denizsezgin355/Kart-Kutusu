@@ -1,0 +1,116 @@
+// B2 · Ünite 5 · Gelecek
+export default {
+  id: 'b2-5', level: 'B2', n: 5, v: 1,
+  title: 'Gelecek',
+  can: 'Gelecek hakkında tahmin yürütür; Futur I/II ile varsayım bildirir, kesinlik derecesini (wohl, vermutlich, bestimmt) ayarlar.',
+  topics: ['futur2-vermutung'],
+
+  words: [
+    { de: 'die Prognose', pl: 'die Prognosen', tr: 'öngörü, tahmin', pos: 'isim' },
+    { de: 'die Vermutung', pl: 'die Vermutungen', tr: 'varsayım, tahmin', pos: 'isim' },
+    { de: 'die Veränderung', pl: 'die Veränderungen', tr: 'değişim', pos: 'isim' },
+    { de: 'die Bevölkerung', tr: 'nüfus', pos: 'isim' },
+    { de: 'die Stadtplanung', tr: 'şehir planlaması', pos: 'isim' },
+    { de: 'das Verkehrsmittel', pl: 'die Verkehrsmittel', tr: 'ulaşım aracı', pos: 'isim' },
+    { de: 'die Energiewende', tr: 'enerji dönüşümü', pos: 'isim' },
+    { de: 'die Herausforderung', pl: 'die Herausforderungen', tr: 'zorluk, meydan okuma', pos: 'isim' },
+    { de: 'die Chance', pl: 'die Chancen', tr: 'fırsat, şans', pos: 'isim' },
+    { de: 'das Risiko', pl: 'die Risiken', tr: 'risk', pos: 'isim' },
+    { de: 'die Lebenserwartung', tr: 'yaşam beklentisi (ömür)', pos: 'isim' },
+    { de: 'der Wandel', tr: 'dönüşüm', pos: 'isim' },
+    { de: 'vermuten', tr: 'tahmin etmek, sanmak', pos: 'fiil' },
+    { de: 'voraussagen', tr: 'önceden söylemek', pos: 'fiil' },
+    { de: 'sich verändern', tr: 'değişmek', pos: 'fiil' },
+    { de: 'abschaffen', tr: 'kaldırmak, ortadan kaldırmak', pos: 'fiil' },
+    { de: 'sich durchsetzen', tr: 'yaygınlaşmak, kabul görmek', pos: 'fiil' },
+    { de: 'bewältigen', tr: 'üstesinden gelmek', pos: 'fiil' },
+    { de: 'wohl', tr: 'muhtemelen, herhâlde', pos: 'zarf' },
+    { de: 'vermutlich', tr: 'tahminen', pos: 'zarf' },
+    { de: 'möglicherweise', tr: 'belki, olasılıkla', pos: 'zarf' },
+    { de: 'künftig', tr: 'gelecekte, bundan böyle', pos: 'zarf' },
+    { de: 'bis dahin', tr: 'o zamana kadar', pos: 'zarf' },
+    { de: 'unvorstellbar', tr: 'hayal edilemez', pos: 'sıfat' },
+    { de: 'das Szenario', pl: 'die Szenarien', tr: 'senaryo', pos: 'isim' },
+    { de: 'die Mobilität', tr: 'hareketlilik, ulaşım', pos: 'isim' },
+    { de: 'autonom', tr: 'otonom, sürücüsüz', pos: 'sıfat' },
+  ],
+
+  grammar: [
+    {
+      topic: 'futur2-vermutung', title: 'Futur II: gelecekte tamamlanmış olacak',
+      text: [
+        'Yapı: **werden** (çekimli) … **Partizip II + haben/sein** (sonda).',
+        '*Bis 2040 **werden** wir die Energiewende **geschafft haben**.* (2040\'a kadar enerji dönüşümünü başarmış olacağız.)',
+        '*Bis Sonntag **wird** er **angekommen sein**.* (gitmek/gelmek → sein)',
+        'Günlük dilde çoğu zaman Perfekt + zaman zarfı yeter: *Bis Sonntag ist er angekommen.*',
+      ],
+      table: { head: ['Zaman', 'Örnek'], rows: [
+        ['Futur I', 'Wir werden die Arbeit beenden.'],
+        ['Futur II', 'Wir werden die Arbeit beendet haben.'],
+        ['Futur II (sein)', 'Sie wird nach Berlin gezogen sein.'],
+      ] },
+      mistake: '*Bis Montag werde ich das Buch gelesen.* ✗ → *gelesen haben* ✓',
+    },
+    {
+      topic: 'futur2-vermutung', title: 'Tahmin: Futur I ve II + wohl',
+      text: [
+        'Futur, gelecek dışında **şimdiki ya da geçmiş hakkında tahmin** de bildirir; genelde *wohl, sicher, bestimmt* ile:',
+        '**Şimdi**: *Er ist nicht da. Er **wird** (wohl) **krank sein**.* (Herhâlde hasta.)',
+        '**Geçmiş**: *Er **wird** den Bus **verpasst haben**.* (Herhâlde otobüsü kaçırdı.)',
+        'Kesinlik ölçeği: *bestimmt / sicher* (çok emin) > *wahrscheinlich / vermutlich / wohl* > *vielleicht / möglicherweise* (emin değil).',
+      ],
+      table: { head: ['Tahmin', 'Anlam'], rows: [
+        ['Sie wird im Stau stehen.', 'Herhâlde trafikte.'],
+        ['Sie wird den Termin vergessen haben.', 'Herhâlde randevuyu unutmuştur.'],
+        ['Er wird wohl schon gegangen sein.', 'Muhtemelen çoktan gitmiştir.'],
+      ] },
+      mistake: '*Er wird wohl den Zug verpasst.* ✗ → *verpasst haben* ✓',
+    },
+  ],
+
+  exercises: [
+    { type: 'mc', topic: 'futur2-vermutung', q: 'Bis 2050 ___ wir viele Probleme gelöst haben.', a: ['werden', 'haben', 'sind', 'würden'], tr: '2050\'ye kadar birçok sorunu çözmüş olacağız.' },
+    { type: 'mc', topic: 'futur2-vermutung', q: 'Bis morgen werde ich den Bericht ___.', a: ['geschrieben haben', 'schreiben haben', 'geschrieben sein', 'geschrieben werden'], tr: 'Yarına kadar raporu yazmış olacağım.' },
+    { type: 'mc', topic: 'futur2-vermutung', q: 'Um 10 Uhr wird der Zug schon ___.', a: ['abgefahren sein', 'abgefahren haben', 'abfahren sein', 'abgefahren werden'], tr: 'Saat 10\'da tren çoktan kalkmış olacak.' },
+    { type: 'mc', topic: 'futur2-vermutung', q: 'Lena geht nicht ans Telefon. Sie ___ wohl schlafen.', a: ['wird', 'hat', 'ist', 'würde'], tr: 'Lena telefona çıkmıyor. Herhâlde uyuyordur.' },
+    { type: 'mc', topic: 'futur2-vermutung', q: 'Max ist noch nicht da. Er wird den Bus ___ haben.', a: ['verpasst', 'verpassen', 'verpasste', 'zu verpassen'], tr: 'Max henüz gelmedi. Herhâlde otobüsü kaçırmıştır.' },
+    { type: 'mc', topic: 'futur2-vermutung', q: '„Er wird krank sein." burada ne anlatıyor?', a: ['şimdi hakkında tahmin', 'kesin gelecek', 'geçmişte bir olay', 'bir emir'] },
+    { type: 'mc', topic: 'futur2-vermutung', q: 'En emin ifade hangisi?', a: ['Er kommt bestimmt.', 'Er kommt vielleicht.', 'Er kommt möglicherweise.', 'Er kommt vermutlich.'] },
+    { type: 'gap', topic: 'futur2-vermutung', q: 'Die Party ___ schon angefangen haben. (werden, 3. tekil)', a: ['wird'], tr: 'Parti muhtemelen çoktan başlamıştır.' },
+    { type: 'gap', topic: 'futur2-vermutung', q: 'Bis Juni werden wir umgezogen ___.', a: ['sein'], tr: 'Hazirana kadar taşınmış olacağız.' },
+    { type: 'gap', topic: 'futur2-vermutung', q: 'Sie wird die E-Mail wohl nicht gelesen ___.', a: ['haben'], tr: 'Herhâlde e-postayı okumamıştır.' },
+    { type: 'order', topic: 'futur2-vermutung', q: 'Herhâlde anahtarını unutmuştur.', a: ['Er', 'wird', 'wohl', 'seinen', 'Schlüssel', 'vergessen', 'haben.'] },
+    { type: 'order', topic: 'futur2-vermutung', q: '2030\'a kadar her şey değişmiş olacak.', a: ['Bis', '2030', 'wird', 'sich', 'alles', 'verändert', 'haben.'] },
+    { type: 'mc', topic: 'wortschatz', q: '„die Herausforderung" ne demek?', a: ['zorluk', 'fırsat', 'tahmin', 'değişim'] },
+    { type: 'mc', topic: 'wortschatz', q: '„bewältigen" ne demek?', a: ['üstesinden gelmek', 'kaldırmak', 'tahmin etmek', 'değişmek'] },
+    { type: 'mc', topic: 'wortschatz', q: '„künftig" ne demek?', a: ['gelecekte', 'geçmişte', 'hemen', 'nadiren'] },
+  ],
+
+  reading: {
+    title: 'Hamburg im Jahr 2050',
+    text: ['Wie wird unsere Stadt in 25 Jahren aussehen? Stadtplaner haben verschiedene Prognosen.', 'Bis dahin werden vermutlich die meisten Autos aus der Innenstadt verschwunden sein.', 'Stattdessen werden sich Fahrräder, Busse ohne Fahrer und Lastenräder durchgesetzt haben.', 'Wegen des Klimawandels wird die Stadt wohl mehr Bäume und grüne Dächer brauchen, um im Sommer kühl zu bleiben.', 'Die Bevölkerung wird älter sein, folglich muss man Wohnungen ohne Treppen planen.', 'Ob alle Prognosen stimmen, weiß niemand – aber einige Veränderungen haben schon begonnen.'],
+    gloss: { 'verschwunden': 'ortadan kalkmış', 'Lastenräder': 'yük bisikletleri', 'grüne Dächer': 'yeşil çatılar', 'kühl': 'serin', 'Treppen': 'merdivenler' },
+    questions: [
+      { type: 'mc', q: 'Was wird es in der Innenstadt vermutlich nicht mehr geben?', a: ['die meisten Autos', 'Fahrräder', 'Busse', 'Bäume'] },
+      { type: 'tf', q: 'Die Stadt wird wegen des Klimawandels mehr Grün brauchen.', a: true },
+      { type: 'mc', q: 'Warum braucht man Wohnungen ohne Treppen?', a: ['Die Bevölkerung wird älter.', 'Es gibt mehr Kinder.', 'Treppen sind teuer.', 'Es gibt weniger Platz.'] },
+      { type: 'tf', q: 'Alle Prognosen sind sicher richtig.', a: false },
+    ],
+  },
+
+  listening: {
+    title: 'Wo bleibt Jonas?', scene: 'kurs', cast: { A: 'elif', B: 'anna' },
+    lines: [
+      ['A', 'Der Kurs fängt gleich an. Wo bleibt Jonas denn?', 'Kurs birazdan başlıyor. Jonas nerede kaldı?'],
+      ['B', 'Er wird wohl im Stau stehen. Auf der Brücke ist heute eine Baustelle.', 'Herhâlde trafikte. Bugün köprüde bir yol çalışması var.'],
+      ['A', 'Oder er wird verschlafen haben. Gestern war er lange auf der Party.', 'Ya da uyuyakalmıştır. Dün partide geç saate kadar kaldı.'],
+      ['B', 'Das kann auch sein. Ich schreibe ihm eine Nachricht.', 'O da olabilir. Ona bir mesaj yazayım.'],
+      ['A', 'Bis er kommt, werden wir die Hälfte der Übungen schon gemacht haben!', 'O gelene kadar alıştırmaların yarısını çoktan yapmış olacağız!'],
+    ],
+    questions: [
+      { type: 'mc', q: 'Was vermutet Anna zuerst?', a: ['Jonas steht im Stau.', 'Jonas ist krank.', 'Jonas hat verschlafen.', 'Jonas ist im Urlaub.'] },
+      { type: 'mc', q: 'Was vermutet Elif?', a: ['Er hat verschlafen.', 'Er steht im Stau.', 'Er hat den Kurs vergessen.', 'Er ist umgezogen.'] },
+      { type: 'tf', q: 'Elif und Anna wissen genau, wo Jonas ist.', a: false },
+    ],
+  },
+};

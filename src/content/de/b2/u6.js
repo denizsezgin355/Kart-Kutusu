@@ -1,0 +1,117 @@
+// B2 · Ünite 6 · Sanat
+export default {
+  id: 'b2-6', level: 'B2', n: 6, v: 1,
+  title: 'Sanat',
+  can: 'Sanat eserini betimler ve eleştirir; sıfat çekimini tüm hâllerde doğru yapar, Funktionsverbgefüge ile resmî ifadeler kurar.',
+  topics: ['adjektiv-dekl', 'funktionsverb'],
+
+  words: [
+    { de: 'die Kunst', tr: 'sanat', pos: 'isim' },
+    { de: 'das Gemälde', pl: 'die Gemälde', tr: 'tablo (yağlı boya)', pos: 'isim' },
+    { de: 'die Skulptur', pl: 'die Skulpturen', tr: 'heykel', pos: 'isim' },
+    { de: 'der Künstler', pl: 'die Künstler', tr: 'sanatçı', pos: 'isim' },
+    { de: 'die Bühne', pl: 'die Bühnen', tr: 'sahne', pos: 'isim' },
+    { de: 'die Aufführung', pl: 'die Aufführungen', tr: 'gösteri, temsil', pos: 'isim' },
+    { de: 'die Inszenierung', pl: 'die Inszenierungen', tr: 'sahneleme, yorum', pos: 'isim' },
+    { de: 'das Bühnenbild', pl: 'die Bühnenbilder', tr: 'sahne dekoru', pos: 'isim' },
+    { de: 'die Kritik', pl: 'die Kritiken', tr: 'eleştiri', pos: 'isim' },
+    { de: 'der Eindruck', pl: 'die Eindrücke', tr: 'izlenim', pos: 'isim' },
+    { de: 'der Hintergrund', pl: 'die Hintergründe', tr: 'arka plan', pos: 'isim' },
+    { de: 'der Vordergrund', tr: 'ön plan', pos: 'isim' },
+    { de: 'darstellen', tr: 'tasvir etmek, canlandırmak', pos: 'fiil' },
+    { de: 'wirken', tr: 'etki bırakmak, … görünmek', pos: 'fiil' },
+    { de: 'ausdrücken', tr: 'ifade etmek', pos: 'fiil' },
+    { de: 'zur Verfügung stellen', tr: 'kullanıma sunmak', pos: 'ifade' },
+    { de: 'in Frage stellen', tr: 'sorgulamak', pos: 'ifade' },
+    { de: 'zum Ausdruck bringen', tr: 'dile getirmek', pos: 'ifade' },
+    { de: 'Kritik üben an', tr: '-i eleştirmek', pos: 'ifade' },
+    { de: 'eine Rolle spielen', tr: 'rol oynamak', pos: 'ifade' },
+    { de: 'in Kraft treten', tr: 'yürürlüğe girmek', pos: 'ifade' },
+    { de: 'abstrakt', tr: 'soyut', pos: 'sıfat' },
+    { de: 'zeitgenössisch', tr: 'çağdaş', pos: 'sıfat' },
+    { de: 'ausdrucksstark', tr: 'etkileyici, güçlü ifadeli', pos: 'sıfat' },
+    { de: 'gelungen', tr: 'başarılı', pos: 'sıfat' },
+    { de: 'kitschig', tr: 'kiç, zevksiz', pos: 'sıfat' },
+  ],
+
+  grammar: [
+    {
+      topic: 'adjektiv-dekl', title: 'Sıfat çekimi: tam tablo',
+      text: [
+        'Kural: Artikel hâli **gösteriyorsa**, sıfat zayıf (-e/-en) alır; **göstermiyorsa** sıfat gösterir (güçlü çekim).',
+        '**der/die/das** sonrası: -e veya -en. **ein/kein/mein** sonrası: Nom./Akk. tekilde sıfat cinsi gösterir (*ein alt**er** Mann, ein alt**es** Bild*). **Artikelsiz**: sıfat artikelin sonunu alır (*mit alt**em** Holz*).',
+        'Dativ ve Genitiv\'de (artikel varken) hep **-en**.',
+      ],
+      table: { head: ['Hâl', 'der (eril)', 'ein (nötr)', 'artikelsiz (dişil)'], rows: [
+        ['Nom.', 'der alte Rahmen', 'ein altes Bild', 'moderne Kunst'],
+        ['Akk.', 'den alten Rahmen', 'ein altes Bild', 'moderne Kunst'],
+        ['Dat.', 'dem alten Rahmen', 'einem alten Bild', 'moderner Kunst'],
+        ['Gen.', 'des alten Rahmens', 'eines alten Bildes', 'moderner Kunst'],
+      ] },
+      mistake: '*mit einem großem Pinsel* ✗ → *mit einem großen Pinsel* ✓',
+    },
+    {
+      topic: 'funktionsverb', title: 'Funktionsverbgefüge',
+      text: [
+        'İsim + "boş" fiil birlikte tek bir fiil anlamı taşır. Resmî ve yazılı dilde çok kullanılır.',
+        'Anlamı isim taşır, fiil (*bringen, stellen, kommen, nehmen, treffen*) yalnızca dilbilgisel işlev görür.',
+      ],
+      table: { head: ['Funktionsverbgefüge', 'Basit fiil', 'Türkçe'], rows: [
+        ['zum Ausdruck bringen', 'ausdrücken', 'dile getirmek'],
+        ['in Frage stellen', 'bezweifeln', 'sorgulamak'],
+        ['zur Verfügung stellen', 'bereitstellen', 'kullanıma sunmak'],
+        ['eine Entscheidung treffen', 'entscheiden', 'karar vermek'],
+        ['Kritik üben an', 'kritisieren', 'eleştirmek'],
+        ['zur Diskussion stellen', 'diskutieren lassen', 'tartışmaya açmak'],
+        ['in Kraft treten', 'gültig werden', 'yürürlüğe girmek'],
+      ] },
+      mistake: '*eine Entscheidung machen* ✗ → *eine Entscheidung treffen* ✓',
+    },
+  ],
+
+  exercises: [
+    { type: 'mc', topic: 'adjektiv-dekl', q: 'Das ist ein sehr ___ Bild.', a: ['altes', 'alte', 'alten', 'alter'], tr: 'Bu çok eski bir tablo.' },
+    { type: 'mc', topic: 'adjektiv-dekl', q: 'Wir waren in einer ___ Ausstellung.', a: ['interessanten', 'interessante', 'interessanter', 'interessantes'], tr: 'İlginç bir sergideydik.' },
+    { type: 'mc', topic: 'adjektiv-dekl', q: 'Der Preis des ___ Gemäldes ist hoch.', a: ['berühmten', 'berühmtes', 'berühmte', 'berühmter'], tr: 'Ünlü tablonun fiyatı yüksek.' },
+    { type: 'mc', topic: 'adjektiv-dekl', q: 'Sie malt mit ___ Farben.', a: ['kräftigen', 'kräftige', 'kräftiger', 'kräftigem'], tr: 'Canlı renklerle resim yapıyor.' },
+    { type: 'mc', topic: 'adjektiv-dekl', q: 'Ich trinke gern ___ Kaffee.', a: ['schwarzen', 'schwarzer', 'schwarzes', 'schwarze'], tr: 'Sade kahve içmeyi severim.' },
+    { type: 'gap', topic: 'adjektiv-dekl', q: 'Ein jung___ Künstler hat den Preis gewonnen.', a: ['er'], tr: 'Genç bir sanatçı ödülü kazandı.' },
+    { type: 'gap', topic: 'adjektiv-dekl', q: 'Das Museum zeigt Werke mit modern___ Technik. (Dat., artikelsiz)', a: ['er'], tr: 'Müze modern teknikle yapılmış eserler gösteriyor.' },
+    { type: 'gap', topic: 'adjektiv-dekl', q: 'Ich habe den neu___ Film gesehen.', a: ['en'], tr: 'Yeni filmi izledim.' },
+    { type: 'mc', topic: 'funktionsverb', q: 'Der Künstler bringt seine Wut ___ Ausdruck.', a: ['zum', 'in', 'zur', 'im'], tr: 'Sanatçı öfkesini dile getiriyor.' },
+    { type: 'mc', topic: 'funktionsverb', q: 'Die Stadt ___ den Raum zur Verfügung.', a: ['stellt', 'bringt', 'nimmt', 'macht'], tr: 'Şehir mekânı kullanıma sunuyor.' },
+    { type: 'mc', topic: 'funktionsverb', q: 'Wir müssen bald eine Entscheidung ___.', a: ['treffen', 'machen', 'geben', 'stellen'], tr: 'Yakında bir karar vermeliyiz.' },
+    { type: 'mc', topic: 'funktionsverb', q: '„etwas in Frage stellen" = ', a: ['bezweifeln', 'beantworten', 'fragen', 'bestätigen'], tr: 'bir şeyi sorgulamak' },
+    { type: 'gap', topic: 'funktionsverb', q: 'Viele Kritiker üben ___ an der neuen Inszenierung.', a: ['Kritik'], tr: 'Birçok eleştirmen yeni sahnelemeyi eleştiriyor.' },
+    { type: 'order', topic: 'adjektiv-dekl', q: 'Arka planda karanlık bir orman görüyoruz.', a: ['Im', 'Hintergrund', 'sehen', 'wir', 'einen', 'dunklen', 'Wald.'] },
+    { type: 'mc', topic: 'wortschatz', q: '„zeitgenössische Kunst" ne demek?', a: ['çağdaş sanat', 'klasik sanat', 'soyut sanat', 'halk sanatı'] },
+  ],
+
+  reading: {
+    title: 'Kritik: „Licht und Schatten"',
+    text: ['Die neue Ausstellung in der Kunsthalle zeigt Werke junger Künstlerinnen aus Europa.', 'Besonders beeindruckend ist ein großes Gemälde im ersten Raum: Im Vordergrund sieht man eine alte Frau, im Hintergrund eine dunkle, fast leere Stadt.', 'Die Künstlerin bringt damit die Einsamkeit des modernen Lebens zum Ausdruck.', 'Weniger gelungen wirken dagegen die bunten Skulpturen im zweiten Stock; manche Besucher fanden sie sogar kitschig.', 'Die Stadt stellt der Kunsthalle in diesem Jahr mehr Geld zur Verfügung, sodass der Eintritt für Schüler kostenlos ist.', 'Fazit: eine sehenswerte Ausstellung mit kleinen Schwächen.'],
+    gloss: { 'Schatten': 'gölge', 'Einsamkeit': 'yalnızlık', 'bunten': 'renkli', 'Eintritt': 'giriş ücreti', 'sehenswert': 'görülmeye değer', 'Fazit': 'sonuç' },
+    questions: [
+      { type: 'mc', q: 'Was sieht man im Vordergrund des Gemäldes?', a: ['eine alte Frau', 'eine dunkle Stadt', 'bunte Skulpturen', 'einen Wald'] },
+      { type: 'mc', q: 'Was drückt die Künstlerin aus?', a: ['die Einsamkeit des modernen Lebens', 'die Freude am Sommer', 'die Liebe zur Natur', 'die Geschichte Europas'] },
+      { type: 'tf', q: 'Alle Besucher fanden die Skulpturen toll.', a: false },
+      { type: 'tf', q: 'Schüler zahlen keinen Eintritt.', a: true },
+    ],
+  },
+
+  listening: {
+    title: 'Nach dem Theater', scene: 'street', cast: { A: 'lena', B: 'wolf' },
+    lines: [
+      ['A', 'Na, wie hat dir die Inszenierung gefallen?', 'Eee, sahneleme nasıldı, beğendin mi?'],
+      ['B', 'Die Schauspieler waren großartig, aber das moderne Bühnenbild hat mich nicht überzeugt.', 'Oyuncular harikaydı ama modern sahne dekoru beni ikna etmedi.'],
+      ['A', 'Wirklich? Ich fand die leere, weiße Bühne sehr ausdrucksstark.', 'Gerçekten mi? Ben boş, beyaz sahneyi çok etkileyici buldum.'],
+      ['B', 'Der Regisseur stellt die klassische Geschichte völlig in Frage. Das ist mir zu abstrakt.', 'Yönetmen klasik hikâyeyi tamamen sorguluyor. Bu bana fazla soyut.'],
+      ['A', 'Gerade das finde ich spannend. Kunst muss nicht immer gefallen.', 'Ben tam da bunu heyecan verici buluyorum. Sanat her zaman hoşa gitmek zorunda değil.'],
+    ],
+    questions: [
+      { type: 'mc', q: 'Was hat Herrn Wolf nicht gefallen?', a: ['das moderne Bühnenbild', 'die Schauspieler', 'die Musik', 'der Preis'] },
+      { type: 'tf', q: 'Lena fand die weiße Bühne langweilig.', a: false },
+      { type: 'mc', q: 'Was meint Lena über Kunst?', a: ['Sie muss nicht immer gefallen.', 'Sie muss klassisch sein.', 'Sie ist zu teuer.', 'Sie ist nur für Experten.'] },
+    ],
+  },
+};

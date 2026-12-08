@@ -1,0 +1,118 @@
+// B2 · Ünite 1 · Kariyer
+export default {
+  id: 'b2-1', level: 'B2', n: 1, v: 1,
+  title: 'Kariyer',
+  can: 'İş başvurusu ve mülakat dilini kullanır; görevleri edilgen ve yerine geçen yapılarla (sich lassen, -bar, sein + zu) anlatır.',
+  topics: ['passiv-modal'],
+
+  words: [
+    { de: 'die Qualifikation', pl: 'die Qualifikationen', tr: 'nitelik, yeterlilik', pos: 'isim' },
+    { de: 'die Beförderung', pl: 'die Beförderungen', tr: 'terfi', pos: 'isim' },
+    { de: 'die Gehaltsvorstellung', pl: 'die Gehaltsvorstellungen', tr: 'maaş beklentisi', pos: 'isim' },
+    { de: 'die Kündigung', pl: 'die Kündigungen', tr: 'işten çıkarma / istifa bildirimi', pos: 'isim' },
+    { de: 'die Verantwortung', pl: 'die Verantwortungen', tr: 'sorumluluk', pos: 'isim' },
+    { de: 'die Belastbarkeit', tr: 'strese dayanıklılık', pos: 'isim' },
+    { de: 'die Teamfähigkeit', tr: 'ekip çalışmasına yatkınlık', pos: 'isim' },
+    { de: 'verhandeln', tr: 'pazarlık yapmak, müzakere etmek', pos: 'fiil' },
+    { de: 'beherrschen', tr: '(bir dili, beceriyi) iyi bilmek', pos: 'fiil' },
+    { de: 'machbar', tr: 'yapılabilir', pos: 'sıfat' },
+    { de: 'erreichbar', tr: 'ulaşılabilir', pos: 'sıfat' },
+    { de: 'unverzichtbar', tr: 'vazgeçilmez', pos: 'sıfat' },
+    { de: 'die Kenntnisse', tr: 'bilgi birikimi (yalnız çoğul)', pos: 'isim' },
+    { de: 'die Führungskraft', pl: 'die Führungskräfte', tr: 'yönetici', pos: 'isim' },
+    { de: 'die Abteilung', pl: 'die Abteilungen', tr: 'departman, bölüm', pos: 'isim' },
+    { de: 'der Aufstieg', pl: 'die Aufstiege', tr: 'yükselme, kariyer basamağı', pos: 'isim' },
+    { de: 'die Arbeitsbedingungen', tr: 'çalışma koşulları (yalnız çoğul)', pos: 'isim' },
+    { de: 'einreichen', tr: 'teslim etmek, sunmak', pos: 'fiil' },
+    { de: 'übernehmen', tr: 'üstlenmek', pos: 'fiil' },
+    { de: 'betreuen', tr: 'ilgilenmek, sorumlu olmak', pos: 'fiil' },
+    { de: 'lösbar', tr: 'çözülebilir', pos: 'sıfat' },
+    { de: 'die Eigeninitiative', tr: 'kendi inisiyatifi', pos: 'isim' },
+    { de: 'das Arbeitsklima', tr: 'iş ortamı, çalışma havası', pos: 'isim' },
+    { de: 'die Kompetenz', pl: 'die Kompetenzen', tr: 'yetkinlik', pos: 'isim' },
+    { de: 'die Branche', pl: 'die Branchen', tr: 'sektör', pos: 'isim' },
+    { de: 'die Festanstellung', pl: 'die Festanstellungen', tr: 'kadrolu iş', pos: 'isim' },
+    { de: 'befristet', tr: 'süreli, geçici (sözleşme)', pos: 'sıfat' },
+    { de: 'zielstrebig', tr: 'azimli, hedef odaklı', pos: 'sıfat' },
+  ],
+
+  grammar: [
+    {
+      topic: 'passiv-modal', title: 'Modal fiilli edilgen',
+      text: [
+        'Edilgen + modal fiil: **modal fiil (çekimli) … Partizip II + werden** (cümle sonunda).',
+        '*Die Bewerbung **muss** bis Freitag **abgeschickt werden**.* (Başvuru cumaya kadar gönderilmeli.)',
+        'Yan cümlede çekimli modal en sona gider: *…, dass die Unterlagen geprüft werden **müssen**.*',
+        'Geçmiş zaman (Präteritum) en yaygındır: *Der Vertrag **konnte** nicht **unterschrieben werden**.*',
+      ],
+      table: { head: ['Etken', 'Edilgen + modal'], rows: [
+        ['Man muss den Bericht schreiben.', 'Der Bericht muss geschrieben werden.'],
+        ['Man kann das Problem lösen.', 'Das Problem kann gelöst werden.'],
+        ['Man durfte die Daten nicht weitergeben.', 'Die Daten durften nicht weitergegeben werden.'],
+      ] },
+      mistake: '*Der Bericht muss werden geschrieben.* ✗ → *muss geschrieben werden* ✓',
+    },
+    {
+      topic: 'passiv-modal', title: 'Edilgenin yerine geçen yapılar',
+      text: [
+        'Resmî ve yazılı dilde *können/müssen + Passiv* yerine sık kullanılan yapılar:',
+        '**sich lassen + Infinitiv** = yapılabilir: *Das Problem **lässt sich** lösen.*',
+        '**-bar** sıfatı = yapılabilir: *Das Problem ist **lösbar**.* (Her fiilden yapılamaz.)',
+        '**sein + zu + Infinitiv** = yapılabilir VEYA yapılmalı (bağlama göre): *Der Antrag **ist** bis Montag **abzugeben**.* (pazartesiye kadar teslim edilmeli)',
+      ],
+      table: { head: ['Passiv + Modal', 'sich lassen', '-bar', 'sein + zu'], rows: [
+        ['kann gelöst werden', 'lässt sich lösen', 'ist lösbar', 'ist zu lösen'],
+        ['kann erreicht werden', 'lässt sich erreichen', 'ist erreichbar', 'ist zu erreichen'],
+        ['muss erledigt werden', '—', '—', 'ist zu erledigen'],
+      ] },
+      mistake: '*Das lässt sich gemacht.* ✗ → *Das lässt sich machen.* ✓ (yalın mastar)',
+    },
+  ],
+
+  exercises: [
+    { type: 'mc', topic: 'passiv-modal', q: 'Die Unterlagen müssen bis Montag ___.', a: ['eingereicht werden', 'werden eingereicht', 'eingereicht worden', 'einreichen werden'], tr: 'Belgeler pazartesiye kadar teslim edilmeli.' },
+    { type: 'mc', topic: 'passiv-modal', q: 'Das Gehalt ___ noch verhandelt werden.', a: ['kann', 'wird', 'ist', 'lässt'], tr: 'Maaş henüz pazarlık edilebilir.' },
+    { type: 'mc', topic: 'passiv-modal', q: 'Der Termin konnte leider nicht ___ werden.', a: ['verschoben', 'verschieben', 'verschiebt', 'zu verschieben'], tr: 'Randevu maalesef ertelenemedi.' },
+    { type: 'mc', topic: 'passiv-modal', q: 'Ich weiß, dass der Bericht heute geschrieben werden ___.', a: ['muss', 'müssen', 'werden', 'wird'], tr: 'Raporun bugün yazılması gerektiğini biliyorum.' },
+    { type: 'mc', topic: 'passiv-modal', q: 'Das Problem lässt sich leicht ___.', a: ['lösen', 'gelöst', 'zu lösen', 'löst'], tr: 'Sorun kolayca çözülebilir.' },
+    { type: 'mc', topic: 'passiv-modal', q: '„Die Aufgabe kann man schaffen." = Die Aufgabe ist ___.', a: ['machbar', 'gemacht', 'zu machend', 'machlich'], tr: 'Görev yapılabilir.' },
+    { type: 'mc', topic: 'passiv-modal', q: '„Der Antrag ist bis Freitag abzugeben." Ne demek?', a: ['Cumaya kadar teslim edilmeli.', 'Cumaya kadar teslim edildi.', 'Cumadan sonra teslim edilecek.', 'Cuma günü teslim edilemez.'] },
+    { type: 'gap', topic: 'passiv-modal', q: 'Herr Klein ist ab 14 Uhr telefonisch ___. (erreichen → -bar)', a: ['erreichbar'], tr: 'Bay Klein saat 14\'ten itibaren telefonla ulaşılabilir.' },
+    { type: 'gap', topic: 'passiv-modal', q: 'Die Daten dürfen nicht weitergegeben ___.', a: ['werden'], tr: 'Veriler başkalarına verilemez.' },
+    { type: 'gap', topic: 'passiv-modal', q: 'Diese Frage ___ sich nicht einfach beantworten.', a: ['lässt'], tr: 'Bu soru kolayca cevaplanamaz.' },
+    { type: 'gap', topic: 'passiv-modal', q: 'Die Rechnung ist sofort zu ___. (bezahlen)', a: ['bezahlen'], tr: 'Fatura hemen ödenmeli.' },
+    { type: 'order', topic: 'passiv-modal', q: 'Başvuru internetten gönderilmeli.', a: ['Die', 'Bewerbung', 'muss', 'online', 'geschickt', 'werden.'] },
+    { type: 'mc', topic: 'wortschatz', q: 'Kim işe alır?', a: ['der Arbeitgeber', 'der Arbeitnehmer', 'der Bewerber', 'der Praktikant'] },
+    { type: 'mc', topic: 'wortschatz', q: '„die Beförderung" ne demek?', a: ['terfi', 'istifa', 'maaş', 'deneme süresi'] },
+    { type: 'mc', topic: 'wortschatz', q: '„Ich ___ mich um die Stelle als Ingenieur."', a: ['bewerbe', 'bewerben', 'stelle', 'kündige'], tr: 'Mühendis pozisyonuna başvuruyorum.' },
+  ],
+
+  reading: {
+    title: 'Tipps für das Vorstellungsgespräch',
+    text: ['Ein Vorstellungsgespräch muss gut vorbereitet werden.', 'Informationen über die Firma lassen sich heute leicht im Internet finden.', 'Typische Fragen wie „Wo sehen Sie sich in fünf Jahren?" sind vorher zu überlegen.', 'Auch die Gehaltsvorstellung sollte realistisch sein; dafür kann man Vergleichsportale nutzen.', 'Schwächen müssen nicht versteckt werden – wichtig ist, dass man zeigt, wie man an ihnen arbeitet.', 'Am Ende darf und soll man selbst Fragen stellen, zum Beispiel zur Weiterbildung oder zur Probezeit.'],
+    gloss: { 'vorbereitet': 'hazırlanmış', 'überlegen': 'düşünmek', 'Vergleichsportale': 'karşılaştırma siteleri', 'Schwächen': 'zayıf yönler', 'versteckt': 'saklanmış' },
+    questions: [
+      { type: 'mc', q: 'Wo findet man Informationen über die Firma?', a: ['im Internet', 'nur bei der Firma', 'in der Zeitung', 'beim Arbeitsamt'] },
+      { type: 'tf', q: 'Man sollte seine Schwächen verstecken.', a: false },
+      { type: 'tf', q: 'Am Ende des Gesprächs kann man selbst Fragen stellen.', a: true },
+      { type: 'mc', q: 'Wie sollte die Gehaltsvorstellung sein?', a: ['realistisch', 'möglichst hoch', 'geheim', 'niedrig'] },
+    ],
+  },
+
+  listening: {
+    title: 'Das Vorstellungsgespräch', scene: 'office', cast: { A: 'weber', B: 'selin' },
+    lines: [
+      ['A', 'Frau Yıldız, warum haben Sie sich um diese Stelle beworben?', 'Bayan Yıldız, neden bu pozisyona başvurdunuz?'],
+      ['B', 'Ich möchte mehr Verantwortung übernehmen. In meiner jetzigen Firma ist eine Beförderung leider nicht machbar.', 'Daha fazla sorumluluk almak istiyorum. Şu anki şirketimde terfi maalesef mümkün değil.'],
+      ['A', 'Bei uns müssen viele Projekte gleichzeitig betreut werden. Sind Sie belastbar?', 'Bizde birçok projeyle aynı anda ilgilenilmesi gerekiyor. Strese dayanıklı mısınız?'],
+      ['B', 'Ja. Mit einer guten Planung lässt sich fast alles schaffen.', 'Evet. İyi bir planlamayla neredeyse her şey başarılabilir.'],
+      ['A', 'Und Ihre Gehaltsvorstellung?', 'Peki maaş beklentiniz?'],
+      ['B', 'Etwa 52.000 Euro im Jahr. Darüber kann aber gern noch gesprochen werden.', 'Yılda yaklaşık 52.000 Euro. Ama bu konu elbette konuşulabilir.'],
+    ],
+    questions: [
+      { type: 'mc', q: 'Warum möchte Selin die Firma wechseln?', a: ['Sie will mehr Verantwortung.', 'Sie verdient zu wenig.', 'Sie zieht um.', 'Ihr wurde gekündigt.'] },
+      { type: 'tf', q: 'In der neuen Firma gibt es viele Projekte gleichzeitig.', a: true },
+      { type: 'tf', q: 'Selin will über das Gehalt nicht verhandeln.', a: false },
+    ],
+  },
+};

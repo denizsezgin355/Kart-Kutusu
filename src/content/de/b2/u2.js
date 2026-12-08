@@ -1,0 +1,118 @@
+// B2 · Ünite 2 · Bilim ve teknik
+export default {
+  id: 'b2-2', level: 'B2', n: 2, v: 1,
+  title: 'Bilim ve teknik',
+  can: 'Teknik ve bilimsel gelişmeleri anlatır; fiilleri isimleştirir, sıfat-fiillerle (Partizip I/II) yoğun ifadeler kurar.',
+  topics: ['nominalisierung', 'partizip-attr'],
+
+  words: [
+    { de: 'die Forschung', pl: 'die Forschungen', tr: 'araştırma', pos: 'isim' },
+    { de: 'die Entdeckung', pl: 'die Entdeckungen', tr: 'keşif', pos: 'isim' },
+    { de: 'das Experiment', pl: 'die Experimente', tr: 'deney', pos: 'isim' },
+    { de: 'das Ergebnis', pl: 'die Ergebnisse', tr: 'sonuç', pos: 'isim' },
+    { de: 'die Untersuchung', pl: 'die Untersuchungen', tr: 'inceleme, araştırma', pos: 'isim' },
+    { de: 'die Studie', pl: 'die Studien', tr: 'çalışma, araştırma (bilimsel)', pos: 'isim' },
+    { de: 'die Wissenschaft', pl: 'die Wissenschaften', tr: 'bilim', pos: 'isim' },
+    { de: 'der Fortschritt', pl: 'die Fortschritte', tr: 'ilerleme', pos: 'isim' },
+    { de: 'die Künstliche Intelligenz', tr: 'yapay zekâ', pos: 'isim' },
+    { de: 'die Anwendung', pl: 'die Anwendungen', tr: 'uygulama', pos: 'isim' },
+    { de: 'die Herstellung', tr: 'üretim', pos: 'isim' },
+    { de: 'die Verbesserung', pl: 'die Verbesserungen', tr: 'iyileştirme', pos: 'isim' },
+    { de: 'die Voraussage', pl: 'die Voraussagen', tr: 'öngörü, tahmin', pos: 'isim' },
+    { de: 'der Zusammenhang', pl: 'die Zusammenhänge', tr: 'bağlantı, ilişki', pos: 'isim' },
+    { de: 'erforschen', tr: 'araştırmak', pos: 'fiil' },
+    { de: 'nachweisen', tr: 'kanıtlamak', pos: 'fiil' },
+    { de: 'beeinflussen', tr: 'etkilemek', pos: 'fiil' },
+    { de: 'wachsend', tr: 'artan, büyüyen', pos: 'sıfat' },
+    { de: 'veröffentlicht', tr: 'yayımlanmış', pos: 'sıfat' },
+    { de: 'messbar', tr: 'ölçülebilir', pos: 'sıfat' },
+    { de: 'bahnbrechend', tr: 'çığır açan', pos: 'sıfat' },
+    { de: 'die Hypothese', pl: 'die Hypothesen', tr: 'hipotez', pos: 'isim' },
+    { de: 'die Messung', pl: 'die Messungen', tr: 'ölçüm', pos: 'isim' },
+    { de: 'der Wert', pl: 'die Werte', tr: 'değer', pos: 'isim' },
+    { de: 'die Analyse', pl: 'die Analysen', tr: 'analiz', pos: 'isim' },
+    { de: 'auswerten', tr: 'değerlendirmek (veri)', pos: 'fiil' },
+    { de: 'messen', tr: 'ölçmek', pos: 'fiil' },
+    { de: 'widerlegen', tr: 'çürütmek', pos: 'fiil' },
+    { de: 'die Raumfahrt', tr: 'uzay yolculuğu', pos: 'isim' },
+  ],
+
+  grammar: [
+    {
+      topic: 'nominalisierung', title: 'İsimleştirme',
+      text: [
+        'Bilim ve haber dilinde fiiller isim yapılır. Böylece yan cümle bir **edat + isim** grubuna dönüşür.',
+        'Sık ekler: **-ung** (entwickeln → die Entwicklung), mastar (forschen → das Forschen), kök (*besuchen → der Besuch*), **-e** (*fragen → die Frage*).',
+        'Özne → **Genitiv** (veya *von* + Dat.): *Die Forscher entdecken… → die Entdeckung **der Forscher***.',
+      ],
+      table: { head: ['Yan cümle', 'İsim grubu'], rows: [
+        ['Weil die Preise steigen, …', 'Wegen der steigenden Preise …'],
+        ['Nachdem man das Gerät entwickelt hatte, …', 'Nach der Entwicklung des Geräts …'],
+        ['Wenn man die Daten analysiert, …', 'Bei der Analyse der Daten …'],
+        ['Obwohl es Kritik gab, …', 'Trotz der Kritik …'],
+        ['Damit man Fehler vermeidet, …', 'Zur Vermeidung von Fehlern …'],
+      ] },
+      mistake: '*Nach der Entwicklung von das Gerät* ✗ → *Nach der Entwicklung des Geräts* ✓',
+    },
+    {
+      topic: 'partizip-attr', title: 'Sıfat olarak Partizip I ve II',
+      text: [
+        '**Partizip I** (mastar + **d**): etken, süren eylem → *die wachsen**d**e Zahl* (artan sayı).',
+        '**Partizip II**: edilgen ya da tamamlanmış eylem → *die **veröffentlichte** Studie* (yayımlanmış çalışma).',
+        'Normal sıfat gibi çekilir: *mit dem schnell wachsend**en** Markt*. Önüne ek bilgi gelebilir (genişletilmiş sıfat): *die **im Jahr 2024 veröffentlichte** Studie*.',
+      ],
+      table: { head: ['Relativsatz', 'Partizip'], rows: [
+        ['die Zahl, die wächst', 'die wachsende Zahl'],
+        ['die Studie, die veröffentlicht wurde', 'die veröffentlichte Studie'],
+        ['Geräte, die viel Strom verbrauchen', 'viel Strom verbrauchende Geräte'],
+      ] },
+      mistake: '*die wachsene Zahl* ✗ → *die wachsende Zahl* ✓',
+    },
+  ],
+
+  exercises: [
+    { type: 'mc', topic: 'nominalisierung', q: 'entwickeln → die ___', a: ['Entwicklung', 'Entwickeln', 'Entwickel', 'Entwicklerung'], tr: 'geliştirmek → geliştirme' },
+    { type: 'mc', topic: 'nominalisierung', q: 'Weil die Kosten steigen → ___ der steigenden Kosten', a: ['Wegen', 'Trotz', 'Bei', 'Zur'], tr: 'Artan maliyetler nedeniyle' },
+    { type: 'mc', topic: 'nominalisierung', q: 'Obwohl es Kritik gab → ___ der Kritik', a: ['Trotz', 'Wegen', 'Nach', 'Vor'], tr: 'Eleştiriye rağmen' },
+    { type: 'mc', topic: 'nominalisierung', q: 'Bei der Analyse ___ Daten fanden sie einen Fehler.', a: ['der', 'die', 'den', 'dem'], tr: 'Verilerin analizi sırasında bir hata buldular.' },
+    { type: 'mc', topic: 'nominalisierung', q: 'Damit man Fehler vermeidet → ___ Vermeidung von Fehlern', a: ['Zur', 'Zum', 'Bei', 'Wegen'], tr: 'Hataları önlemek için' },
+    { type: 'gap', topic: 'nominalisierung', q: 'erfinden → die ___', a: ['Erfindung'], tr: 'icat etmek → icat' },
+    { type: 'gap', topic: 'nominalisierung', q: 'Nach der Entdeckung ___ Virus änderte sich alles. (das Virus)', a: ['des'], tr: 'Virüsün keşfinden sonra her şey değişti.' },
+    { type: 'mc', topic: 'partizip-attr', q: 'Die Zahl der Nutzer wächst. → die ___ Zahl der Nutzer', a: ['wachsende', 'gewachsene', 'wachsene', 'wachsten'], tr: 'artan kullanıcı sayısı' },
+    { type: 'mc', topic: 'partizip-attr', q: 'Die Studie wurde gestern veröffentlicht. → die gestern ___ Studie', a: ['veröffentlichte', 'veröffentlichende', 'veröffentlichen', 'veröffentlicht'], tr: 'dün yayımlanan çalışma' },
+    { type: 'mc', topic: 'partizip-attr', q: 'Ich lese einen ___ Artikel. (spannen → Partizip I)', a: ['spannenden', 'spannende', 'gespannten', 'spannend'], tr: 'Heyecan verici bir makale okuyorum.' },
+    { type: 'gap', topic: 'partizip-attr', q: 'Das ist ein oft ___ Fehler. (machen → Partizip II)', a: ['gemachter'], tr: 'Bu sık yapılan bir hata.' },
+    { type: 'mc', topic: 'partizip-attr', q: '„die schlafenden Kinder" ne demek?', a: ['uyuyan çocuklar', 'uyumuş çocuklar', 'uyutulan çocuklar', 'uyuyacak çocuklar'] },
+    { type: 'order', topic: 'nominalisierung', q: 'Deneyden sonra sonuçlar yayımlandı.', a: ['Nach', 'dem', 'Experiment', 'wurden', 'die', 'Ergebnisse', 'veröffentlicht.'] },
+    { type: 'mc', topic: 'wortschatz', q: '„die Entdeckung" ne demek?', a: ['keşif', 'icat', 'deney', 'gelişme'] },
+    { type: 'mc', topic: 'wortschatz', q: '„bahnbrechend" ne demek?', a: ['çığır açan', 'tehlikeli', 'pahalı', 'yavaş'] },
+  ],
+
+  reading: {
+    title: 'KI in der Medizin',
+    text: ['Die Entwicklung Künstlicher Intelligenz verändert auch die Medizin.', 'In einer 2025 veröffentlichten Studie erkannte ein Programm Hautkrebs auf Fotos genauso zuverlässig wie erfahrene Ärzte.', 'Wegen der wachsenden Datenmengen hoffen Forscher auf schnellere Diagnosen.', 'Trotz dieser Fortschritte bleiben Fragen offen: Wer trägt bei falschen Ergebnissen die Verantwortung?', 'Auch der Schutz der gesammelten Patientendaten ist ein wichtiges Thema.', 'Die meisten Experten glauben deshalb nicht an eine Ersetzung der Ärzte, sondern an eine Zusammenarbeit von Mensch und Maschine.'],
+    gloss: { 'Hautkrebs': 'cilt kanseri', 'erkannte': 'tanıdı', 'Datenmengen': 'veri miktarları', 'Diagnosen': 'teşhisler', 'gesammelten': 'toplanmış' },
+    questions: [
+      { type: 'mc', q: 'Was konnte das Programm erkennen?', a: ['Hautkrebs auf Fotos', 'Herzkrankheiten', 'Fehler in Daten', 'Viren im Blut'] },
+      { type: 'tf', q: 'Die Experten glauben, dass KI die Ärzte ersetzen wird.', a: false },
+      { type: 'mc', q: 'Welche Frage bleibt offen?', a: ['Wer bei Fehlern verantwortlich ist', 'Wie teuer das Programm ist', 'Wann die Studie erscheint', 'Wo die Ärzte arbeiten'] },
+      { type: 'tf', q: 'Der Datenschutz ist ein wichtiges Thema.', a: true },
+    ],
+  },
+
+  listening: {
+    title: 'Im Labor', scene: 'office', cast: { A: 'klein', B: 'jonas' },
+    lines: [
+      ['A', 'Jonas, haben Sie die Ergebnisse des gestrigen Experiments schon ausgewertet?', 'Jonas, dünkü deneyin sonuçlarını değerlendirdiniz mi?'],
+      ['B', 'Ja. Nach der Analyse der Daten sieht man einen klaren Zusammenhang.', 'Evet. Verilerin analizinden sonra net bir bağlantı görülüyor.'],
+      ['A', 'Sehr gut. Und die steigende Temperatur hat das Ergebnis nicht beeinflusst?', 'Çok iyi. Ve artan sıcaklık sonucu etkilemedi mi?'],
+      ['B', 'Nein, die gemessenen Werte bleiben stabil.', 'Hayır, ölçülen değerler sabit kalıyor.'],
+      ['A', 'Dann schreiben wir zur Veröffentlichung einen kurzen Bericht.', 'O hâlde yayın için kısa bir rapor yazalım.'],
+    ],
+    questions: [
+      { type: 'mc', q: 'Was hat Jonas gemacht?', a: ['die Daten analysiert', 'ein Gerät gebaut', 'einen Bericht veröffentlicht', 'das Experiment abgesagt'] },
+      { type: 'tf', q: 'Die Temperatur hat das Ergebnis stark verändert.', a: false },
+      { type: 'mc', q: 'Was wollen sie jetzt schreiben?', a: ['einen kurzen Bericht', 'eine E-Mail', 'ein Buch', 'eine Bewerbung'] },
+    ],
+  },
+};

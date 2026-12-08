@@ -1,0 +1,116 @@
+// B2 · Ünite 7 · Psikoloji
+export default {
+  id: 'b2-7', level: 'B2', n: 7, v: 1,
+  title: 'Psikoloji',
+  can: 'Duygu ve davranışları anlatır; geçmişe dönük pişmanlık ve olasılıkları Konjunktiv II Vergangenheit ile, karşılaştırmaları „als ob" ile ifade eder.',
+  topics: ['konj2-vergangenheit'],
+
+  words: [
+    { de: 'die Angst', pl: 'die Ängste', tr: 'korku, kaygı', pos: 'isim' },
+    { de: 'die Wut', tr: 'öfke', pos: 'isim' },
+    { de: 'die Enttäuschung', pl: 'die Enttäuschungen', tr: 'hayal kırıklığı', pos: 'isim' },
+    { de: 'das Selbstbewusstsein', tr: 'özgüven', pos: 'isim' },
+    { de: 'das Verhalten', tr: 'davranış', pos: 'isim' },
+    { de: 'die Persönlichkeit', pl: 'die Persönlichkeiten', tr: 'kişilik', pos: 'isim' },
+    { de: 'das Bedürfnis', pl: 'die Bedürfnisse', tr: 'ihtiyaç', pos: 'isim' },
+    { de: 'die Entscheidung', pl: 'die Entscheidungen', tr: 'karar', pos: 'isim' },
+    { de: 'die Therapie', pl: 'die Therapien', tr: 'terapi', pos: 'isim' },
+    { de: 'die Gelassenheit', tr: 'sükûnet, soğukkanlılık', pos: 'isim' },
+    { de: 'bereuen', tr: 'pişman olmak', pos: 'fiil' },
+    { de: 'sich schämen', tr: 'utanmak', pos: 'fiil' },
+    { de: 'neidisch sein auf', tr: '-i kıskanmak (haset)', pos: 'ifade' },
+    { de: 'verdrängen', tr: 'bastırmak (duygu)', pos: 'fiil' },
+    { de: 'sich verhalten', tr: 'davranmak', pos: 'fiil' },
+    { de: 'zweifeln an', tr: '-den şüphe etmek', pos: 'fiil' },
+    { de: 'empfindlich', tr: 'hassas, alıngan', pos: 'sıfat' },
+    { de: 'ehrgeizig', tr: 'hırslı', pos: 'sıfat' },
+    { de: 'gelassen', tr: 'sakin, soğukkanlı', pos: 'sıfat' },
+    { de: 'unsicher', tr: 'kendinden emin olmayan', pos: 'sıfat' },
+    { de: 'misstrauisch', tr: 'güvensiz, kuşkucu', pos: 'sıfat' },
+    { de: 'erleichtert', tr: 'rahatlamış', pos: 'sıfat' },
+    { de: 'als ob', tr: 'sanki', pos: 'bağlaç' },
+    { de: 'beinahe', tr: 'neredeyse, az kalsın', pos: 'zarf' },
+    { de: 'die Zuversicht', tr: 'güven, umut', pos: 'isim' },
+    { de: 'die Kränkung', pl: 'die Kränkungen', tr: 'kırgınlık, gücenme', pos: 'isim' },
+    { de: 'sich entschuldigen', tr: 'özür dilemek', pos: 'fiil' },
+  ],
+
+  grammar: [
+    {
+      topic: 'konj2-vergangenheit', title: 'Geçmiş Konjunktiv II',
+      text: [
+        'Gerçekleşmemiş geçmiş: **hätte / wäre + Partizip II**.',
+        'Pişmanlık: *Ich **hätte** mehr lernen **sollen**.* (Modal varsa: hätte + mastar + modal mastar.)',
+        'Koşul: *Wenn ich früher **losgegangen wäre**, **hätte** ich den Zug **erreicht**.*',
+        'Dilek: *Wenn ich das nur **gewusst hätte**!*  —  "Az kalsın": *Ich **wäre beinahe gefallen**.*',
+      ],
+      table: { head: ['Anlam', 'Örnek', 'Türkçe'], rows: [
+        ['koşul', 'Wenn du angerufen hättest, wäre ich gekommen.', 'Arasaydın gelirdim.'],
+        ['pişmanlık', 'Ich hätte ihm vertrauen sollen.', 'Ona güvenmeliydim.'],
+        ['dilek', 'Hätte ich doch nichts gesagt!', 'Keşke bir şey söylemeseydim!'],
+        ['az kalsın', 'Wir hätten beinahe den Flug verpasst.', 'Az kalsın uçağı kaçırıyorduk.'],
+      ] },
+      mistake: '*Wenn ich Zeit gehabt hätte, würde ich gekommen.* ✗ → *wäre ich gekommen* ✓',
+    },
+    {
+      topic: 'konj2-vergangenheit', title: 'als ob / als: sanki',
+      text: [
+        '**als ob** + yan cümle (fiil sonda) + Konjunktiv II: *Er tut so, **als ob** er alles **wüsste**.*',
+        'Geçmiş için: *Sie sah aus, **als ob** sie nicht **geschlafen hätte**.*',
+        '**als** + fiil hemen arkada (daha resmî): *Er tut so, **als wüsste** er alles.*',
+      ],
+      table: { head: ['Zaman', 'als ob', 'als'], rows: [
+        ['şimdi', 'als ob er krank wäre', 'als wäre er krank'],
+        ['geçmiş', 'als ob er nichts gehört hätte', 'als hätte er nichts gehört'],
+      ] },
+      mistake: '*Er tut so, als ob er ist krank.* ✗ → *als ob er krank wäre* ✓',
+    },
+  ],
+
+  exercises: [
+    { type: 'mc', topic: 'konj2-vergangenheit', q: 'Wenn ich das gewusst ___, hätte ich dir geholfen.', a: ['hätte', 'wäre', 'würde', 'habe'], tr: 'Bunu bilseydim sana yardım ederdim.' },
+    { type: 'mc', topic: 'konj2-vergangenheit', q: 'Wenn wir früher losgefahren ___, wären wir pünktlich gewesen.', a: ['wären', 'hätten', 'würden', 'sind'], tr: 'Daha erken yola çıksaydık zamanında olurduk.' },
+    { type: 'mc', topic: 'konj2-vergangenheit', q: 'Ich hätte mehr schlafen ___.', a: ['sollen', 'gesollt', 'sollte', 'soll'], tr: 'Daha çok uyumalıydım.' },
+    { type: 'mc', topic: 'konj2-vergangenheit', q: 'Sie wäre beinahe ___.', a: ['gefallen', 'fallen', 'fiel', 'gefällt'], tr: 'Az kalsın düşüyordu.' },
+    { type: 'mc', topic: 'konj2-vergangenheit', q: '___ ich doch nur nichts gesagt!', a: ['Hätte', 'Wäre', 'Würde', 'Habe'], tr: 'Keşke hiçbir şey söylemeseydim!' },
+    { type: 'mc', topic: 'konj2-vergangenheit', q: 'Er tut so, als ob er mich nicht ___.', a: ['kennen würde', 'kennt', 'gekannt', 'kannte hat'], tr: 'Beni tanımıyormuş gibi davranıyor.' },
+    { type: 'mc', topic: 'konj2-vergangenheit', q: 'Du siehst aus, als ___ du einen Geist gesehen.', a: ['hättest', 'wärst', 'hast', 'ob'], tr: 'Hayalet görmüş gibi görünüyorsun.' },
+    { type: 'gap', topic: 'konj2-vergangenheit', q: 'Wenn du angerufen hättest, ___ ich gekommen.', a: ['wäre'], tr: 'Arasaydın gelirdim.' },
+    { type: 'gap', topic: 'konj2-vergangenheit', q: 'An deiner Stelle ___ ich das nicht gemacht.', a: ['hätte'], tr: 'Senin yerinde olsam bunu yapmazdım.' },
+    { type: 'gap', topic: 'konj2-vergangenheit', q: 'Sie redet, als ___ sie die Chefin wäre.', a: ['ob'], tr: 'Sanki patronmuş gibi konuşuyor.' },
+    { type: 'order', topic: 'konj2-vergangenheit', q: 'Ona daha önce söylemeliydim.', a: ['Ich', 'hätte', 'es', 'ihm', 'früher', 'sagen', 'sollen.'] },
+    { type: 'order', topic: 'konj2-vergangenheit', q: 'Sanki hiçbir şey olmamış gibi davranıyor.', a: ['Er', 'tut', 'so,', 'als', 'wäre', 'nichts', 'passiert.'] },
+    { type: 'mc', topic: 'wortschatz', q: '„bereuen" ne demek?', a: ['pişman olmak', 'utanmak', 'kızmak', 'güvenmek'] },
+    { type: 'mc', topic: 'wortschatz', q: '„gelassen" kelimesinin zıt anlamlısı:', a: ['nervös', 'ruhig', 'entspannt', 'locker'] },
+    { type: 'mc', topic: 'wortschatz', q: '„erleichtert" ne demek?', a: ['rahatlamış', 'hayal kırıklığına uğramış', 'kıskanç', 'hırslı'] },
+  ],
+
+  reading: {
+    title: 'Warum wir Dinge bereuen',
+    text: ['Psychologen haben untersucht, was Menschen am Ende ihres Lebens am meisten bereuen.', 'Überraschend: Es sind selten die Dinge, die sie getan haben, sondern meistens die, die sie nicht getan haben.', 'Viele sagen Sätze wie: „Ich hätte mehr Zeit mit meiner Familie verbringen sollen" oder „Wäre ich doch mutiger gewesen!"', 'Kurzfristig ärgern wir uns zwar mehr über Fehler, langfristig schmerzen aber die verpassten Chancen.', 'Die Forscher raten deshalb, nicht so zu tun, als ob man unbegrenzt Zeit hätte.', 'Wer seine Bedürfnisse ernst nimmt und Entscheidungen trifft, lebt meist zufriedener.'],
+    gloss: { 'untersucht': 'araştırmış', 'überraschend': 'şaşırtıcı', 'mutiger': 'daha cesur', 'kurzfristig': 'kısa vadede', 'schmerzen': 'acı verir', 'unbegrenzt': 'sınırsız' },
+    questions: [
+      { type: 'mc', q: 'Was bereuen Menschen am meisten?', a: ['Dinge, die sie nicht getan haben', 'Dinge, die sie getan haben', 'ihre Arbeit', 'ihr Geld'] },
+      { type: 'tf', q: 'Kurzfristig ärgern wir uns mehr über Fehler.', a: true },
+      { type: 'mc', q: 'Was raten die Forscher?', a: ['nicht so zu tun, als hätte man unbegrenzt Zeit', 'mehr zu arbeiten', 'keine Entscheidungen zu treffen', 'Fehler zu vermeiden'] },
+      { type: 'tf', q: 'Laut Text macht es zufriedener, Entscheidungen zu vermeiden.', a: false },
+    ],
+  },
+
+  listening: {
+    title: 'Ein verpasstes Gespräch', scene: 'cafe', cast: { A: 'selin', B: 'elif' },
+    lines: [
+      ['A', 'Du siehst aus, als hättest du die ganze Nacht nicht geschlafen.', 'Bütün gece uyumamış gibi görünüyorsun.'],
+      ['B', 'Habe ich auch nicht. Ich habe mich gestern mit Jonas gestritten.', 'Uyumadım zaten. Dün Jonas\'la kavga ettim.'],
+      ['A', 'Oh nein. Worüber denn?', 'Olamaz. Ne hakkında?'],
+      ['B', 'Er hat meinen Geburtstag vergessen. Ich hätte ruhig bleiben sollen, aber ich war so enttäuscht.', 'Doğum günümü unuttu. Sakin kalmalıydım ama çok hayal kırıklığına uğradım.'],
+      ['A', 'Wenn er sich entschuldigt hätte, wäre es nicht so schlimm gewesen, oder?', 'Özür dileseydi bu kadar kötü olmazdı, değil mi?'],
+      ['B', 'Genau. Aber er tut so, als ob nichts passiert wäre.', 'Aynen. Ama sanki hiçbir şey olmamış gibi davranıyor.'],
+    ],
+    questions: [
+      { type: 'mc', q: 'Warum haben Elif und Jonas gestritten?', a: ['Er hat ihren Geburtstag vergessen.', 'Er kam zu spät.', 'Er hat gelogen.', 'Er will umziehen.'] },
+      { type: 'tf', q: 'Elif findet, sie hätte ruhiger bleiben sollen.', a: true },
+      { type: 'tf', q: 'Jonas hat sich schon entschuldigt.', a: false },
+    ],
+  },
+};
