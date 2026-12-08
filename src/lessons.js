@@ -3,7 +3,7 @@ import { TOPICS, LEVELS } from './content/de/topics.js';
 import { PLACEMENT, PL_TR } from './content/de/placement.js';
 import { sfx } from './sfx.js';
 import { storyPlayer, SERIES } from './story.js';
-import { PATH, UNITS } from './content/de/path.js';
+import { PATH, UNITS, SUB } from './content/de/path.js';
 import { speak, stop, canSpeak } from './tts.js';
 
 const REPO = 'https://github.com/denizsezgin355/Kart-Kutusu';
@@ -183,17 +183,23 @@ export function initLessons(ctx) {
     const st = D.level;
     let path = '';
     for (const L of LEVELS) {
-      const li = lvIdx(L);
-      const cards = PATH[L].map((t, k) => {
-        const id = `${L.toLowerCase()}-${k + 1}`, u = D.units[id] || {};
+      const li = lvIdx(L), lc = L.toLowerCase();
+      const card = (t, k) => {
+        const id = `${lc}-${k + 1}`, u = D.units[id] || {};
         const exists = !!UNITS[id];
-        const prev = k ? D.units[`${L.toLowerCase()}-${k}`] : null;
+        const prev = k ? D.units[`${lc}-${k}`] : null;
         const open = exists && (u.done || (st && li < lvIdx(st)) || (k === 0 && (!st || li <= lvIdx(st))) || (prev && prev.done));
         const state = !exists ? '<em>Yakında</em>' : u.done ? `<em class="ok">✓ %${u.best}</em>` : open ? `<em class="go">${u.steps ? 'Devam et' : 'Başla'}</em>` : '<em>🔒 Kilitli</em>';
         return `<button class="uc${open ? '' : ' off'}" ${open ? `data-unit="${id}"` : 'disabled'}><span class="un">${k + 1}</span><b>${esc(t)}</b>${loaded[id] ? `<span class="wc">${loaded[id].words.length} kelime${learnedIn(loaded[id]) ? ` · ${learnedIn(loaded[id])} öğrenildi` : ''}</span>` : ''}${state}</button>`;
-      }).join('');
-      const doneN = PATH[L].filter((_, k) => (D.units[`${L.toLowerCase()}-${k + 1}`] || {}).done).length;
-      path += `<details class="lvl" ${L === (st || 'A1') ? 'open' : ''}><summary><span class="lvb">${L}</span><b>${LVNAME[L]}</b><span class="muted">${doneN} / 8</span></summary><div class="ugrid">${cards}</div></details>`;
+      };
+      for (let g = 0; g * SUB < PATH[L].length; g++) {
+        const ks = PATH[L].map((_, k) => k).slice(g * SUB, g * SUB + SUB);
+        if (!ks.some(k => UNITS[`${lc}-${k + 1}`])) continue;
+        const doneN = ks.filter(k => (D.units[`${lc}-${k + 1}`] || {}).done).length;
+        const cur = ks.find(k => !(D.units[`${lc}-${k + 1}`] || {}).done);
+        const isOpen = L === (st || 'A1') && (cur !== undefined || g === 0) && (g === 0 ? doneN < ks.length || !UNITS[`${lc}-${SUB + 1}`] : true);
+        path += `<details class="lvl" ${isOpen ? 'open' : ''}><summary><span class="lvb">${L}.${g + 1}</span><b>${LVNAME[L]}</b><span class="muted">${doneN} / ${ks.length}</span></summary><div class="ugrid">${ks.map(k => card(PATH[L][k], k)).join('')}</div></details>`;
+      }
     }
     el.innerHTML = `<div class="hero"><p class="hi">Almanca · A1 → C1</p><h1>Derslerin</h1></div>
       ${st ? `<div class="lvcard"><div><span class="muted">Çalışma seviyen</span><div class="big">${st}</div><p>${D.known ? `${D.known} seviyesini biliyorsun.` : 'Temelden başlıyorsun.'} ${D.placedAt ? `<span class="muted">Test: ${new Date(D.placedAt).toLocaleDateString('tr')}</span>` : ''}</p></div><button class="btn" id="plGo">Seviye testini ${D.placedAt ? 'tekrarla' : 'çöz'}</button></div>`
