@@ -5,12 +5,42 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#ffd400">
 <title>Kart Kutusu</title>
+<meta name="description" content="Kart Kutusu: kendi kelime ve kavram kartlarını oluştur, Leitner kutusuyla çalış.">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Kart Kutusu">
 </head>
 <body>
+<div id="intro" aria-hidden="true">
+  <div class="ic"><svg viewBox="150 130 724 724" aria-hidden="true">
+  <defs>
+    <linearGradient id="kkBox" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#23262f"/><stop offset="1" stop-color="#14161c"/></linearGradient>
+    <linearGradient id="kkCard" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#eef0f6"/></linearGradient>
+  </defs>
+  
+  <ellipse class="sh" cx="512" cy="822" rx="300" ry="34" fill="#14161c" opacity=".14"/>
+  <g class="c1"><rect x="262" y="190" width="420" height="300" rx="34" fill="#2f45ff" transform="rotate(-11 472 340)"/></g>
+  <g class="c2"><rect x="352" y="214" width="420" height="300" rx="34" fill="#ff6b57" transform="rotate(9 562 364)"/></g>
+  <g class="c3">
+    <rect x="302" y="262" width="420" height="300" rx="34" fill="url(#kkCard)" stroke="#14161c" stroke-width="20"/>
+    <line x1="350" y1="336" x2="674" y2="336" stroke="#ff6b57" stroke-width="12" stroke-linecap="round"/>
+    <rect x="372" y="388" width="280" height="36" rx="18" fill="#14161c"/>
+    <rect x="422" y="446" width="180" height="28" rx="14" fill="#14161c" opacity=".3"/>
+  </g>
+  <g class="bx"><path d="M222 520 h580 l-34 262 a40 40 0 0 1 -40 35 h-432 a40 40 0 0 1 -40 -35 z" fill="url(#kkBox)"/>
+  <path d="M222 520 h580 l-5 36 h-570 z" fill="#2f45ff"/>
+  <rect x="442" y="636" width="140" height="34" rx="17" fill="#ffd400"/></g>
+</svg>
+</div>
+  <b>Kart Kutusu</b>
+</div>
 <header class="top">
   <div class="logo"><i></i>Kart Kutusu</div>
   <nav class="sets" id="sets" aria-label="Setler"></nav>
   <button class="new" id="newSet">+ Yeni set</button>
+  <button class="gear" id="openSettings" aria-label="Ayarlar"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v2.6M12 18.9v2.6M4.6 4.6l1.9 1.9M17.5 17.5l1.9 1.9M2.5 12h2.6M18.9 12h2.6M4.6 19.4l1.9-1.9M17.5 6.5l1.9-1.9"/></svg></button>
 </header>
 <main>
   <div class="head">
@@ -25,6 +55,7 @@
   </div>
   <p class="note">Başlangıçtaki iki set örnektir; düzenleyebilir ya da silebilirsin. Veriler bu cihazda saklanır.</p>
 </main>
-<script type="module" src="/src/main.js"></script>
+<dialog id="settings" aria-labelledby="setH"><div id="setBody"></div></dialog>
+<script type="module" src="./src/main.js"></script>
 </body>
 </html>

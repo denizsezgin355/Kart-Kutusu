@@ -34,6 +34,10 @@ export async function setReminder(on, dueCount) {
 export function initNative() {
   if (!isNative) return;
   StatusBar.setStyle({ style: Style.Light }).catch(() => {});
-  if (Capacitor.getPlatform() === 'android') StatusBar.setBackgroundColor({ color: '#ffd400' }).catch(() => {});
   SplashScreen.hide().catch(() => {});
+}
+
+export function setBarColor(color) {
+  if (!isNative || Capacitor.getPlatform() !== 'android') return;
+  StatusBar.setBackgroundColor({ color }).catch(() => {});
 }

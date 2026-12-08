@@ -11,9 +11,19 @@ Leitner kutusu mantığıyla çalışan bilgi kartı uygulaması. Aynı kod web,
 | `src/style.css` | Tüm görünüm (renkler en üstte, `:root` içinde) |
 | `src/storage.js` | Kalıcı kayıt (telefonda Preferences, tarayıcıda localStorage) |
 | `src/backup.js` | Yedeği dışa aktarma (telefonda paylaş menüsü) ve geri yükleme |
+| `src/theme.js` | Renk temaları (Fosforlu, Okyanus, Mercan, Nane, Kâğıt) ve açık/koyu mod |
+| `src/translate.js` | Kelime yazınca çeviri önerileri (ücretsiz MyMemory servisi, 16 dil) |
+| `public/` | Web ikonu, ana ekrana ekleme ayarları |
 | `src/native.js` | Telefona özel: titreşim, günlük hatırlatma bildirimi, durum çubuğu |
 | `capacitor.config.json` | Uygulama kimliği (`com.kartkutusu.app`), adı, açılış ekranı rengi |
 | `android/`, `ios/` | Yerel projeler (Android Studio / Xcode ile açılır) |
+
+## Canlı test adresi
+
+Her GitHub yüklemesinden birkaç dakika sonra güncellenir:
+https://denizsezgin355.github.io/Kart-Kutusu/
+
+Android APK: GitHub → Actions → "Uygulama derlemesi" → son çalıştırma → Artifacts.
 
 ## Günlük geliştirme
 

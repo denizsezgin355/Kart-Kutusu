@@ -31,6 +31,7 @@ export async function readBackup(file) {
   return sets.filter(s => s && Array.isArray(s.cards)).map(s => ({
     id: String(s.id || Math.random().toString(36).slice(2, 9)),
     title: String(s.title || 'Adsız set'),
+    from: typeof s.from === 'string' ? s.from : '', to: typeof s.to === 'string' ? s.to : '',
     best: typeof s.best === 'number' ? s.best : null,
     cards: s.cards.filter(c => c && (c.t || c.d)).map(c => ({
       id: String(c.id || Math.random().toString(36).slice(2, 9)),

@@ -1,5 +1,7 @@
 import { loadState, saveState } from './storage.js';
-import { isNative, tap, setReminder, initNative } from './native.js';
+import { isNative, tap, setReminder, initNative, setBarColor } from './native.js';
+import { applyTheme, PALETTES, MODES } from './theme.js';
+import { LANGS, fetchSuggestions } from './translate.js';
 import { exportBackup, readBackup } from './backup.js';
 
 async function start(){
@@ -8,16 +10,19 @@ const uid=()=>Math.random().toString(36).slice(2,9);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const norm=s=>String(s).toLocaleLowerCase('tr').replace(/[.,;:!?()"']/g,'').replace(/\s+/g,' ').trim();
-const mk=(title,pairs)=>({id:uid(),title,best:null,cards:pairs.map(([t,d],i)=>({id:uid(),t,d,box:i%5===0?3:i%3===0?2:1}))});
+const mk=(title,pairs,from,to)=>({id:uid(),title,from,to,best:null,cards:pairs.map(([t,d],i)=>({id:uid(),t,d,box:i%5===0?3:i%3===0?2:1}))});
 const sample=()=>[
- mk('İngilizce: Seyahat',[['departure','kalkış'],['arrival','varış'],['luggage','bagaj'],['boarding pass','biniş kartı'],['delay','rötar, gecikme'],['customs','gümrük'],['round trip','gidiş-dönüş'],['accommodation','konaklama'],['itinerary','seyahat planı'],['exchange rate','döviz kuru'],['layover','aktarma molası'],['sightseeing','gezip görme']]),
- mk('Biyoloji: Hücre',[['Mitokondri','Hücrenin enerji (ATP) üreten organeli'],['Ribozom','Protein sentezinin yapıldığı yapı'],['Çekirdek','Kalıtım materyalini (DNA) taşıyan bölüm'],['Kloroplast','Bitki hücresinde fotosentezin gerçekleştiği organel'],['Golgi cisimciği','Maddeleri paketleyip salgılayan organel'],['Lizozom','Hücre içi sindirim yapan enzim kesesi'],['Hücre zarı','Madde giriş çıkışını denetleyen seçici geçirgen yapı'],['Koful','Su ve besin depolayan kese']])
+ mk('İngilizce: Seyahat',[['departure','kalkış'],['arrival','varış'],['luggage','bagaj'],['boarding pass','biniş kartı'],['delay','rötar, gecikme'],['customs','gümrük'],['round trip','gidiş-dönüş'],['accommodation','konaklama'],['itinerary','seyahat planı'],['exchange rate','döviz kuru'],['layover','aktarma molası'],['sightseeing','gezip görme']],'en','tr'),
+ mk('Biyoloji: Hücre',[['Mitokondri','Hücrenin enerji (ATP) üreten organeli'],['Ribozom','Protein sentezinin yapıldığı yapı'],['Çekirdek','Kalıtım materyalini (DNA) taşıyan bölüm'],['Kloroplast','Bitki hücresinde fotosentezin gerçekleştiği organel'],['Golgi cisimciği','Maddeleri paketleyip salgılayan organel'],['Lizozom','Hücre içi sindirim yapan enzim kesesi'],['Hücre zarı','Madde giriş çıkışını denetleyen seçici geçirgen yapı'],['Koful','Su ve besin depolayan kese']],'','')
 ];
 let S=await loadState(KEY);
 if(!S||!Array.isArray(S.sets)){S={sets:sample(),cur:null,mode:'cards'};}
 if(!S.sets.length)S.sets=sample();
 if(!S.sets.find(s=>s.id===S.cur))S.cur=S.sets[0].id;
 const save=()=>saveState(KEY,S);
+S.ui=Object.assign({theme:'system',pal:'sari'},S.ui);
+const theme=()=>setBarColor(applyTheme(S.ui.theme,S.ui.pal));
+theme();
 const set=()=>S.sets.find(s=>s.id===S.cur);
 const $=id=>document.getElementById(id);
 const panel=$('panel');
@@ -39,16 +44,32 @@ function renderBox(){
   <div class="slots">${counts.map((c,i)=>{const col=`color-mix(in oklab,var(--yel) ${i*25}%,var(--blu))`;const k=Math.min(c,10);
    return `<div class="slot" style="--c:${col}"><b>Bölme ${i+1}<span>${BOXN[i]}</span></b><div class="pile">${Array.from({length:k},(_,j)=>`<i style="left:${j*9}px;background:${col};opacity:${.55+.45*(j+1)/k}"></i>`).join('')}</div><div class="cnt">${c}</div></div>`}).join('')}</div>
   <div class="mast"><div class="row"><span>Ustalık</span><span class="sp"></span><b>${Math.round(st.cards.reduce((a,c)=>a+(c.box-1),0)/(n*4)*100)}%</b></div><div class="prog"><b style="width:${st.cards.reduce((a,c)=>a+(c.box-1),0)/(n*4)*100}%"></b></div></div>
-  <div class="row" style="margin-top:14px"><button class="btn" id="resetBox">Kutuyu sıfırla</button>${isNative?`<button class="btn ${S.remind?'yel':''}" id="remind">${S.remind?'Hatırlatma: 20:00':'Günlük hatırlatma'}</button>`:''}</div>`;
+  <div class="row" style="margin-top:14px"><button class="btn" id="resetBox">Kutuyu sıfırla</button></div>`;
   $('resetBox').onclick=()=>{st.cards.forEach(c=>c.box=1);save();render()};
-  $('box').insertAdjacentHTML('beforeend',`<div class="bk"><h2>Yedek</h2><div class="muted">Tüm setlerini dosya olarak sakla ya da başka cihaza taşı.</div>
-  <div class="row" style="margin-top:10px"><button class="btn" id="exp">Dışa aktar</button><label class="btn" for="impf" tabindex="0">Yedekten yükle</label><input type="file" id="impf" accept=".json,application/json" hidden></div><div id="bkmsg" class="muted" style="margin-top:8px"></div></div>`);
+}
+
+/* AYARLAR */
+const dlg=$('settings');
+function settings(msg=''){
+  $('setBody').innerHTML=`<div class="row"><h2 id="setH" style="margin:0">Ayarlar</h2><span class="sp"></span><button class="btn" id="closeSet">Kapat</button></div>
+  <div class="sec"><h3>Görünüm</h3><div class="seg">${MODES.map(([k,n])=>`<button data-th="${k}" class="${S.ui.theme===k?'on':''}">${n}</button>`).join('')}</div></div>
+  <div class="sec"><h3>Renk teması</h3><div class="sw">${Object.entries(PALETTES).map(([k,p])=>`<button data-pal="${k}" class="${S.ui.pal===k?'on':''}"><i><s style="background:${p.field}"></s><s style="background:${p.act[0]}"></s><s style="background:${p.acc}"></s></i>${p.name}</button>`).join('')}</div></div>
+  ${isNative?`<div class="sec"><h3>Günlük hatırlatma</h3><div class="row"><span class="muted">Her akşam 20:00'de tekrar zamanını hatırlatır.</span><span class="sp"></span><button class="btn ${S.remind?'yel':''}" id="remind">${S.remind?'Açık':'Kapalı'}</button></div></div>`:''}
+  <div class="sec"><h3>Yedek</h3><div class="muted">Tüm setlerini dosya olarak sakla ya da başka cihaza taşı.</div>
+  <div class="row" style="margin-top:10px"><button class="btn" id="exp">Dışa aktar</button><label class="btn" for="impf" tabindex="0">Yedekten yükle</label><input type="file" id="impf" accept=".json,application/json" hidden></div><div id="bkmsg" class="muted" style="margin-top:8px">${esc(msg)}</div></div>
+  <div class="sec muted">Kart Kutusu · sürüm 0.2</div>`;
+  $('closeSet').onclick=()=>dlg.close();
+  $('setBody').querySelectorAll('[data-th]').forEach(b=>b.onclick=()=>{S.ui.theme=b.dataset.th;save();theme();settings()});
+  $('setBody').querySelectorAll('[data-pal]').forEach(b=>b.onclick=()=>{S.ui.pal=b.dataset.pal;save();theme();renderBox();settings()});
   $('exp').onclick=async()=>{try{await exportBackup(S);$('bkmsg').textContent='Yedek hazırlandı.'}catch(e){if(!/cancel/i.test(e.message))$('bkmsg').textContent='Dışa aktarılamadı: '+e.message}};
   $('impf').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const sets=await readBackup(f);if(!sets.length)throw new Error('Dosyada set yok.');
     const ids=new Set(S.sets.map(x=>x.id));let n=0;for(const x of sets){if(ids.has(x.id))S.sets=S.sets.map(y=>y.id===x.id?x:y);else S.sets.push(x);n++}
-    save();render(true);$('bkmsg').textContent=n+' set yüklendi.'}catch(err){$('bkmsg').textContent='Yüklenemedi: '+err.message}};
-  if($('remind'))$('remind').onclick=async()=>{const on=!S.remind;const ok=await setReminder(on,S.sets.reduce((a,x)=>a+x.cards.filter(c=>c.box===1).length,0));if(ok||!on){S.remind=on;save();renderBox()}};
+    save();render(true);settings(n+' set yüklendi.')}catch(err){$('bkmsg').textContent='Yüklenemedi: '+err.message}};
+  if($('remind'))$('remind').onclick=async()=>{const on=!S.remind;const ok=await setReminder(on,S.sets.reduce((a,x)=>a+x.cards.filter(c=>c.box===1).length,0));if(ok||!on){S.remind=on;save();settings()}else $('remind').textContent='İzin verilmedi'};
 }
+$('openSettings').onclick=()=>{settings();dlg.showModal()};
+dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
+
 function move(c,ok){c.box=ok?Math.min(5,c.box+1):1;tap(ok);save();renderBox();renderTop()}
 const order=cards=>shuf(cards).sort((a,b)=>a.box-b.box);
 function need(n){
@@ -67,8 +88,8 @@ function cards(reset){
   panel.innerHTML=`<div class="row"><b>Kart ${i+1} / ${deck.length}</b><span class="sp"></span><label class="muted row" style="gap:6px"><input type="checkbox" id="swap" ${run.swap?'checked':''}> Önce tanımı göster</label></div>
   <div class="prog"><b style="width:${i/deck.length*100}%"></b></div>
   <div class="stage"><div class="fc ${run.flip?'flip':''}" id="fc" tabindex="0" role="button" aria-label="Kartı çevir"><div class="face"><small>${run.swap?'Tanım':'Terim'}</small><small class="bx">Bölme ${c.box}</small>${esc(f)}</div><div class="face back"><small>${run.swap?'Terim':'Tanım'}</small>${esc(b)}</div></div></div>
-  <div class="row"><button class="btn" id="prev" aria-label="Önceki">←</button><span class="sp"></span><button class="btn" id="no">Tekrar et</button><button class="btn pri" id="yes">Biliyorum</button><span class="sp"></span><button class="btn" id="next" aria-label="Sonraki">→</button></div>
-  <p class="muted" style="margin:12px 0 0">Boşluk: çevir · ← →: gezin · 1: tekrar · 2: biliyorum</p>`;
+  <div class="row ctl"><button class="btn sq" id="prev" aria-label="Önceki">←</button><span class="sp"></span><button class="btn" id="no">Tekrar et</button><button class="btn pri" id="yes">Biliyorum</button><span class="sp"></span><button class="btn sq" id="next" aria-label="Sonraki">→</button></div>
+  <p class="muted keys" style="margin:12px 0 0">Boşluk: çevir · ← →: gezin · 1: tekrar · 2: biliyorum</p>`;
   $('fc').onclick=()=>{run.flip=!run.flip;$('fc').classList.toggle('flip',run.flip)};
   $('swap').onchange=e=>{run.swap=e.target.checked;run.flip=false;cards()};
   $('prev').onclick=()=>{run.i=Math.max(0,i-1);run.flip=false;cards()};
@@ -157,13 +178,36 @@ function test(reset){
 /* DÜZENLE */
 function edit(){
   const st=set();run={m:'edit'};
+  const lo=v=>`<option value="">Dil seçilmedi</option>${LANGS.map(([k,n])=>`<option value="${k}" ${v===k?'selected':''}>${n}</option>`).join('')}`;
   panel.innerHTML=`<h2>Seti düzenle</h2><label class="muted" for="st">Set adı</label><input class="inp" id="st" value="${esc(st.title)}" style="margin:4px 0 14px">
-  <div id="rows">${st.cards.map((c,i)=>`<div class="er" data-id="${esc(c.id)}"><em>${i+1}</em><input class="inp" data-f="t" value="${esc(c.t)}" placeholder="Terim" aria-label="Terim ${i+1}"><input class="inp" data-f="d" value="${esc(c.d)}" placeholder="Tanım" aria-label="Tanım ${i+1}"><button class="del" aria-label="Kartı sil">×</button></div>`).join('')}</div>
+  <div class="langs"><label>Öğrendiğin dil (terim)<select class="inp" id="lf">${lo(st.from)}</select></label><span class="arr">→</span><label>Kendi dilin (tanım)<select class="inp" id="lt">${lo(st.to)}</select></label></div>
+  <p class="muted" style="margin:-6px 0 10px" id="lhint">${st.from&&st.to&&st.from!==st.to?'Bir kelime yazınca çeviri önerileri altında belirir; dokunarak seç.':'Çeviri önerileri için iki farklı dil seç.'}</p>
+  <div id="rows">${st.cards.map((c,i)=>`<div class="er" data-id="${esc(c.id)}"><em>${i+1}</em><input class="inp" data-f="t" value="${esc(c.t)}" placeholder="Terim" aria-label="Terim ${i+1}"><input class="inp" data-f="d" value="${esc(c.d)}" placeholder="Tanım" aria-label="Tanım ${i+1}"><button class="del" aria-label="Kartı sil">×</button><div class="sug"></div></div>`).join('')}</div>
   <div class="row" style="margin-top:10px"><button class="btn pri" id="add">+ Kart ekle</button><span class="sp"></span><button class="btn" id="delSet">Seti sil</button></div>
   <details><summary>Toplu içe aktar</summary><p class="muted">Her satıra bir kart: terim ve tanımı sekme, “ - ” veya “;” ile ayır.</p><textarea class="inp" id="bulk" placeholder="apple - elma&#10;book - kitap"></textarea><div class="row" style="margin-top:8px"><button class="btn" id="imp">Kartları ekle</button><span class="muted" id="impMsg"></span></div></details>
   <div id="confirm"></div>`;
   $('st').oninput=e=>{st.title=e.target.value;save();renderTop()};
-  $('rows').oninput=e=>{const r=e.target.closest('.er'),c=st.cards.find(x=>x.id===r.dataset.id);c[e.target.dataset.f]=e.target.value;save();renderTop()};
+  const langChange=()=>{st.from=$('lf').value;st.to=$('lt').value;save();$('lhint').textContent=st.from&&st.to&&st.from!==st.to?'Bir kelime yazınca çeviri önerileri altında belirir; dokunarak seç.':'Çeviri önerileri için iki farklı dil seç.'};
+  $('lf').onchange=langChange;$('lt').onchange=langChange;
+  let sugT=null;
+  const suggest=(r,c,f)=>{
+    const box=r.querySelector('.sug');clearTimeout(sugT);
+    // terim yazılınca tanım önerilir; tanım boşken değil, terim boşken tanım yazılırsa terim önerilir
+    const target=f==='t'?'d':'t';
+    if(f==='d'&&c.t.trim()){box.innerHTML='';return}
+    const text=c[f],from=f==='t'?st.from:st.to,to=f==='t'?st.to:st.from;
+    if(!from||!to||from===to||text.trim().length<2){box.innerHTML='';return}
+    sugT=setTimeout(async()=>{
+      box.textContent='Öneriler aranıyor…';
+      try{
+        const list=await fetchSuggestions(text,from,to);
+        if(c[f]!==text)return;
+        box.innerHTML=list.length?`<span>Öneriler:</span>${list.map(x=>`<button type="button" data-v="${esc(x)}">${esc(x)}</button>`).join('')}`:'<span>Öneri bulunamadı.</span>';
+        box.querySelectorAll('button').forEach(b=>b.onclick=()=>{c[target]=b.dataset.v;r.querySelector(`[data-f="${target}"]`).value=b.dataset.v;box.innerHTML='';save();tap(true)});
+      }catch(err){box.textContent=err.message==='Failed to fetch'?'Öneri için internet bağlantısı gerekiyor.':err.message}
+    },450);
+  };
+  $('rows').oninput=e=>{const r=e.target.closest('.er'),c=st.cards.find(x=>x.id===r.dataset.id),f=e.target.dataset.f;c[f]=e.target.value;save();renderTop();suggest(r,c,f)};
   $('rows').onclick=e=>{if(!e.target.classList.contains('del'))return;const id=e.target.closest('.er').dataset.id;st.cards=st.cards.filter(c=>c.id!==id);save();edit();renderBox();renderTop()};
   $('add').onclick=()=>{st.cards.push({id:uid(),t:'',d:'',box:1});save();edit();renderBox();renderTop();const ins=$('rows').querySelectorAll('input');ins[ins.length-2]?.focus()};
   $('imp').onclick=()=>{let n=0;for(const l of $('bulk').value.split('\n')){const p=l.split(/\t| - |;/);if(p.length>=2&&p[0].trim()){st.cards.push({id:uid(),t:p[0].trim(),d:p.slice(1).join(' - ').trim(),box:1});n++}}save();edit();renderBox();renderTop();$('impMsg').textContent=n+' kart eklendi'};
@@ -177,8 +221,10 @@ function render(reset){renderTop();renderBox();clearInterval(tick);modes[S.mode]
 $('tabs').onclick=e=>{const m=e.target.dataset.m;if(!m)return;S.mode=m;save();render(true)};
 $('sets').onclick=e=>{const id=e.target.dataset.id;if(!id)return;S.cur=id;save();render(true)};
 panel.addEventListener('click',e=>{const g=e.target.dataset.go;if(g){S.mode=g;save();render(true)}});
-$('newSet').onclick=()=>{const s={id:uid(),title:'Yeni set',best:null,cards:[{id:uid(),t:'',d:'',box:1}]};S.sets.push(s);S.cur=s.id;S.mode='edit';save();render(true);$('st').select()};
+$('newSet').onclick=()=>{const s={id:uid(),title:'Yeni set',from:'en',to:'tr',best:null,cards:[{id:uid(),t:'',d:'',box:1}]};S.sets.push(s);S.cur=s.id;S.mode='edit';save();render(true);$('st').select()};
 render(true);
+const intro=$('intro');
+setTimeout(()=>{intro.classList.add('out');intro.addEventListener('transitionend',()=>intro.remove(),{once:true});setTimeout(()=>intro.remove(),800)},matchMedia('(prefers-reduced-motion: reduce)').matches?150:1500);
 }
 
 start();
