@@ -1,0 +1,127 @@
+// A2 · Ünite 4 · Bayramlar ve hediyeler
+export default {
+  id: 'a2-4', level: 'A2', n: 4, v: 1,
+  title: 'Bayramlar ve hediyeler',
+  can: 'Davet eder ve daveti yanıtlar, hediye önerir, kime ne verdiğini söyler, tebrik eder.',
+  topics: ['dativ'],
+
+  words: [
+    { de: 'das Fest', pl: 'die Feste', tr: 'bayram, kutlama', pos: 'isim' },
+    { de: 'die Feier', pl: 'die Feiern', tr: 'kutlama, parti', pos: 'isim' },
+    { de: 'die Einladung', pl: 'die Einladungen', tr: 'davet', pos: 'isim', ex: ['Vielen Dank für die Einladung!', 'Davet için çok teşekkürler!', 'kk'] },
+    { de: 'das Geschenk', pl: 'die Geschenke', tr: 'hediye', pos: 'isim' },
+    { de: 'der Gast', pl: 'die Gäste', tr: 'misafir', pos: 'isim' },
+    { de: 'Weihnachten', tr: 'Noel', pos: 'özel isim' },
+    { de: 'Ostern', tr: 'Paskalya', pos: 'özel isim' },
+    { de: 'Silvester', tr: 'yılbaşı gecesi', pos: 'özel isim' },
+    { de: 'das Zuckerfest', tr: 'Ramazan Bayramı', pos: 'isim' },
+    { de: 'die Blume', pl: 'die Blumen', tr: 'çiçek', pos: 'isim' },
+    { de: 'die Karte', pl: 'die Karten', tr: 'kart', pos: 'isim' },
+    { de: 'die Torte', pl: 'die Torten', tr: 'yaş pasta', pos: 'isim' },
+    { de: 'die Kerze', pl: 'die Kerzen', tr: 'mum', pos: 'isim' },
+    { de: 'die Überraschung', pl: 'die Überraschungen', tr: 'sürpriz', pos: 'isim' },
+    { de: 'der Glückwunsch', pl: 'die Glückwünsche', tr: 'tebrik', pos: 'isim', ex: ['Herzlichen Glückwunsch zum Geburtstag!', 'Doğum günün kutlu olsun!', 'kk'] },
+    { de: 'feiern', tr: 'kutlamak', pos: 'fiil' },
+    { de: 'einladen', tr: 'davet etmek', pos: 'fiil' },
+    { de: 'schenken', tr: 'hediye etmek', pos: 'fiil', ex: ['Ich schenke meiner Mutter Blumen.', 'Anneme çiçek hediye ediyorum.', 'kk'] },
+    { de: 'geben', tr: 'vermek (du gibst)', pos: 'fiil' },
+    { de: 'bringen', tr: 'getirmek', pos: 'fiil' },
+    { de: 'zeigen', tr: 'göstermek', pos: 'fiil' },
+    { de: 'gratulieren', tr: 'tebrik etmek (+ Dativ)', pos: 'fiil' },
+    { de: 'gefallen', tr: 'hoşuna gitmek (+ Dativ)', pos: 'fiil', ex: ['Das Kleid gefällt mir.', 'Elbise hoşuma gidiyor.', 'kk'] },
+    { de: 'helfen', tr: 'yardım etmek (+ Dativ)', pos: 'fiil' },
+    { de: 'danken', tr: 'teşekkür etmek (+ Dativ)', pos: 'fiil' },
+    { de: 'gehören', tr: 'ait olmak (+ Dativ)', pos: 'fiil' },
+    { de: 'passen', tr: 'uymak (+ Dativ)', pos: 'fiil' },
+    { de: 'schmecken', tr: 'tadı hoşa gitmek (+ Dativ)', pos: 'fiil' },
+    { de: 'wünschen', tr: 'dilemek', pos: 'fiil' },
+    { de: 'herzlich', tr: 'içten, candan', pos: 'sıfat' },
+    { de: 'Frohe Weihnachten!', tr: 'Mutlu Noeller!', pos: 'ifade' },
+    { de: 'Alles Gute!', tr: 'Her şey gönlünce olsun!', pos: 'ifade' },
+    { de: 'Prost!', tr: 'Şerefe!', pos: 'ifade' },
+  ],
+
+  grammar: [
+    {
+      topic: 'dativ', title: 'Dativ nesnesi: kime?',
+      text: [
+        '*geben, schenken, zeigen, bringen, erklären* gibi fiillerin iki nesnesi vardır: **kişi = Dativ** (kime?), **şey = Akkusativ** (neyi?).',
+        '*Ich schenke **meiner Mutter** (Dat.) **eine Blume** (Akk.).* — Türkçedeki "-e" hâline benzer.',
+        'Dativ artikelleri: *dem* (der/das), *der* (die), *den …n* (çoğul). İyelik: *meinem, meiner, meinen*.',
+      ],
+      table: { head: ['', 'Nominativ', 'Dativ'], rows: [
+        ['eril', 'mein Vater', 'meinem Vater'], ['dişil', 'meine Schwester', 'meiner Schwester'], ['nötr', 'mein Kind', 'meinem Kind'], ['çoğul', 'meine Eltern', 'meinen Eltern'],
+      ] },
+      examples: [['Ich gebe dem Kind ein Geschenk.', 'Çocuğa bir hediye veriyorum.'], ['Er zeigt seinen Freunden die Fotos.', 'Arkadaşlarına fotoğrafları gösteriyor.']],
+      mistake: '*Ich schenke meine Mutter Blumen.* ✗ → *meiner Mutter* ✓',
+    },
+    {
+      topic: 'dativ', title: 'Dativ zamirleri',
+      text: [
+        'Kişi zamirlerinin Dativ biçimleri: *mir, dir, ihm, ihr, ihm, uns, euch, ihnen, Ihnen*.',
+        'İki nesnede sıra: isim + isim → **Dativ önce**; zamir + isim → **zamir önce**: *Ich gebe **ihm** das Buch.*',
+      ],
+      table: { head: ['Nominativ', 'Akkusativ', 'Dativ'], rows: [
+        ['ich', 'mich', 'mir'], ['du', 'dich', 'dir'], ['er', 'ihn', 'ihm'], ['sie', 'sie', 'ihr'], ['es', 'es', 'ihm'],
+        ['wir', 'uns', 'uns'], ['ihr', 'euch', 'euch'], ['sie / Sie', 'sie / Sie', 'ihnen / Ihnen'],
+      ] },
+      examples: [['Kannst du mir helfen?', 'Bana yardım edebilir misin?'], ['Ich schenke ihr eine Kette.', 'Ona bir kolye hediye ediyorum.']],
+      mistake: '*Kannst du mich helfen?* ✗ → *mir* ✓ (helfen + Dativ)',
+    },
+    {
+      topic: 'dativ', title: 'Dativ fiilleri',
+      text: [
+        'Bazı fiillerin tek nesnesi **Dativ**tir; ezberle: *helfen, danken, gefallen, gehören, gratulieren, passen, schmecken, antworten, glauben (kişiye)*.',
+        '*gefallen, schmecken, passen*: Türkçedeki "hoşuma gidiyor" yapısı gibi; şey öznedir, kişi Dativdir: *Die Torte schmeckt **mir**.* (Pasta hoşuma gidiyor.)',
+      ],
+      examples: [['Wie gefällt dir die Party?', 'Parti hoşuna gidiyor mu?'], ['Wem gehört der Schlüssel?', 'Anahtar kimin?'], ['Ich gratuliere dir zum Geburtstag!', 'Doğum gününü kutlarım!']],
+      mistake: '*Ich gefalle die Torte.* ✗ → *Die Torte gefällt mir.* ✓',
+    },
+  ],
+
+  exercises: [
+    { type: 'mc', topic: 'dativ', q: 'Ich schenke ___ Mutter Blumen.', a: ['meiner', 'meine', 'meinem', 'meinen'], why: 'Kime? die Mutter → Dativ meiner', tr: 'Anneme çiçek hediye ediyorum.' },
+    { type: 'mc', topic: 'dativ', q: 'Er gibt ___ Kind einen Ball.', a: ['dem', 'das', 'den', 'der'], why: 'das Kind → Dativ dem', tr: 'Çocuğa bir top veriyor.' },
+    { type: 'mc', topic: 'dativ', q: 'Kannst du ___ helfen?', a: ['mir', 'mich', 'ich', 'mein'], why: 'helfen + Dativ', tr: 'Bana yardım edebilir misin?' },
+    { type: 'mc', topic: 'dativ', q: 'Das Kleid gefällt ___ sehr. (ona – kadın)', a: ['ihr', 'sie', 'ihm', 'ihre'], why: 'gefallen + Dativ, sie → ihr', tr: 'Elbise onun çok hoşuna gidiyor.' },
+    { type: 'mc', topic: 'dativ', q: 'Wem gehört das Fahrrad? – Es gehört ___. (ona – erkek)', a: ['ihm', 'ihn', 'er', 'sein'], tr: 'Bisiklet kimin? – Onun.' },
+    { type: 'gap', topic: 'dativ', q: 'Ich danke ___ für die Einladung. (sen)', a: ['dir'], why: 'danken + Dativ: du → dir', tr: 'Davet için sana teşekkür ederim.' },
+    { type: 'gap', topic: 'dativ', q: 'Wir gratulieren ___ zur Hochzeit. (siz, resmî)', a: ['Ihnen'], tr: 'Düğününüzü tebrik ederiz.' },
+    { type: 'gap', topic: 'dativ', q: 'Er zeigt ___ Freunden die Stadt. (seine)', a: ['seinen'], why: 'Dativ çoğul: seinen Freunden', tr: 'Arkadaşlarına şehri gösteriyor.' },
+    { type: 'mc', topic: 'dativ', q: 'Schmeckt ___ der Kuchen? (size – samimi, çoğul)', a: ['euch', 'ihr', 'ihnen', 'uns'], tr: 'Kek hoşunuza gitti mi?' },
+    { type: 'mc', topic: 'dativ', q: 'Hangisi doğru?', a: ['Ich gebe ihm das Buch.', 'Ich gebe das Buch ihn.', 'Ich gebe ihn das Buch.', 'Ich gebe er das Buch.'] },
+    { type: 'order', topic: 'dativ', q: 'Kız kardeşime bir kitap hediye ediyorum.', a: ['Ich', 'schenke', 'meiner', 'Schwester', 'ein', 'Buch.'] },
+    { type: 'order', topic: 'dativ', q: 'Bu ceket sana çok yakışıyor (uyuyor).', a: ['Die', 'Jacke', 'passt', 'dir', 'sehr', 'gut.'] },
+    { type: 'mc', topic: 'wortschatz', q: 'Doğum günü tebriği:', a: ['Herzlichen Glückwunsch!', 'Gute Besserung!', 'Gute Reise!', 'Guten Appetit!'] },
+    { type: 'mc', topic: 'wortschatz', q: '31 Aralık gecesi:', a: ['Silvester', 'Ostern', 'Weihnachten', 'Zuckerfest'] },
+    { type: 'mc', topic: 'wortschatz', q: '„Was schenkst du ihm?" ne demek?', a: ['Ona ne hediye ediyorsun?', 'Ona ne söylüyorsun?', 'Onu nereye götürüyorsun?', 'Ondan ne istiyorsun?'] },
+  ],
+
+  reading: {
+    title: 'Einladung zum Zuckerfest',
+    text: ['Liebe Nachbarn, am Sonntag feiern wir das Zuckerfest – das Ende vom Ramadan.', 'Wir möchten Sie herzlich zu uns einladen: um 15 Uhr in der Wohnung 3b.', 'Es gibt türkischen Tee, Baklava und viele andere Süßigkeiten.', 'Bei uns ist es Tradition, dass Kinder Süßigkeiten und kleine Geschenke bekommen.', 'Bitte bringen Sie nichts mit – wir freuen uns einfach auf Ihren Besuch!', 'Herzliche Grüße, Elif und Anna'],
+    gloss: { 'Ende': 'son', 'Süßigkeiten': 'tatlılar, şekerler', 'Tradition': 'gelenek', 'bekommen': 'almak (kendisine verilen)', 'mitbringen': 'yanında getirmek', 'Besuch': 'ziyaret' },
+    questions: [
+      { type: 'tf', q: 'Die Feier ist am Samstag.', a: false },
+      { type: 'tf', q: 'Die Kinder bekommen Süßigkeiten.', a: true },
+      { type: 'mc', q: 'Was sollen die Gäste mitbringen?', a: ['nichts', 'Blumen', 'Süßigkeiten', 'Getränke'] },
+      { type: 'mc', q: 'Wer schreibt die Einladung?', a: ['Elif und Anna', 'die Nachbarn', 'Herr Becker', 'Jonas'] },
+    ],
+  },
+
+  listening: {
+    title: 'Ein Geschenk für Jonas', scene: 'shop', cast: { A: 'anna', B: 'elif' },
+    lines: [
+      ['A', 'Jonas hat am Freitag Geburtstag. Was schenken wir ihm?', 'Jonas\'ın cuma günü doğum günü. Ona ne hediye edelim?'],
+      ['B', 'Vielleicht ein Buch? Er liest doch gern.', 'Belki bir kitap? Okumayı seviyor ya.'],
+      ['A', 'Hm, Bücher hat er so viele. Wie gefällt dir dieser Schal?', 'Hmm, çok kitabı var. Bu atkı hoşuna gidiyor mu?'],
+      ['B', 'Der gefällt mir sehr! Die Farbe passt ihm bestimmt gut.', 'Çok hoşuma gitti! Rengi ona kesin yakışır.'],
+      ['A', 'Gut, dann nehmen wir den Schal. Und wir backen ihm eine Torte!', 'Tamam, o zaman atkıyı alalım. Bir de ona pasta yapalım!'],
+    ],
+    questions: [
+      { type: 'mc', q: 'Wann hat Jonas Geburtstag?', a: ['am Freitag', 'am Sonntag', 'heute', 'am Montag'] },
+      { type: 'mc', q: 'Was kaufen sie?', a: ['einen Schal', 'ein Buch', 'eine Torte', 'Blumen'] },
+      { type: 'tf', q: 'Sie backen eine Torte für Jonas.', a: true },
+    ],
+  },
+};
