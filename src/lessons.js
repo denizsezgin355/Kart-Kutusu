@@ -1,6 +1,8 @@
 // Dersler: seviye testi, eksik haritası, ünite oynatıcı.
 import { TOPICS, LEVELS } from './content/de/topics.js';
-import { PLACEMENT } from './content/de/placement.js';
+import { PLACEMENT, PL_TR } from './content/de/placement.js';
+import { sfx } from './sfx.js';
+import { storyPlayer, SERIES } from './story.js';
 import { PATH, UNITS } from './content/de/path.js';
 import { speak, stop, canSpeak } from './tts.js';
 
@@ -15,6 +17,7 @@ export function initLessons(ctx) {
   const root = () => $('vLearn');
   const cache = {};
   let screen = { name: 'home' };
+  let player = null;
 
   const load = async id => cache[id] || (cache[id] = (await UNITS[id]()).default);
   const lvIdx = l => LEVELS.indexOf(l);
@@ -42,10 +45,11 @@ export function initLessons(ctx) {
   });
 
   function show() {
-    stop();
+    stop(); if (player) { player.stop(); player = null; }
     if (screen.name === 'placement') return placement();
     if (screen.name === 'unit') return unit(screen.id, screen.step);
     if (screen.name === 'practice') return practice();
+    if (screen.name === 'story') return story(screen.id);
     overview();
   }
   function goto(s) { screen = s; show(); window.scrollTo(0, 0); }
@@ -85,12 +89,12 @@ export function initLessons(ctx) {
     const finish = (it, ok, given, note = '') => {
       if (ok) right++; else wrong.push({ it, given });
       onAnswer && onAnswer(it, ok);
-      tap(ok);
+      if (feedback) { tap(ok); sfx(ok ? 'ok' : 'bad'); } else sfx('tap');
       if (!feedback) { i++; return step(); }
       box.querySelectorAll('.opt,#gapI,.gapf button,.ordP button,.ordA button,#ordX,#ordC,#idk').forEach(b => b.disabled = true);
       const corr = it.type === 'gap' ? it.a[0] : it.type === 'order' ? it.a.join(' ') : it.type === 'tf' ? (it.a ? 'Richtig' : 'Falsch') : it.a[0];
       $('fb').className = 'fb ' + (ok ? 'ok' : 'bad');
-      $('fb').innerHTML = `<b>${ok ? 'Doğru!' : 'Olmadı.'}</b> ${ok ? '' : `Doğrusu: <span lang="de">${esc(corr)}</span>`} ${note ? `<span class="muted">${esc(note)}</span>` : ''}
+      $('fb').innerHTML = `<b>${ok ? 'Doğru!' : 'Olmadı.'}</b> ${ok ? '' : `Doğrusu: <span lang="de">${esc(corr)}</span>`}${it.tr ? ` <span class="trp">(${esc(it.tr)})</span>` : ''} ${note ? `<span class="muted">${esc(note)}</span>` : ''}
         ${it.why ? `<p class="why">${md(it.why)}</p>` : ''}
         <div class="row">${report(where || 'soru', it.q + ' → ' + corr)}<span class="sp"></span><button class="btn pri" id="nx">Devam</button></div>`;
       $('nx').onclick = () => { i++; step(); };
@@ -145,13 +149,14 @@ export function initLessons(ctx) {
   }
   const clean = s => String(s).replace(/\s+/g, ' ').replace(/[.!?]+$/, '').trim();
 
-  function summary(box, r, { title, pass, extra = '', again, done }) {
+  function summary(box, r, { title, pass, extra = '', again, done, head }) {
     const pct = r.total ? Math.round(r.right / r.total * 100) : 0;
-    box.innerHTML = `<div class="qend"><div class="ring ${pass == null ? '' : pct >= pass * 100 ? 'ok' : 'bad'}" style="--p:${pct}"><b>%${pct}</b></div>
+    if (!head) sfx(pass == null || pct >= pass * 100 ? 'done' : 'bad');
+    box.innerHTML = `<div class="qend">${head || `<div class="ring ${pass == null ? '' : pct >= pass * 100 ? 'ok' : 'bad'}" style="--p:${pct}"><b>%${pct}</b></div>`}
       <h2>${esc(title)}</h2><p class="muted">${r.right} / ${r.total} doğru</p>${extra}
       ${r.wrong.length ? `<details class="wl"><summary>Yanlışların (${r.wrong.length})</summary><ul>${r.wrong.map(({ it, given }) => {
         const c = it.type === 'gap' ? it.a[0] : it.type === 'order' ? it.a.join(' ') : it.type === 'tf' ? (it.a ? 'Richtig' : 'Falsch') : it.a[0];
-        return `<li><span lang="de">${esc(it.q)}</span><br><span class="bad">✗ ${esc(given)}</span> · <span class="okc">✓ ${esc(c)}</span></li>`;
+        return `<li><span lang="de">${esc(it.q)}</span><br><span class="bad">✗ ${esc(given)}</span> · <span class="okc">✓ ${esc(c)}</span>${it.tr ? ` <span class="trp">(${esc(it.tr)})</span>` : ''}</li>`;
       }).join('')}</ul></details>` : ''}
       <div class="row">${again ? '<button class="btn" id="qAgain">Tekrar dene</button>' : ''}<span class="sp"></span><button class="btn pri" id="qDone">Devam</button></div></div>`;
     if (again) $('qAgain').onclick = again;
@@ -159,8 +164,20 @@ export function initLessons(ctx) {
   }
 
   /* ── GENEL BAKIŞ ── */
+  // Bir ünitede öğrenilmiş sayılan kelime: ünite testi geçildiyse hepsi,
+  // değilse kart kutusunda 4. bölmeye ulaşmış kartlar.
+  function learnedIn(u) {
+    if ((D.units[u.id] || {}).done) return u.words.length;
+    const st = ctx.owned('unit:' + u.id);
+    return st ? Math.min(u.words.length, st.cards.filter(c => c.box >= 4).length) : 0;
+  }
   async function overview() {
     const el = root();
+    const loaded = Object.fromEntries(await Promise.all(Object.keys(UNITS).map(async id => [id, await load(id)])));
+    if (screen.name !== 'home') return;
+    const learned = Object.values(loaded).reduce((a, u) => a + learnedIn(u), 0);
+    const totalW = Object.values(loaded).reduce((a, u) => a + u.words.length, 0);
+    const doneU = Object.values(D.units).filter(x => x.done).length;
     const w = weak();
     const st = D.level;
     let path = '';
@@ -172,7 +189,7 @@ export function initLessons(ctx) {
         const prev = k ? D.units[`${L.toLowerCase()}-${k}`] : null;
         const open = exists && (u.done || (st && li < lvIdx(st)) || (k === 0 && (!st || li <= lvIdx(st))) || (prev && prev.done));
         const state = !exists ? '<em>Yakında</em>' : u.done ? `<em class="ok">✓ %${u.best}</em>` : open ? `<em class="go">${u.steps ? 'Devam et' : 'Başla'}</em>` : '<em>🔒 Kilitli</em>';
-        return `<button class="uc${open ? '' : ' off'}" ${open ? `data-unit="${id}"` : 'disabled'}><span class="un">${k + 1}</span><b>${esc(t)}</b>${state}</button>`;
+        return `<button class="uc${open ? '' : ' off'}" ${open ? `data-unit="${id}"` : 'disabled'}><span class="un">${k + 1}</span><b>${esc(t)}</b>${loaded[id] ? `<span class="wc">${loaded[id].words.length} kelime${learnedIn(loaded[id]) ? ` · ${learnedIn(loaded[id])} öğrenildi` : ''}</span>` : ''}${state}</button>`;
       }).join('');
       const doneN = PATH[L].filter((_, k) => (D.units[`${L.toLowerCase()}-${k + 1}`] || {}).done).length;
       path += `<details class="lvl" ${L === (st || 'A1') ? 'open' : ''}><summary><span class="lvb">${L}</span><b>${LVNAME[L]}</b><span class="muted">${doneN} / 8</span></summary><div class="ugrid">${cards}</div></details>`;
@@ -180,6 +197,7 @@ export function initLessons(ctx) {
     el.innerHTML = `<div class="hero"><p class="hi">Almanca · A1 → C1</p><h1>Derslerin</h1></div>
       ${st ? `<div class="lvcard"><div><span class="muted">Çalışma seviyen</span><div class="big">${st}</div><p>${D.known ? `${D.known} seviyesini biliyorsun.` : 'Temelden başlıyorsun.'} ${D.placedAt ? `<span class="muted">Test: ${new Date(D.placedAt).toLocaleDateString('tr')}</span>` : ''}</p></div><button class="btn" id="plGo">Seviye testini ${D.placedAt ? 'tekrarla' : 'çöz'}</button></div>`
         : `<div class="lvcard start"><div><h2>Önce seviyeni bulalım</h2><p>30 soruluk uyarlanabilir test: doğru bildikçe sorular zorlaşır, bilemediğinde kolaylaşır. Yaklaşık 10 dakika. Sonunda seviyeni ve eksik konularını görürsün.</p></div><div class="row"><button class="btn pri" id="plGo">Teste başla</button><button class="btn" id="plA1">Sıfırdan başla (A1)</button></div></div>`}
+      <div class="stats"><div><b class="cnt" data-n="${learned}">${learned}</b><span>öğrendiğin kelime</span></div><div><b>${doneU}</b><span>tamamlanan ünite</span></div><div><b>${totalW}</b><span>derslerdeki kelime</span></div></div>
       <section class="sec2"><h2>Eksik haritası</h2>${w.length ? `<ul class="wmap">${w.map(([id, t]) => `<li><span><b>${esc(TOPICS[id].tr)}</b> ${TOPICS[id].level ? `<span class="lvb sm">${TOPICS[id].level}</span>` : ''}</span><span class="prog"><b style="width:${t.score}%"></b></span><span class="muted">%${t.score}</span></li>`).join('')}</ul><button class="btn yel" id="prGo">Eksiklerini çalış</button>`
         : `<p class="muted">${Object.keys(D.topics).length ? 'Şu an belirgin bir eksiğin yok. Harika!' : 'Seviye testi ve alıştırmalardaki cevapların burada konulara göre toplanır. En zayıf konularını burada göreceksin.'}</p>`}</section>
       <section class="sec2"><h2>Ders yolu</h2>${path}</section>
@@ -195,9 +213,10 @@ export function initLessons(ctx) {
     const el = root();
     el.innerHTML = `<div class="ltop"><button class="btn ghost" id="lBack">← Dersler</button><h2>Seviye testi</h2></div><div class="panel" id="qBox"></div>`;
     $('lBack').onclick = () => { if (confirm('Testten çıkılsın mı? Cevapların kaydedilmez.')) goto({ name: 'home' }); };
-    let cur = 1, up = 0, dn = 0;
-    const asked = new Set(), log = [];
-    const touched = {};
+    // Merdiven: aynı seviyede art arda 3 doğru → bir üst seviye, 1 yanlış → bir alt seviye.
+    // Böylece test, doğru oranının ~%80 olduğu seviyede dolaşır; şansla yükselmek zorlaşır.
+    let cur = 1, up = 0;
+    const asked = new Set(), seenTopic = {}, log = [];
     quiz($('qBox'), {
       total: PL_MAX, feedback: false, idk: true, where: 'seviye testi',
       next: i => {
@@ -205,31 +224,50 @@ export function initLessons(ctx) {
         for (const d of [0, -1, 1, -2, 2]) {
           const L = LEVELS[cur + d]; if (!L) continue;
           const pool = PLACEMENT.filter(p => p.level === L && !asked.has(p.id));
-          if (pool.length) { const it = { ...pool[Math.floor(Math.random() * pool.length)], type: 'mc' }; asked.add(it.id); return it; }
+          if (!pool.length) continue;
+          const min = Math.min(...pool.map(p => seenTopic[p.topic] || 0));
+          const fresh = pool.filter(p => (seenTopic[p.topic] || 0) === min);
+          const it = { ...fresh[Math.floor(Math.random() * fresh.length)], type: 'mc' };
+          it.tr = PL_TR[it.id];
+          asked.add(it.id); seenTopic[it.topic] = (seenTopic[it.topic] || 0) + 1;
+          return it;
         }
         return null;
       },
       onAnswer: (it, ok) => {
         log.push({ level: it.level, topic: it.topic, ok });
-        (touched[it.topic] = touched[it.topic] || []).push(ok);
-        if (ok) { up++; dn = 0; if (up >= 2 && cur < LEVELS.length - 1) { cur++; up = 0; } }
-        else { dn++; up = 0; if (dn >= 2 && cur > 0) { cur--; dn = 0; } }
+        if (it.level !== LEVELS[cur]) return;
+        if (ok) { if (++up >= 3 && cur < LEVELS.length - 1) { cur++; up = 0; } }
+        else { up = 0; if (cur > 0) cur--; }
       },
       onEnd: r => {
-        const per = LEVELS.map(L => { const x = log.filter(a => a.level === L); return { L, n: x.length, ok: x.filter(a => a.ok).length }; });
+        const per = LEVELS.map(L => {
+          const x = log.filter(a => a.level === L), n = x.length, ok = x.filter(a => a.ok).length;
+          const adj = n ? Math.max(0, (ok / n - 0.25) / 0.75) : 0; // şans düzeltmesi (4 şık)
+          return { L, n, ok, adj, pass: (n >= 3 && ok === n) || (n >= 4 && adj >= 0.65), fail: n >= 3 && adj < 0.4 };
+        });
         let k = -1;
-        per.forEach((p, i) => { if (p.n >= 3 && p.ok / p.n >= 0.65) k = i; });
+        per.forEach((p, i) => { if (p.pass && !per.slice(0, i).some(q => q.fail)) k = i; });
         const known = k >= 0 ? LEVELS[k] : null, level = LEVELS[Math.min(k + 1, LEVELS.length - 1)];
-        // Test sonucu konu puanlarını tazeler (önceki değeri ezmeden EWMA ile).
-        for (const [t, arr] of Object.entries(touched)) for (const ok of arr) upd(t, ok);
-        Object.assign(D, { level, known, placedAt: Date.now() });
+        const at = per[lvIdx(level)];
+        const part = at.n && at.ok / at.n >= 0.5 && level !== known;
+        for (const a of log) upd(a.topic, a.ok);
+        Object.assign(D, { level, known, placedAt: Date.now(), placeLog: per.map(({ L, n, ok }) => ({ L, n, ok })) });
         save();
-        const bars = per.filter(p => p.n).map(p => `<li><span class="lvb">${p.L}</span><span class="prog"><b style="width:${Math.round(p.ok / p.n * 100)}%"></b></span><span class="muted">${p.ok}/${p.n}</span></li>`).join('');
+        const g = log.filter(a => a.topic !== 'wortschatz'), w2 = log.filter(a => a.topic === 'wortschatz');
+        const pc = x => x.length ? Math.round(x.filter(a => a.ok).length / x.length * 100) : null;
+        const bars = per.filter(p => p.n).map(p => `<li><span class="lvb">${p.L}</span><span class="prog"><b style="--w:${Math.round(p.ok / p.n * 100)}%"></b></span><span class="muted">${p.ok}/${p.n}</span></li>`).join('');
         const w = weak(5);
+        sfx('level');
         summary($('qBox'), r, {
+          head: `<div class="reveal" aria-hidden="true"><div class="burst">${Array.from({ length: 12 }, (_, i) => `<i style="--a:${i * 30}deg;--d:${(i % 3) * 60}ms"></i>`).join('')}</div><div class="lvbig">${level}</div></div>`,
           title: `Çalışma seviyen: ${level}`,
-          extra: `<p>${known ? `<b>${known}</b> seviyesindeki soruların çoğunu doğru cevapladın. ${level === known ? 'En üst seviyedesin; ince eksiklerine odaklan.' : `Şimdi <b>${level}</b> yoluna geçebilirsin.`}` : 'Temelden başlamak en doğrusu. A1 yolu seni bekliyor.'}</p>
-            <ul class="pbars">${bars}</ul>${w.length ? `<h3>Önce bunlara odaklan</h3><ul class="wchips">${w.map(([id]) => `<li>${esc(TOPICS[id].tr)}</li>`).join('')}</ul>` : ''}`,
+          extra: `<p class="lvdesc">${esc(LVDESC[level])}</p>
+            <p>${known ? `<b>${known}</b> seviyesini sağlam biliyorsun.` : 'Temelden başlamak en doğrusu.'} ${part ? `${level} konularının bir kısmını da biliyorsun; bu yolda hızlı ilerlersin.` : ''} ${known === 'C1' ? 'En üst seviyedesin; ince eksiklerine odaklan.' : ''}</p>
+            <h3>Seviyelere göre</h3><ul class="pbars">${bars}</ul>
+            <div class="skills">${pc(g) != null ? `<div><b>%${pc(g)}</b><span>Gramer</span></div>` : ''}${pc(w2) != null ? `<div><b>%${pc(w2)}</b><span>Kelime</span></div>` : ''}<div><b>${r.total}</b><span>Soru</span></div></div>
+            ${w.length ? `<h3>Önce bunlara odaklan</h3><ul class="wchips">${w.map(([id]) => `<li>${esc(TOPICS[id].tr)}</li>`).join('')}</ul>` : ''}
+            <p class="muted">Not: Bu test dilbilgisi ve kelimeyi ölçer. Konuşma ve yazma becerin farklı olabilir; ders yolunda ünite testleri seviyeni zamanla netleştirir.</p>`,
           done: () => goto({ name: 'home' }),
         });
       },
@@ -297,6 +335,7 @@ export function initLessons(ctx) {
         ${g.mistake ? `<p class="mis"><b>Sık yapılan hata:</b> ${md(g.mistake)}</p>` : ''}
         <div class="row">${report(where, g.title)}</div></article>`).join('') + nextBtn('Alıştırmalara geç →');
       mark('grammar');
+      if (screen.focus != null) { box.querySelectorAll('.gram')[screen.focus]?.scrollIntoView({ block: 'start' }); screen.focus = null; }
     }
 
     if (step === 'ex') {
@@ -320,21 +359,10 @@ export function initLessons(ctx) {
         };
         text = `<div class="rtext" lang="de">${R.text.map(p => `<span>${gl(p)}</span>`).join(' ')}</div><p class="glp muted" id="glp">Altı çizili kelimelere dokun, anlamını gör.</p>`;
       } else {
-        text = `<div class="row">${canSpeak ? '<button class="btn yel" id="play">▶ Dinle</button><button class="btn" id="slow">Yavaş</button>' : '<span class="muted">Bu cihazda seslendirme yok; metni okuyabilirsin.</span>'}<span class="sp"></span><button class="btn ghost" id="tx">Metni göster</button></div>
-          <div class="rtext dlg" id="trn" lang="de" ${canSpeak ? 'hidden' : ''}>${R.lines.map(([s, t]) => `<p><b>${esc(s)}:</b> ${esc(t)}</p>`).join('')}</div>`;
+        text = `<p class="muted">${esc(SERIES)} · Bölüm ${u.n}</p><div id="stBox"></div>`;
       }
       box.innerHTML = `<h3>${esc(R.title)}</h3>${text}<div id="rq" class="rq"><button class="btn pri" id="rGo">Soruları cevapla</button></div>`;
-      if ($('play')) {
-        let playing = false;
-        const play = async rate => {
-          if (playing) { playing = false; await stop(); return; }
-          playing = true; $('play').textContent = '■ Durdur';
-          for (const [, t] of R.lines) { if (!playing) break; await speak(t, rate); await new Promise(r => setTimeout(r, 350)); }
-          playing = false; if ($('play')) $('play').textContent = '▶ Tekrar dinle';
-        };
-        $('play').onclick = () => play(0.92); $('slow').onclick = () => play(0.7);
-        $('tx').onclick = () => { const t = $('trn'); t.hidden = !t.hidden; $('tx').textContent = t.hidden ? 'Metni göster' : 'Metni gizle'; };
-      }
+      if (step === 'listen') player = storyPlayer($('stBox'), R);
       $('rGo').onclick = () => {
         const list = R.questions.map(q => ({ ...q, topic: step === 'read' ? 'lesen' : 'hoeren' }));
         quiz($('rq'), {
@@ -370,8 +398,47 @@ export function initLessons(ctx) {
     if ($('uNext')) $('uNext').onclick = nextStep;
   }
 
-  return { show, back, isOpen: () => screen.name !== 'home' };
+  /* ── HİKÂYE (dizi bölümü) ── */
+  async function story(id) {
+    const el = root(), u = await load(id);
+    el.innerHTML = `<div class="ltop"><button class="btn ghost" id="lBack">← Geri</button></div>
+      <div class="uhead"><span class="lvb">${esc(SERIES)} · Bölüm ${Object.keys(UNITS).indexOf(id) + 1}</span><h1>${esc(u.listening.title)}</h1><p class="muted">${u.level} · ${esc(u.title)}</p></div>
+      <div class="panel" id="stBox"></div><div class="row end"><button class="btn" id="toU">Bu bölümün dersine git</button><span class="sp"></span>${UNITS[nextId(id)] ? '<button class="btn pri" id="nxE">Sonraki bölüm →</button>' : ''}</div>`;
+    $('lBack').onclick = () => { screen = { name: 'home' }; ctx.go('explore'); };
+    player = storyPlayer($('stBox'), u.listening);
+    $('toU').onclick = () => goto({ name: 'unit', id, step: 'words' });
+    if ($('nxE')) $('nxE').onclick = () => goto({ name: 'story', id: nextId(id) });
+  }
+  const nextId = id => { const k = Object.keys(UNITS); return k[k.indexOf(id) + 1]; };
+  function open(s) { screen = s; ctx.go('learn'); }
+
+  /* ── KEŞFET bölümleri ── */
+  async function explore(kind, el) {
+    el.innerHTML = '<p class="muted">Yükleniyor…</p>';
+    const all = await Promise.all(Object.keys(UNITS).map(load));
+    const by = L => all.filter(u => u.level === L);
+    if (kind === 'lessons') {
+      el.innerHTML = `<p class="muted">Almanca A1 → C1 · ${all.length} ünite hazır, ${all.reduce((a, u) => a + u.words.length, 0)} kelime. Diğer diller yakında.</p>` + LEVELS.filter(L => by(L).length).map(L => `<div class="shead"><h2><span class="lvb">${L}</span> ${LVNAME[L]}</h2></div><div class="cgrid">${by(L).map(u => `<button class="sc" data-xu="${u.id}"><span class="lv">${L}·${u.n}</span><b>${esc(u.title)}</b><span class="meta">${u.words.length} kelime · ${u.grammar.length} gramer konusu</span><span class="ds">${esc(u.can)}</span><span class="ft">${(D.units[u.id] || {}).done ? '<em class="ok">✓ Tamamlandı</em>' : '<em>Derse git</em>'}</span></button>`).join('')}</div>`).join('');
+    } else if (kind === 'stories') {
+      el.innerHTML = `<div class="series"><div><span class="lvb">Dizi</span><h2>${esc(SERIES)}</h2><p>Elif, İzmir'den Hamburg'a taşınıyor: dil kursu, yeni arkadaşlar, iş ve şehir hayatı. Her bölüm bir ünitenin konusunu canlandırır. Dinle, balonlara bak, gerekirse çeviriyi aç.</p></div></div>
+        <div class="cgrid">${all.map((u, i) => `<button class="sc ep" data-xs="${u.id}"><span class="lv">${u.level}</span><span class="epn">Bölüm ${i + 1}</span><b>${esc(u.listening.title)}</b><span class="meta">${u.listening.lines.length} replik · ${esc(u.title)}</span></button>`).join('')}</div>`;
+    } else if (kind === 'grammar') {
+      el.innerHTML = `<p class="muted">Ünitelerdeki tüm gramer konuları, seviyeye göre. Konuya dokun, açıklamayı ve örnekleri gör.</p>` + LEVELS.filter(L => by(L).length).map(L => `<div class="shead"><h2><span class="lvb">${L}</span> ${LVNAME[L]}</h2></div><ul class="glist">${by(L).flatMap(u => u.grammar.map((g, k) => `<li><button data-xg="${u.id}|${k}"><b>${esc(g.title)}</b><span class="muted">${u.level}·${u.n} ${esc(u.title)}</span></button></li>`)).join('')}</ul>`).join('');
+    }
+    el.querySelectorAll('[data-xu]').forEach(b => b.onclick = () => open({ name: 'unit', id: b.dataset.xu, step: 'words' }));
+    el.querySelectorAll('[data-xs]').forEach(b => b.onclick = () => open({ name: 'story', id: b.dataset.xs }));
+    el.querySelectorAll('[data-xg]').forEach(b => b.onclick = () => { const [id, k] = b.dataset.xg.split('|'); open({ name: 'unit', id, step: 'grammar', focus: +k }); });
+  }
+
+  return { show, back, explore, open, isOpen: () => screen.name !== 'home' };
 }
 
+const LVDESC = {
+  A1: 'Tanıdık günlük ifadeleri ve basit cümleleri anlar; kendini tanıtır, basit sorular sorar.',
+  A2: 'Günlük konularda kısa konuşmalar yapar; alışveriş, iş, aile gibi rutinleri anlatır.',
+  B1: 'İş, okul, seyahatte karşılaştığı çoğu durumda idare eder; deneyimlerini ve fikirlerini anlatır.',
+  B2: 'Karmaşık metinlerin ana fikrini anlar; anadili Almanca olanlarla akıcı ve rahat konuşur.',
+  C1: 'Uzun ve zor metinleri, ima edilen anlamları anlar; dili esnek ve etkili kullanır.',
+};
 const LVNAME = { A1: 'Temel ihtiyaçlar', A2: 'Günlük hayat', B1: 'Bağımsız kullanıcı', B2: 'İleri bağımsız', C1: 'Yetkin kullanıcı' };
 const ICON_SPK = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>';

@@ -7,6 +7,8 @@ import * as C from './community.js';
 import { onBack } from './native.js';
 import { exportBackup, readBackup } from './backup.js';
 import { initLessons } from './lessons.js';
+import { speak, stop as stopSpeak, canSpeak } from './tts.js';
+import { sfx, setSfx } from './sfx.js';
 
 async function start(){
 const KEY='kartkutusu.v1';
@@ -24,7 +26,8 @@ if(!S||!Array.isArray(S.sets)){S={sets:sample(),cur:null,mode:'cards'};}
 if(!S.sets.length)S.sets=sample();
 if(!S.sets.find(s=>s.id===S.cur))S.cur=S.sets[0].id;
 const save=()=>saveState(KEY,S);
-S.ui=Object.assign({theme:'system',pal:'sari'},S.ui);
+S.ui=Object.assign({theme:'system',pal:'sari',sfx:true},S.ui);
+setSfx(S.ui.sfx);
 const theme=()=>setBarColor(applyTheme(S.ui.theme,S.ui.pal));
 theme();
 const set=()=>S.sets.find(s=>s.id===S.cur);
@@ -59,12 +62,14 @@ function settings(msg=''){
   $('setBody').innerHTML=`<div class="row"><h2 id="setH" style="margin:0">Ayarlar</h2><span class="sp"></span><button class="btn" id="closeSet">Kapat</button></div>
   <div class="sec"><h3>Görünüm</h3><div class="seg">${MODES.map(([k,n])=>`<button data-th="${k}" class="${S.ui.theme===k?'on':''}">${n}</button>`).join('')}</div></div>
   <div class="sec"><h3>Renk teması</h3><div class="sw">${Object.entries(PALETTES).map(([k,p])=>`<button data-pal="${k}" class="${S.ui.pal===k?'on':''}"><i><s style="background:${p.field}"></s><s style="background:${p.act[0]}"></s><s style="background:${p.acc}"></s></i>${p.name}</button>`).join('')}</div></div>
+  <div class="sec"><h3>Ses efektleri</h3><div class="row"><span class="muted">Doğru/yanlış ve tamamlama sesleri.</span><span class="sp"></span><button class="btn ${S.ui.sfx?'yel':''}" id="sfxT">${S.ui.sfx?'Açık':'Kapalı'}</button></div></div>
   ${isNative?`<div class="sec"><h3>Günlük hatırlatma</h3><div class="row"><span class="muted">Her akşam 20:00'de tekrar zamanını hatırlatır.</span><span class="sp"></span><button class="btn ${S.remind?'yel':''}" id="remind">${S.remind?'Açık':'Kapalı'}</button></div></div>`:''}
   <div class="sec"><h3>Yedek</h3><div class="muted">Tüm setlerini dosya olarak sakla ya da başka cihaza taşı.</div>
   <div class="row" style="margin-top:10px"><button class="btn" id="exp">Dışa aktar</button><label class="btn" for="impf" tabindex="0">Yedekten yükle</label><input type="file" id="impf" accept=".json,application/json" hidden></div><div id="bkmsg" class="muted" style="margin-top:8px">${esc(msg)}</div></div>
-  <div class="sec muted">Kart Kutusu · sürüm 0.5</div>`;
+  <div class="sec muted">Kart Kutusu · sürüm 0.6</div>`;
   if(C.enabled){$('setBody').querySelector('.sec').insertAdjacentHTML('beforebegin',`<div class="sec" id="acct" style="border:0;margin-top:8px;padding-top:0"></div>`);account()}
   $('closeSet').onclick=()=>dlg.close();
+  $('sfxT').onclick=()=>{S.ui.sfx=!S.ui.sfx;setSfx(S.ui.sfx);save();sfx('ok');settings()};
   $('setBody').querySelectorAll('[data-th]').forEach(b=>b.onclick=()=>{S.ui.theme=b.dataset.th;save();theme();settings()});
   $('setBody').querySelectorAll('[data-pal]').forEach(b=>b.onclick=()=>{S.ui.pal=b.dataset.pal;save();theme();renderBox();settings()});
   $('exp').onclick=async()=>{try{await exportBackup(S);$('bkmsg').textContent='Yedek hazırlandı.'}catch(e){if(!/cancel/i.test(e.message))$('bkmsg').textContent='Dışa aktarılamadı: '+e.message}};
@@ -123,17 +128,25 @@ function cards(reset){
   const {deck,i}=run;
   if(i>=deck.length){panel.innerHTML=`<div class="empty"><div class="big">${run.known}/${deck.length}</div><h2>Tur bitti</h2><p class="muted">Bildiğin kartlar kutuda bir bölme ilerledi.</p><button class="btn pri" id="again">Yeni tur</button></div>`;$('again').onclick=()=>cards(true);return}
   const c=deck[i],f=run.swap?c.d:c.t,b=run.swap?c.t:c.d;
-  panel.innerHTML=`<div class="row"><b>Kart ${i+1} / ${deck.length}</b><span class="sp"></span><label class="muted row" style="gap:6px"><input type="checkbox" id="swap" ${run.swap?'checked':''}> Önce tanımı göster</label></div>
+  const st=set(),fl=run.swap?st.to:st.from,bl=run.swap?st.from:st.to;
+  panel.innerHTML=`<div class="row"><b>Kart ${i+1} / ${deck.length}</b><span class="sp"></span>${canSpeak?`<button class="btn ${run.auto?'yel':''}" id="auto" aria-pressed="${!!run.auto}">${run.auto?'■ Sesli tekrar':'▶ Sesli tekrar'}</button>`:''}<label class="muted row" style="gap:6px"><input type="checkbox" id="swap" ${run.swap?'checked':''}> Önce tanımı göster</label></div>
   <div class="prog"><b style="width:${i/deck.length*100}%"></b></div>
-  <div class="stage"><div class="fc ${run.flip?'flip':''}" id="fc" tabindex="0" role="button" aria-label="Kartı çevir"><div class="face"><small>${run.swap?'Tanım':'Terim'}</small><small class="bx">Bölme ${c.box}</small>${esc(f)}</div><div class="face back"><small>${run.swap?'Terim':'Tanım'}</small>${esc(b)}</div></div></div>
+  <div class="stage"><div class="fc ${run.flip?'flip':''}" id="fc" tabindex="0" role="button" aria-label="Kartı çevir"><div class="face"><small>${run.swap?'Tanım':'Terim'}</small><small class="bx">Bölme ${c.box}</small>${esc(f)}${canSpeak&&fl?`<button class="say fsay" data-sp="f" aria-label="Seslendir">🔊</button>`:''}</div><div class="face back"><small>${run.swap?'Terim':'Tanım'}</small>${esc(b)}${canSpeak&&bl?`<button class="say fsay" data-sp="b" aria-label="Seslendir">🔊</button>`:''}</div></div></div>
   <div class="row ctl"><button class="btn sq" id="prev" aria-label="Önceki">←</button><span class="sp"></span><button class="btn" id="no">Tekrar et</button><button class="btn pri" id="yes">Biliyorum</button><span class="sp"></span><button class="btn sq" id="next" aria-label="Sonraki">→</button></div>
   <p class="muted keys" style="margin:12px 0 0">Boşluk: çevir · ← →: gezin · 1: tekrar · 2: biliyorum</p>`;
-  $('fc').onclick=()=>{run.flip=!run.flip;$('fc').classList.toggle('flip',run.flip)};
+  $('fc').onclick=e=>{const sp=e.target.closest('[data-sp]');if(sp){e.stopPropagation();stopSpeak().then(()=>speak(sp.dataset.sp==='f'?f:b,0.9,sp.dataset.sp==='f'?fl:bl));return}
+    run.flip=!run.flip;$('fc').classList.toggle('flip',run.flip);sfx('flip')};
+  if($('auto'))$('auto').onclick=()=>{run.auto=!run.auto;if(!run.auto)stopSpeak();cards()};
+  if(run.auto){const my=run.tok=Symbol();const alive=()=>run.tok===my&&run.auto&&S.view==='study'&&S.mode==='cards';
+    (async()=>{await new Promise(r=>setTimeout(r,350));if(!alive())return;if(fl)await speak(f,0.9,fl);else await new Promise(r=>setTimeout(r,1500));
+      await new Promise(r=>setTimeout(r,1300));if(!alive())return;run.flip=true;$('fc').classList.add('flip');
+      if(bl)await speak(b,0.9,bl);else await new Promise(r=>setTimeout(r,2000));await new Promise(r=>setTimeout(r,1200));
+      if(!alive())return;run.i=i+1;run.flip=false;cards()})()}
   $('swap').onchange=e=>{run.swap=e.target.checked;run.flip=false;cards()};
   $('prev').onclick=()=>{run.i=Math.max(0,i-1);run.flip=false;cards()};
   $('next').onclick=()=>{run.i=i+1;run.flip=false;cards()};
-  $('no').onclick=()=>{move(c,false);run.i++;run.flip=false;cards()};
-  $('yes').onclick=()=>{move(c,true);run.known++;run.i++;run.flip=false;cards()};
+  $('no').onclick=()=>{move(c,false);sfx('bad');run.i++;run.flip=false;cards()};
+  $('yes').onclick=()=>{move(c,true);sfx('ok');run.known++;run.i++;run.flip=false;cards()};
 }
 document.addEventListener('keydown',e=>{
   if(S.mode!=='cards'||/INPUT|TEXTAREA/.test(e.target.tagName)||!$('fc'))return;
@@ -157,7 +170,7 @@ function learn(reset){
     if(run.done===i)return;run.done=i;
     const ok=o[+b.dataset.k].id===c.id;
     panel.querySelectorAll('.opt').forEach(x=>{if(o[+x.dataset.k].id===c.id)x.classList.add('ok')});
-    if(!ok)b.classList.add('no');else run.right++;
+    if(!ok)b.classList.add('no');else run.right++;sfx(ok?'ok':'bad');
     move(c,ok);
     $('lf').textContent=ok?'Doğru! Kart bir bölme ilerledi.':'Yanlış. Kart 1. bölmeye döndü.';
     const nb=$('lnext');nb.hidden=false;nb.focus();nb.onclick=()=>{run.i++;learn()};
@@ -265,6 +278,7 @@ const owned=id=>S.sets.find(s=>s.catalogId===id);
 let exQ='',exCat='all';
 
 function go(v){
+  stopSpeak();if(run)run.tok=null;
   S.view=v;save();document.body.dataset.view=v;
   for(const b of $('bnav').children)b.classList.toggle('on',b.dataset.v===v);
   for(const x of ['Home','Learn','Explore','Study'])$('v'+x).hidden=('v'+x)!=='v'+v[0].toUpperCase()+v.slice(1);
@@ -313,8 +327,15 @@ function home(){
   $('vHome').querySelectorAll('[data-v2]').forEach(b=>b.onclick=()=>go(b.dataset.v2));
 }
 
+let exTab='cards';
+const EXTABS=[['cards','Kart setleri'],['lessons','Dersler'],['stories','Hikâyeler'],['grammar','Gramer rehberi']];
 function explore(){
-  $('vExplore').innerHTML=`<div class="hero"><h1>Keşfet</h1>
+  if(exTab!=='cards'){
+    $('vExplore').innerHTML=`<div class="hero"><h1>Keşfet</h1><div class="seg2" id="exT">${EXTABS.map(([k,n])=>`<button data-t="${k}" class="${exTab===k?'on':''}">${n}</button>`).join('')}</div></div><div id="res"></div>`;
+    $('exT').onclick=e=>{const b=e.target.closest('[data-t]');if(b){exTab=b.dataset.t;explore()}};
+    L.explore(exTab,$('res'));return;
+  }
+  $('vExplore').innerHTML=`<div class="hero"><h1>Keşfet</h1><div class="seg2" id="exT">${EXTABS.map(([k,n])=>`<button data-t="${k}" class="${exTab===k?'on':''}">${n}</button>`).join('')}</div>
   <form class="search" id="es" role="search"><input id="eq" type="search" placeholder="Örn. Almanca B1, türev, başkent, apple" aria-label="Ara" autocomplete="off" value="${esc(exQ)}"></form>
   <div class="chips">${CATEGORIES.map(([k,n])=>`<button data-c="${k}" class="${exCat===k?'on':''}">${n}</button>`).join('')}</div></div>
   <div id="res"></div>`;
@@ -334,6 +355,7 @@ function explore(){
   draw();
   let t=null;$('eq').oninput=e=>{exQ=e.target.value;clearTimeout(t);t=setTimeout(draw,150)};
   $('es').onsubmit=e=>{e.preventDefault();$('eq').blur()};
+  $('exT').onclick=e=>{const b=e.target.closest('[data-t]');if(b){exTab=b.dataset.t;explore()}};
   $('vExplore').querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{exCat=b.dataset.c;$('vExplore').querySelectorAll('[data-c]').forEach(x=>x.classList.toggle('on',x===b));draw()});
 }
 
@@ -422,7 +444,7 @@ $('sets').onclick=e=>{const id=e.target.dataset.id;if(!id)return;S.cur=id;save()
 panel.addEventListener('click',e=>{const g=e.target.dataset.go;if(g){S.mode=g;save();render(true)}});
 $('newSet').onclick=()=>{const s={id:uid(),title:'Yeni set',from:'en',to:'tr',best:null,cards:[{id:uid(),t:'',d:'',box:1}]};S.sets.push(s);S.cur=s.id;S.mode='edit';go('study');$('st').select()};
 C.init(()=>{if(dlg.open)account();refreshView()}).then(()=>{if(C.enabled)refreshView()}).catch(()=>{});
-const L=initLessons({$,esc,shuf,S,save,tap,openSet,owned:id=>S.sets.find(s=>s.catalogId===id),
+const L=initLessons({$,esc,shuf,S,save,tap,openSet,go,owned:id=>S.sets.find(s=>s.catalogId===id),
   addSet:({catalogId,title,from,to,cards})=>{const st={id:uid(),catalogId,title,from,to,best:null,cards:cards.map(([t,d])=>({id:uid(),t,d,box:1}))};S.sets.push(st);save();return st}});
 if(!['home','learn','explore','study'].includes(S.view))S.view='home';
 go(S.view);
