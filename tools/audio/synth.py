@@ -1,3 +1,4 @@
+import re
 # Piper ile ses dosyalarını üretir (yalnız eksik olanları).
 # Kullanım: python3 tools/audio/synth.py items.json <model klasörü>
 # Çıktı: public/audio/<ses>/<hash>.mp3 ve public/audio/manifest.json
@@ -27,7 +28,15 @@ def cyrb53(s, seed=0):
         n, d = divmod(n, 36); r = digits[d] + r
         if not n: return r
 
+U=['null','eins','zwei','drei','vier','fünf','sechs','sieben','acht','neun','zehn','elf','zwölf','dreizehn','vierzehn','fünfzehn','sechzehn','siebzehn','achtzehn','neunzehn']
+T=['','','zwanzig','dreißig','vierzig','fünfzig']
+def de_num(n):
+    if n < 20: return U[n]
+    e = n % 10; return (('ein' if e == 1 else U[e]) + 'und' if e else '') + T[n // 10]
+
 def clean(t):
+    t = re.sub(r'\b(\d{1,2}):(\d{2})\b', lambda m: de_num(int(m[1])) + ' Uhr' + ('' if m[2] == '00' else ' ' + de_num(int(m[2]))), t)
+    t = t.replace('ı', 'i').replace('ş', 'sch').replace('ğ', '').replace('İ', 'I')
     return t.replace('–', ',').replace('—', ',').replace('…', ', ')
 
 def main():
