@@ -1,5 +1,6 @@
 import { loadState, saveState } from './storage.js';
 import { isNative, tap, setReminder, initNative } from './native.js';
+import { exportBackup, readBackup } from './backup.js';
 
 async function start(){
 const KEY='kartkutusu.v1';
@@ -40,6 +41,12 @@ function renderBox(){
   <div class="mast"><div class="row"><span>Ustalık</span><span class="sp"></span><b>${Math.round(st.cards.reduce((a,c)=>a+(c.box-1),0)/(n*4)*100)}%</b></div><div class="prog"><b style="width:${st.cards.reduce((a,c)=>a+(c.box-1),0)/(n*4)*100}%"></b></div></div>
   <div class="row" style="margin-top:14px"><button class="btn" id="resetBox">Kutuyu sıfırla</button>${isNative?`<button class="btn ${S.remind?'yel':''}" id="remind">${S.remind?'Hatırlatma: 20:00':'Günlük hatırlatma'}</button>`:''}</div>`;
   $('resetBox').onclick=()=>{st.cards.forEach(c=>c.box=1);save();render()};
+  $('box').insertAdjacentHTML('beforeend',`<div class="bk"><h2>Yedek</h2><div class="muted">Tüm setlerini dosya olarak sakla ya da başka cihaza taşı.</div>
+  <div class="row" style="margin-top:10px"><button class="btn" id="exp">Dışa aktar</button><label class="btn" for="impf" tabindex="0">Yedekten yükle</label><input type="file" id="impf" accept=".json,application/json" hidden></div><div id="bkmsg" class="muted" style="margin-top:8px"></div></div>`);
+  $('exp').onclick=async()=>{try{await exportBackup(S);$('bkmsg').textContent='Yedek hazırlandı.'}catch(e){if(!/cancel/i.test(e.message))$('bkmsg').textContent='Dışa aktarılamadı: '+e.message}};
+  $('impf').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const sets=await readBackup(f);if(!sets.length)throw new Error('Dosyada set yok.');
+    const ids=new Set(S.sets.map(x=>x.id));let n=0;for(const x of sets){if(ids.has(x.id))S.sets=S.sets.map(y=>y.id===x.id?x:y);else S.sets.push(x);n++}
+    save();render(true);$('bkmsg').textContent=n+' set yüklendi.'}catch(err){$('bkmsg').textContent='Yüklenemedi: '+err.message}};
   if($('remind'))$('remind').onclick=async()=>{const on=!S.remind;const ok=await setReminder(on,S.sets.reduce((a,x)=>a+x.cards.filter(c=>c.box===1).length,0));if(ok||!on){S.remind=on;save();renderBox()}};
 }
 function move(c,ok){c.box=ok?Math.min(5,c.box+1):1;tap(ok);save();renderBox();renderTop()}

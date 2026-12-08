@@ -97,3 +97,5 @@ details{margin-top:18px}
 summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
 .empty{text-align:center;padding:60px 10px}
 .note{font-size:13px;color:var(--mut);margin-top:22px}
+.bk{border-top:1px solid var(--line);margin-top:18px;padding-top:16px}
+label.btn{display:inline-flex;align-items:center;cursor:pointer}

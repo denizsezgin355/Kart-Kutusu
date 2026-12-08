@@ -10,6 +10,7 @@ Leitner kutusu mantığıyla çalışan bilgi kartı uygulaması. Aynı kod web,
 | `src/app.js` | Uygulamanın tamamı: setler, Kartlar / Öğren / Eşleştir / Test / Düzenle modları |
 | `src/style.css` | Tüm görünüm (renkler en üstte, `:root` içinde) |
 | `src/storage.js` | Kalıcı kayıt (telefonda Preferences, tarayıcıda localStorage) |
+| `src/backup.js` | Yedeği dışa aktarma (telefonda paylaş menüsü) ve geri yükleme |
 | `src/native.js` | Telefona özel: titreşim, günlük hatırlatma bildirimi, durum çubuğu |
 | `capacitor.config.json` | Uygulama kimliği (`com.kartkutusu.app`), adı, açılış ekranı rengi |
 | `android/`, `ios/` | Yerel projeler (Android Studio / Xcode ile açılır) |
@@ -35,10 +36,10 @@ Web kodunu değiştirdikten sonra telefona yansıtmak için: `npm run sync`.
 
 ## Mağaza öncesi yapılacaklar
 
-- [ ] Uygulama ikonu ve açılış ekranı (`npx @capacitor/assets generate`, kaynak: `assets/icon.png` 1024×1024)
+- [x] Uygulama ikonu ve açılış ekranı (kaynaklar `assets/` içinde; değiştirince `npx @capacitor/assets generate --android --ios`)
 - [ ] `appId`'yi kalıcı olarak seç (mağazaya çıktıktan sonra değişmez)
 - [ ] Android imza anahtarı ve `bundleRelease` (AAB)
 - [ ] iOS: Apple Developer hesabı, Xcode'da Signing & Capabilities → Team
 - [ ] Gizlilik politikası sayfası (uygulama veri toplamıyor; veriler cihazda)
-- [ ] Yedekleme / dışa aktarma
+- [x] Yedekleme / dışa aktarma
 - [ ] Premium (RevenueCat ile uygulama içi satın alma)
