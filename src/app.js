@@ -426,7 +426,7 @@ const mastery=st=>st.cards.length?Math.round(st.cards.reduce((a,c)=>a+(c.box-1),
 const due=st=>st.cards.filter(c=>isDue(c)).length;
 const pair=x=>x.from&&x.to&&x.from!==x.to?`${langName(x.from)} → ${langName(x.to)}`:'';
 const owned=id=>S.sets.find(s=>s.catalogId===id);
-let exQ='',exCat='all';
+let exQ='',exCat='all',exMore=false;
 
 function go(v){
   stopSpeak();if(run)run.tok=null;
@@ -818,17 +818,18 @@ function explore(){
     const mine=q?S.sets.filter(st=>fold(st.title).includes(q)||st.cards.some(c=>fold(c.t+' '+c.d).includes(q))):[];
     $('res').innerHTML=`${mine.length?`<div class="shead"><h2>Setlerinde (${mine.length})</h2></div><div class="hscroll">${mine.map(mineCard).join('')}</div>`:''}
     <div class="shead"><h2>Hazır setler (${cats.length})</h2></div>
-    ${cats.length?`<div class="cgrid">${cats.map(c=>catCard(c,q)).join('')}</div>`:`<div class="empty"><h2>Sonuç yok</h2><p class="muted">Başka bir kelime dene ya da kendi setini oluştur.</p><button class="btn pri" id="exNew">+ Yeni set</button></div>`}
+    ${cats.length?`<div class="cgrid">${(exMore?cats:cats.slice(0,6)).map(c=>catCard(c,q)).join('')}</div>${cats.length>6?`<div class="tmore"><button class="btn soft" id="exMore">${exMore?'Daha az göster':`Daha fazla gör (${cats.length-6})`}</button></div>`:''}`:`<div class="empty"><h2>Sonuç yok</h2><p class="muted">Başka bir kelime dene ya da kendi setini oluştur.</p><button class="btn pri" id="exNew">+ Yeni set</button></div>`}
     ${C.enabled?`<div class="shead"><h2>Topluluk setleri</h2></div><div id="comm" class="cgrid"><p class="muted">Yükleniyor…</p></div>${C.isAdmin()?`<div class="shead"><h2>🛡️ Denetim</h2></div><div id="mod" class="modq"><p class="muted">Yükleniyor…</p></div>`:''}`:`<div class="soon"><b>Topluluk setleri yakında</b><span>Diğer kullanıcıların paylaştığı setler burada görünecek.</span></div>`}`;
     if(C.enabled)loadComm($('comm'),exQ);
     if(C.enabled&&C.isAdmin())loadMod();
+    if($('exMore'))$('exMore').onclick=()=>{exMore=!exMore;draw();if(!exMore)$('res').scrollIntoView({block:'start'})};
     bindCards($('res'));$('exNew')&&($('exNew').onclick=()=>$('newSet').click());
   };
   draw();
-  let t=null;$('eq').oninput=e=>{exQ=e.target.value;clearTimeout(t);t=setTimeout(draw,150)};
+  let t=null;$('eq').oninput=e=>{exQ=e.target.value;exMore=false;clearTimeout(t);t=setTimeout(draw,150)};
   $('es').onsubmit=e=>{e.preventDefault();$('eq').blur()};
   $('toEdu').onclick=()=>go('learn');
-  $('vExplore').querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{exCat=b.dataset.c;$('vExplore').querySelectorAll('[data-c]').forEach(x=>x.classList.toggle('on',x===b));draw()});
+  $('vExplore').querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{exCat=b.dataset.c;exMore=false;$('vExplore').querySelectorAll('[data-c]').forEach(x=>x.classList.toggle('on',x===b));draw()});
 }
 
 const pv=$('preview');

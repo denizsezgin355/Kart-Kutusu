@@ -1121,7 +1121,7 @@ details.lvl{scroll-margin-top:84px}
 /* geniş ekranlar: içerik kenar çubuğundan sonra kalan alanı doldurur */
 @media(min-width:1100px){
   main{max-width:1680px;margin-right:auto;margin-left:max(var(--sideW),calc(var(--sideW) + (100vw - var(--sideW) - 1680px)/2));padding-inline:clamp(24px,3.2vw,56px)}
-  #vHome .cgrid{grid-template-columns:repeat(3,minmax(0,1fr))}
+  #vHome .cgrid,#vExplore .cgrid{grid-template-columns:repeat(3,minmax(0,1fr))}
   .promo{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}
   .cont{width:calc((100% - 16px)/2)}
   .rlist{grid-template-columns:repeat(auto-fill,minmax(360px,1fr))}
