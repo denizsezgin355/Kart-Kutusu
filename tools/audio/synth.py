@@ -21,6 +21,7 @@ def main():
         man.setdefault(v, []).append(h)
         dst = os.path.join(OUT, v, h + '.mp3')
         if cfg.get('engine') == 'pocket': continue  # synth_pocket.py üretir
+        if os.environ.get('ONLY') and v != os.environ['ONLY']: continue  # yalnız bu ses
         if (os.path.exists(dst) and not os.environ.get('FORCE')) or idx % nsh != shard: continue
         if cfg['model'] not in loaded:
             loaded[cfg['model']] = PiperVoice.load(os.path.join(mdir, cfg['model'] + '.onnx'))
