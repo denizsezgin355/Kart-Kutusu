@@ -808,7 +808,7 @@ body[data-view=study] .setbar .sets{display:flex}
 .step.next{border-style:dashed;border-left-style:solid;border-left-color:var(--line)}.step.next .row{margin-top:10px}
 @keyframes stIn{from{opacity:0;transform:translateY(6px)}}
 .solok{margin-top:14px;align-items:center}
-.starts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.starts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .starts button{text-align:left;display:grid;gap:4px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;color:var(--ink);box-shadow:var(--sh)}
 .starts button:hover{border-color:var(--blu)}
 .starts span{font-size:24px}.starts em{font-style:normal;color:var(--mut);font-size:14px}
@@ -1117,3 +1117,18 @@ details.lvl{scroll-margin-top:84px}
 .srow2 .rd{width:18px;height:18px;border-radius:50%;border:2px solid var(--mut);flex:none}
 .srow2.on .rd{border:5px solid var(--blu)}
 .srow2:hover{outline:1px solid var(--line)}
+
+/* geniş ekranlar: içerik kenar çubuğundan sonra kalan alanı doldurur */
+@media(min-width:1100px){
+  main{max-width:1680px;margin-right:auto;margin-left:max(var(--sideW),calc(var(--sideW) + (100vw - var(--sideW) - 1680px)/2));padding-inline:clamp(24px,3.2vw,56px)}
+  #vHome .cgrid{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .promo{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}
+  .cont{width:calc((100% - 16px)/2)}
+  .rlist{grid-template-columns:repeat(auto-fill,minmax(360px,1fr))}
+}
+@media(min-width:1400px){.starts{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(min-width:1700px){
+  .cont{width:calc((100% - 32px)/3)}
+  .cont h3,.cont p,.cont .prog{max-width:64%}
+}
+.starts button{align-content:start}
