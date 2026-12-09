@@ -440,6 +440,7 @@ function preview(id){
   pv.showModal();$('pvBody').scrollTop=0;
 }
 pv.addEventListener('click',e=>{if(e.target===pv)pv.close()});
+$('logoHome').onclick=()=>go('home');$('logoHome').onkeydown=e=>{if(e.key==='Enter')go('home')};
 $('bnav').onclick=e=>{const b=e.target.closest('[data-v]');if(b)go(b.dataset.v)};
 onBack(()=>{
   if(pv.open){pv.close();return true}

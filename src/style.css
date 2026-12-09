@@ -533,3 +533,5 @@ dialog::backdrop{background:#05060899;-webkit-backdrop-filter:blur(4px);backdrop
 @keyframes sheen{from{background-position:100% 0}to{background-position:0 0}}
 @keyframes line{to{width:min(56vw,180px)}}
 @media(prefers-reduced-motion:reduce){#intro *{animation-duration:.01s!important;animation-delay:0s!important}}
+
+.logo{cursor:pointer;-webkit-tap-highlight-color:transparent}
