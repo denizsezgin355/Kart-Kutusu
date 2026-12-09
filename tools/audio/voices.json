@@ -72,5 +72,10 @@
   "model": "de_DE-kerstin-medium",
   "pitch": 3,
   "speed": 0.93
+ },
+ "deniz": {
+  "model": "de_DE-kerstin-medium",
+  "pitch": 4,
+  "speed": 0.9
  }
 }

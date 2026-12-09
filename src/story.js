@@ -19,6 +19,7 @@ export const CAST = {
   klein:  { name: 'Frau Klein',  skin: '#f2cdb0', hair: '#8b3a1e', style: 'bob',   shirt: '#c2185b', pitch: 1.12 },
   schmidt:{ name: 'Prof. Schmidt', skin: '#e6bf9c', hair: '#d8d8d8', style: 'bald', shirt: '#4e342e', pitch: 0.8 },
   aylin:  { name: 'Aylin',       skin: '#d6a27a', hair: '#3a2418', style: 'curly', shirt: '#2e7d32', pitch: 1.18 },
+  deniz:  { name: 'Deniz',       skin: '#e3b088', hair: '#4a2a18', style: 'long',  shirt: '#f2a5c0', pitch: 1.22 },
   verk:   { name: 'Verkäufer',   skin: '#dcae88', hair: '#2a2a2a', style: 'short', shirt: '#14161c', pitch: 0.88 },
 };
 
