@@ -293,7 +293,7 @@ export function initPractice(x) {
     tests: builder, sols: solList, openSol, closeSol() { solId = null; bookId = null; },
     openBook(id) { if (!BOOKS.some(b => b.id === id)) return false; solId = null; openBook(id); return true; },
     bookList: () => BOOKS.map(b => ({ id: b.id, title: b.title, sub: subName(b.sub) })),
-    startFrom(title, sets) { return start(title, libPool(sets), TO.n, 'lib'); },
+    startFrom(title, sets, n) { return start(title, libPool(sets), n || TO.n, 'lib'); },
     count: SOLUTIONS.length, books: BOOKS.length,
   };
 }

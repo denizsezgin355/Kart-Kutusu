@@ -127,3 +127,18 @@ export const isAdmin = () => !!me?.admin;
 export async function modQueue() { return must(await sb.rpc('kk_mod_queue')); }
 export async function modHide(id, hide) { must(await sb.rpc('kk_mod_hide', { set_id: id, hide })); }
 export async function modDelete(id) { must(await sb.rpc('kk_mod_delete', { set_id: id })); }
+
+/* Kutu Asistan: Supabase Edge Function "ask" üzerinden Claude'a gider. */
+export async function askAI(messages) {
+  if (!sb) throw new Error('Asistan bu sürümde kapalı.');
+  if (!me) { const e = new Error('Asistanı kullanmak için giriş yapmalısın.'); e.code = 'login'; throw e; }
+  const { data, error } = await sb.functions.invoke('ask', { body: { messages } });
+  if (error) {
+    let msg = '', code = '';
+    try { const j = await error.context.json(); msg = j.message; code = j.error; } catch { /* gövde yok */ }
+    if (!msg && /Failed to send|Failed to fetch|NetworkError|Load failed/i.test(String(error.message))) msg = 'İnternet bağlantısı yok ya da asistan henüz kurulmadı.';
+    if (!msg && error.context?.status === 404) msg = 'Asistan henüz kurulmadı.';
+    const e = new Error(msg || 'Asistana ulaşılamadı.'); e.code = code || 'api'; throw e;
+  }
+  return data;
+}

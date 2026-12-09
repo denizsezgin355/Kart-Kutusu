@@ -16,6 +16,7 @@ import { sfx, setSfx } from './sfx.js';
 import { PLUS, COURSES } from './courses.js';
 import { makeLink, readLink, sendLink } from './sharelink.js';
 import { initPractice } from './practice.js';
+import { initAI } from './ai.js';
 import { AVATARS, avatarSVG } from './avatars.js';
 import { putImg, delImg, imgURL } from './imgstore.js';
 
@@ -789,6 +790,7 @@ function home(){
   bindCards($('vHome'));
   $('vHome').querySelectorAll('.cont [data-open]').forEach(b=>b.onclick=()=>{const st=S.sets.find(x=>x.id===b.dataset.open);openSet(b.dataset.open,st&&!st.cards.length?'edit':b.dataset.mode)});
   $('hs').onsubmit=e=>{e.preventDefault();exQ=$('hq').value;go('explore')};
+  AI.attach($('hq'),$('hs'));
   $('hNew').onclick=()=>$('newSet').click();
   if($('hRev'))$('hRev').onclick=()=>startReview(S.sets,'Bugünkü tekrarlar');
   $('vHome').querySelectorAll('[data-hlt]').forEach(b=>b.onclick=()=>{P.closeSol();libTab(b.dataset.hlt)});
@@ -1090,6 +1092,10 @@ const sources=()=>{const fc=ss=>ss.reduce((a,x)=>a+x.cards.filter(c=>c.t&&c.d).l
 const P=initPractice({$,esc,shuf,norm,fold,S,save,toast,tap,sfx,gain,grade,CATALOG,CATEGORIES,log,sources});
 const L=initLessons({$,esc,shuf,S,save,tap,openSet,go,gain,toast,plus:c=>plus(c),owned:id=>S.sets.find(s=>s.catalogId===id),
   addSet:({catalogId,title,from,to,cards})=>{const st={id:uid(),catalogId,title,from,to,best:null,cards:cards.map(([t,d])=>({id:uid(),t,d,box:1}))};S.sets.push(st);save();return st}});
+const AI=initAI({$,esc,S,save,uid,toast,tap,go,libTab,openSet,openBox,startReview,P,L,C,CATALOG,mastery,due,streak,fold,refreshView,needLogin,inBox,setExQ:v=>{exQ=v}});
+$('aiBtn').onclick=()=>AI.toggle();
+document.addEventListener('click',e=>{if(e.target.closest('[data-ai]'))AI.open()});
+AI.attach($('tq'),$('ts'));
 if(!['home','lib','learn','explore','study','notes'].includes(S.view))S.view='home';
 checkAch();fire();remind();
 go(S.view);
