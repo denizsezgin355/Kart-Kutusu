@@ -1181,3 +1181,4 @@ details.lvl{scroll-margin-top:84px}
 .aisugg button svg{color:var(--blu);flex:none}
 .aisugg button span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .aisugg button:hover{border-color:var(--blu)}
+.aichips button:disabled{opacity:.55;cursor:default}

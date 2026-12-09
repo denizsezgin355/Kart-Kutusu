@@ -5,8 +5,11 @@
 import Anthropic from "npm:@anthropic-ai/sdk";
 import { createClient } from "npm:@supabase/supabase-js@2";
 
-const MODEL = Deno.env.get("AI_MODEL") ?? "claude-opus-5-5";
+// Ana şalter: Secrets'ta AI_ENABLED=1 olmadıkça fonksiyon Claude'a HİÇ istek göndermez (para harcanmaz).
+const ENABLED = Deno.env.get("AI_ENABLED") === "1";
+const MODEL = Deno.env.get("AI_MODEL") ?? "claude-haiku-5-5";
 const DAILY = Number(Deno.env.get("AI_DAILY_LIMIT") ?? 40); // kullanıcı başına günlük mesaj
+const GLOBAL = Number(Deno.env.get("AI_GLOBAL_DAILY_LIMIT") ?? 300); // tüm kullanıcılar toplamı, günlük
 const client = new Anthropic(); // ANTHROPIC_API_KEY ortam değişkeninden okunur
 const admin = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!);
 
@@ -55,6 +58,8 @@ Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: CORS });
   if (req.method !== "POST") return json({ error: "method" }, 405);
 
+  if (!ENABLED) return json({ error: "off", message: "Kutu Asistan şu an kapalı. Yakında açılacak!" }, 503);
+
   // 1) Oturum: yalnızca giriş yapmış kullanıcılar
   const token = (req.headers.get("Authorization") ?? "").replace(/^Bearer\s+/i, "");
   const { data: auth } = await admin.auth.getUser(token);
@@ -73,8 +78,9 @@ Deno.serve(async (req) => {
   const isToolTurn = Array.isArray(last.content) && last.content.some((b) => b.type === "tool_result");
   let left: number | null = null;
   if (!isToolTurn) {
-    const { data, error } = await admin.rpc("kk_ai_use", { uid: user.id, lim: DAILY });
+    const { data, error } = await admin.rpc("kk_ai_use", { uid: user.id, lim: DAILY, glim: GLOBAL });
     if (error) return json({ error: "setup", message: "Asistanın veritabanı kurulumu eksik (ai.sql)." }, 500);
+    if (data === -2) return json({ error: "quota", message: "Asistanın bugünkü toplam kotası doldu. Yarın tekrar dene." }, 429);
     if (data < 0) return json({ error: "limit", message: `Bugünkü ${DAILY} mesaj hakkın doldu. Yarın tekrar görüşelim!` }, 429);
     left = data;
   }
@@ -96,6 +102,9 @@ Deno.serve(async (req) => {
   } catch (e) {
     if (e instanceof Anthropic.RateLimitError) return json({ error: "busy", message: "Asistan şu an çok yoğun, biraz sonra tekrar dene." }, 503);
     if (e instanceof Anthropic.AuthenticationError) return json({ error: "setup", message: "Asistanın API anahtarı geçersiz." }, 500);
+    // Bakiye bittiğinde API isteği reddeder; otomatik yükleme yapılmaz, asistan durur.
+    if (e instanceof Anthropic.APIError && /credit balance|billing|spend limit|usage limit/i.test(String(e.message)))
+      return json({ error: "quota", message: "Asistanın kullanım kotası doldu. Şimdilik kullanılamıyor." }, 503);
     if (e instanceof Anthropic.BadRequestError) return json({ error: "bad", message: "Bu sohbet devam ettirilemiyor. Yeni bir sohbet başlat." }, 400);
     if (e instanceof Anthropic.APIError) return json({ error: "api", message: "Asistana ulaşılamadı. Biraz sonra tekrar dene." }, 502);
     return json({ error: "api", message: "Asistana ulaşılamadı." }, 502);

@@ -1,7 +1,7 @@
 // Topluluk: hesap, set paylaşma, arama. Supabase ayarlı değilse hepsi kapalıdır.
 import { createClient } from '@supabase/supabase-js';
 import { Preferences } from '@capacitor/preferences';
-import { SUPABASE_URL, SUPABASE_ANON_KEY } from './config.js';
+import { SUPABASE_URL, SUPABASE_ANON_KEY, AI_ENABLED } from './config.js';
 
 export const enabled = Boolean(SUPABASE_URL && SUPABASE_ANON_KEY);
 
@@ -129,8 +129,9 @@ export async function modHide(id, hide) { must(await sb.rpc('kk_mod_hide', { set
 export async function modDelete(id) { must(await sb.rpc('kk_mod_delete', { set_id: id })); }
 
 /* Kutu Asistan: Supabase Edge Function "ask" üzerinden Claude'a gider. */
+export const aiOn = () => Boolean(sb && AI_ENABLED);
 export async function askAI(messages) {
-  if (!sb) throw new Error('Asistan bu sürümde kapalı.');
+  if (!sb || !AI_ENABLED) { const e = new Error('Kutu Asistan şu an kapalı. Yakında açılacak!'); e.code = 'off'; throw e; }
   if (!me) { const e = new Error('Asistanı kullanmak için giriş yapmalısın.'); e.code = 'login'; throw e; }
   const { data, error } = await sb.functions.invoke('ask', { body: { messages } });
   if (error) {

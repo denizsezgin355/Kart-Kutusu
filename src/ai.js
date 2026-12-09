@@ -75,10 +75,13 @@ export function initAI(x) {
       else if (m.role === 'err') h += `<div class="aierr"><span>${esc(m.text)}</span>${m.login ? '<button class="btn pri" data-ailogin>Giriş yap</button>' : m.retry ? '<button class="btn soft" data-airetry>Tekrar dene</button>' : ''}</div>`;
     }
     if (busy) h += '<div class="aim ai aidots" aria-label="Asistan yazıyor"><i></i><i></i><i></i></div>';
-    if (C.enabled && !u && !view.some(m => m.login)) h += `<div class="aierr soft"><span>Asistanı kullanmak için ücretsiz bir hesapla giriş yapman gerekiyor.</span><button class="btn pri" data-ailogin>Giriş yap</button></div>`;
+    if (!C.aiOn()) h += `<div class="aierr soft"><span>🛠️ Kutu Asistan hazırlanıyor ve şu an kapalı. Çok yakında burada olacak!</span></div>`;
+    else if (C.enabled && !u && !view.some(m => m.login)) h += `<div class="aierr soft"><span>Asistanı kullanmak için ücretsiz bir hesapla giriş yapman gerekiyor.</span><button class="btn pri" data-ailogin>Giriş yap</button></div>`;
     body.innerHTML = h;
     body.scrollTop = body.scrollHeight;
-    $('aiGo').disabled = busy; q.disabled = busy;
+    const off = !C.aiOn();
+    $('aiGo').disabled = busy || off; q.disabled = busy || off; q.placeholder = off ? 'Kutu Asistan yakında açılıyor…' : 'Bir şey sor ya da yaptır…';
+    body.querySelectorAll('[data-aisug]').forEach(b => { b.disabled = off; });
   }
   body.addEventListener('click', e => {
     const s = e.target.closest('[data-aisug]'); if (s) { q.value = s.dataset.aisug; send(); return; }
@@ -98,6 +101,7 @@ export function initAI(x) {
   /* ---------- SOHBET DÖNGÜSÜ ---------- */
   async function send() {
     const text = q.value.trim(); if (!text || busy) return;
+    if (!C.aiOn()) return;
     if (C.enabled && !C.user()) { view.push({ role: 'user', text }, { role: 'err', text: 'Asistanı kullanmak için giriş yapmalısın.', login: true }); q.value = ''; draw(); return; }
     q.value = ''; q.style.height = 'auto';
     const mark = hist.length;
@@ -122,7 +126,7 @@ export function initAI(x) {
       }
     } catch (e) {
       hist.length = mark; // başarısız turu geri al; aynı mesaj tekrar gönderilebilsin
-      view.push({ role: 'err', text: e.message || 'Asistana ulaşılamadı.', login: e.code === 'login', retry: !['login', 'limit', 'setup'].includes(e.code) });
+      view.push({ role: 'err', text: e.message || 'Asistana ulaşılamadı.', login: e.code === 'login', retry: !['login', 'limit', 'setup', 'off', 'quota'].includes(e.code) });
       if (e.code === 'bad') { hist = []; }
     }
     busy = false; persist(); draw();
