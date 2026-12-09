@@ -1,4 +1,5 @@
 import {startEdit,editing} from './editmode.js';
+import {pageById,navButtons,pageHTML,pagesPanel,bindPages} from './pages.js';
 import {voicePanel,bindVoices} from './voices.js';
 import { loadState, saveState } from './storage.js';
 import { isNative, tap, scheduleReminders, remindPermission, initNative, setBarColor } from './native.js';
@@ -87,14 +88,14 @@ function settings(msg=''){
   <div class="sec"><h3>Renk teması</h3><div class="sw">${Object.entries(PALETTES).map(([k,p])=>`<button data-pal="${k}" class="${S.ui.pal===k?'on':''}"><i><s style="background:${p.field}"></s><s style="background:${p.act[0]}"></s><s style="background:${p.acc}"></s></i>${p.name}</button>`).join('')}</div></div>
   <div class="sec"><h3>Ses efektleri</h3><div class="row"><span class="muted">Doğru/yanlış ve tamamlama sesleri.</span><span class="sp"></span><button class="btn ${S.ui.sfx?'yel':''}" id="sfxT">${S.ui.sfx?'Açık':'Kapalı'}</button></div></div>
   <div class="sec"><h3>Düzenleme modu</h3><div class="row"><span class="muted">Görünüm değişikliklerini canlı izle; beğenmezsen geri al.</span><span class="sp"></span><button class="btn ${editing()?'yel':''}" id="editT">${editing()?'Açık':'Kapalı'}</button></div></div>
-  ${editing()?voicePanel(S.ui):''}
+  ${editing()?pagesPanel(S.ui)+voicePanel(S.ui):''}
   <div class="sec"><h3>Yedek</h3><div class="muted">Tüm setlerini dosya olarak sakla ya da başka cihaza taşı.</div>
   <div class="row" style="margin-top:10px"><button class="btn" id="exp">Dışa aktar</button><label class="btn" for="impf" tabindex="0">Yedekten yükle</label><input type="file" id="impf" accept=".json,application/json" hidden></div><div id="bkmsg" class="muted" style="margin-top:8px">${esc(msg)}</div></div>
   <div class="sec muted">Flash Cards · sürüm 0.9<br><small>Almanca sesler: Piper (Thorsten, Kerstin — CC0); diyaloglardaki erkek sesleri: Kyutai Pocket TTS (CC BY 4.0).</small></div>`;
   if(C.enabled){$('setBody').querySelector('.sec').insertAdjacentHTML('beforebegin',`<div class="sec" id="acct" style="border:0;margin-top:8px;padding-top:0"></div>`);account()}
   $('setBody').querySelectorAll('[data-goal]').forEach(b=>b.onclick=()=>{S.prog.goal=+b.dataset.goal;save();fire();remind();settings()});
-  $('editT').onclick=()=>{if(editing())return;startEdit(S.ui,old=>{for(const k of Object.keys(S.ui))if(!(k in old))delete S.ui[k];Object.assign(S.ui,old);save();theme();renderBox();setSfx(S.ui.sfx);if(S.view==='profile')settings()},()=>{if(S.view==='profile')settings()});save();settings()};
-  if(editing())bindVoices($('setBody'),S.ui,save,settings);
+  $('editT').onclick=()=>{if(editing())return;startEdit(S.ui,old=>{for(const k of Object.keys(S.ui))if(!(k in old))delete S.ui[k];Object.assign(S.ui,old);save();theme();renderBox();setSfx(S.ui.sfx);if(!pageById(S.ui,S.view)&&!['home','learn','explore','study','notes','profile'].includes(S.view)){go('home')}else{renderNav();if(S.view==='profile')settings()}},()=>{if(S.view==='profile')settings()});save();settings()};
+  if(editing()){bindPages($('setBody'),S.ui,save,()=>{renderNav();settings()},go,renderNav);bindVoices($('setBody'),S.ui,save,settings)}
   $('sfxT').onclick=()=>{S.ui.sfx=!S.ui.sfx;setSfx(S.ui.sfx);save();sfx('ok');settings()};
   $('setBody').querySelectorAll('[data-th]').forEach(b=>b.onclick=()=>{S.ui.theme=b.dataset.th;save();theme();settings()});
   $('setBody').querySelectorAll('[data-pal]').forEach(b=>b.onclick=()=>{S.ui.pal=b.dataset.pal;save();theme();renderBox();settings()});
@@ -306,15 +307,16 @@ const pair=x=>x.from&&x.to&&x.from!==x.to?`${langName(x.from)} → ${langName(x.
 const owned=id=>S.sets.find(s=>s.catalogId===id);
 let exQ='',exCat='all';
 
+function renderNav(){const n=$('bnav');n.querySelectorAll('[data-custom]').forEach(b=>b.remove());n.insertAdjacentHTML('beforeend',navButtons(S.ui));n.classList.toggle('many',n.children.length>5);for(const b of n.children)b.classList.toggle('on',b.dataset.v===S.view)}
 function go(v){
   stopSpeak();if(run)run.tok=null;
-  S.view=v;save();document.body.dataset.view=v;
-  for(const b of $('bnav').children)b.classList.toggle('on',b.dataset.v===v);
+  S.view=v;save();document.body.dataset.view=v;renderNav();
   if(v!=='profile')S.prev=v;
-  for(const x of ['Home','Learn','Explore','Study','Notes','Profile'])$('v'+x).hidden=('v'+x)!=='v'+v[0].toUpperCase()+v.slice(1);
+  const cp=pageById(S.ui,v);
+  for(const x of ['Home','Learn','Explore','Study','Notes','Profile','Page'])$('v'+x).hidden=cp?x!=='Page':('v'+x)!=='v'+v[0].toUpperCase()+v.slice(1);
   $('openSettings').classList.toggle('on',v==='profile');
   clearInterval(tick);
-  if(v==='home')home();else if(v==='explore')explore();else if(v==='learn')L.show();else if(v==='notes')N.show();else if(v==='profile')settings();else render(true);
+  if(cp)$('vPage').innerHTML=pageHTML(cp);else if(v==='home')home();else if(v==='explore')explore();else if(v==='learn')L.show();else if(v==='notes')N.show();else if(v==='profile')settings();else render(true);
   window.scrollTo(0,0);
 }
 function openSet(id,mode='cards'){S.cur=id;S.mode=mode;go('study')}
@@ -482,7 +484,7 @@ C.init(()=>{if(S.view==='profile')account();fire();refreshView()}).then(()=>{if(
 const N=initNotes({$,esc,S,save,uid,toast,gain});
 const L=initLessons({$,esc,shuf,S,save,tap,openSet,go,gain,owned:id=>S.sets.find(s=>s.catalogId===id),
   addSet:({catalogId,title,from,to,cards})=>{const st={id:uid(),catalogId,title,from,to,best:null,cards:cards.map(([t,d])=>({id:uid(),t,d,box:1}))};S.sets.push(st);save();return st}});
-if(!['home','learn','explore','study','notes'].includes(S.view))S.view='home';
+if(!['home','learn','explore','study','notes'].includes(S.view)&&!pageById(S.ui,S.view))S.view='home';
 fire();remind();
 go(S.view);
 const intro=$('intro');

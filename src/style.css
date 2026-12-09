@@ -539,3 +539,11 @@ dialog::backdrop{background:#05060899;-webkit-backdrop-filter:blur(4px);backdrop
 .editbar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(76px + env(safe-area-inset-bottom));z-index:60;display:flex;gap:8px;align-items:center;width:min(94vw,520px);padding:10px 12px;border-radius:16px;background:var(--card,#fff);color:inherit;border:2px solid var(--acc);box-shadow:0 8px 28px #0004}
 .editbar .sp{flex:1}
 body.editing main{outline:2px dashed var(--acc);outline-offset:-4px}
+
+.bnav.many button{min-width:0;flex:1;padding-inline:4px;font-size:11px}
+.bnav .pic{font-size:22px;line-height:24px}
+.cpage{padding:8px 4px 110px;max-width:640px;margin:0 auto}.cpage h1{margin:8px 0 12px}.cpage p{line-height:1.6}
+.pgrow{margin-bottom:12px}.pgrow textarea{width:100%;margin-top:6px;box-sizing:border-box}
+.editbar{bottom:calc(96px + env(safe-area-inset-bottom))}
+.editbar .btn,.editbar b{white-space:nowrap}
+.bnav.many button span:last-child{white-space:nowrap;font-size:10.5px}
