@@ -7,7 +7,7 @@ export const PATH = {
   A2: ['Hayat hikâyem', 'İş ve meslek', 'Seyahat', 'Bayramlar ve hediyeler', 'Alışveriş ve moda', 'Sağlıklı yaşam', 'Medya', 'Komşular ve gelecek',
        'Bürgeramt\'ta', 'Bankada', 'Özgeçmiş ve staj', 'Telefonda', 'İlk iş günü', 'Sipariş ve şikâyet', 'Tatil planı', 'Noel pazarı'],
   B1: ['Eğitim ve öğrenme', 'İş başvurusu', 'Çevre', 'İlişkiler', 'Teknoloji', 'Toplum', 'Kültür ve gezi', 'Spor ve sağlık', 'Gönüllülük', 'Spor kulübü', 'Taşınma', 'Kültür farkları', 'Lübeck gezisi', 'Tartışma', 'İzmir ziyareti', 'Karar'],
-  B2: ['Kariyer', 'Bilim ve teknik', 'Medya ve görüş', 'Ekonomi', 'Gelecek', 'Sanat', 'Psikoloji', 'Toplum'],
+  B2: ['Kariyer', 'Bilim ve teknik', 'Medya ve görüş', 'Ekonomi', 'Gelecek', 'Sanat', 'Psikoloji', 'Toplum', 'Terfi', 'Pazarlık', 'Araştırma projesi', 'Yalan haber', 'Girişim', 'Sanat sergisi', 'Düğün', 'Benim hikâyem'],
   C1: ['Bilim dili', 'Tartışma', 'İletişim', 'Hukuk ve iş', 'Medya', 'Edebiyat', 'Küreselleşme', 'Etik'],
 };
 // Klasördeki her uX.js dosyası otomatik kaydolur: a1/u2.js → 'a1-2'
