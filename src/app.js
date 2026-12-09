@@ -1,5 +1,6 @@
 import {startEdit,editing} from './editmode.js';
 import {pageById,navButtons,pageHTML,pagesPanel,bindPages} from './pages.js';
+import {initLayout,refreshLayout} from './layout.js';
 import {voicePanel,bindVoices} from './voices.js';
 import { loadState, saveState } from './storage.js';
 import { isNative, tap, scheduleReminders, remindPermission, initNative, setBarColor } from './native.js';
@@ -96,7 +97,7 @@ function settings(msg=''){
   <div class="sec muted">Flash Cards · sürüm 0.9<br><small>Almanca sesler: Piper (Thorsten, Kerstin — CC0); diyaloglardaki erkek sesleri: Kyutai Pocket TTS (CC BY 4.0).</small></div>`;
   if(C.enabled){$('setBody').querySelector('.sec').insertAdjacentHTML('beforebegin',`<div class="sec" id="acct" style="border:0;margin-top:8px;padding-top:0"></div>`);account()}
   $('setBody').querySelectorAll('[data-goal]').forEach(b=>b.onclick=()=>{S.prog.goal=+b.dataset.goal;save();fire();remind();settings()});
-  $('editT').onclick=()=>{if(editing())return;startEdit(S.ui,old=>{for(const k of Object.keys(S.ui))if(!(k in old))delete S.ui[k];Object.assign(S.ui,old);save();theme();applyLogo();renderBox();setSfx(S.ui.sfx);if(!pageById(S.ui,S.view)&&!['home','learn','explore','study','notes','profile'].includes(S.view)){go('home')}else{renderNav();if(S.view==='profile')settings()}},()=>{if(S.view==='profile')settings()});save();settings()};
+  $('editT').onclick=()=>{if(editing())return;startEdit(S.ui,old=>{for(const k of Object.keys(S.ui))if(!(k in old))delete S.ui[k];Object.assign(S.ui,old);save();theme();applyLogo();refreshLayout();renderBox();setSfx(S.ui.sfx);if(!pageById(S.ui,S.view)&&!['home','learn','explore','study','notes','profile'].includes(S.view)){go('home')}else{renderNav();if(S.view==='profile')settings()}},()=>{if(S.view==='profile')settings()});save();settings()};
   if(editing()){
     const cp=$('colP');if(cp){cp.oninput=()=>{S.ui.color=cp.value;S.ui.pal='ozel';save();theme();renderBox()};cp.onchange=()=>settings()}
     $('setBody').querySelectorAll('[data-lm]').forEach(b=>b.onclick=()=>{S.ui.logo=Object.assign({},S.ui.logo,{mode:b.dataset.lm});save();applyLogo();settings()});
@@ -492,7 +493,7 @@ const L=initLessons({$,esc,shuf,S,save,tap,openSet,go,gain,owned:id=>S.sets.find
   addSet:({catalogId,title,from,to,cards})=>{const st={id:uid(),catalogId,title,from,to,best:null,cards:cards.map(([t,d])=>({id:uid(),t,d,box:1}))};S.sets.push(st);save();return st}});
 if(!['home','learn','explore','study','notes'].includes(S.view)&&!pageById(S.ui,S.view))S.view='home';
 fire();remind();
-applyLogo();go(S.view);
+applyLogo();initLayout(()=>S.ui,save);go(S.view);
 const intro=$('intro');
 const endIntro=()=>{if(!intro.isConnected||intro.classList.contains('out'))return;intro.classList.add('out');setTimeout(()=>intro.remove(),700)};
 intro.addEventListener('click',endIntro);
