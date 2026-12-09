@@ -1051,3 +1051,4 @@ body[data-view=study] .setbar .sets{display:flex}
 .strk{align-items:flex-start}
 .strk .sflame{align-self:flex-start;padding-top:4px}
 @media(max-width:520px){.strk{flex-direction:column;gap:8px}.strk .sflame{display:flex;align-items:center;gap:8px;align-self:stretch;text-align:left}.strk .sflame b{font-size:22px}.sflame.max::before{inset:-4px}.wk button i{display:none}}
+.tmore{display:flex;justify-content:center;margin:12px 0 4px}
