@@ -499,8 +499,23 @@ document.addEventListener('keydown',e=>{if(!rev||S.view!=='lib'||/INPUT|TEXTAREA
 function openBox(id){const b=S.boxes.find(x=>x.id===id);if(!b)return;b.at=Date.now();save();libBox=id;rev=null;go('lib')}
 function setRow(st){
   const bx=boxOf(st);
-  return `<div class="srow"><button class="sopen" data-open="${esc(st.id)}"><span class="rico" aria-hidden="true">${SETI}</span><span><b>${esc(st.title||'Adsız set')}</b><span class="meta">${st.cards.length} kart · ustalık %${mastery(st)}${due(st)?` · ${due(st)} tekrar`:''}${!libBox&&bx?` · 📦 ${esc(bx.title)}`:''}</span></span></button><button class="btn soft sm" data-pick="${esc(st.id)}">${bx?'Taşı':'Kutuya ekle'}</button></div>`;
+  return `<div class="srow"><button class="sopen" data-open="${esc(st.id)}"><span class="rico" aria-hidden="true">${SETI}</span><span><b>${esc(st.title||'Adsız set')}</b><span class="meta">${st.cards.length} kart · ustalık %${mastery(st)}${due(st)?` · ${due(st)} tekrar`:''}${!libBox&&bx?` · 📦 ${esc(bx.title)}`:''}</span></span></button><button class="btn soft sm" data-pick="${esc(st.id)}">${bx?'Taşı':'Kutuya ekle'}</button><button class="sdel" data-sdel="${esc(st.id)}" aria-label="“${esc(st.title||'Adsız set')}” setini sil" title="Seti sil"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg></button></div>`;
 }
+// Setler listesinde küçük silme butonu: satır içinde onay sorulur.
+document.addEventListener('click',e=>{
+  const b=e.target.closest('[data-sdel]');if(!b)return;
+  const st=S.sets.find(x=>x.id===b.dataset.sdel),row=b.closest('.srow');if(!st||!row)return;
+  const keep=row.innerHTML;row.classList.add('ask');
+  row.innerHTML=`<span class="sq">“${esc(st.title||'Adsız set')}” ve ${st.cards.length} kartı silinsin mi? <small>Bu işlem geri alınamaz.</small></span><span class="sqb"><button class="btn sm" data-sno>Vazgeç</button><button class="btn sm dang" data-syes>Sil</button></span>`;
+  row.querySelector('[data-sno]').onclick=ev=>{ev.stopPropagation();row.classList.remove('ask');row.innerHTML=keep};
+  row.querySelector('[data-syes]').focus();
+  row.querySelector('[data-syes]').onclick=ev=>{ev.stopPropagation();
+    S.sets=S.sets.filter(x=>x!==st);
+    for(const c of S.classes||[])if(Array.isArray(c.sids))c.sids=c.sids.filter(id=>id!==st.id);
+    if(!S.sets.length)S.sets.push({id:uid(),title:'Yeni set',best:null,cards:[]});
+    if(S.cur===st.id)S.cur=S.sets[0].id;
+    save();toast('🗑️ Set silindi');render(true);if(S.view==='lib')lib()};
+});
 const LT=[['boxes','Kutular'],['sets','Setler'],['act','Aktiviteler'],['class','Sınıflar'],['tests','Uygulama testleri'],['sol','Kütüphane']];
 let clsOpen=null,setQ='',setSort='recent';
 const CLSI='<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 20a6 6 0 0 1 12 0"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14.2A5 5 0 0 1 21 19"/></svg>';

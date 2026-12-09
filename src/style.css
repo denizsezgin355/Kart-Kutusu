@@ -1002,3 +1002,10 @@ body[data-view=study] .setbar .sets{display:flex}
 .ned .nbody{min-height:34vh}
 .natt{display:grid;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px}
 .natt .btn.on{border-color:var(--blu);color:var(--blu)}
+.sdel{flex:none;width:34px;height:34px;display:grid;place-items:center;border:0;border-radius:10px;background:none;color:var(--mut)}
+.sdel:hover,.sdel:focus-visible{color:var(--bad);background:color-mix(in oklab,var(--bad) 10%,var(--card))}
+.srow.ask{background:color-mix(in oklab,var(--bad) 8%,var(--card));border-color:color-mix(in oklab,var(--bad) 40%,var(--line));padding:10px 12px;flex-wrap:wrap}
+.srow.ask .sq{flex:1;min-width:200px;font-weight:600}.srow.ask small{display:block;color:var(--mut);font-weight:500}
+.btn.dang{background:var(--bad);border-color:var(--bad);color:#fff}
+.srow.ask .sqb{display:flex;gap:8px;margin-left:auto}
+@media(max-width:600px){.srow.ask .sqb{width:100%}.srow.ask .sqb .btn{flex:1}}
