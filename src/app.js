@@ -29,11 +29,13 @@ if(!S||!Array.isArray(S.sets)){S={sets:sample(),cur:null,mode:'cards'};}
 if(!S.sets.length)S.sets=sample();
 if(!S.sets.find(s=>s.id===S.cur))S.cur=S.sets[0].id;
 const save=()=>saveState(KEY,S);
-S.ui=Object.assign({theme:'system',pal:'sari',sfx:true},S.ui);
+S.ui=Object.assign({theme:'system',pal:'gumus',sfx:true},S.ui);
+if(!S.ui.v9){S.ui.v9=1;if(S.ui.pal==='sari')S.ui.pal='gumus';}
 setSfx(S.ui.sfx);
 initProg(S);
 S.rem=Object.assign({on:!!S.remind,h:20,m:0},S.rem);delete S.remind;
-const theme=()=>setBarColor(applyTheme(S.ui.theme,S.ui.pal));
+const theme=()=>{const t=applyTheme(S.ui.theme,S.ui.pal);setBarColor(t.bar,t.dark)};
+matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change',()=>{if(S.ui.theme==='system')theme()});
 theme();
 const set=()=>S.sets.find(s=>s.id===S.cur);
 const $=id=>document.getElementById(id);
@@ -84,7 +86,7 @@ function settings(msg=''){
   <div class="sec"><h3>Ses efektleri</h3><div class="row"><span class="muted">Doğru/yanlış ve tamamlama sesleri.</span><span class="sp"></span><button class="btn ${S.ui.sfx?'yel':''}" id="sfxT">${S.ui.sfx?'Açık':'Kapalı'}</button></div></div>
   <div class="sec"><h3>Yedek</h3><div class="muted">Tüm setlerini dosya olarak sakla ya da başka cihaza taşı.</div>
   <div class="row" style="margin-top:10px"><button class="btn" id="exp">Dışa aktar</button><label class="btn" for="impf" tabindex="0">Yedekten yükle</label><input type="file" id="impf" accept=".json,application/json" hidden></div><div id="bkmsg" class="muted" style="margin-top:8px">${esc(msg)}</div></div>
-  <div class="sec muted">Kart Kutusu · sürüm 0.8<br><small>Almanca sesler: Piper (Thorsten, Kerstin — CC0).</small></div>`;
+  <div class="sec muted">Flash Cards · sürüm 0.9<br><small>Almanca sesler: Piper (Thorsten, Kerstin — CC0).</small></div>`;
   if(C.enabled){$('setBody').querySelector('.sec').insertAdjacentHTML('beforebegin',`<div class="sec" id="acct" style="border:0;margin-top:8px;padding-top:0"></div>`);account()}
   $('setBody').querySelectorAll('[data-goal]').forEach(b=>b.onclick=()=>{S.prog.goal=+b.dataset.goal;save();fire();remind();settings()});
   $('sfxT').onclick=()=>{S.ui.sfx=!S.ui.sfx;setSfx(S.ui.sfx);save();sfx('ok');settings()};
@@ -428,7 +430,7 @@ function preview(id){
   <h2 id="pvH">${esc(c.title)}</h2><p class="meta">${esc([pair(c),c.cards.length+' kart'].filter(Boolean).join(' · '))}</p><p>${esc(c.desc)}</p>
   <div class="tags">${c.tags.map(t=>`<span>${esc(t)}</span>`).join('')}</div>
   <ol class="pvl">${c.cards.map(([t,d])=>`<li><b>${esc(t)}</b><span>${esc(d)}</span></li>`).join('')}</ol>
-  <div class="pvf"><span class="muted">Kart Kutusu hazır seti</span><span class="sp"></span>${mine?`<button class="btn pri" id="pvGo">Çalışmaya başla</button>`:`<button class="btn pri" id="pvAdd">Kütüphaneme ekle</button>`}</div>`;
+  <div class="pvf"><span class="muted">Flash Cards hazır seti</span><span class="sp"></span>${mine?`<button class="btn pri" id="pvGo">Çalışmaya başla</button>`:`<button class="btn pri" id="pvAdd">Kütüphaneme ekle</button>`}</div>`;
   $('pvX').onclick=()=>pv.close();
   if($('pvGo'))$('pvGo').onclick=()=>{pv.close();openSet(mine.id)};
   if($('pvAdd'))$('pvAdd').onclick=()=>{
@@ -477,7 +479,9 @@ if(!['home','learn','explore','study','notes'].includes(S.view))S.view='home';
 fire();remind();
 go(S.view);
 const intro=$('intro');
-setTimeout(()=>{intro.classList.add('out');intro.addEventListener('transitionend',()=>intro.remove(),{once:true});setTimeout(()=>intro.remove(),800)},matchMedia('(prefers-reduced-motion: reduce)').matches?150:1500);
+const endIntro=()=>{if(!intro.isConnected||intro.classList.contains('out'))return;intro.classList.add('out');setTimeout(()=>intro.remove(),700)};
+intro.addEventListener('click',endIntro);
+setTimeout(endIntro,matchMedia('(prefers-reduced-motion: reduce)').matches?200:2500);
 }
 
 start();

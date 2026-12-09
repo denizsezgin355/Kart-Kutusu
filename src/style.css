@@ -1,12 +1,13 @@
-/* VOICE everyday study tool, confident and quick
+/* VOICE Flash Cards — calm, premium study tool (v0.9: silver/graphite metal)
+   was: everyday study tool, confident and quick
    IDEA a Leitner card box: index cards that move compartment by compartment as you learn them
    PICTURE the large study card in the middle, with the five-slot card box beside it showing where every card sits
    COLOUR white / near-black, one palette field (default highlighter yellow) + one action colour; see theme.js
    TYPE Archivo 800 display + Archivo text
    LAYOUT laptop: title row, study panel left (2/3) with box right (1/3); phone: title, panel, box */
-:root{color-scheme:light;--bg:#ffffff;--ink:#14161c;--mut:#5b6070;--line:#e3e5ec;--card:#ffffff;--soft:#f4f5f9;--yel:#ffd400;--blu-l:#2f45ff;--blu-d:#8592ff;--blu:var(--blu-l);--on:#ffffff;--acc:#ff6b57;--ok:#0f8a4a;--bad:#d42a2a}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#101217;--ink:#eef0f6;--mut:#a3a9b8;--line:#2a2e3a;--card:#1a1d26;--soft:#161922;--blu:var(--blu-d);--on:#101217;--ok:#4fd18b;--bad:#ff7a7a}}
-:root[data-theme=dark]{color-scheme:dark;--bg:#101217;--ink:#eef0f6;--mut:#a3a9b8;--line:#2a2e3a;--card:#1a1d26;--soft:#161922;--blu:var(--blu-d);--on:#101217;--ok:#4fd18b;--bad:#ff7a7a}
+:root{color-scheme:light;--bg:#f3f4f6;--ink:#0e1014;--mut:#646b78;--line:#e1e4e9;--card:#ffffff;--soft:#eceef1;--yel:#ffd400;--blu-l:#2f45ff;--blu-d:#8592ff;--blu:var(--blu-l);--on:#ffffff;--acc:#ff6b57;--ok:#0f8a4a;--bad:#d42a2a}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#0b0c0f;--ink:#eceef2;--mut:#9aa1ad;--line:#25282f;--card:#15171c;--soft:#111318;--blu:var(--blu-d);--on:#0b0c0f;--ok:#4fd18b;--bad:#ff7a7a}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0b0c0f;--ink:#eceef2;--mut:#9aa1ad;--line:#25282f;--card:#15171c;--soft:#111318;--blu:var(--blu-d);--on:#0b0c0f;--ok:#4fd18b;--bad:#ff7a7a}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
 body{background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
@@ -101,15 +102,6 @@ summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:
 .bk{border-top:1px solid var(--line);margin-top:18px;padding-top:16px}
 label.btn{display:inline-flex;align-items:center;cursor:pointer}
 /* açılış animasyonu */
-#intro{position:fixed;inset:0;z-index:50;background:var(--yel);display:grid;place-content:center;justify-items:center;gap:18px;color:#14161c;transition:opacity .35s ease,transform .45s cubic-bezier(.6,0,.4,1)}
-#intro.out{opacity:0;transform:translateY(-4%);pointer-events:none}
-#intro .ic{width:min(46vw,220px);aspect-ratio:1}
-#intro svg{width:100%;height:100%;overflow:visible}
-#intro b{font-size:clamp(26px,6vw,34px);font-weight:800;letter-spacing:-.02em;opacity:0;animation:fadeUp .4s .95s ease forwards}
-#intro .c1,#intro .c2,#intro .c3{transform-box:fill-box;transform-origin:center;opacity:0;animation:drop .55s cubic-bezier(.2,.9,.3,1.25) forwards}
-#intro .c1{animation-delay:.15s}#intro .c2{animation-delay:.35s}#intro .c3{animation-delay:.55s}
-#intro .bx{transform-box:fill-box;transform-origin:50% 100%;animation:pop .45s cubic-bezier(.2,.9,.3,1.3) both}
-#intro .sh{opacity:0;animation:shade .3s .1s forwards}
 @keyframes shade{to{opacity:.14}}
 @keyframes drop{from{opacity:0;transform:translateY(-140%) rotate(-8deg)}60%{opacity:1}to{opacity:1;transform:none}}
 @keyframes pop{from{transform:scale(.6,.4)}to{transform:none}}
@@ -438,3 +430,90 @@ mark.gl{background:transparent;color:inherit;text-decoration:underline dotted va
 .strk .sbody{flex:1;min-width:0}
 .seg [data-goal]{display:flex;flex-direction:column;align-items:center;line-height:1.2}
 .seg [data-goal] small{font-size:11px;color:var(--mut);font-weight:500}
+
+/* ==== v0.9 Flash Cards — premium: gümüş / grafit metal ==== */
+:root{--yel:#d6dae0;--blu-l:#15171c;--blu-d:#e6e9ee;--acc:#7c8799;
+  --metal:linear-gradient(135deg,color-mix(in oklab,var(--yel) 40%,#fff) 0%,var(--yel) 36%,color-mix(in oklab,var(--yel) 50%,#fff) 54%,color-mix(in oklab,var(--yel) 80%,#000) 100%);
+  --graphite:linear-gradient(135deg,#2d3139 0%,#17191e 52%,#0b0c0f 100%);
+  --sh:0 1px 2px #0000000a,0 12px 32px -18px #0000002e;--sh2:0 24px 48px -24px #00000047;--hl:inset 0 1px 0 #ffffffb3;
+  --silver-t:linear-gradient(120deg,#6f7682,#b7bdc6 40%,#7e8591 60%,#9aa1ac)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--sh:0 1px 0 #ffffff06 inset,0 14px 34px -18px #000000b3;--sh2:0 26px 50px -24px #000000d9;--hl:inset 0 1px 0 #ffffff59;--silver-t:linear-gradient(120deg,#aeb4bd,#f4f6f8 42%,#9aa1ab 62%,#dfe2e6)}}
+:root[data-theme=dark]{--sh:0 1px 0 #ffffff06 inset,0 14px 34px -18px #000000b3;--sh2:0 26px 50px -24px #000000d9;--hl:inset 0 1px 0 #ffffff59;--silver-t:linear-gradient(120deg,#aeb4bd,#f4f6f8 42%,#9aa1ab 62%,#dfe2e6)}
+body{letter-spacing:-.003em;-webkit-font-smoothing:antialiased}
+h1{letter-spacing:-.03em}
+/* üst çubuk: buzlu cam */
+.top{background:color-mix(in oklab,var(--bg) 78%,transparent);-webkit-backdrop-filter:saturate(1.6) blur(20px);backdrop-filter:saturate(1.6) blur(20px);border-bottom:1px solid color-mix(in oklab,var(--line) 80%,transparent);color:var(--ink)}
+.logo{gap:10px;font-size:19px;letter-spacing:-.02em}
+.logo .lm{width:32px;height:32px;flex:none;filter:drop-shadow(0 2px 3px #0003)}
+.logo em{font-style:normal;font-weight:600;background:var(--silver-t);-webkit-background-clip:text;background-clip:text;color:transparent}
+.gear{color:var(--ink)}.gear:hover{background:color-mix(in oklab,var(--ink) 8%,transparent)}
+.fire{background:var(--card);color:var(--ink);border:1px solid var(--line);box-shadow:var(--sh)}
+.fire .bg{stroke:var(--line)}
+.ava{border:1px solid color-mix(in oklab,var(--yel) 60%,#000 12%);background:var(--metal);color:#0e1014;box-shadow:var(--hl),var(--sh)}
+.ava.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.ava.big{background:var(--metal);border:1px solid color-mix(in oklab,var(--yel) 60%,#000 12%);box-shadow:var(--hl),var(--sh2)}
+/* yüzeyler */
+.panel{background:var(--card);border:1px solid var(--line);box-shadow:var(--sh)}
+.box,.sc,.mc,.lvl,.gram,.rtext,.gl,.nc,.glist button,.q,.lpromo,.uc,.wl2 li{box-shadow:var(--sh)}
+.lvl .uc{box-shadow:none;background:var(--soft)}
+.mc.add{box-shadow:none}
+.sc:hover,.mc:hover,.glist button:hover,.uc:not(.off):hover,.opt:not(:disabled):hover,.opt:hover{border-color:color-mix(in oklab,var(--ink) 30%,var(--line))}
+.lpromo{border:1px solid var(--line)}
+.lvb{background:var(--graphite);color:#eef0f3;box-shadow:var(--hl)}
+/* düğmeler */
+.btn{border:1px solid var(--line);background:var(--card);border-radius:14px;box-shadow:var(--sh)}
+.btn.ghost{box-shadow:none;background:transparent}
+.btn.pri{background:var(--blu);border-color:transparent;color:var(--on);box-shadow:inset 0 1px 0 #ffffff26,0 10px 22px -12px color-mix(in oklab,var(--blu) 80%,transparent)}
+.btn.yel{background:var(--metal);border:1px solid color-mix(in oklab,var(--yel) 60%,#000 14%);color:#0e1014;box-shadow:var(--hl),var(--sh)}
+.search input{border:1px solid var(--line);box-shadow:var(--sh)}
+.search input:focus{border-color:color-mix(in oklab,var(--ink) 40%,var(--line))}
+.inp{border:1px solid var(--line)}
+.inp:focus{border-color:color-mix(in oklab,var(--ink) 45%,var(--line))}
+/* bugünkü tekrar kartı: fırçalanmış grafit */
+.today{background:var(--graphite);color:#f1f3f6;border:1px solid #ffffff1c;position:relative;overflow:hidden;box-shadow:var(--sh2),inset 0 1px 0 #ffffff1f;isolation:isolate}
+.today::before{content:"";position:absolute;inset:0;z-index:-1;background:repeating-linear-gradient(90deg,#ffffff03 0 1px,transparent 1px 3px),linear-gradient(115deg,transparent 30%,#ffffff12 46%,transparent 62%)}
+.today p{color:#c3c8d0}
+.today .btn{background:var(--metal);color:#0e1014;border:0;box-shadow:var(--hl),0 8px 20px -10px #000c}
+/* metalik vurgu yüzeyleri */
+.lvcard,.series{background:var(--metal);color:#0e1014;border:1px solid #ffffff80;box-shadow:var(--hl),var(--sh2)}
+.lvcard .btn{background:#ffffff8c;border-color:#0e10142e;color:#0e1014}.lvcard .btn.pri{background:#0e1014;color:#f2f4f7;border-color:#0e1014}
+.lvbig{background:var(--metal);box-shadow:var(--hl),0 0 0 8px color-mix(in oklab,var(--yel) 30%,transparent)}
+.say{background:var(--metal);color:#0e1014;box-shadow:var(--hl),0 2px 6px #0000002e}
+.mast .prog b,.mc .prog b{background:var(--blu)}
+.prog{background:color-mix(in oklab,var(--line) 85%,transparent)}
+/* alt menü: buzlu cam */
+.bnav{background:color-mix(in oklab,var(--card) 76%,transparent);-webkit-backdrop-filter:saturate(1.6) blur(22px);backdrop-filter:saturate(1.6) blur(22px);border:1px solid color-mix(in oklab,var(--line) 85%,transparent);box-shadow:0 20px 44px -18px #00000059}
+.bnav button.on{background:var(--metal);color:#0e1014;box-shadow:var(--hl),0 3px 10px -2px #0000002e}
+/* bilgi kartı: metal plaka yığını */
+.face{border:1px solid var(--line);border-radius:20px;box-shadow:0 12px 0 -6px color-mix(in oklab,var(--card) 90%,var(--ink) 10%),0 24px 0 -12px color-mix(in oklab,var(--card) 80%,var(--ink) 20%),0 34px 50px -26px #00000059}
+.face::after{border-top-color:color-mix(in oklab,var(--acc) 45%,transparent)}
+.opt,.tile{border-width:1px;box-shadow:var(--sh)}
+.strk{background:linear-gradient(135deg,#ff8a3d14,transparent 55%),var(--card);box-shadow:var(--sh)}
+.stage2{border:1px solid var(--line);border-radius:18px;box-shadow:var(--sh)}
+dialog{border-radius:22px;border:1px solid var(--line);box-shadow:0 30px 80px -20px #0009}
+dialog::backdrop{background:#05060899;-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+.toast{box-shadow:var(--sh2)}
+.sw button{border-width:1px;box-shadow:var(--sh)}.sw button.on{border-color:var(--ink);box-shadow:0 0 0 1px var(--ink),var(--sh)}
+.sw i s:first-child{background-image:linear-gradient(135deg,#ffffff99,transparent 50%,#0000001f)}
+.chips button,.seg2 button{border-width:1px}
+/* açılış animasyonu */
+#intro{position:fixed;inset:0;z-index:50;background:radial-gradient(120% 80% at 50% 36%,#282c34 0%,#131519 48%,#07080a 100%);display:grid;place-content:center;justify-items:center;gap:4px;color:#eef0f3;cursor:pointer;transition:opacity .6s ease,filter .6s ease,transform .7s cubic-bezier(.6,0,.3,1)}
+#intro.out{opacity:0;filter:blur(8px);transform:scale(1.04);pointer-events:none}
+#intro .ic{width:min(56vw,250px);aspect-ratio:1}
+#intro svg{width:100%;height:100%;overflow:visible}
+#intro .p1,#intro .p2,#intro .p3{opacity:0;animation:plate 1s cubic-bezier(.16,1,.3,1) forwards}
+#intro .p3{--fx:-460px;animation-delay:.12s}#intro .p2{--fx:460px;animation-delay:.3s}#intro .p1{--fx:-460px;animation-delay:.48s}
+#intro .ic{animation:breathe 2.4s 1.3s ease-in-out both}
+#intro .shine{animation:shine 1.1s 1.15s cubic-bezier(.4,0,.2,1) both}
+#intro .wm{display:flex;gap:.26em;font-size:clamp(32px,9vw,46px);font-weight:800;letter-spacing:-.02em;line-height:1;margin-top:6px}
+#intro .wm b{opacity:0;animation:track 1s 1s cubic-bezier(.2,.8,.2,1) forwards}
+#intro .wm b+b{font-weight:600;background:linear-gradient(100deg,#8d949f 0%,#f5f7f9 40%,#a3aab4 55%,#e3e6ea 100%) 0 0/220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:track 1s 1.12s cubic-bezier(.2,.8,.2,1) forwards,sheen 1.4s 1.5s ease-in-out both}
+#intro .ln{display:block;height:1px;width:0;margin:14px 0 6px;background:linear-gradient(90deg,transparent,#cfd4db,transparent);animation:line .9s 1.45s cubic-bezier(.2,.8,.2,1) forwards}
+#intro .tg{font-size:13px;letter-spacing:.32em;text-transform:uppercase;color:#9aa1ab;opacity:0;animation:fadeUp .6s 1.7s ease forwards}
+@keyframes plate{from{opacity:0;transform:translate(var(--fx),0)}35%{opacity:1}to{opacity:1;transform:none}}
+@keyframes breathe{50%{transform:translateY(-4px)}}
+@keyframes shine{from{transform:translateX(0)}to{transform:translateX(760px)}}
+@keyframes track{from{opacity:0;letter-spacing:.5em;filter:blur(8px)}to{opacity:1;letter-spacing:-.02em;filter:none}}
+@keyframes sheen{from{background-position:100% 0}to{background-position:0 0}}
+@keyframes line{to{width:min(56vw,180px)}}
+@media(prefers-reduced-motion:reduce){#intro *{animation-duration:.01s!important;animation-delay:0s!important}}
