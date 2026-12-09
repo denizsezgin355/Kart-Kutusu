@@ -1,5 +1,5 @@
 import { loadState, saveState } from './storage.js';
-import { isNative, tap, scheduleReminders, remindPermission, initNative, setBarColor } from './native.js';
+import { isNative, tap, scheduleReminders, remindPermission, initNative, setBarColor, goalText, remindText } from './native.js';
 import { initProg, addXP, streak, todayXP, doneToday, week, GOALS } from './progress.js';
 import { initNotes } from './notes.js';
 import { swipe } from './swipe.js';
@@ -40,7 +40,7 @@ initProg(S);
 S.boxes=Array.isArray(S.boxes)?S.boxes:[];
 S.classes=Array.isArray(S.classes)?S.classes:[];
 S.log=Array.isArray(S.log)?S.log:[];
-S.rem=Object.assign({on:!!S.remind,h:20,m:0},S.rem);delete S.remind;
+S.rem=Object.assign({on:!!S.remind,h:20,m:0,goalOn:false,gh:9,gm:0},S.rem);delete S.remind;
 const theme=()=>setBarColor(applyTheme(S.ui.theme,S.ui.pal));
 theme();
 const set=()=>S.sets.find(s=>s.id===S.cur);
@@ -49,7 +49,19 @@ const panel=$('panel');
 let run={};let tick=null;
 function toast(t){const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),2800)}
 function fire(){const s=streak(S),x=todayXP(S),g=S.prog.goal;$('fireN').textContent=s;$('fireR').setAttribute('stroke-dasharray',`${Math.min(100,x/g*100)} 100`);$('fire').classList.toggle('done',x>=g);$('fire').setAttribute('aria-label',`Seri ${s} gün, bugün ${Math.min(x,g)}/${g} puan`);const u=C.user&&C.user();$('avaT').textContent=(u&&u.username?u.username[0]:'K').toUpperCase();bell()}
-function remind(){return scheduleReminders({...S.rem,streak:streak(S),skipToday:doneToday(S)})}
+function remind(){webNotify();return scheduleReminders({...S.rem,goal:S.prog.goal,due:dueIn(S.sets).length,streak:streak(S),skipToday:doneToday(S)})}
+/* Web: uygulama açıkken aynı iki bildirim (sabah hedef, akşam hatırlatma); günde en fazla 2 */
+async function webNotify(){
+  if(isNative||typeof Notification==='undefined'||Notification.permission!=='granted'||(!S.rem.on&&!S.rem.goalOn))return;
+  const d=new Date(),k=d.toDateString();if(!S.nSent||S.nSent.d!==k)S.nSent={d:k,g:0,r:0};
+  const mins=d.getHours()*60+d.getMinutes(),done=doneToday(S),out=[];
+  if(S.rem.goalOn&&!S.nSent.g&&!done&&mins>=S.rem.gh*60+S.rem.gm){S.nSent.g=1;out.push(['Kart Kutusu · Günün hedefi',goalText(S.prog.goal,dueIn(S.sets).length)])}
+  if(S.rem.on&&!S.nSent.r&&!done&&mins>=S.rem.h*60+S.rem.m){S.nSent.r=1;out.push(['Kart Kutusu',remindText(streak(S))])}
+  if(!out.length)return;save();
+  const reg=await navigator.serviceWorker?.getRegistration?.().catch(()=>null);
+  for(const [t,body] of out.slice(-1)){const o={body,icon:'icon-192.png',tag:'kk-'+t.length};try{reg?await reg.showNotification(t,o):new Notification(t,o)}catch{}}
+}
+setInterval(()=>{if(!document.hidden)webNotify()},5*60e3);document.addEventListener('visibilitychange',()=>{if(!document.hidden)webNotify()});
 function checkAch(){const won=achievements().filter(x=>x[3]>=x[4]).map(x=>x[1]);if(!Array.isArray(S.ach)){S.ach=won;return}const nw=won.filter(x=>!S.ach.includes(x));S.ach=won;if(nw.length){sfx('level');setTimeout(()=>toast('🏅 Yeni başarı: '+nw.join(', ')),1200)}}
 function gain(n=1){setTimeout(checkAch,0);if(addXP(S,n)){sfx('level');tap(true);toast(`🔥 Günlük hedef tamam! Seri: ${streak(S)} gün`);$('fire').classList.add('pop');setTimeout(()=>$('fire').classList.remove('pop'),900);remind()}save();fire()}
 function streakCard(){const w=week(S),s=streak(S),x=todayXP(S),g=S.prog.goal;
@@ -116,7 +128,10 @@ function settings(msg=''){
   ${streakCard()}
   ${achBox()}
   <div class="sec"><h3>Günlük hedef</h3><p class="muted" style="margin:0 0 8px">Her doğru cevap 2, her kart 1 puan. Hedefi tamamladığın günler serini uzatır.</p><div class="seg">${GOALS.map(([n,t])=>`<button data-goal="${n}" class="${S.prog.goal===n?'on':''}">${t}<small>${n} puan</small></button>`).join('')}</div></div>
-  <div class="sec"><h3>Hatırlatma</h3>${isNative?`<div class="row"><span class="muted">Hedefini tamamlamadığın günlerde bildirim gönderir.</span><span class="sp"></span><input type="time" class="inp" id="remT" value="${String(S.rem.h).padStart(2,'0')}:${String(S.rem.m).padStart(2,'0')}" style="width:auto"><button class="btn ${S.rem.on?'yel':''}" id="remind">${S.rem.on?'Açık':'Kapalı'}</button></div>`:'<p class="muted" style="margin:0">Bildirimler telefon uygulamasında çalışır.</p>'}</div>
+  <div class="sec" id="notifSec"><h3>Bildirimler</h3><p class="muted" style="margin:0 0 10px">Hedeflerin ve hatırlatmalar bildirim olarak gelir. En fazla günde 2 bildirim; hedefini tamamladığın gün hiç gelmez.${isNative?'':' Web\'de bildirimler sayfa açıkken gösterilir; tam deneyim için telefon uygulamasını kullan.'}</p>
+  <div class="nrow"><span><b>🎯 Hedef bildirimi</b><em>Sabah günün hedefini ve tekrar bekleyen kartları hatırlatır</em></span><input type="time" class="inp" id="goalT" value="${String(S.rem.gh).padStart(2,'0')}:${String(S.rem.gm).padStart(2,'0')}"><label class="tgl"><input type="checkbox" id="goalN" ${S.rem.goalOn?'checked':''}><i aria-hidden="true"></i><span class="vh">Hedef bildirimi</span></label></div>
+  <div class="nrow"><span><b>🔔 Günlük hatırlatma</b><em>Hedefin tamamlanmadıysa akşam serini korumanı hatırlatır</em></span><input type="time" class="inp" id="remT" value="${String(S.rem.h).padStart(2,'0')}:${String(S.rem.m).padStart(2,'0')}"><label class="tgl"><input type="checkbox" id="remN" ${S.rem.on?'checked':''}><i aria-hidden="true"></i><span class="vh">Günlük hatırlatma</span></label></div>
+  <p class="muted" id="nMsg" style="margin:8px 0 0"></p></div>
   <div class="sec"><h3>Görünüm</h3><div class="seg">${MODES.map(([k,n])=>`<button data-th="${k}" class="${S.ui.theme===k?'on':''}">${n}</button>`).join('')}</div></div>
   <div class="sec"><h3>Renk teması</h3><div class="sw">${Object.entries(PALETTES).map(([k,p])=>`<button data-pal="${k}" class="${S.ui.pal===k?'on':''}"><i><s style="background:${p.field}"></s><s style="background:${p.act[0]}"></s><s style="background:${p.acc}"></s></i>${p.name}</button>`).join('')}</div></div>
   <div class="sec"><h3>Ses efektleri</h3><div class="row"><span class="muted">Doğru/yanlış ve tamamlama sesleri.</span><span class="sp"></span><button class="btn ${S.ui.sfx?'yel':''}" id="sfxT">${S.ui.sfx?'Açık':'Kapalı'}</button></div></div>
@@ -134,8 +149,10 @@ function settings(msg=''){
     for(const c of sets.classes||[])if(!S.classes.some(x=>x.id===c.id))S.classes.push(c);
     const ids=new Set(S.sets.map(x=>x.id));let n=0;for(const x of sets){if(ids.has(x.id))S.sets=S.sets.map(y=>y.id===x.id?x:y);else S.sets.push(x);n++}
     save();render(true);settings(n+' set yüklendi.')}catch(err){$('bkmsg').textContent='Yüklenemedi: '+err.message}};
-  if($('remind'))$('remind').onclick=async()=>{const on=!S.rem.on;if(on&&!(await remindPermission())){$('remind').textContent='İzin verilmedi';return}S.rem.on=on;save();await remind();settings()};
-  if($('remT'))$('remT').onchange=e=>{const [h,m]=e.target.value.split(':').map(Number);if(isNaN(h))return;S.rem.h=h;S.rem.m=m||0;save();remind()};
+  const nTog=(id,key)=>$(id).onchange=async e=>{const on=e.target.checked;if(on&&!(await remindPermission())){e.target.checked=false;$('nMsg').textContent=isNative?'Bildirim izni verilmedi. Telefon ayarlarından izin verebilirsin.':'Tarayıcı bildirim izni vermedi ya da desteklemiyor.';return}S.rem[key]=on;save();await remind();$('nMsg').textContent=on?'Açıldı ✓':'Kapatıldı';};
+  nTog('goalN','goalOn');nTog('remN','on');
+  const tm=(id,hk,mk)=>$(id).onchange=e=>{const [h,m]=e.target.value.split(':').map(Number);if(isNaN(h))return;S.rem[hk]=h;S.rem[mk]=m||0;if(S.rem.gh*60+S.rem.gm>=S.rem.h*60+S.rem.m)$('nMsg').textContent='İpucu: hedef bildirimi, hatırlatmadan önce olsun.';save();remind()};
+  tm('goalT','gh','gm');tm('remT','h','m');
 }
 
 /* HESAP */
@@ -176,7 +193,7 @@ dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
 const DAY=864e5,GAP=[0,1,2,4,7,30];// bölme → gün (1. bölme: aynı gün)
 const isDue=(c,now=Date.now())=>(c.t||c.d)&&(c.next?c.next<=now:c.box===1);
 const isHard=c=>(c.miss||0)>=2&&c.box<4&&(c.t||c.d);
-function grade(c,ok){if(!ok)c.miss=(c.miss||0)+1;c.box=ok?Math.min(5,c.box+1):1;c.next=ok?Date.now()+GAP[c.box]*DAY:Date.now()}
+function grade(c,ok){if(!ok)c.miss=(c.miss||0)+1;else if(c.miss>=2)c.miss=1;/* doğru bilinen kart zorlandıklarından çıkar; tekrar yanlışta geri döner */c.box=ok?Math.min(5,c.box+1):1;c.next=ok?Date.now()+GAP[c.box]*DAY:Date.now()}
 function move(c,ok){grade(c,ok);tap(ok);gain(1);renderBox();renderTop()}
 const order=cards=>shuf(cards).sort((a,b)=>(isDue(b)-isDue(a))||(a.box-b.box));
 function need(n){
@@ -229,7 +246,7 @@ function learn(reset){
   if(i>=deck.length){panel.innerHTML=`<div class="empty"><div class="big">${run.right}/${deck.length}</div><h2>Öğrenme turu tamam</h2><p class="muted">En zayıf kartlarından 10 tanesi soruldu.</p><button class="btn pri" id="again">Devam et</button></div>`;$('again').onclick=()=>learn(true);return}
   const c=deck[i],o=opts(c,all);
   panel.innerHTML=`<div class="row"><b>Soru ${i+1} / ${deck.length}</b><span class="sp"></span><span class="muted">Doğru: ${run.right}</span></div><div class="prog"><b style="width:${i/deck.length*100}%"></b></div>
-  <div class="q">${esc(c.t)}</div><div class="opts">${o.map((x,k)=>`<button class="opt" data-k="${k}">${esc(x.d)}</button>`).join('')}</div>
+  <div class="q">${esc(c.t)}</div><div class="opts">${o.map((x,k)=>`<button class="opt" data-k="${k}"><kbd>${k+1}</kbd>${esc(x.d)}</button>`).join('')}</div>
   <div class="row" style="margin-top:14px"><span class="muted" id="lf"></span><span class="sp"></span><button class="btn pri" id="lnext" hidden>Sonraki</button></div>`;
   panel.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{
     if(run.done===i)return;run.done=i;
@@ -275,21 +292,43 @@ function match(reset){
 function test(reset){
   if(need(4))return;
   const all=set().cards;
-  if(reset||run.m!=='test'){const d=shuf(all).slice(0,10);run={m:'test',qs:d.map((c,i)=>({c,type:i%2?'write':'mc',o:i%2?null:opts(c,all),a:null})),done:false}}
+  if(reset||run.m!=='test'){const d=shuf(all).slice(0,10);run={m:'test',qs:d.map((c,i)=>({c,type:i%2?'write':'mc',o:i%2?null:opts(c,all),a:null})),done:false,cur:0}}
   if(run.done){
     const r=run.qs.filter(q=>q.ok).length;
     panel.innerHTML=`<div class="row" style="align-items:end"><div><div class="big">%${Math.round(r/run.qs.length*100)}</div><p class="muted" style="margin:4px 0 0">${run.qs.length} sorudan ${r} doğru</p></div><span class="sp"></span><button class="btn pri" id="again">Yeni test</button></div>
     ${run.qs.map((q,i)=>`<div class="tq"><p>${i+1}. ${esc(q.type==='mc'?q.c.t:q.c.d)}</p><div class="fb ${q.ok?'ok':'no'}">${q.ok?'✓ Doğru':'✗ Senin cevabın: '+esc(q.a||'(boş)')} · Doğru cevap: <b>${esc(q.type==='mc'?q.c.d:q.c.t)}</b></div></div>`).join('')}`;
     $('again').onclick=()=>test(true);return;
   }
-  panel.innerHTML=`<div class="row"><h2>Test</h2><span class="sp"></span><span class="muted">${run.qs.length} soru · çoktan seçmeli ve yazılı</span></div>
-  ${run.qs.map((q,i)=>q.type==='mc'?`<div class="tq"><p>${i+1}. ${esc(q.c.t)}</p><div class="opts">${q.o.map((x,k)=>`<button class="opt ${q.a===x.d?'ok':''}" data-q="${i}" data-k="${k}">${esc(x.d)}</button>`).join('')}</div></div>`
-   :`<div class="tq"><p>${i+1}. ${esc(q.c.d)}</p><input class="inp" id="w${i}" data-q="${i}" placeholder="Terimi yaz" autocomplete="off" value="${esc(q.a||'')}"></div>`).join('')}
+  panel.innerHTML=`<div class="row"><h2>Test</h2><span class="sp"></span><span class="muted">${run.qs.length} soru · çoktan seçmeli ve yazılı<span class="keys"> · klavyede 1–4 ile şık seç</span></span></div>
+  ${run.qs.map((q,i)=>q.type==='mc'?`<div class="tq ${run.cur===i?'act':''}" id="tq${i}"><p>${i+1}. ${esc(q.c.t)}</p><div class="opts">${q.o.map((x,k)=>`<button class="opt ${q.a===x.d?'sel':''}" data-q="${i}" data-k="${k}"><kbd>${k+1}</kbd>${esc(x.d)}</button>`).join('')}</div></div>`
+   :`<div class="tq ${run.cur===i?'act':''}" id="tq${i}"><p>${i+1}. ${esc(q.c.d)}</p><input class="inp" id="w${i}" data-q="${i}" placeholder="Terimi yaz" autocomplete="off" value="${esc(q.a||'')}"></div>`).join('')}
   <div class="row" style="margin-top:16px"><span class="sp"></span><button class="btn pri" id="finish">Testi bitir</button></div>`;
-  panel.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{const q=run.qs[+b.dataset.q];q.a=q.o[+b.dataset.k].d;b.parentNode.querySelectorAll('.opt').forEach(x=>x.classList.toggle('ok',x===b))});
+  panel.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{const qi=+b.dataset.q,q=run.qs[qi];q.a=q.o[+b.dataset.k].d;b.parentNode.querySelectorAll('.opt').forEach(x=>x.classList.toggle('sel',x===b));testNext(qi)});
   panel.querySelectorAll('input.inp').forEach(n=>n.oninput=()=>{run.qs[+n.dataset.q].a=n.value});
   $('finish').onclick=()=>{run.qs.forEach(q=>{q.ok=q.type==='mc'?q.a===q.c.d:!!q.a&&norm(q.a)===norm(q.c.t);move(q.c,q.ok)});run.done=true;log('test',set().title||'Set',{sid:set().id,r:`${run.qs.filter(q=>q.ok).length}/${run.qs.length}`});test();panel.scrollIntoView({behavior:'smooth'})};
 }
+
+/* Set testinde klavye: 1–4 etkin sorunun şıkkını seçer, sonra sıradaki soruya geçer (yazılı soruda imleç kutuya gider) */
+function testNext(qi){
+  const n=run.qs.findIndex((q,k)=>k>qi&&(q.type!=='mc'||!q.a));run.cur=n<0?qi:n;
+  panel.querySelectorAll('.tq').forEach(x=>x.classList.toggle('act',x.id==='tq'+run.cur));
+  const q=run.qs[run.cur];if(n<0)return;
+  if(q.type==='write'){const i=$('w'+run.cur);i&&i.focus({preventScroll:true});i&&i.scrollIntoView({block:'center',behavior:'smooth'})}
+  else{if(document.activeElement?.matches?.('input.inp'))document.activeElement.blur();$('tq'+run.cur)?.scrollIntoView({block:'center',behavior:'smooth'})}
+}
+document.addEventListener('keydown',e=>{
+  if(S.view!=='study'||e.ctrlKey||e.metaKey||e.altKey)return;
+  const k=+e.key;
+  if(S.mode==='learn'){
+    if(/INPUT|TEXTAREA/.test(e.target.tagName))return;
+    if(k>=1&&k<=4){const b=panel.querySelector(`.opt[data-k="${k-1}"]`);if(b){e.preventDefault();b.click()}}
+    else if(e.key==='Enter'&&$('lnext')&&!$('lnext').hidden&&document.activeElement!==$('lnext')){e.preventDefault();$('lnext').click()}
+  }else if(S.mode==='test'&&run.m==='test'&&!run.done){
+    if(e.target.tagName==='INPUT'){if(e.key==='Enter'){e.preventDefault();testNext(+e.target.dataset.q)}return}
+    if(k>=1&&k<=4){const b=panel.querySelector(`#tq${run.cur} .opt[data-k="${k-1}"]`);if(b){e.preventDefault();b.click()}}
+  }
+});
+panel.addEventListener('focusin',e=>{if(S.mode==='test'&&e.target.matches?.('input.inp[data-q]')){run.cur=+e.target.dataset.q;panel.querySelectorAll('.tq').forEach(x=>x.classList.toggle('act',x.id==='tq'+run.cur))}});
 
 /* DÜZENLE */
 function edit(){

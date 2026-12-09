@@ -869,3 +869,10 @@ body[data-view=study] .setbar .sets{display:flex}
 }
 .kseg{max-width:360px;margin:0 0 18px}
 @media(max-width:560px){.looseL em{display:none}}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.nrow{display:flex;align-items:center;gap:12px;padding:12px 0;border-top:1px solid var(--line)}
+.nrow>span{flex:1;display:grid;gap:2px}.nrow em{font-style:normal;color:var(--mut);font-size:14px}
+.nrow .inp{width:auto;min-height:40px}.nrow .tgl{margin:0}
+@media(max-width:560px){.nrow{flex-wrap:wrap}.nrow>span{flex-basis:100%}}
+.tq.act{box-shadow:-4px 0 0 var(--blu);padding-left:14px;margin-left:-14px;border-radius:0 0 0 0}
+.tq .opt kbd,.opts .opt kbd{flex:none}
