@@ -119,7 +119,7 @@ function settings(msg=''){
   <div class="sec"><h3>Ses efektleri</h3><div class="row"><span class="muted">Doğru/yanlış ve tamamlama sesleri.</span><span class="sp"></span><button class="btn ${S.ui.sfx?'yel':''}" id="sfxT">${S.ui.sfx?'Açık':'Kapalı'}</button></div></div>
   <div class="sec"><h3>Yedek</h3><div class="muted">Tüm setlerini dosya olarak sakla ya da başka cihaza taşı.</div>
   <div class="row" style="margin-top:10px"><button class="btn" id="exp">Dışa aktar</button><label class="btn" for="impf" tabindex="0">Yedekten yükle</label><input type="file" id="impf" accept=".json,application/json" hidden></div><div id="bkmsg" class="muted" style="margin-top:8px">${esc(msg)}</div></div>
-  <div class="sec muted">Kart Kutusu · sürüm 1.0<br><small>Almanca sesler: Piper (Thorsten, Kerstin — CC0); diyaloglardaki erkek sesleri: Kyutai Pocket TTS (CC BY 4.0).</small></div>`;
+  <div class="sec muted">Kart Kutusu · sürüm 1.1 · <a href="gizlilik.html" target="_blank" rel="noopener">Gizlilik ve KVKK</a> · <a href="kosullar.html" target="_blank" rel="noopener">Kullanım koşulları</a><br><small>Almanca sesler: Piper (Thorsten, Kerstin — CC0); diyaloglardaki erkek sesleri: Kyutai Pocket TTS (CC BY 4.0).</small></div>`;
   if(C.enabled){$('setBody').querySelector('.sec').insertAdjacentHTML('beforebegin',`<div class="sec" id="acct" style="border:0;margin-top:8px;padding-top:0"></div>`);account()}
   $('setBody').querySelectorAll('[data-goal]').forEach(b=>b.onclick=()=>{S.prog.goal=+b.dataset.goal;save();fire();remind();settings()});
   $('sfxT').onclick=()=>{S.ui.sfx=!S.ui.sfx;setSfx(S.ui.sfx);save();sfx('ok');settings()};
@@ -658,6 +658,8 @@ function avaMenu(){
   <hr>
   ${u?`<button role="menuitem" data-m="out">Oturumu kapat</button>`:C.enabled?`<button role="menuitem" data-m="in">Giriş yap / Kayıt ol</button>`:''}
   <a role="menuitem" href="https://github.com/denizsezgin355/Kart-Kutusu/issues/new" target="_blank" rel="noopener">Yardım ve öneriler</a>
+  <a role="menuitem" href="gizlilik.html" target="_blank" rel="noopener">Gizlilik ve KVKK</a>
+  <a role="menuitem" href="kosullar.html" target="_blank" rel="noopener">Kullanım koşulları</a>
   <button role="menuitem" data-m="plus">Plus'a yükselt</button>`;
   m.hidden=false;$('openSettings').setAttribute('aria-expanded','true');
   m.onclick=async e=>{const b=e.target.closest('[data-m]');if(!b)return;const k=b.dataset.m;closePops();
@@ -765,6 +767,36 @@ async function incoming(){
     if(kid)openBox(kid);else openSet(made[0].id);toast(`${made.length} set eklendi`);
   };
 }
+/* KARŞILAMA: ilk açılışta ilgi alanı ve günlük hedef; uygun hazır setlerle bir başlangıç kutusu kurar */
+const INTERESTS=[['en','🇬🇧 İngilizce',['en-a1-gunluk','en-fiil-40','en-duzensiz']],['de','🇩🇪 Almanca',['de-a1-gunluk','de-a1-sayi']],['fr','🇫🇷 Fransızca',['fr-a1-baslangic']],['es','🇪🇸 İspanyolca',['es-a1-baslangic']],
+  ['yks','🎯 YKS',['mat-turev','fiz-formul','edb-eser']],['kpss','🏛️ KPSS',['tar-antlasma','cog-plaka']],['yds','📝 YDS / YÖKDİL',['en-yds-30','en-phrasal']],['lgs','🏫 Ortaokul / LGS',['bio-organ','gen-gunes']],['genel','🌍 Genel kültür',['cog-avrupa','cog-asya','gen-gunes']]];
+function onboard(){
+  const pick=new Set();let goal=S.prog.goal;
+  const step1=()=>{modal(`<div class="onb"><span class="wm big"><span class="wk">kart</span><span class="wb">kutusu</span></span>
+    <h2 id="pvH">Hoş geldin! Ne öğrenmek istiyorsun?</h2><p class="muted">Birkaç tane seç; sana uygun hazır setlerle bir başlangıç kutusu hazırlayalım.</p>
+    <div class="ichips">${INTERESTS.map(([k,n])=>`<button data-i="${k}" class="${pick.has(k)?'on':''}" aria-pressed="${pick.has(k)}">${n}</button>`).join('')}</div>
+    <div class="pvf"><button class="lnk" id="obSkip">Şimdilik geç</button><span class="sp"></span><button class="btn pri" id="obNext">Devam</button></div></div>`);
+    $('pvBody').querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>{const k=b.dataset.i;pick.has(k)?pick.delete(k):pick.add(k);b.classList.toggle('on',pick.has(k));b.setAttribute('aria-pressed',pick.has(k))});
+    $('obSkip').onclick=()=>{S.onb=1;save();pv.close()};
+    $('obNext').onclick=step2;};
+  const step2=()=>{modal(`<div class="onb"><h2 id="pvH">Günde ne kadar çalışmak istersin?</h2><p class="muted">Hedefini tamamladığın her gün serin bir gün uzar. Sonra Ayarlar'dan değiştirebilirsin.</p>
+    <div class="ogoal">${GOALS.map(([n,t])=>`<button data-g="${n}" class="${goal===n?'on':''}"><b>${t}</b><span>${n} puan · yaklaşık ${Math.round(n/2)} dk</span></button>`).join('')}</div>
+    <p class="muted">Kartları düzenli tekrar etmen için hazırlanan aralıklı tekrar sistemi, bildiğin kartı giderek daha seyrek, zorlandığını daha sık sorar.</p>
+    <div class="pvf"><button class="lnk" id="obBack">← Geri</button><span class="sp"></span><button class="btn pri" id="obDone">Başlayalım</button></div></div>`);
+    $('pvBody').querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{goal=+b.dataset.g;$('pvBody').querySelectorAll('[data-g]').forEach(x=>x.classList.toggle('on',x===b))});
+    $('obBack').onclick=step1;
+    $('obDone').onclick=()=>{
+      S.prog.goal=goal;S.onb=1;
+      const ids=[...new Set(INTERESTS.filter(([k])=>pick.has(k)).flatMap(x=>x[2]))].filter(id=>CATALOG.some(c=>c.id===id)&&!owned(id)).slice(0,6);
+      if(ids.length){const b={id:uid(),title:'Başlangıç kutum',at:Date.now()};S.boxes.push(b);
+        for(const id of ids){const c=CATALOG.find(x=>x.id===id);S.sets.push({id:uid(),catalogId:c.id,kid:b.id,title:c.title,from:c.from,to:c.to,best:null,at:Date.now(),cards:c.cards.map(([t,d])=>({id:uid(),t,d,box:1}))})}
+        save();pv.close();fire();openBox(b.id);toast(`${ids.length} hazır set Başlangıç kutuna eklendi`);
+      }else{save();pv.close();fire();go('home')}
+      if(pick.has('de'))setTimeout(()=>toast('Almanca için adım adım eğitim de var: Eğitimlerim → Almanca A1 → C1'),3200);
+    };};
+  step1();
+}
+if(!S.onb){const used=Object.keys(S.prog.days).length||S.sets.some(x=>!x.sample);if(used){S.onb=1;save()}else if(!location.hash.startsWith('#p='))setTimeout(onboard,matchMedia('(prefers-reduced-motion: reduce)').matches?300:1700)}
 incoming();addEventListener('hashchange',incoming);
 const intro=$('intro');
 setTimeout(()=>{intro.classList.add('out');intro.addEventListener('transitionend',()=>intro.remove(),{once:true});setTimeout(()=>intro.remove(),800)},matchMedia('(prefers-reduced-motion: reduce)').matches?150:1500);

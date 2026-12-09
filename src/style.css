@@ -716,3 +716,16 @@ body[data-view=study] .setbar .sets{display:flex}
 .ach.on em{color:var(--ok)}
 #vProfile .sec#ach{scroll-margin-top:calc(var(--topH) + 12px)}
 .rvp .stage{margin-top:16px}
+
+/* ---- Karşılama ---- */
+.onb{padding:6px 0 4px}
+.onb .wm.big{font-size:26px;margin:6px 0 14px}
+.onb .wm .wk{transform:none}
+.onb h2{font-size:24px!important;line-height:1.2;margin:4px 0 6px!important}
+.ichips{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 8px}
+.ichips button{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:10px 16px;min-height:46px;font-weight:700;color:var(--ink)}
+.ichips button.on{background:var(--yel);border-color:var(--yel);color:#14161c}
+.ogoal{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:16px 0 10px}
+.ogoal button{display:grid;gap:2px;text-align:left;border:1px solid var(--line);background:var(--card);border-radius:16px;padding:12px 14px;color:var(--ink)}
+.ogoal button span{font-size:13px;color:var(--mut)}
+.ogoal button.on{border-color:var(--yel);box-shadow:0 0 0 1px var(--yel);background:color-mix(in oklab,var(--yel) 16%,var(--card))}
