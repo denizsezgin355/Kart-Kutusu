@@ -66,11 +66,24 @@ async function webNotify(){
 setInterval(()=>{if(!document.hidden)webNotify()},5*60e3);document.addEventListener('visibilitychange',()=>{if(!document.hidden)webNotify()});
 function checkAch(){const won=achievements().filter(x=>x[3]>=x[4]).map(x=>x[1]);if(!Array.isArray(S.ach)){S.ach=won;return}const nw=won.filter(x=>!S.ach.includes(x));S.ach=won;if(nw.length){sfx('level');setTimeout(()=>toast('🏅 Yeni başarı: '+nw.join(', ')),1200)}}
 function gain(n=1){setTimeout(checkAch,0);if(addXP(S,n)){sfx('level');tap(true);toast(`🔥 Günlük hedef tamam! Seri: ${streak(S)} gün`);$('fire').classList.add('pop');setTimeout(()=>$('fire').classList.remove('pop'),900);remind()}save();fire()}
-function streakCard(){const w=week(S),s=streak(S),x=todayXP(S),g=S.prog.goal;
-  return `<div class="strk"><div class="sflame ${doneToday(S)?'on':''}"><span aria-hidden="true">🔥</span><b>${s}</b><small>günlük seri</small></div>
-  <div class="sbody"><div class="row"><b>${doneToday(S)?'Bugünkü hedef tamam!':`Bugün ${x}/${g} puan`}</b><span class="sp"></span><span class="muted">En iyi: ${S.prog.best} gün</span></div>
+let sDay=null;
+const FLAME=['Kıvılcım','Kıvılcım','Küçük alev','Alev','Güçlü alev','Büyük alev','Kor ateş','Efsane alev'];
+function dayInfo(k){const xp=S.prog.days[k]||0,g=S.prog.goal,r=(S.qh||{})[k],isT=k===dayKey();
+  const qs=quests(k),done=isT?dq().claimed:(r?r.c:[]),cards=isT?dq().cards:(r?r.n:null);
+  const dt=new Date(k+'T00:00').toLocaleDateString('tr-TR',{weekday:'long',day:'numeric',month:'long'});
+  return `<div class="sday"><div class="row"><b>${isT?'Bugün':dt}</b><span class="sp"></span><span class="${xp>=g?'okc':'muted'}">${xp>=g?'🔥 Hedef tamam':'Hedef tamamlanmadı'}</span></div>
+  <div class="sdx"><span><b>${xp}</b>/${g} puan</span>${cards!=null?`<span><b>${cards}</b> kart</span>`:''}<span><b>${done.length}</b>/3 görev</span></div>
+  <ul class="sdq">${qs.map(id=>{const ok=done.includes(id);return `<li class="${ok?'ok':''}"><i aria-hidden="true">${ok?'✓':QUESTS[id].ic}</i>${esc(QUESTS[id].t())}</li>`}).join('')}</ul>
+  ${!r&&!isT&&!xp?'<p class="muted">Bu gün çalışma yapılmadı.</p>':''}</div>`}
+function streakCard(){const w=week(S),s=streak(S),x=todayXP(S),g=S.prog.goal,on=doneToday(S),lv=Math.min(7,s);
+  const dg=quests()[1],dp=QUESTS[dg].p(),dok=dp[0]>=dp[1];
+  return `<div class="strk"><div class="sflame f${lv} ${on?'on':''} ${lv>=7?'max':''}" title="${FLAME[lv]}${lv<7?` · ${7-lv} gün sonra en büyük hâline gelir`:''}"><span class="fl" aria-hidden="true">🔥</span><b>${s}</b><small>günlük seri</small>${lv>=7?'<em>MAKS</em>':''}</div>
+  <div class="sbody"><div class="row"><b>${on?'Bugünkü hedef tamam!':`Bugün ${x}/${g} puan`}</b><span class="sp"></span><span class="muted">En iyi: ${S.prog.best} gün</span></div>
   <div class="prog"><b style="width:${Math.min(100,x/g*100)}%"></b></div>
-  <div class="wk">${w.map(d=>`<span class="${d.met?'met':''} ${d.today?'td':''}" title="${d.k}: ${d.xp} puan"><i>${d.met?'🔥':''}</i>${d.label}</span>`).join('')}</div></div></div>`}
+  <div class="dgoal ${dok?'ok':''}"><span aria-hidden="true">${dok?'✓':QUESTS[dg].ic}</span><span class="dgt"><small>Günün hedefi</small><b>${esc(QUESTS[dg].t())}</b></span><em>${dok?'+5 ✓':`${dp[0]}/${dp[1]}`}</em></div>
+  <div class="wk">${w.map(d=>`<button data-sday="${d.k}" class="${d.met?'met':''} ${d.today?'td':''} ${sDay===d.k?'sel':''}" title="${d.k}: ${d.xp} puan" aria-pressed="${sDay===d.k}"><i>${d.met?'🔥':''}</i>${d.label}</button>`).join('')}</div>
+  ${sDay?dayInfo(sDay):''}</div></div>`}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-sday]');if(!b)return;const c=b.closest('.strk');sDay=sDay===b.dataset.sday?null:b.dataset.sday;const t=document.createElement('div');t.innerHTML=streakCard();c.replaceWith(t.firstElementChild)});
 
 function renderTop(){
   $('sets').innerHTML=S.sets.map(s=>`<button data-id="${esc(s.id)}" class="${s.id===S.cur?'on':''}">${esc(s.title||'Adsız set')}</button>`).join('');
@@ -437,10 +450,12 @@ const QUESTS={
   sets2:{ic:'📚',t:()=>'2 farklı set çalış',p:()=>[Math.min(new Set(todayLog('study').map(a=>a.sid)).size,2),2]},
   sol1:{ic:'✅',t:()=>'Kütüphane\'den bir çözüm incele',p:()=>[Math.min(todayLog('sol').length,1),1]},
 };
-function quests(){const k=dayKey(),h=[...k].reduce((a,c)=>a*31+c.charCodeAt(0)>>>0,7);const pool=['cards20','test1','review1','hard3','sets2','sol1','cards40'];
+function quests(k=dayKey()){const h=[...k].reduce((a,c)=>a*31+c.charCodeAt(0)>>>0,7);const pool=['cards20','test1','review1','hard3','sets2','sol1','cards40'];
   const a=pool[h%pool.length],b=pool.filter(x=>x!==a)[(h>>>5)%(pool.length-1)];return ['goal',a,b]}
+function qhRec(){const d=dq();S.qh=S.qh||{};S.qh[d.d]={c:[...d.claimed],n:d.cards};const ks=Object.keys(S.qh).sort();while(ks.length>60)delete S.qh[ks.shift()]}
 function checkQuests(){const d=dq();let n=0;for(const id of quests()){const [x,y]=QUESTS[id].p();if(x>=y&&!d.claimed.includes(id)){d.claimed.push(id);n++;toast(`✅ Günlük görev tamam: ${QUESTS[id].t()} · +5 puan`)}}
-  if(n){save();setTimeout(()=>gain(5*n),400);if(S.view==='lib'&&S.lt==='act'&&!rev)lib()}}
+  qhRec();save();
+  if(n){setTimeout(()=>gain(5*n),400);if(S.view==='lib'&&S.lt==='act'&&!rev)lib()}}
 /* AKTİVİTE GÜNLÜĞÜ: son çalışmalar, testler, çözümler */
 function log(k,title,extra={}){setTimeout(checkQuests,0);const l=S.log[0];if(l&&l.k===k&&k==='study'&&l.sid===extra.sid&&Date.now()-l.at<36e5){l.at=Date.now();save();return}S.log.unshift({at:Date.now(),k,title:String(title||'').slice(0,80),...extra});if(S.log.length>150)S.log.length=150;save()}
 
