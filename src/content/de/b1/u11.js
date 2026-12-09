@@ -138,7 +138,7 @@ export default {
       ['B', 'Bücher! Der kommt ins Wohnzimmer, bitte. Danke, Mehmet!', 'Kitap! Salona lütfen. Sağ ol, Mehmet!'],
       ['A', 'Wie viele hast du davon gelesen?', 'Bunların kaçını okudun?'],
       ['B', 'Das ist eine sehr persönliche Frage.', 'Bu çok kişisel bir soru.'],
-      ['C', 'Das Bett ist schon abgebaut worden, aber wo sind die Schrauben?', 'Yatak sökülmüş ama vidalar nerede?'],
+      ['C', 'Das Bett ist schon ins Schlafzimmer getragen worden, aber wo sind die Schrauben?', 'Yatak yatak odasına taşındı ama vidalar nerede?'],
       ['B', 'Oh nein. Ich hatte sie in eine kleine Tüte gepackt … und die Tüte lag auf dem Tisch in der alten Wohnung!', 'Eyvah. Onları küçük bir poşete koymuştum … ve poşet eski evde masanın üstünde kalmıştı!'],
       ['C', 'Kein Problem. Mehmet hat bestimmt Werkzeug und Schrauben im Laden.', 'Sorun değil. Mehmet’in dükkânında kesin alet ve vida vardır.'],
       ['A', 'Natürlich! Ich habe alles, was ein Mensch braucht: Tomaten, Schrauben und Ratschläge.', 'Tabii! İnsanın ihtiyacı olan her şey bende var: domates, vida ve nasihat.'],

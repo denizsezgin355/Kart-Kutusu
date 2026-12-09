@@ -112,7 +112,7 @@ export default {
       ['A', 'Unser Angebot liegt bei zwei Euro pro Stück. Das ist ein sehr angemessener Preis.', 'Teklifimiz tanesi iki avro. Bu çok makul bir fiyat.'],
       ['B', 'Wir würden gern langfristig mit Ihnen arbeiten. Aber da kommen wir so nicht zusammen.', 'Sizinle uzun vadeli çalışmak isteriz. Ama bu şekilde anlaşamayız.'],
       ['A', 'Wo liegt denn Ihr Spielraum?', 'Peki sizin hareket alanınız nedir?'],
-      ['B', 'Ihr Konkurrent hat uns ein Euro fünfzig angeboten.', 'Rakibiniz bize bir avro elli teklif etti.'],
+      ['B', 'Ihr Konkurrent hat uns einen Euro fünfzig angeboten.', 'Rakibiniz bize bir avro elli teklif etti.'],
       ['A', 'Dann hätten Sie bei ihm unterschrieben – es sei denn, seine Qualität überzeugt Sie nicht.', 'O zaman onunla imzalardınız – tabii kalitesi sizi ikna etmiyorsa başka.'],
       ['B', 'Touché. Sagen wir es so: Wenn Sie uns beim Preis entgegenkommen, verdoppeln wir die Abnahmemenge.', 'Tuş. Şöyle diyelim: Fiyatta bize yaklaşırsanız sipariş miktarını iki katına çıkarırız.'],
       ['A', 'Hm. Ein Euro achtzig, sofern Sie den Vertrag noch diese Woche unterzeichnen.', 'Hmm. Bir avro seksen, sözleşmeyi bu hafta imzalamanız şartıyla.'],

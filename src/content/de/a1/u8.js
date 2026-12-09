@@ -128,7 +128,7 @@ export default {
       ['B', 'Ich habe Kopfschmerzen und Fieber. Und mein Hals tut weh.', 'Başım ağrıyor ve ateşim var. Bir de boğazım ağrıyor.'],
       ['A', 'Seit wann haben Sie Fieber?', 'Ne zamandan beri ateşiniz var?'],
       ['B', 'Seit gestern. Ich bin am Wochenende im Regen gejoggt.', 'Dünden beri. Hafta sonu yağmurda koştum.'],
-      ['A', 'Im Regen? In Hamburg? Das machen nur Touristen.', 'Yağmurda mı? Hamburg’da mı? Bunu sadece turistler yapar.'],
+      ['A', 'Im Regen? Im Winter? Das ist keine gute Idee.', 'Yağmurda mı? Kışın mı? Bu hiç iyi bir fikir değil.'],
       ['B', 'Ich habe gedacht, das ist gesund…', 'Sağlıklı sanmıştım…'],
       ['A', 'Sie haben eine Erkältung. Nehmen Sie dreimal am Tag eine Tablette und bleiben Sie im Bett.', 'Soğuk algınlığınız var. Günde üç kez bir tablet alın ve yatakta kalın.'],
       ['B', 'Darf ich zum Deutschkurs gehen?', 'Almanca kursuna gidebilir miyim?'],

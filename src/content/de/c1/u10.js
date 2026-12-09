@@ -118,10 +118,10 @@ export default {
     lines: [
       ['A', 'Zusammenfassend lässt sich sagen: Unsere Abhängigkeit von nur zwei Zulieferern ist das größte Risiko.', 'Özetle şunu söyleyebiliriz: Sadece iki tedarikçiye bağımlı olmamız en büyük risk.'],
       ['B', 'Aber eine Diversifizierung erhöht doch die Kosten erheblich, oder?', 'Ama çeşitlendirme maliyetleri ciddi ölçüde artırır, değil mi?'],
-      ['A', 'Kurzfristig ja. Langfristig hätten wir infolge der letzten Krise aber zwei Millionen Euro gespart.', 'Kısa vadede evet. Ama uzun vadede son kriz sonucunda iki milyon avro tasarruf etmiş olurduk.'],
+      ['A', 'Kurzfristig ja. Aber infolge der letzten Krise haben wir zwei Millionen Euro verloren. Mit mehr Zulieferern hätten wir sie gespart.', 'Kısa vadede evet. Ama son kriz yüzünden iki milyon avro kaybettik. Daha çok tedarikçiyle bu parayı kurtarmış olurduk.'],
       ['B', 'Hätten, wären, könnten. Mit dem Konjunktiv lässt sich jede Bilanz verschönern.', 'Olurduk, olsaydı, olabilirdi. Dilek kipiyle her bilanço güzelleştirilebilir.'],
       ['A', 'Deshalb habe ich die Zahlen mitgebracht, nicht nur den Konjunktiv. Seite vier: drei Monate Lieferstopp, Produktionsausfall, Vertragsstrafen.', 'Bu yüzden sadece dilek kipini değil, rakamları da getirdim. Dördüncü sayfa: üç ay teslimat durması, üretim kaybı, sözleşme cezaları.'],
-      ['B', 'Hm. Das ist… nichtsdestotrotz unangenehm deutlich. Und hinsichtlich der Arbeitsbedingungen? Können wir die überhaupt kontrollieren?', 'Hmm. Bu… yine de rahatsız edici derecede açık. Peki çalışma koşulları açısından? Onları denetleyebilir miyiz ki?'],
+      ['B', 'Hm. Das ist… unangenehm deutlich. Nichtsdestotrotz bleibt eine Frage hinsichtlich der Arbeitsbedingungen: Können wir die überhaupt kontrollieren?', 'Hmm. Bu… rahatsız edici derecede açık. Yine de çalışma koşullarıyla ilgili bir soru kalıyor: Onları denetleyebilir miyiz ki?'],
       ['A', 'Nur teilweise. Deshalb schlagen wir zertifizierte Partner und regelmäßige Audits vor.', 'Sadece kısmen. Bu yüzden sertifikalı ortaklar ve düzenli denetimler öneriyoruz.'],
       ['B', 'Überzeugend. Legen Sie uns bitte bis Monatsende eine Kostenschätzung vor – im Indikativ.', 'İkna edici. Lütfen ay sonuna kadar bize bir maliyet tahmini sunun – haber kipinde.'],
     ],

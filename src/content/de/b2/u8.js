@@ -112,7 +112,7 @@ export default {
       ['C', 'Der Brunnen ist ein historisches Denkmal.', 'Çeşme tarihi bir anıt.'],
       ['B', 'Und die Jugendlichen sind die Zukunft. In fünfzig Jahren sind sie auch historisch.', 'Gençler de gelecek. Elli yıl sonra onlar da tarihi olacak.'],
       ['A', 'Bitte bleiben wir sachlich. Gibt es konkrete Vorschläge?', 'Lütfen nesnel kalalım. Somut öneriler var mı?'],
-      ['B', 'Ehrenamtliche könnten die Abende übernehmen. Ich engagiere mich gern zwei Abende pro Woche – zugunsten der Kosten.', 'Akşamları gönüllüler üstlenebilir. Ben haftada iki akşam memnuniyetle gönüllü çalışırım – maliyetler lehine.'],
+      ['B', 'Ehrenamtliche könnten die Abende übernehmen. Ich engagiere mich gern zwei Abende pro Woche – zugunsten des Zentrums.', 'Akşamları gönüllüler üstlenebilir. Ben haftada iki akşam memnuniyetle gönüllü çalışırım – merkezin yararına.'],
       ['A', 'Gut, wir stimmen innerhalb der nächsten zwei Wochen darüber ab.', 'Tamam, önümüzdeki iki hafta içinde oylayacağız.'],
     ],
     questions: [

@@ -140,21 +140,21 @@ export default {
   listening: {
     title: 'Im Kurs', cast: { A: 'becker', B: 'selin' },
     lines: [
-      ['A', 'Guten Tag! Ist hier der Deutschkurs?', 'İyi günler! Almanca kursu burası mı?'],
-      ['B', 'Ja, hier ist der Kurs. Sind Sie der Lehrer?', 'Evet, kurs burası. Öğretmen siz misiniz?'],
+      ['A', 'Guten Tag! Ist hier der Spanischkurs?', 'İyi günler! İspanyolca kursu burası mı?'],
+      ['B', 'Nein, hier ist der Deutschkurs. Sind Sie der Lehrer?', 'Hayır, burası Almanca kursu. Öğretmen siz misiniz?'],
       ['A', 'Nein, nein! Ich bin auch Student. Ich heiße Tom Becker.', 'Yok, yok! Ben de öğrenciyim. Adım Tom Becker.'],
       ['B', 'Oh, Entschuldigung! Ich heiße Selin Kaya.', 'Ah, pardon! Benim adım Selin Kaya.'],
       ['A', 'Kein Problem. Woher kommen Sie, Frau Kaya?', 'Sorun değil. Nerelisiniz, Bayan Kaya?'],
       ['B', 'Ich komme aus der Türkei, aus Ankara. Und Sie?', 'Türkiye’den, Ankara’dan geliyorum. Ya siz?'],
-      ['A', 'Aus München. Ich lerne Deutsch für meine Frau – sie ist Spanierin!', 'Münih’ten. Almancayı karım için öğreniyorum – o İspanyol!'],
-      ['B', 'Aber Sie sind Deutscher! Sie sprechen schon Deutsch!', 'Ama siz Almansınız! Zaten Almanca konuşuyorsunuz!'],
-      ['A', 'Ja, aber ich schreibe sehr schlecht. Das ist mein Geheimnis.', 'Evet, ama çok kötü yazıyorum. Bu benim sırrım.'],
+      ['A', 'Aus München. Ich lerne Spanisch für meine Frau – sie ist Spanierin.', 'Münih’ten. İspanyolcayı karım için öğreniyorum – o İspanyol.'],
+      ['B', 'Ah! Der Spanischkurs ist in Raum zwölf. Hier ist Raum elf.', 'Aa! İspanyolca kursu on iki numaralı sınıfta. Burası on bir.'],
+      ['A', 'Oh, danke! Dann bin ich hier falsch. Tschüss, Frau Kaya!', 'Ah, teşekkürler! O zaman yanlış yerdeyim. Hoşça kalın, Bayan Kaya!'],
     ],
     questions: [
       { type: 'mc', q: 'Wie heißt die Frau?', a: ['Selin Kaya', 'Tom Becker', 'Selin Becker', 'Tom Kaya'] },
       { type: 'mc', q: 'Woher kommt Herr Becker?', a: ['Aus München.', 'Aus Ankara.', 'Aus Spanien.', 'Aus der Türkei.'] },
       { type: 'tf', q: 'Herr Becker ist der Lehrer.', a: false },
-      { type: 'mc', q: 'Was ist das Problem von Herrn Becker?', a: ['Er schreibt schlecht.', 'Er spricht kein Deutsch.', 'Er hat keine Frau.', 'Er kommt zu spät.'] },
+      { type: 'mc', q: 'Was lernt Herr Becker?', a: ['Spanisch.', 'Deutsch.', 'Türkisch.', 'Englisch.'] },
     ],
   },
 };

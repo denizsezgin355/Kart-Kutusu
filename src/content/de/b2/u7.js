@@ -107,7 +107,7 @@ export default {
       ['A', 'Wenn er sich entschuldigt hätte, wäre es nicht so schlimm gewesen, oder?', 'Özür dileseydi bu kadar kötü olmazdı, değil mi?'],
       ['B', 'Genau. Aber er tut so, als ob nichts passiert wäre. Er hat mir heute Morgen einfach ein Foto von einer Ente geschickt.', 'Aynen. Ama hiçbir şey olmamış gibi davranıyor. Bu sabah bana sadece bir ördek fotoğrafı gönderdi.'],
       ['A', 'Eine Ente? Moment… war das zufällig die Ente, die er gerettet hat?', 'Ördek mi? Dur… yoksa kurtardığı ördek mi o?'],
-      ['B', 'Ja. Darunter stand: „Sie weiß, wann man sich entschuldigen sollte. Ich lerne noch.“', 'Evet. Altında şöyle yazıyordu: “O, ne zaman özür dilenmesi gerektiğini biliyor. Ben hâlâ öğreniyorum.”'],
+      ['B', 'Ja. Darunter stand: „Auch sie kommt manchmal zu spät. Es tut uns beiden leid.“', 'Evet. Altında şöyle yazıyordu: “O da bazen geç kalıyor. İkimiz de çok üzgünüz.”'],
       ['A', 'Elif… das ist doch eine Entschuldigung. Eine sehr seltsame, aber immerhin.', 'Elif… bu bir özür. Çok tuhaf bir özür ama yine de.'],
     ],
     questions: [

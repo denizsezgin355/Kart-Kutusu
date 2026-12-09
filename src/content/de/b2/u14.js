@@ -120,7 +120,7 @@ export default {
       ['A', 'Stimmt, das habe ich übersehen. Ein Brief von zu Hause?', 'Doğru, onu gözden kaçırmışım. Evden gelen bir mektup mu?'],
       ['B', 'Vielleicht. Mein Onkel war auch so ein Arbeiter. Er hat damals in Duisburg angefangen und jede Woche einen Brief geschrieben.', 'Belki. Amcam da böyle bir işçiydi. O zamanlar Duisburg’da başlamış ve her hafta bir mektup yazmış.'],
       ['A', 'Dann ist diese Ausstellung ja auch ein Stück deiner Familiengeschichte.', 'O zaman bu sergi senin aile tarihinin de bir parçası.'],
-      ['B', 'Genau. Meine Tante hat alle Briefe aufgehoben. Zweihundertvierzig Stück, in einer Keksdose.', 'Aynen. Teyzem bütün mektupları saklamış. İki yüz kırk tane, bir bisküvi kutusunda.'],
+      ['B', 'Genau. Meine Tante hat alle Briefe aufgehoben. Zweihundertvierzig Stück, in einer Keksdose.', 'Aynen. Yengem bütün mektupları saklamış. İki yüz kırk tane, bir bisküvi kutusunda.'],
       ['A', 'Elif, das ist selbst eine Ausstellung wert.', 'Elif, bu başlı başına bir sergiye değer.'],
     ],
     questions: [

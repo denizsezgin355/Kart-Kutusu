@@ -125,7 +125,7 @@ export default {
   listening: {
     title: 'Ein peinlicher Moment', cast: { A: 'elif', B: 'aylin' },
     lines: [
-      ['A', 'Aylin, mir ist gestern etwas Peinliches passiert. Mein Nachbar hatte Geburtstag und ich habe ihm am Vortag gratuliert.', 'Aylin, dün başıma utanç verici bir şey geldi. Komşumun doğum günüydü ve ona bir gün önceden kutladım.'],
+      ['A', 'Aylin, mir ist etwas Peinliches passiert. Mein Nachbar hatte am Sonntag Geburtstag, und ich habe ihm schon am Samstag gratuliert.', 'Aylin, başıma utanç verici bir şey geldi. Komşumun pazar günü doğum günüydü, ben ise onu daha cumartesi kutladım.'],
       ['B', 'Oh nein! Das bringt in Deutschland Unglück. Man gratuliert nie vorher.', 'Eyvah! Almanya’da bu uğursuzluk getirir. Asla önceden kutlanmaz.'],
       ['A', 'Das wusste ich nicht! Er hat geguckt, als hätte ich seine Katze beleidigt.', 'Bilmiyordum! Sanki kedisine hakaret etmişim gibi baktı.'],
       ['B', 'Für manche Deutsche ist das schlimmer.', 'Bazı Almanlar için bu daha kötü.'],

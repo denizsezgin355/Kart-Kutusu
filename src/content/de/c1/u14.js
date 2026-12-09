@@ -110,7 +110,7 @@ export default {
       ['A', 'Vielen Dank für den spannenden Vortrag. Aber ist es nicht so, dass Kinder durch zwei Sprachen verwirrt werden?', 'Heyecanlı sunum için çok teşekkürler. Ama çocukların iki dil yüzünden kafası karışmıyor mu?'],
       ['B', 'Das ist eine berechtigte Frage, die mir oft gestellt wird. Da muss ich etwas ausholen.', 'Bu bana sık sorulan haklı bir soru. Biraz geriden almam gerekiyor.'],
       ['B', 'Kinder trennen die Sprachen früh – das zeigen zahlreiche Studien. Mischen ist kein Chaos, sondern ein Zeichen von Kompetenz.', 'Çocuklar dilleri erkenden ayırır – bunu sayısız araştırma gösteriyor. Karıştırmak kaos değil, yetkinlik işaretidir.'],
-      ['A', 'Aber mein Enkel sagt: „Oma, gib mir den Löffel, bitte, hemen!“ Das klingt für mich nach Chaos.', 'Ama torunum “Babaanne, kaşığı ver, bitte, hemen!” diyor. Bu bana kaos gibi geliyor.'],
+      ['A', 'Aber mein Enkel sagt: „Opa, gib mir den Löffel, bitte, hemen!“ Das klingt für mich nach Chaos.', 'Ama torunum “Dede, kaşığı ver, bitte, hemen!” diyor. Bu bana kaos gibi geliyor.'],
       ['B', 'Ihr Enkel hat gerade in einem Satz zwei grammatische Systeme korrekt kombiniert. Das schaffen manche Erwachsene nicht in einer Sprache.', 'Torununuz tek cümlede iki dilbilgisi sistemini doğru şekilde birleştirmiş. Bazı yetişkinler bunu tek dilde bile beceremiyor.'],
       ['A', 'So habe ich das noch nie betrachtet. Und wie sieht es bei Erwachsenen aus?', 'Buna hiç böyle bakmamıştım. Peki yetişkinlerde durum nasıl?'],
       ['B', 'Erwachsene lernen hingegen oft bewusster. Ich selbst habe mit achtundzwanzig angefangen – und stehe heute hier.', 'Yetişkinler ise çoğu zaman daha bilinçli öğrenir. Ben kendim yirmi sekiz yaşında başladım – ve bugün buradayım.'],

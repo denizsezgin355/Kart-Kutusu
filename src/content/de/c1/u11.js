@@ -117,7 +117,7 @@ export default {
       ['A', 'Menschen können es auch nicht immer. Sie erfinden nur hinterher bessere Begründungen.', 'İnsanlar da her zaman açıklayamıyor. Sadece sonradan daha iyi gerekçeler uyduruyorlar.'],
       ['B', 'Touché. Dann ist die Nachvollziehbarkeit das eigentliche Problem – bei beiden.', 'Tuş. O zaman asıl sorun izlenebilirlik – ikisinde de.'],
       ['A', 'Genau. KI ist ein zweischneidiges Schwert. Sie kann Bias verstärken oder ihn sichtbar machen.', 'Aynen. Yapay zekâ iki ucu keskin bir kılıç. Önyargıyı güçlendirebilir ya da görünür kılabilir.'],
-      ['B', 'Sichtbar ist sie aber nur, wenn jemand hinschaut. Unbeobachtete Algorithmen sind wie unbeaufsichtigte Kinder: meistens harmlos, gelegentlich katastrophal.', 'Ama sadece biri bakarsa görünür olur. Gözetimsiz algoritmalar başıboş çocuklar gibidir: çoğu zaman zararsız, ara sıra felaket.'],
+      ['B', 'Sichtbar wird er aber nur, wenn jemand hinschaut. Unbeobachtete Algorithmen sind wie unbeaufsichtigte Kinder: meistens harmlos, gelegentlich katastrophal.', 'Ama sadece biri bakarsa görünür olur. Gözetimsiz algoritmalar başıboş çocuklar gibidir: çoğu zaman zararsız, ara sıra felaket.'],
       ['A', 'Hätte mich eine KI damals aussortiert? Mein Lebenslauf hatte eine Lücke von einem Jahr.', 'Bir yapay zekâ o zaman beni eler miydi? Özgeçmişimde bir yıllık boşluk vardı.'],
       ['B', 'Gut möglich. Und dann säßest du heute nicht hier – und ich hätte niemanden, der mir widerspricht.', 'Gayet mümkün. O zaman bugün burada oturmuyor olurdun – ve bana itiraz edecek kimsem olmazdı.'],
     ],

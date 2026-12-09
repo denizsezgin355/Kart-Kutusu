@@ -126,7 +126,7 @@ export default {
       ['A', 'Haha, sehr freundlich. Haben Sie eine größere?', 'Haha, çok naziksiniz. Daha büyüğü var mı?'],
       ['B', 'Die 40 ist leider ausverkauft. Aber wir haben die Hose in Blau – die ist weiter und sogar billiger.', '40 maalesef tükendi. Ama pantolonun mavisi var – o daha bol, üstelik daha ucuz.'],
       ['A', 'Oh, die blaue Hose gefällt mir sogar besser! Kann ich sie später umtauschen?', 'Aa, mavi pantolonu daha çok beğendim! Sonra değiştirebilir miyim?'],
-      ['B', 'Natürlich, innerhalb von 14 Tagen mit dem Kassenbon. Nach Ostern bitte nicht.', 'Tabii, fişle 14 gün içinde. Paskalyadan sonra lütfen getirmeyin.'],
+      ['B', 'Natürlich, innerhalb von 14 Tagen mit dem Kassenbon.', 'Tabii, fişle 14 gün içinde.'],
     ],
     questions: [
       { type: 'mc', q: 'Was ist das Problem mit Größe 38?', a: ['Sie ist zu eng.', 'Sie ist zu weit.', 'Sie ist zu teuer.', 'Sie ist zu lang.'] },

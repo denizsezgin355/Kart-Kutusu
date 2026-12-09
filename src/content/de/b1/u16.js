@@ -124,7 +124,7 @@ export default {
       ['B', 'Machen wir es wissenschaftlich: eine Liste. Pro München?', 'Bilimsel yapalım: bir liste. Münih’in artıları?'],
       ['A', 'Mehr Gehalt, die Berge, besseres Wetter.', 'Daha çok maaş, dağlar, daha iyi hava.'],
       ['B', 'Und pro Hamburg?', 'Peki Hamburg’un artıları?'],
-      ['A', 'Du. Mehmets Börek. Meine Ruderer. Und ich habe zwei Jahre gebraucht, um hier Freunde zu finden.', 'Sen. Mehmet’in böreği. Kürek arkadaşlarım. Bir de burada arkadaş bulmam iki yıl sürdü.'],
+      ['A', 'Du. Mehmet. Meine Ruderer. Ich habe zwei Jahre gebraucht, um hier solche Freunde zu finden.', 'Sen. Mehmet. Kürek arkadaşlarım. Burada böyle arkadaşlar bulmam iki yıl sürdü.'],
       ['B', 'Elif, deine Liste für Hamburg hat nur Menschen. Die Liste für München hat nur Dinge.', 'Elif, Hamburg listende sadece insanlar var. Münih listende sadece eşyalar.'],
       ['A', 'Oh. Das ist… eigentlich eine klare Antwort.', 'Ah. Bu… aslında net bir cevap.'],
       ['B', 'Schlaf trotzdem eine Nacht darüber. Und egal, wie du dich entscheidest – ich bin für dich da.', 'Yine de bir gece düşün. Nasıl karar verirsen ver – ben yanındayım.'],

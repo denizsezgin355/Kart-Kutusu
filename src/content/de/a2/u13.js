@@ -132,7 +132,7 @@ export default {
       ['B', 'Haha, okay. Und wo speichere ich meine Dateien?', 'Haha, tamam. Dosyalarımı nereye kaydedeceğim?'],
       ['A', 'Immer im Ordner „Projekte“. Nie auf dem Desktop – der Desktop ist unser Friedhof.', 'Her zaman “Projekte” klasörüne. Asla masaüstüne değil – masaüstü bizim mezarlığımız.'],
       ['B', 'Und wo ist der Drucker?', 'Yazıcı nerede?'],
-      ['A', 'Im Flur, neben der Küche. Der Kopierer ist leider oft kaputt, deshalb drucken wir viel am Drucker.', 'Koridorda, mutfağın yanında. Fotokopi makinesi maalesef sık sık bozuluyor, bu yüzden çoğunlukla yazıcıdan basıyoruz.'],
+      ['A', 'Im Flur, neben der Küche.', 'Koridorda, mutfağın yanında.'],
       ['B', 'Und wann ist Mittagspause?', 'Öğle arası ne zaman?'],
       ['A', 'Meistens um halb eins. Komm mit, ich zeige dir die Kantine. Der Kaffee ist schlecht, aber die Gespräche sind gut.', 'Genelde yarımda. Gel, sana kantini göstereyim. Kahve kötü ama sohbetler iyi.'],
     ],

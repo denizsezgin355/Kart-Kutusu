@@ -112,7 +112,7 @@ export default {
     lines: [
       ['A', 'Willkommen im Copyshop, Elif! Ich bin Max. Ich mache das hier seit zwei Jahren – neben dem Studium.', 'Fotokopi dükkânına hoş geldin, Elif! Ben Max. Bu işi iki yıldır yapıyorum – okulun yanında.'],
       ['B', 'Hallo Max! Ich bin ein bisschen nervös, weil heute mein erster Tag ist.', 'Selam Max! Biraz gerginim, çünkü bugün ilk günüm.'],
-      ['A', 'Kein Problem. Wenn du Fragen hast, kannst du mich immer fragen. Nur nicht den Kopierer.', 'Sorun değil. Sorun olursa bana her zaman sorabilirsin. Yalnız fotokopi makinesine sorma.'],
+      ['A', 'Kein Problem. Wenn du Fragen hast, kannst du mich immer fragen. Nur nicht den Kopierer.', 'Sorun değil. Soracağın bir şey olursa bana her zaman sorabilirsin. Yalnız fotokopi makinesine sorma.'],
       ['B', 'Warum nicht den Kopierer?', 'Neden fotokopi makinesine değil?'],
       ['A', 'Weil er nie antwortet. Er blinkt nur rot. Wir nennen ihn „den Chef“.', 'Çünkü asla cevap vermez. Sadece kırmızı yanıp söner. Ona “şef” diyoruz.'],
       ['B', 'Haha! Und wo ist der echte Chef?', 'Haha! Peki gerçek şef nerede?'],

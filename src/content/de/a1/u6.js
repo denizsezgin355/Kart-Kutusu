@@ -123,7 +123,7 @@ export default {
       ['A', 'Und am Freitag? Da gibt es ein Konzert im Park.', 'Peki cuma? Parkta bir konser var.'],
       ['B', 'Ein Konzert? Ich höre sehr gern Musik! Wann fängt es an?', 'Konser mi? Müzik dinlemeyi çok severim! Ne zaman başlıyor?'],
       ['A', 'Um acht. Wir können um sieben zusammen essen.', 'Sekizde. Yedide birlikte yemek yiyebiliriz.'],
-      ['B', 'Gern! Aber du zahlst. Du hast mich zweimal gefragt.', 'Olur! Ama sen ödüyorsun. Bana iki kere sordun.'],
+      ['B', 'Gern! Aber du zahlst. Das ist deine Idee!', 'Olur! Ama sen ödüyorsun. Fikir senin!'],
       ['A', 'Okay, okay. Das ist fair.', 'Tamam, tamam. Bu adil.'],
     ],
     questions: [

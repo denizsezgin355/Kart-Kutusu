@@ -120,7 +120,7 @@ export default {
     lines: [
       ['A', 'Wir nehmen Bezug auf Ihren Kostenvoranschlag. Der Tagessatz erscheint uns etwas hoch.', 'Maliyet teklifinize atıfta bulunuyoruz. Günlük ücret bize biraz yüksek görünüyor.'],
       ['B', 'Das verstehe ich. Allerdings beinhaltet er nicht nur die Übersetzung, sondern auch die kulturelle Anpassung.', 'Anlıyorum. Ancak bu sadece çeviriyi değil, kültürel uyarlamayı da kapsıyor.'],
-      ['C', 'Ein Beispiel: Ihr aktueller Slogan heißt „Wir machen keine halben Sachen“. Wörtlich übersetzt klingt das auf Türkisch, als würden Sie Möbel nur ganz verkaufen – also keine Einzelteile.', 'Bir örnek: Şu anki sloganınız “Yarım iş yapmayız”. Türkçeye kelimesi kelimesine çevrilince sanki mobilyaları sadece bütün olarak satıyormuşsunuz gibi duruyor – yani yedek parça yok.'],
+      ['C', 'Ein Beispiel: Ihr aktueller Slogan heißt „Wir machen keine halben Sachen“. Wörtlich übersetzt heißt das auf Türkisch „Yarım şeyler yapmayız“ – und das klingt, als würden Sie keine Einzelteile verkaufen.', 'Bir örnek: Şu anki sloganınız “Yarım iş yapmayız”. Türkçeye kelimesi kelimesine çevrilince “Yarım şeyler yapmayız” oluyor – bu da sanki parça satmıyormuşsunuz gibi duruyor.'],
       ['A', 'Oh. Wir verkaufen aber hauptsächlich Ersatzteile.', 'Ah. Ama biz ağırlıklı olarak yedek parça satıyoruz.'],
       ['C', 'Eben. Genau solche Missverständnisse kosten am Ende mehr als unser Tagessatz.', 'İşte. Tam da böyle yanlış anlamalar sonunda bizim günlük ücretimizden pahalıya mal oluyor.'],
       ['A', 'Das leuchtet ein. Könnten Sie uns bei einem längeren Auftrag entgegenkommen?', 'Bu mantıklı. Daha uzun bir iş için bize yaklaşabilir misiniz?'],

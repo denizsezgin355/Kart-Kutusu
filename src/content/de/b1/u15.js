@@ -123,7 +123,7 @@ export default {
       ['B', 'Ja, super! Nachdem ich gelandet war, haben mich alle am Flughafen umarmt. Alle zwölf.', 'Evet, süper! İndikten sonra herkes havalimanında bana sarıldı. On iki kişinin hepsi.'],
       ['A', 'Zwölf Personen am Flughafen? Mich holt nicht mal meine Mutter ab.', 'Havalimanında on iki kişi mi? Beni annem bile karşılamıyor.'],
       ['B', 'Bei uns ist das normal. Und danach hatten sie ein Frühstück für zwanzig vorbereitet.', 'Bizde bu normal. Sonra da yirmi kişilik kahvaltı hazırlamışlardı.'],
-      ['A', 'Hattest du Heimweh gehabt?', 'Memleketini özlemiş miydin?'],
+      ['A', 'Hattest du Heimweh?', 'Memleketini özlemiş miydin?'],
       ['B', 'Ehrlich gesagt, ja. Ich hatte vergessen, wie warm es hier im Frühling ist.', 'Açıkçası evet. Burada baharın ne kadar sıcak olduğunu unutmuşum.'],
       ['A', 'Und freust du dich auf Hamburg?', 'Peki Hamburg’u dört gözle bekliyor musun?'],
       ['B', 'Ja, auch. Komisch, oder? Hier vermisse ich den Regen ein bisschen.', 'Evet, onu da. Tuhaf değil mi? Burada yağmuru biraz özlüyorum.'],

@@ -112,9 +112,7 @@ export default {
       ['B', 'Hm. Wenn ich du wäre, würde ich zuerst in München nach einer Stelle suchen.', 'Hmm. Senin yerinde olsam önce Münih’te iş arardım.'],
       ['A', 'Und wenn ich nichts finde?', 'Ya bir şey bulamazsam?'],
       ['B', 'Dann könntet ihr eine Fernbeziehung probieren. Manche Paare sagen, das ist das Geheimnis einer langen Beziehung.', 'O zaman uzak mesafe ilişkisi deneyebilirsiniz. Bazı çiftler bunun uzun ilişkinin sırrı olduğunu söylüyor.'],
-      ['A', 'Haha! Mein Freund würde sagen: Das Geheimnis ist, dass ich nicht koche.', 'Haha! Erkek arkadaşım derdi ki: Sır, benim yemek yapmamam.'],
-      ['B', 'Dann hättet ihr in München ja schon ein Problem weniger.', 'O zaman Münih’te bir sorununuz zaten eksik olurdu.'],
-      ['A', 'Du bist schrecklich. Aber du hast recht: Ich schicke heute noch Bewerbungen.', 'Berbatsın. Ama haklısın: Daha bugün başvuru göndereceğim.'],
+      ['A', 'Hm, lieber nicht. Aber du hast recht: Ich schicke heute noch Bewerbungen.', 'Hmm, pek istemem. Ama haklısın: Daha bugün başvuru göndereceğim.'],
     ],
     questions: [
       { type: 'mc', q: 'Wo hat Annas Freund ein Jobangebot?', a: ['in München', 'in Hamburg', 'in Wien', 'in Kanada'] },
