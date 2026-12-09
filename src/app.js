@@ -909,7 +909,14 @@ function preview(id){
 pv.addEventListener('click',e=>{if(e.target===pv)pv.close()});
 $('bnav').onclick=e=>{const b=e.target.closest('[data-v]');if(!b)return;if(b.dataset.v==='lib'){libBox=null;rev=null;clsOpen=null;P.closeSol();S.lt='boxes'}go(b.dataset.v)};
 $('snav').onclick=e=>{const b=e.target.closest('[data-v],[data-act],[data-lt]');if(!b)return;if(b.dataset.lt){P.closeSol();libTab(b.dataset.lt)}else if(b.dataset.v){if(b.dataset.v==='lib'){libBox=null;rev=null;clsOpen=null;P.closeSol();S.lt='boxes'}go(b.dataset.v)}else{e.stopPropagation();toggleNotif()}};
-$('logoBtn').onclick=()=>go('home');
+// Logo: nerede olursa olsun her şeyi kapatıp ana sayfaya döner (takılı kalınan ekranlardan kurtarır)
+function homeReset(){
+  for(const d of document.querySelectorAll('dialog[open]'))d.close();
+  closePops();AI.close();
+  libBox=null;rev=null;clsOpen=null;P.reset();L.reset();N.reset();
+  go('home');
+}
+$('logoBtn').onclick=homeReset;
 $('ts').onsubmit=e=>{e.preventDefault();exQ=$('tq').value;$('tq').blur();go('explore')};
 $('topNew').onclick=()=>$('newSet').click();
 $('sideNew').onclick=()=>boxForm();

@@ -484,7 +484,7 @@ export function initLessons(ctx) {
     el.querySelectorAll('[data-xg]').forEach(b => b.onclick = () => { const [id, k] = b.dataset.xg.split('|'); open({ name: 'unit', id, step: 'grammar', focus: +k }); });
   }
 
-  return { show, back, explore, open, isOpen: () => screen.name !== 'courses' };
+  return { show, back, explore, open, isOpen: () => screen.name !== 'courses', reset() { screen = { name: 'courses' }; } };
 }
 
 const LVDESC = {

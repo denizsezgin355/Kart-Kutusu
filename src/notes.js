@@ -211,6 +211,7 @@ export function initNotes({ $, esc, S, save, uid, toast, gain, refs, openRef }) 
   return {
     show,
     back: () => { if (open) { $('nback')?.click(); return true; } if (goal) { $('gBack')?.click(); return true; } return false; },
+    reset() { if (open) $('nback')?.click(); open = null; form = null; goal = null; ret = null; },
     openGoal(id, from) { tab = 'goals'; open = null; form = null; goal = id; ret = from || null; },
   };
 }

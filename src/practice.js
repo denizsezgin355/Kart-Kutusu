@@ -289,6 +289,7 @@ export function initPractice(x) {
 
   return {
     busy: () => !!T || !!solId || !!bookId,
+    reset() { clearInterval(timer); T = null; solId = null; bookId = null; srcOpen = null; },
     full(v, back) { if (T) return runner(v, back); if (solId) return solView(v, back); if (bookId) return bookView(v, back); },
     tests: builder, sols: solList, openSol, closeSol() { solId = null; bookId = null; },
     openBook(id) { if (!BOOKS.some(b => b.id === id)) return false; solId = null; openBook(id); return true; },
