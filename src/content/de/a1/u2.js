@@ -109,7 +109,7 @@ export default {
     { type: 'mc', topic: 'possessiv', q: 'Das ist ___ Mutter.', a: ['meine', 'mein', 'meinen', 'meiner'], why: 'die Mutter (dişil) → meine', tr: 'Bu benim annem.' },
     { type: 'mc', topic: 'possessiv', q: 'Wie heißt ___ Vater? (senin)', a: ['dein', 'deine', 'deiner', 'dich'], why: 'der Vater → dein', tr: 'Babanın adı ne?' },
     { type: 'mc', topic: 'possessiv', q: 'Elif und ___ Bruder wohnen in İzmir.', a: ['ihr', 'sein', 'ihre', 'seine'], why: 'Sahibi Elif (kadın), der Bruder → ihr', tr: 'Elif ve erkek kardeşi İzmir\'de oturuyor.' },
-    { type: 'mc', topic: 'possessiv', q: 'Jonas und ___ Schwester sind in Wien.', a: ['seine', 'sein', 'ihre', 'ihr'], why: 'Sahibi Jonas (erkek), die Schwester → seine', tr: 'Jonas ve kız kardeşi Viyana\'da.' },
+    { type: 'mc', topic: 'possessiv', q: 'Jonas und ___ Schwester sind in Kopenhagen.', a: ['seine', 'sein', 'ihre', 'ihr'], why: 'Sahibi Jonas (erkek), die Schwester → seine', tr: 'Jonas ve kız kardeşi Kopenhag\'da.' },
     { type: 'gap', topic: 'possessiv', q: 'Das sind ___ Eltern. (benim)', a: ['meine'], why: 'Çoğul → meine', tr: 'Bunlar benim annem ve babam.' },
     { type: 'mc', topic: 'possessiv', q: 'Kinder, wo ist ___ Hund? (sizin)', a: ['euer', 'eure', 'ihr', 'unser'], why: 'ihr (siz) → euer, der Hund', tr: 'Çocuklar, köpeğiniz nerede?' },
     { type: 'mc', topic: 'plural', q: 'das Kind → die ___', a: ['Kinder', 'Kinde', 'Kinds', 'Kindern'] },

@@ -126,14 +126,14 @@ export default {
 
   reading: {
     title: 'Elif stellt sich vor',
-    text: ['Hallo! Ich heiße Elif Yılmaz.', 'Ich komme aus der Türkei, aus İzmir.', 'Jetzt wohne ich in Hamburg.', 'Ich spreche Türkisch, Englisch und ein bisschen Deutsch.', 'Das ist mein Freund Jonas.', 'Er kommt aus Österreich und wohnt auch in Hamburg.'],
-    gloss: { 'jetzt': 'şimdi', 'ein bisschen': 'biraz', 'mein Freund': 'arkadaşım', 'auch': 'de, da', 'Österreich': 'Avusturya' },
+    text: ['Hallo! Ich heiße Elif Yılmaz.', 'Ich komme aus der Türkei, aus İzmir.', 'Jetzt wohne ich in Hamburg.', 'Ich spreche Türkisch, Englisch und ein bisschen Deutsch.', 'Das ist mein Freund Jonas.', 'Er kommt aus Dänemark und wohnt auch in Hamburg.'],
+    gloss: { 'jetzt': 'şimdi', 'ein bisschen': 'biraz', 'mein Freund': 'arkadaşım', 'auch': 'de, da', 'Dänemark': 'Danimarka' },
     questions: [
       { type: 'tf', q: 'Elif kommt aus Hamburg.', a: false },
       { type: 'tf', q: 'Elif wohnt in Hamburg.', a: true },
       { type: 'tf', q: 'Elif spricht Englisch.', a: true },
       { type: 'tf', q: 'Jonas kommt aus Deutschland.', a: false },
-      { type: 'mc', q: 'Woher kommt Jonas?', a: ['Aus Österreich.', 'Aus der Türkei.', 'Aus Hamburg.', 'Aus der Schweiz.'] },
+      { type: 'mc', q: 'Woher kommt Jonas?', a: ['Aus Dänemark.', 'Aus der Türkei.', 'Aus Hamburg.', 'Aus der Schweiz.'] },
     ],
   },
 

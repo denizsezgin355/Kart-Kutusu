@@ -113,7 +113,7 @@ export default {
     title: 'Pläne für die Zukunft', cast: { A: 'elif', B: 'jonas' },
     lines: [
       ['A', 'Jonas, was wirst du nach dem Studium machen?', 'Jonas, okuldan sonra ne yapacaksın?'],
-      ['B', 'Ich werde wahrscheinlich nach Wien zurückgehen. Meine Familie wohnt dort.', 'Muhtemelen Viyana’ya döneceğim. Ailem orada yaşıyor.'],
+      ['B', 'Ich werde wahrscheinlich nach Kopenhagen zurückgehen. Meine Familie wohnt dort.', 'Muhtemelen Kopenhag’a döneceğim. Ailem orada yaşıyor.'],
       ['A', 'Oh, schade! Ich werde dich vermissen.', 'Aa, yazık! Seni özleyeceğim.'],
       ['B', 'Keine Sorge, das wird erst in zwei Jahren sein. Bis dahin werde ich noch viele Prüfungen nicht bestehen.', 'Merak etme, bu ancak iki yıl sonra olacak. O zamana kadar daha çok sınavdan kalacağım.'],
       ['A', 'Haha! Sei nicht so pessimistisch.', 'Haha! Bu kadar karamsar olma.'],
@@ -123,7 +123,7 @@ export default {
       ['A', 'Das sind keine Vokabeln. Das ist meine Einkaufsliste. Aber danke!', 'Bunlar kelime değil. Alışveriş listem. Ama sağ ol!'],
     ],
     questions: [
-      { type: 'mc', q: 'Wohin wird Jonas wahrscheinlich gehen?', a: ['nach Wien', 'nach İzmir', 'nach Berlin', 'in die Schweiz'] },
+      { type: 'mc', q: 'Wohin wird Jonas wahrscheinlich gehen?', a: ['nach Kopenhagen', 'nach İzmir', 'nach Berlin', 'nach Wien'] },
       { type: 'mc', q: 'Wann wird das sein?', a: ['in zwei Jahren', 'nächstes Jahr', 'bald', 'im Sommer'] },
       { type: 'mc', q: 'Was macht Elif nächstes Jahr?', a: ['die B2-Prüfung', 'ein Studium', 'eine Reise nach Wien', 'eine Ausbildung'] },
       { type: 'tf', q: 'Elif lernt im Park Vokabeln.', a: false },
