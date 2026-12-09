@@ -1066,3 +1066,34 @@ body[data-view=study] .setbar .sets{display:flex}
 .kcta>span:first-child{font-size:26px}.kcta>span:nth-child(2){flex:1;display:grid}.kcta em{font-style:normal;font-weight:800;color:var(--blu);font-size:20px}
 .kcta:hover{border-color:var(--blu)}
 details.lvl{scroll-margin-top:84px}
+
+/* profil fotoğrafı / avatar */
+.ava.pic{overflow:hidden;padding:0;background:var(--soft)}
+.ava.pic>svg,.ava.pic>img{width:100%;height:100%;display:block;object-fit:cover;border-radius:50%}
+#openSettings.pic{border-width:2px}
+.avbtn{position:relative;border:0;background:none;padding:0;cursor:pointer;flex:none;border-radius:50%;color:var(--ink)}
+.avbtn>i{position:absolute;right:-2px;bottom:-2px;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:var(--ink);color:var(--card);border:2px solid var(--card);font-style:normal}
+.avbtn:hover .ava{filter:brightness(.92)}
+.menu .mhead .avbtn{width:auto;padding:0;min-height:0;display:block}
+.menu .mhead .avbtn:hover{background:none}
+.menu .mhead .avbtn .ava{font-size:20px;color:#14161c}
+.menu .macct{background:var(--soft);margin:2px 0}
+.menu .macct span{flex:1;display:flex;flex-direction:column;line-height:1.25}
+.menu .macct small{font-weight:500;color:var(--mut);font-size:12px}
+.menu .macct b{font-size:20px;color:var(--mut)}
+#hesap .arow{display:flex;gap:12px;align-items:center;margin-bottom:12px}
+#hesap .arow>div{flex:1;min-width:0}
+#hesap .arow .ava{width:48px;height:48px}
+#hesap #acct{border-top:1px solid var(--line);padding-top:12px}
+.ava.xl{width:96px;height:96px;font-size:36px;font-weight:800;border:3px solid var(--ink);background:var(--yel);color:#14161c;display:grid;place-items:center;border-radius:50%}
+.aptop{display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin:6px 0 4px}
+.apbtn{display:flex;gap:8px;flex-wrap:wrap}
+.apbtn .btn{display:inline-flex;align-items:center;gap:6px;cursor:pointer}
+.aph{margin:14px 0 10px;font-size:15px}
+.agrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:10px;padding-bottom:6px}
+.agrid button{aspect-ratio:1;border-radius:50%;padding:0;border:3px solid transparent;overflow:hidden;background:none;cursor:pointer;transition:transform .12s}
+.agrid button svg{width:100%;height:100%;display:block}
+.agrid button:hover{transform:scale(1.07)}
+.agrid button.on{border-color:var(--ink);box-shadow:0 0 0 2px var(--yel)}
+#avPick{padding-bottom:22px}
+#hesap{scroll-margin-top:84px}

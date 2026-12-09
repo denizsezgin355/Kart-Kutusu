@@ -16,6 +16,8 @@ import { sfx, setSfx } from './sfx.js';
 import { PLUS, COURSES } from './courses.js';
 import { makeLink, readLink, sendLink } from './sharelink.js';
 import { initPractice } from './practice.js';
+import { AVATARS, avatarSVG } from './avatars.js';
+import { putImg, delImg, imgURL } from './imgstore.js';
 
 async function start(){
 const KEY='kartkutusu.v1';
@@ -49,7 +51,7 @@ const $=id=>document.getElementById(id);
 const panel=$('panel');
 let run={};let tick=null;
 function toast(t){const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),2800)}
-function fire(){const s=streak(S),x=todayXP(S),g=S.prog.goal;$('fireN').textContent=s;$('fireR').setAttribute('stroke-dasharray',`${Math.min(100,x/g*100)} 100`);$('fire').classList.toggle('done',x>=g);$('fire').setAttribute('aria-label',`Seri ${s} gün, bugün ${Math.min(x,g)}/${g} puan`);const u=C.user&&C.user();$('avaT').textContent=(u&&u.username?u.username[0]:'K').toUpperCase();bell()}
+function fire(){const s=streak(S),x=todayXP(S),g=S.prog.goal;$('fireN').textContent=s;$('fireR').setAttribute('stroke-dasharray',`${Math.min(100,x/g*100)} 100`);$('fire').classList.toggle('done',x>=g);$('fire').setAttribute('aria-label',`Seri ${s} gün, bugün ${Math.min(x,g)}/${g} puan`);paintAva();bell()}
 function remind(){webNotify();return scheduleReminders({...S.rem,goal:S.prog.goal,due:dueIn(S.sets).length,gd:goalsDue(),streak:streak(S),skipToday:doneToday(S)})}
 const goalsDue=()=>(S.goals||[]).filter(g=>!g.done&&g.due===dayKey()).map(g=>g.t);
 /* Web: uygulama açıkken aynı iki bildirim (sabah hedef, akşam hatırlatma); günde en fazla 2 */
@@ -151,8 +153,9 @@ function bindNotif(px){
 }
 function settings(msg=''){
   const u=C.user&&C.user();const words=S.sets.reduce((a,x)=>a+x.cards.filter(c=>c.box>=4).length,0);
-  $('setBody').innerHTML=`<div class="phead"><span class="ava big">${esc((u&&u.username?u.username[0]:'K').toUpperCase())}</span><div><h1 id="setH">${u&&u.username?'@'+esc(u.username):'Profil'}</h1><p class="muted">${S.de&&S.de.level?'Almanca seviyen: <b>'+esc(S.de.level)+'</b>':'Seviye testini henüz çözmedin'}</p></div></div>
+  $('setBody').innerHTML=`<div class="phead"><button class="avbtn" data-avpick aria-label="Profil fotoğrafını değiştir">${avaEl('big')}<i aria-hidden="true">${CAM}</i></button><div><h1 id="setH">${u&&u.username?'@'+esc(u.username):'Profil'}</h1><p class="muted">${S.de&&S.de.level?'Almanca seviyen: <b>'+esc(S.de.level)+'</b>':'Seviye testini henüz çözmedin'}</p></div></div>
   <div class="pstats"><div><b>🔥 ${streak(S)}</b><span>günlük seri</span></div><div><b>${S.prog.best}</b><span>en uzun seri</span></div><div><b>${todayXP(S)}/${S.prog.goal}</b><span>bugünkü puan</span></div><div><b>${words}</b><span>iyi bilinen kart</span></div></div>
+  <div class="sec" id="hesap"><h3>Hesap</h3><div class="arow"><button class="avbtn" data-avpick aria-label="Profil fotoğrafını değiştir">${avaEl('')}</button><div><b>Profil fotoğrafı</b><div class="muted">Kameradan çek, galeriden seç ya da hazır avatarlardan birini kullan.</div></div><button class="btn" data-avpick>Değiştir</button></div>${C.enabled?'<div id="acct"></div>':''}</div>
   ${streakCard()}
   ${achBox()}
   <div class="sec"><h3>Günlük hedef</h3><p class="muted" style="margin:0 0 8px">Her doğru cevap 2, her kart 1 puan. Hedefi tamamladığın günler serini uzatır.</p><div class="seg">${GOALS.map(([n,t])=>`<button data-goal="${n}" class="${S.prog.goal===n?'on':''}">${t}<small>${n} puan</small></button>`).join('')}</div></div>
@@ -163,7 +166,8 @@ function settings(msg=''){
   <div class="sec"><h3>Yedek</h3><div class="muted">Tüm setlerini dosya olarak sakla ya da başka cihaza taşı.</div>
   <div class="row" style="margin-top:10px"><button class="btn" id="exp">Dışa aktar</button><label class="btn" for="impf" tabindex="0">Yedekten yükle</label><input type="file" id="impf" accept=".json,application/json" hidden></div><div id="bkmsg" class="muted" style="margin-top:8px">${esc(msg)}</div></div>
   <div class="sec muted">Kart Kutusu · sürüm 1.2 · <a href="gizlilik.html" target="_blank" rel="noopener">Gizlilik ve KVKK</a> · <a href="kosullar.html" target="_blank" rel="noopener">Kullanım koşulları</a><br><small>Almanca sesler: Piper (Thorsten, Kerstin — CC0); diyaloglardaki erkek sesleri: Kyutai Pocket TTS (CC BY 4.0).</small></div>`;
-  if(C.enabled){$('setBody').querySelector('.sec').insertAdjacentHTML('beforebegin',`<div class="sec" id="acct" style="border:0;margin-top:8px;padding-top:0"></div>`);account()}
+  if(C.enabled)account();
+  hydAva($('setBody'));
   $('setBody').querySelectorAll('[data-goal]').forEach(b=>b.onclick=()=>{S.prog.goal=+b.dataset.goal;save();fire();remind();settings()});
   $('sfxT').onclick=()=>{S.ui.sfx=!S.ui.sfx;setSfx(S.ui.sfx);save();sfx('ok');settings()};
   $('setBody').querySelectorAll('[data-th]').forEach(b=>b.onclick=()=>{S.ui.theme=b.dataset.th;save();theme();settings()});
@@ -182,14 +186,14 @@ let authMode='in';
 function account(msg=''){
   const box=$('acct');if(!box)return;const u=C.user();
   if(u&&u.username){
-    box.innerHTML=`<h3>Hesap</h3><div class="row"><div><b>@${esc(u.username)}</b><div class="muted">${esc(u.email||'')}</div></div><span class="sp"></span><button class="btn" id="out">Çıkış yap</button></div>`;
+    box.innerHTML=`<div class="row"><div><b>@${esc(u.username)}</b><div class="muted">${esc(u.email||'')}</div></div><span class="sp"></span><button class="btn" id="out">Çıkış yap</button></div>`;
     $('out').onclick=async()=>{await C.signOut();account();refreshView()};return;
   }
   if(u&&!u.username){
     box.innerHTML=`<h3>Kullanıcı adını seç</h3><p class="muted" style="margin:0 0 8px">Paylaştığın setlerde bu ad görünür.</p><form id="unf" class="row"><input class="inp" id="un" style="flex:1" placeholder="ör. deniz.ogrenci" autocomplete="username"><button class="btn pri">Kaydet</button></form><div class="muted amsg" id="amsg"></div>`;
     $('unf').onsubmit=async e=>{e.preventDefault();try{await C.setUsername($('un').value);account();refreshView()}catch(err){$('amsg').textContent=err.message}};return;
   }
-  box.innerHTML=`<h3>Hesap</h3><p class="muted" style="margin:0 0 10px">Setlerini paylaşmak için hesap aç. Topluluk setlerine göz atmak için hesap gerekmez.</p>
+  box.innerHTML=`<p class="muted" style="margin:0 0 10px">Setlerini paylaşmak için hesap aç. Topluluk setlerine göz atmak için hesap gerekmez.</p>
   <div class="seg" style="margin-bottom:10px"><button data-am="in" class="${authMode==='in'?'on':''}">Giriş yap</button><button data-am="up" class="${authMode==='up'?'on':''}">Kayıt ol</button></div>
   <form id="af" class="af">
     ${authMode==='up'?`<label>Kullanıcı adı<input class="inp" id="au" required minlength="3" maxlength="24" autocomplete="username" placeholder="ör. deniz.ogrenci"></label>`:''}
@@ -931,7 +935,10 @@ function avaMenu(){
   const m=$('avaMenu'),open=m.hidden;closePops();if(!open)return;
   const u=C.user&&C.user();const name=u&&u.username?'@'+u.username:'Misafir';
   const I=d=>`<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
-  m.innerHTML=`<div class="mhead"><span class="ava big">${esc(name[0]==='@'?name[1].toUpperCase():'K')}</span><div><b>${esc(name)}</b><span>${esc(u&&u.email||'Hesabın yok · setlerin bu cihazda')}</span></div></div>
+  m.innerHTML=`<div class="mhead"><button class="avbtn" data-m="photo" aria-label="Profil fotoğrafını değiştir">${avaEl('big')}<i aria-hidden="true">${CAM}</i></button><div><b>${esc(name)}</b><span>${esc(u&&u.email||'Hesabın yok · setlerin bu cihazda')}</span></div></div>
+  <button role="menuitem" class="macct" data-m="acct">${I('<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>')}<span>Hesap ve ayarlar<small>${u?'Profil, giriş bilgileri, tercihler':'Giriş yap, profil, tercihler'}</small></span><b aria-hidden="true">›</b></button>
+  <button role="menuitem" data-m="photo">${I('<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>')}Profil fotoğrafını değiştir</button>
+  <hr>
   <button role="menuitem" data-m="act">${I('<path d="M3 12h4l3-8 4 16 3-8h4"/>')}Aktivitelerin</button>
   <button role="menuitem" data-m="ach">${I('<path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/>')}Başarıların</button>
   <button role="menuitem" data-m="set">${I('<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 0 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 0 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 0 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 0 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>')}Ayarlar</button>
@@ -942,9 +949,11 @@ function avaMenu(){
   <a role="menuitem" href="gizlilik.html" target="_blank" rel="noopener">Gizlilik ve KVKK</a>
   <a role="menuitem" href="kosullar.html" target="_blank" rel="noopener">Kullanım koşulları</a>
   <button role="menuitem" data-m="plus">Plus'a yükselt</button>`;
-  m.hidden=false;$('openSettings').setAttribute('aria-expanded','true');
+  m.hidden=false;hydAva(m);$('openSettings').setAttribute('aria-expanded','true');
   m.onclick=async e=>{const b=e.target.closest('[data-m]');if(!b)return;const k=b.dataset.m;closePops();
     if(k==='act'){closePops();P.closeSol();libTab('act');return}
+    if(k==='photo'){avaPick();return}
+    if(k==='acct'){go('profile');setTimeout(()=>$('hesap')?.scrollIntoView({block:'start'}),50);return}
     if(k==='ach'||k==='set'){go('profile');setTimeout(()=>(k==='ach'?$('ach'):$('setBody').querySelector('#ach+.sec'))?.scrollIntoView({block:'start'}),50)}
     else if(k==='theme'){S.ui.theme=isDark()?'light':'dark';save();theme()}
     else if(k==='out'){await C.signOut();refreshView()}
@@ -952,6 +961,43 @@ function avaMenu(){
     else if(k==='plus')plus()};
 }
 $('openSettings').onclick=e=>{e.stopPropagation();avaMenu()};
+
+/* PROFİL FOTOĞRAFI: hazır avatar ya da kamera/galeriden fotoğraf */
+const CAM='<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>';
+const avaLetter=()=>{const u=C.user&&C.user();return(u&&u.username?u.username[0]:'K').toUpperCase()};
+function avaIn(){const a=S.avatar;if(a&&a.type==='av'){const v=avatarSVG(a.id);if(v)return v}if(a&&a.type==='img')return`<img data-ava="${esc(a.id)}" alt="">`;return esc(avaLetter())}
+function avaEl(cls){return`<span class="ava ${cls}${S.avatar?' pic':''}">${avaIn()}</span>`}
+function hydAva(root){root.querySelectorAll('img[data-ava]').forEach(async im=>{const u=await imgURL(im.dataset.ava).catch(()=>'');if(u)im.src=u;else if(S.avatar&&S.avatar.id===im.dataset.ava){S.avatar=null;save();paintAva()}})}
+function paintAva(){const b=$('openSettings');b.innerHTML=avaIn();b.classList.toggle('pic',!!S.avatar);hydAva(b)}
+async function setAvatar(a){
+  const old=S.avatar;S.avatar=a;save();
+  if(old&&old.type==='img'&&(!a||a.id!==old.id))delImg(old.id);
+  paintAva();if(S.view==='profile')settings();
+  if(pv.open&&$('avPick'))avaPick();
+}
+async function squarePhoto(file){
+  const bmp=await createImageBitmap(file),n=Math.min(bmp.width,bmp.height),z=Math.min(480,n);
+  const c=document.createElement('canvas');c.width=c.height=z;
+  c.getContext('2d').drawImage(bmp,(bmp.width-n)/2,(bmp.height-n)/2,n,n,0,0,z,z);
+  const blob=await new Promise(r=>c.toBlob(r,'image/jpeg',.86));
+  return putImg(blob);
+}
+function avaPick(){
+  const cur=S.avatar;
+  modal(`<div class="pvh"><h2 id="pvH">Profil fotoğrafı</h2><button class="btn" id="pvX">Kapat</button></div>
+  <div id="avPick"><div class="aptop">${avaEl('xl')}<div class="apbtn"><label class="btn yel" for="avCam">${CAM} Kamera</label><label class="btn" for="avGal"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m21 17-5-5-9 8"/></svg> Galeri</label>${cur?'<button class="btn" id="avRm">Kaldır</button>':''}</div></div>
+  <input type="file" id="avCam" accept="image/*" capture="user" hidden><input type="file" id="avGal" accept="image/*" hidden>
+  <div class="muted amsg" id="avMsg"></div>
+  <h3 class="aph">Ya da bir avatar seç</h3>
+  <div class="agrid">${AVATARS.map(a=>`<button data-av="${a.id}" class="${cur&&cur.type==='av'&&cur.id===a.id?'on':''}" aria-label="${esc(a.name)}" title="${esc(a.name)}">${avatarSVG(a.id)}</button>`).join('')}</div></div>`);
+  hydAva($('pvBody'));
+  $('pvX').onclick=()=>pv.close();
+  if($('avRm'))$('avRm').onclick=()=>{setAvatar(null);toast('Profil fotoğrafı kaldırıldı')};
+  $('pvBody').querySelectorAll('[data-av]').forEach(b=>b.onclick=()=>{setAvatar({type:'av',id:b.dataset.av});tap(true);toast('Avatar güncellendi')});
+  for(const id of['avCam','avGal'])$(id).onchange=async e=>{const f=e.target.files[0];if(!f)return;$('avMsg').textContent='Fotoğraf hazırlanıyor…';
+    try{const iid=await squarePhoto(f);await setAvatar({type:'img',id:iid});tap(true);toast('Profil fotoğrafı güncellendi')}catch{$('avMsg').textContent='Bu görsel açılamadı. Başka bir fotoğraf dene.'}};
+}
+document.addEventListener('click',e=>{if(e.target.closest('[data-avpick]'))avaPick()});
 
 function notifs(){
   const out=[],s=streak(S),x=todayXP(S),g=S.prog.goal;
