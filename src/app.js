@@ -1,7 +1,7 @@
 import { chars } from './chars.js';
 import { loadState, saveState } from './storage.js';
 import { isNative, tap, scheduleReminders, remindPermission, initNative, setBarColor, goalText, remindText } from './native.js';
-import { initProg, addXP, streak, todayXP, doneToday, week, GOALS } from './progress.js';
+import { initProg, addXP, streak, todayXP, doneToday, week, GOALS, today as dayKey } from './progress.js';
 import { initNotes } from './notes.js';
 import { swipe } from './swipe.js';
 import { applyTheme, PALETTES, MODES } from './theme.js';
@@ -50,13 +50,14 @@ const panel=$('panel');
 let run={};let tick=null;
 function toast(t){const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),2800)}
 function fire(){const s=streak(S),x=todayXP(S),g=S.prog.goal;$('fireN').textContent=s;$('fireR').setAttribute('stroke-dasharray',`${Math.min(100,x/g*100)} 100`);$('fire').classList.toggle('done',x>=g);$('fire').setAttribute('aria-label',`Seri ${s} gün, bugün ${Math.min(x,g)}/${g} puan`);const u=C.user&&C.user();$('avaT').textContent=(u&&u.username?u.username[0]:'K').toUpperCase();bell()}
-function remind(){webNotify();return scheduleReminders({...S.rem,goal:S.prog.goal,due:dueIn(S.sets).length,streak:streak(S),skipToday:doneToday(S)})}
+function remind(){webNotify();return scheduleReminders({...S.rem,goal:S.prog.goal,due:dueIn(S.sets).length,gd:goalsDue(),streak:streak(S),skipToday:doneToday(S)})}
+const goalsDue=()=>(S.goals||[]).filter(g=>!g.done&&g.due===dayKey()).map(g=>g.t);
 /* Web: uygulama açıkken aynı iki bildirim (sabah hedef, akşam hatırlatma); günde en fazla 2 */
 async function webNotify(){
   if(isNative||typeof Notification==='undefined'||Notification.permission!=='granted'||(!S.rem.on&&!S.rem.goalOn))return;
   const d=new Date(),k=d.toDateString();if(!S.nSent||S.nSent.d!==k)S.nSent={d:k,g:0,r:0};
   const mins=d.getHours()*60+d.getMinutes(),done=doneToday(S),out=[];
-  if(S.rem.goalOn&&!S.nSent.g&&!done&&mins>=S.rem.gh*60+S.rem.gm){S.nSent.g=1;out.push(['Kart Kutusu · Günün hedefi',goalText(S.prog.goal,dueIn(S.sets).length)])}
+  if(S.rem.goalOn&&!S.nSent.g&&!done&&mins>=S.rem.gh*60+S.rem.gm){S.nSent.g=1;out.push(['Kart Kutusu · Günün hedefi',goalText(S.prog.goal,dueIn(S.sets).length,0,goalsDue())])}
   if(S.rem.on&&!S.nSent.r&&!done&&mins>=S.rem.h*60+S.rem.m){S.nSent.r=1;out.push(['Kart Kutusu',remindText(streak(S))])}
   if(!out.length)return;save();
   const reg=await navigator.serviceWorker?.getRegistration?.().catch(()=>null);
@@ -122,6 +123,19 @@ function achBox(){const a=achievements(),n=a.filter(x=>x[3]>=x[4]).length;
 
 /* AYARLAR */
 const dlg=$('settings');
+/* BİLDİRİM AYARLARI: Ayarlar'da ve Aktiviteler'de aynı blok (px: id öneki) */
+const hm=(h,m)=>`${String(h).padStart(2,'0')}:${String(m).padStart(2,'0')}`;
+function notifHTML(px){return `<p class="muted" style="margin:0 0 10px">Hedeflerin ve hatırlatmalar bildirim olarak gelir. En fazla günde 2 bildirim; hedefini tamamladığın gün hiç gelmez.${isNative?'':' Web\'de bildirimler sayfa açıkken gösterilir; tam deneyim için telefon uygulamasını kullan.'}</p>
+  <div class="nrow"><span><b>🎯 Hedef bildirimi</b><em>Sabah günün hedefini, görevlerini ve son günü gelen hedeflerini hatırlatır</em></span><input type="time" class="inp" id="${px}goalT" value="${hm(S.rem.gh,S.rem.gm)}" aria-label="Hedef bildirimi saati"><label class="tgl"><input type="checkbox" id="${px}goalN" ${S.rem.goalOn?'checked':''}><i aria-hidden="true"></i><span class="vh">Hedef bildirimi</span></label></div>
+  <div class="nrow"><span><b>🔔 Günlük hatırlatma</b><em>Hedefin tamamlanmadıysa akşam serini korumanı hatırlatır</em></span><input type="time" class="inp" id="${px}remT" value="${hm(S.rem.h,S.rem.m)}" aria-label="Hatırlatma saati"><label class="tgl"><input type="checkbox" id="${px}remN" ${S.rem.on?'checked':''}><i aria-hidden="true"></i><span class="vh">Günlük hatırlatma</span></label></div>
+  <p class="muted" id="${px}nMsg" style="margin:8px 0 0"></p>`}
+function bindNotif(px){
+  const msg=t=>{const m=$(px+'nMsg');if(m)m.textContent=t};
+  const tog=(id,key)=>$(px+id).onchange=async e=>{const on=e.target.checked;if(on&&!(await remindPermission())){e.target.checked=false;msg(isNative?'Bildirim izni verilmedi. Telefon ayarlarından izin verebilirsin.':'Tarayıcı bildirim izni vermedi ya da desteklemiyor.');return}S.rem[key]=on;save();await remind();msg(on?'Açıldı ✓':'Kapatıldı')};
+  tog('goalN','goalOn');tog('remN','on');
+  const tm=(id,hk,mk)=>$(px+id).onchange=e=>{const [h,m]=e.target.value.split(':').map(Number);if(isNaN(h))return;S.rem[hk]=h;S.rem[mk]=m||0;msg(S.rem.gh*60+S.rem.gm>=S.rem.h*60+S.rem.m?'İpucu: hedef bildirimi, hatırlatmadan önce olsun.':'Saat kaydedildi ✓');save();remind()};
+  tm('goalT','gh','gm');tm('remT','h','m');
+}
 function settings(msg=''){
   const u=C.user&&C.user();const words=S.sets.reduce((a,x)=>a+x.cards.filter(c=>c.box>=4).length,0);
   $('setBody').innerHTML=`<div class="phead"><span class="ava big">${esc((u&&u.username?u.username[0]:'K').toUpperCase())}</span><div><h1 id="setH">${u&&u.username?'@'+esc(u.username):'Profil'}</h1><p class="muted">${S.de&&S.de.level?'Almanca seviyen: <b>'+esc(S.de.level)+'</b>':'Seviye testini henüz çözmedin'}</p></div></div>
@@ -129,10 +143,7 @@ function settings(msg=''){
   ${streakCard()}
   ${achBox()}
   <div class="sec"><h3>Günlük hedef</h3><p class="muted" style="margin:0 0 8px">Her doğru cevap 2, her kart 1 puan. Hedefi tamamladığın günler serini uzatır.</p><div class="seg">${GOALS.map(([n,t])=>`<button data-goal="${n}" class="${S.prog.goal===n?'on':''}">${t}<small>${n} puan</small></button>`).join('')}</div></div>
-  <div class="sec" id="notifSec"><h3>Bildirimler</h3><p class="muted" style="margin:0 0 10px">Hedeflerin ve hatırlatmalar bildirim olarak gelir. En fazla günde 2 bildirim; hedefini tamamladığın gün hiç gelmez.${isNative?'':' Web\'de bildirimler sayfa açıkken gösterilir; tam deneyim için telefon uygulamasını kullan.'}</p>
-  <div class="nrow"><span><b>🎯 Hedef bildirimi</b><em>Sabah günün hedefini ve tekrar bekleyen kartları hatırlatır</em></span><input type="time" class="inp" id="goalT" value="${String(S.rem.gh).padStart(2,'0')}:${String(S.rem.gm).padStart(2,'0')}"><label class="tgl"><input type="checkbox" id="goalN" ${S.rem.goalOn?'checked':''}><i aria-hidden="true"></i><span class="vh">Hedef bildirimi</span></label></div>
-  <div class="nrow"><span><b>🔔 Günlük hatırlatma</b><em>Hedefin tamamlanmadıysa akşam serini korumanı hatırlatır</em></span><input type="time" class="inp" id="remT" value="${String(S.rem.h).padStart(2,'0')}:${String(S.rem.m).padStart(2,'0')}"><label class="tgl"><input type="checkbox" id="remN" ${S.rem.on?'checked':''}><i aria-hidden="true"></i><span class="vh">Günlük hatırlatma</span></label></div>
-  <p class="muted" id="nMsg" style="margin:8px 0 0"></p></div>
+  <div class="sec" id="notifSec"><h3>Bildirimler</h3>${notifHTML('s')}</div>
   <div class="sec"><h3>Görünüm</h3><div class="seg">${MODES.map(([k,n])=>`<button data-th="${k}" class="${S.ui.theme===k?'on':''}">${n}</button>`).join('')}</div></div>
   <div class="sec"><h3>Renk teması</h3><div class="sw">${Object.entries(PALETTES).map(([k,p])=>`<button data-pal="${k}" class="${S.ui.pal===k?'on':''}"><i><s style="background:${p.field}"></s><s style="background:${p.act[0]}"></s><s style="background:${p.acc}"></s></i>${p.name}</button>`).join('')}</div></div>
   <div class="sec"><h3>Ses efektleri</h3><div class="row"><span class="muted">Doğru/yanlış ve tamamlama sesleri.</span><span class="sp"></span><button class="btn ${S.ui.sfx?'yel':''}" id="sfxT">${S.ui.sfx?'Açık':'Kapalı'}</button></div></div>
@@ -150,10 +161,7 @@ function settings(msg=''){
     for(const c of sets.classes||[])if(!S.classes.some(x=>x.id===c.id))S.classes.push(c);
     const ids=new Set(S.sets.map(x=>x.id));let n=0;for(const x of sets){if(ids.has(x.id))S.sets=S.sets.map(y=>y.id===x.id?x:y);else S.sets.push(x);n++}
     save();render(true);settings(n+' set yüklendi.')}catch(err){$('bkmsg').textContent='Yüklenemedi: '+err.message}};
-  const nTog=(id,key)=>$(id).onchange=async e=>{const on=e.target.checked;if(on&&!(await remindPermission())){e.target.checked=false;$('nMsg').textContent=isNative?'Bildirim izni verilmedi. Telefon ayarlarından izin verebilirsin.':'Tarayıcı bildirim izni vermedi ya da desteklemiyor.';return}S.rem[key]=on;save();await remind();$('nMsg').textContent=on?'Açıldı ✓':'Kapatıldı';};
-  nTog('goalN','goalOn');nTog('remN','on');
-  const tm=(id,hk,mk)=>$(id).onchange=e=>{const [h,m]=e.target.value.split(':').map(Number);if(isNaN(h))return;S.rem[hk]=h;S.rem[mk]=m||0;if(S.rem.gh*60+S.rem.gm>=S.rem.h*60+S.rem.m)$('nMsg').textContent='İpucu: hedef bildirimi, hatırlatmadan önce olsun.';save();remind()};
-  tm('goalT','gh','gm');tm('remT','h','m');
+  bindNotif('s');
 }
 
 /* HESAP */
@@ -194,7 +202,7 @@ dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
 const DAY=864e5,GAP=[0,1,2,4,7,30];// bölme → gün (1. bölme: aynı gün)
 const isDue=(c,now=Date.now())=>(c.t||c.d)&&(c.next?c.next<=now:c.box===1);
 const isHard=c=>(c.miss||0)>=2&&c.box<4&&(c.t||c.d);
-function grade(c,ok){if(!ok)c.miss=(c.miss||0)+1;else if(c.miss>=2)c.miss=1;/* doğru bilinen kart zorlandıklarından çıkar; tekrar yanlışta geri döner */c.box=ok?Math.min(5,c.box+1):1;c.next=ok?Date.now()+GAP[c.box]*DAY:Date.now()}
+function grade(c,ok){dq();S.dq.cards++;if(ok&&isHard(c))S.dq.hard++;setTimeout(checkQuests,0);if(!ok)c.miss=(c.miss||0)+1;else if(c.miss>=2)c.miss=1;/* doğru bilinen kart zorlandıklarından çıkar; tekrar yanlışta geri döner */c.box=ok?Math.min(5,c.box+1):1;c.next=ok?Date.now()+GAP[c.box]*DAY:Date.now()}
 function move(c,ok){grade(c,ok);tap(ok);gain(1);renderBox();renderTop()}
 const order=cards=>shuf(cards).sort((a,b)=>(isDue(b)-isDue(a))||(a.box-b.box));
 function need(n){
@@ -416,8 +424,25 @@ function go(v){
   window.scrollTo(0,0);
 }
 function openSet(id,mode='cards'){S.cur=id;S.mode=mode;const st=S.sets.find(x=>x.id===id);if(st){st.at=Date.now();log('study',st.title||'Adsız set',{sid:id})}go('study')}
+/* GÜNLÜK GÖREVLER: her gün 3 görev (biri hep günlük hedef); tamamlanınca +5 puan */
+function dq(){if(!S.dq||S.dq.d!==dayKey())S.dq={d:dayKey(),cards:0,hard:0,claimed:[]};return S.dq}
+const todayLog=k=>{const t=new Date().toDateString();return S.log.filter(a=>a.k===k&&new Date(a.at).toDateString()===t)};
+const QUESTS={
+  goal:{ic:'🔥',t:()=>`Günlük hedefini tamamla (${S.prog.goal} puan)`,p:()=>[Math.min(todayXP(S),S.prog.goal),S.prog.goal]},
+  cards20:{ic:'🗂️',t:()=>'20 kart çalış',p:()=>[Math.min(dq().cards,20),20]},
+  cards40:{ic:'🗂️',t:()=>'40 kart çalış',p:()=>[Math.min(dq().cards,40),40]},
+  test1:{ic:'📝',t:()=>'Bir test bitir',p:()=>[Math.min(todayLog('test').length,1),1]},
+  review1:{ic:'🔁',t:()=>'Bir karışık tekrar yap',p:()=>[Math.min(todayLog('review').length,1),1]},
+  hard3:{ic:'💪',t:()=>'Zorlandığın 3 kartı doğru bil',p:()=>[Math.min(dq().hard,3),3]},
+  sets2:{ic:'📚',t:()=>'2 farklı set çalış',p:()=>[Math.min(new Set(todayLog('study').map(a=>a.sid)).size,2),2]},
+  sol1:{ic:'✅',t:()=>'Kütüphane\'den bir çözüm incele',p:()=>[Math.min(todayLog('sol').length,1),1]},
+};
+function quests(){const k=dayKey(),h=[...k].reduce((a,c)=>a*31+c.charCodeAt(0)>>>0,7);const pool=['cards20','test1','review1','hard3','sets2','sol1','cards40'];
+  const a=pool[h%pool.length],b=pool.filter(x=>x!==a)[(h>>>5)%(pool.length-1)];return ['goal',a,b]}
+function checkQuests(){const d=dq();let n=0;for(const id of quests()){const [x,y]=QUESTS[id].p();if(x>=y&&!d.claimed.includes(id)){d.claimed.push(id);n++;toast(`✅ Günlük görev tamam: ${QUESTS[id].t()} · +5 puan`)}}
+  if(n){save();setTimeout(()=>gain(5*n),400);if(S.view==='lib'&&S.lt==='act'&&!rev)lib()}}
 /* AKTİVİTE GÜNLÜĞÜ: son çalışmalar, testler, çözümler */
-function log(k,title,extra={}){const l=S.log[0];if(l&&l.k===k&&k==='study'&&l.sid===extra.sid&&Date.now()-l.at<36e5){l.at=Date.now();save();return}S.log.unshift({at:Date.now(),k,title:String(title||'').slice(0,80),...extra});if(S.log.length>150)S.log.length=150;save()}
+function log(k,title,extra={}){setTimeout(checkQuests,0);const l=S.log[0];if(l&&l.k===k&&k==='study'&&l.sid===extra.sid&&Date.now()-l.at<36e5){l.at=Date.now();save();return}S.log.unshift({at:Date.now(),k,title:String(title||'').slice(0,80),...extra});if(S.log.length>150)S.log.length=150;save()}
 
 function catCard(c,q=''){
   const hit=q?c.cards.filter(([t,d])=>fold(t+' '+d).includes(q)).length:0;
@@ -520,7 +545,7 @@ function lib(){
   }else{
     const t=LT.some(x=>x[0]===S.lt)?S.lt:'boxes';
     const kutu=t==='boxes'||t==='sets';
-    const SUBT={act:'Son çalışmaların, testlerin ve incelediğin çözümler.',class:'',tests:'',sol:''};
+    const SUBT={act:'Günlük görevlerin, hedeflerin, hatırlatıcıların ve istatistiklerin.',class:'',tests:'',sol:''};
     v.innerHTML=kutu?`<div class="head"><div><h1>Kutular</h1></div><div class="row">${dueIn(S.sets).length?`<button class="btn yel" id="lbRev">Bugünkü tekrarlar (${dueIn(S.sets).length})</button>`:''}${hardIn(S.sets).length?`<button class="btn" id="lbHard">Zorlandıkların (${hardIn(S.sets).length})</button>`:''}<button class="btn" id="lbNewB">+ Yeni kutu</button><button class="btn pri" id="lbNewS">+ Yeni set</button></div></div>
     <div class="seg kseg" role="tablist"><button role="tab" aria-selected="${t==='boxes'}" data-lt="boxes" class="${t==='boxes'?'on':''}">Kutular (${S.boxes.length})</button><button role="tab" aria-selected="${t==='sets'}" data-lt="sets" class="${t==='sets'?'on':''}">Setler (${S.sets.length})</button></div>
     <div id="ltBody"></div>`
@@ -567,17 +592,49 @@ function libSets(el){
 }
 const ACTK={study:['📖','Çalıştın'],review:['🔁','Karışık tekrar'],test:['📝','Test'],sol:['📚','Kitap çözümü'],class:['🎓','Sınıf']};
 function libAct(el){
-  const days=week(S),tot=days.reduce((a,d)=>a+(d.xp||0),0);
-  const groups=[];const today=new Date().toDateString(),yest=new Date(Date.now()-DAY).toDateString();
-  for(const a of S.log){const d=new Date(a.at),k=d.toDateString(),n=k===today?'Bugün':k===yest?'Dün':d.toLocaleDateString('tr-TR',{day:'numeric',month:'long',weekday:'long'});let g=groups.find(x=>x[0]===n);if(!g)groups.push(g=[n,[]]);g[1].push(a)}
-  el.innerHTML=`<div class="band"><span aria-hidden="true">👥</span><p>Arkadaşlarınla birlikte çalış: bir sınıf oluştur, bağlantısını paylaş, aynı setlerle ilerleyin.</p><button class="btn pri sm" id="acCls">Sınıf oluştur</button></div>
-  <div class="astats"><div><b>${streak(S)}</b><span>günlük seri</span></div><div><b>${tot}</b><span>bu hafta puan</span></div><div><b>${S.log.filter(a=>a.k==='test').length}</b><span>çözülen test</span></div><div><b>${S.log.filter(a=>a.k==='sol').length}</b><span>incelenen çözüm</span></div></div>
-  ${groups.length?groups.slice(0,10).map(([n,list])=>`<div class="shead"><h2>${esc(n)}</h2></div><div class="alist">${list.map((a,i)=>{const [ic,lb]=ACTK[a.k]||['•',''];return `<button class="arow" data-a="${S.log.indexOf(a)}"><span class="aico" aria-hidden="true">${ic}</span><span><b>${esc(a.title)}</b><span class="meta">${lb} · ${new Date(a.at).toLocaleTimeString('tr-TR',{hour:'2-digit',minute:'2-digit'})}</span></span>${a.r?`<em>${esc(a.r)}</em>`:''}</button>`}).join('')}</div>`).join('')
-  :`<div class="empty"><div class="big">🗓️</div><h2>Henüz aktivite yok</h2><p class="muted">Bir set çalıştığında, test çözdüğünde ya da bir çözümü incelediğinde burada görünür.</p></div>`}`;
-  $('acCls').onclick=()=>clsForm();
+  const days=week(S),wx=days.reduce((a,d)=>a+(d.xp||0),0),mx=Math.max(S.prog.goal,...days.map(d=>d.xp));
+  const all=S.sets.flatMap(st=>st.cards.filter(c=>c.t||c.d)),learned=all.filter(c=>c.box>=4).length;
+  const bins=[1,2,3,4,5].map(b=>all.filter(c=>c.box===b).length);
+  const mast=all.length?Math.round(all.reduce((a,c)=>a+(c.box-1),0)/(all.length*4)*100):0;
+  const tst=S.tests||[],avg=tst.length?Math.round(tst.reduce((a,t)=>a+t.ok/t.n,0)/tst.length*100):0;
+  const totXP=Object.values(S.prog.days).reduce((a,x)=>a+x,0),studyDays=Object.values(S.prog.days).filter(x=>x>0).length;
+  const qs=quests().map(id=>({id,...QUESTS[id],pr:QUESTS[id].p()})),qDone=qs.filter(q=>q.pr[0]>=q.pr[1]).length;
+  const tdy=new Date();tdy.setHours(0,0,0,0);const dd=g=>g.due?Math.round((new Date(g.due+'T00:00')-tdy)/DAY):null;
+  const goals=S.goals.filter(g=>!g.done).sort((a,b)=>(a.due||'9')<(b.due||'9')?-1:1);
+  const soon=goals.filter(g=>g.due&&dd(g)<=3);
+  const dueTxt=n=>n<0?`<em class="late">${-n} gün gecikti</em>`:n===0?'<em class="late">Bugün son gün</em>':n===1?'<em>Yarın</em>':`<em>${n} gün kaldı</em>`;
+  const groups=[];const tS=new Date().toDateString(),yS=new Date(Date.now()-DAY).toDateString();
+  for(const a of S.log.slice(0,actAll?150:12)){const d=new Date(a.at),k=d.toDateString(),n=k===tS?'Bugün':k===yS?'Dün':d.toLocaleDateString('tr-TR',{day:'numeric',month:'long',weekday:'long'});let g=groups.find(x=>x[0]===n);if(!g)groups.push(g=[n,[]]);g[1].push(a)}
+  el.innerHTML=`<div class="adash">
+  <section class="acard quests"><div class="ahd"><h2>Günlük görevler</h2><span class="chip">${qDone}/3</span></div>
+    ${qs.map(q=>{const ok=q.pr[0]>=q.pr[1];return `<div class="quest ${ok?'ok':''}"><span class="qi" aria-hidden="true">${ok?'✓':q.ic}</span><span class="qb"><b>${esc(q.t())}</b><span class="prog"><b style="width:${q.pr[0]/q.pr[1]*100}%"></b></span></span><em>${ok?'+5':`${q.pr[0]}/${q.pr[1]}`}</em></div>`}).join('')}
+    <p class="muted qn">Görevler her gün yenilenir. Hepsini bitir, serini güçlendir.</p></section>
+  <section class="acard"><div class="ahd"><h2>İstatistiklerin</h2></div>
+    <div class="astats"><div><b>🔥 ${streak(S)}</b><span>günlük seri</span></div><div><b>${S.prog.best}</b><span>en uzun seri</span></div><div><b>${totXP}</b><span>toplam puan</span></div><div><b>${studyDays}</b><span>çalışılan gün</span></div></div>
+    <div class="wchart" role="img" aria-label="Bu hafta ${wx} puan">${days.map(d=>`<div class="wb ${d.met?'met':''} ${d.today?'td':''}"><i style="height:${Math.max(3,d.xp/mx*80)}%"><small>${d.xp||''}</small></i><span>${d.label}</span></div>`).join('')}<hr style="bottom:${22+S.prog.goal/mx*.8*128}px" title="Günlük hedef: ${S.prog.goal} puan"></div>
+    <p class="muted wsum">Bu hafta <b>${wx}</b> puan · günlük hedef ${S.prog.goal}</p>
+    <div class="astats sm"><div><b>${all.length}</b><span>kart</span></div><div><b>${learned}</b><span>iyi bilinen</span></div><div><b>%${mast}</b><span>genel ustalık</span></div><div><b>${tst.length?'%'+avg:'–'}</b><span>test ortalaman (${tst.length})</span></div></div>
+    <div class="bins">${bins.map((n,i)=>`<span style="flex:${Math.max(n,.0001)}" class="b${i+1}" title="Bölme ${i+1}: ${n} kart"></span>`).join('')}</div>
+    <div class="binl">${bins.map((n,i)=>`<span><i class="b${i+1}"></i>Bölme ${i+1} · ${n}</span>`).join('')}</div></section>
+  <section class="acard"><div class="ahd"><h2>Hedeflerin</h2><button class="lnk" id="agDef">Defter'de aç</button></div>
+    <form class="gadd" id="agF"><input class="inp" id="agT" placeholder="Yeni hedef: ör. Bu ay A1'i bitir" maxlength="120" autocomplete="off"><input class="inp" type="date" id="agD" aria-label="Son tarih"><button class="btn pri">Ekle</button></form>
+    ${goals.length?`<ul class="glist2">${goals.slice(0,6).map(g=>`<li class="gl"><button class="ck" data-agk="${g.id}" aria-label="Tamamlandı"></button><span class="gt">${esc(g.t)}${g.due?' '+dueTxt(dd(g)):''}</span></li>`).join('')}</ul>${goals.length>6?`<p class="muted">+${goals.length-6} hedef daha Defter'de</p>`:''}`:'<p class="muted">Henüz hedefin yok. Bir hedef koy; son tarihi gelince sabah bildiriminde hatırlatalım.</p>'}</section>
+  <section class="acard"><div class="ahd"><h2>Hatırlatıcılar</h2></div>
+    ${soon.length?`<div class="soonl">${soon.map(g=>`<div><span aria-hidden="true">⏰</span><b>${esc(g.t)}</b>${dueTxt(dd(g))}</div>`).join('')}</div>`:''}
+    ${notifHTML('a')}</section>
+  </div>
+  <div class="ahd hist"><h2>Aktivite geçmişi</h2></div>
+  ${groups.length?groups.map(([n,list])=>`<div class="shead"><h3>${esc(n)}</h3></div><div class="alist">${list.map(a=>{const [ic,lb]=ACTK[a.k]||['•',''];return `<button class="arow" data-a="${S.log.indexOf(a)}"><span class="aico" aria-hidden="true">${ic}</span><span><b>${esc(a.title)}</b><span class="meta">${lb} · ${new Date(a.at).toLocaleTimeString('tr-TR',{hour:'2-digit',minute:'2-digit'})}</span></span>${a.r?`<em>${esc(a.r)}</em>`:''}</button>`}).join('')}</div>`).join('')+(S.log.length>12&&!actAll?'<button class="btn soft" id="actMore">Tüm geçmişi göster</button>':'')
+  :`<p class="muted">Bir set çalıştığında, test çözdüğünde ya da bir çözümü incelediğinde burada görünür.</p>`}`;
+  bindNotif('a');
+  $('agDef').onclick=()=>go('notes');
+  $('agF').onsubmit=e=>{e.preventDefault();const t=$('agT').value.trim();if(!t)return;S.goals.push({id:uid(),t,due:$('agD').value,done:false,at:Date.now()});save();tap(true);lib()};
+  el.querySelectorAll('[data-agk]').forEach(b=>b.onclick=()=>{const g=S.goals.find(x=>x.id===b.dataset.agk);if(!g)return;g.done=true;g.doneAt=Date.now();toast('🎯 Hedef tamamlandı: '+g.t);gain(5);save();lib()});
+  if($('actMore'))$('actMore').onclick=()=>{actAll=true;lib()};
   el.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{const a=S.log[+b.dataset.a];if(!a)return;
     if(a.sol){P.openSol(a.sol);lib()}else if(a.sid&&S.sets.some(s=>s.id===a.sid))openSet(a.sid);else if(a.k==='test')libTab('tests');else if(a.cid&&S.classes.some(c=>c.id===a.cid)){clsOpen=a.cid;lib()}else toast('Bu içerik artık yok')});
 }
+let actAll=false;
 function libCls(el){
   el.innerHTML=`<p class="sub ltsub">Bir ders, öğretmen ya da çalışma grubu için setleri bir araya getir; bağlantıyla paylaş.</p>
   <div class="bgrid">${S.classes.map(c=>{const ss=clsSets(c);return `<button class="bxc cls" data-cls="${esc(c.id)}"><span class="bxi" aria-hidden="true">${CLSI}</span><b>${esc(c.title)}</b><span class="meta">${ss.length} set · ${ss.reduce((a,x)=>a+x.cards.length,0)} kart${c.joined?' · katıldın':''}</span>${c.desc?`<span class="bxs"><i class="e">${esc(c.desc)}</i></span>`:''}</button>`}).join('')}

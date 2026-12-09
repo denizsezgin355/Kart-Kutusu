@@ -24,10 +24,10 @@ export async function remindPermission() {
   }
   try { const p = await LocalNotifications.requestPermissions(); return p.display === 'granted'; } catch { return false; }
 }
-export const goalText = (goal, due, k = 0) => k === 0 && due ? `🎯 Bugünkü hedefin ${goal} puan. ${due} kartın tekrar zamanı geldi.` : `🎯 Bugünkü hedefin ${goal} puan. Birkaç dakikalık tekrar yeter.`;
+export const goalText = (goal, due, k = 0, gd = []) => (k === 0 && due ? `🎯 Bugünkü hedefin ${goal} puan. ${due} kartın tekrar zamanı geldi.` : `🎯 Bugünkü hedefin ${goal} puan. Günlük görevlerin seni bekliyor.`) + (k === 0 && gd.length ? ` ⏰ Bugün son gün: ${gd.slice(0, 2).join(', ')}${gd.length > 2 ? '…' : ''}` : '');
 export const remindText = (streak, k = 0) => k === 0 && streak > 0 ? `🔥 ${streak} günlük serin tehlikede! Hedefini tamamlamak için birkaç dakika yeter.`
   : k <= 1 && streak > 0 ? `🔥 Serini sürdür: bugün ${streak + 1}. gün olabilir.` : 'Bugünkü hedefini henüz tamamlamadın. 5 dakikalık tekrar yeter!';
-export async function scheduleReminders({ on, h = 20, m = 0, goalOn, gh = 9, gm = 0, goal = 20, due = 0, streak = 0, skipToday = false }) {
+export async function scheduleReminders({ on, h = 20, m = 0, goalOn, gh = 9, gm = 0, goal = 20, due = 0, gd = [], streak = 0, skipToday = false }) {
   if (!isNative) return false;
   try {
     await LocalNotifications.cancel({ notifications: IDS.map(id => ({ id })) });
@@ -35,7 +35,7 @@ export async function scheduleReminders({ on, h = 20, m = 0, goalOn, gh = 9, gm 
     for (let k = 0; k < 7; k++) {
       const day = (hh, mm) => new Date(now.getFullYear(), now.getMonth(), now.getDate() + k, hh, mm);
       const g = day(gh, gm), r = day(h, m);
-      if (goalOn && !(k === 0 && (skipToday || g <= now))) list.push({ id: 200 + k, title: 'Kart Kutusu · Günün hedefi', body: goalText(goal, due, k), schedule: { at: g, allowWhileIdle: true } });
+      if (goalOn && !(k === 0 && (skipToday || g <= now))) list.push({ id: 200 + k, title: 'Kart Kutusu · Günün hedefi', body: goalText(goal, due, k, gd), schedule: { at: g, allowWhileIdle: true } });
       if (on && !(k === 0 && (skipToday || r <= now))) list.push({ id: 100 + k, title: 'Kart Kutusu', body: remindText(streak, k), schedule: { at: r, allowWhileIdle: true } });
     }
     if (list.length) await LocalNotifications.schedule({ notifications: list });
