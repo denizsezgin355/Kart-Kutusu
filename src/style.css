@@ -1065,3 +1065,4 @@ body[data-view=study] .setbar .sets{display:flex}
 .kcta{display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;box-shadow:var(--sh);color:var(--ink);margin-top:6px}
 .kcta>span:first-child{font-size:26px}.kcta>span:nth-child(2){flex:1;display:grid}.kcta em{font-style:normal;font-weight:800;color:var(--blu);font-size:20px}
 .kcta:hover{border-color:var(--blu)}
+details.lvl{scroll-margin-top:84px}

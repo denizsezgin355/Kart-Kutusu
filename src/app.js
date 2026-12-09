@@ -595,11 +595,11 @@ function lib(){
 // KÜTÜPHANE: Kart Kutusu'nun hazırladığı eğitim kitapları ve materyaller
 const KITAP=[
   {sec:'Almanca ders kitapları',items:[
-    {t:'Almanca A1',s:'Başlangıç · 16 ünite',c:['#2f45ff','#6f7dff'],by:'Kart Kutusu',go:{name:'home',tab:'path'}},
-    {t:'Almanca A2',s:'Temel · 16 ünite',c:['#0f9d76','#3fcf9f'],by:'Kart Kutusu',go:{name:'home',tab:'path'}},
-    {t:'Almanca B1',s:'Orta · 16 ünite',c:['#ff7a1f','#ffb347'],by:'Kart Kutusu',go:{name:'home',tab:'path'}},
-    {t:'Almanca B2',s:'Orta üstü · 16 ünite',c:['#c2185b','#f06292'],by:'Kart Kutusu',go:{name:'home',tab:'path'}},
-    {t:'Almanca C1',s:'İleri · 16 ünite',c:['#4a148c','#8e5bd6'],by:'Kart Kutusu',go:{name:'home',tab:'path'}},
+    {t:'Almanca A1',s:'Başlangıç · 16 ünite',c:['#2f45ff','#6f7dff'],by:'Kart Kutusu',go:{name:'home',tab:'path',lv:'A1'}},
+    {t:'Almanca A2',s:'Temel · 16 ünite',c:['#0f9d76','#3fcf9f'],by:'Kart Kutusu',go:{name:'home',tab:'path',lv:'A2'}},
+    {t:'Almanca B1',s:'Orta · 16 ünite',c:['#ff7a1f','#ffb347'],by:'Kart Kutusu',go:{name:'home',tab:'path',lv:'B1'}},
+    {t:'Almanca B2',s:'Orta üstü · 16 ünite',c:['#c2185b','#f06292'],by:'Kart Kutusu',go:{name:'home',tab:'path',lv:'B2'}},
+    {t:'Almanca C1',s:'İleri · 16 ünite',c:['#4a148c','#8e5bd6'],by:'Kart Kutusu',go:{name:'home',tab:'path',lv:'C1'}},
   ]},
   {sec:'Başvuru kitapları',items:[
     {t:'Almanca Gramer Rehberi',s:'A1–C1 bütün konular',c:['#14161c','#4b5563'],by:'Kart Kutusu',go:{name:'home',tab:'grammar'}},

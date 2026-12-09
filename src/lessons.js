@@ -201,8 +201,7 @@ export function initLessons(ctx) {
       const card = (t, k) => {
         const id = `${lc}-${k + 1}`, u = D.units[id] || {};
         const exists = !!UNITS[id];
-        const prev = k ? D.units[`${lc}-${k}`] : null;
-        const open = exists && (u.done || (st && li < lvIdx(st)) || (k === 0 && (!st || li <= lvIdx(st))) || (prev && prev.done));
+        const open = exists; // bütün üniteler serbest: sıra zorunlu değil, önerilen sıra ders yoludur
         const paid = exists && !canOpen(S, 'de', id);
         const trial = isTrial('de', id) ? '<span class="trial">Ücretsiz tanıtım</span>' : '';
         if (paid) return `<button class="uc off paid" data-plus="1"><span class="un">${k + 1}</span><b>${esc(t)}</b><em>🔒 Plus ile açılır</em></button>`;
@@ -214,8 +213,8 @@ export function initLessons(ctx) {
         if (!ks.some(k => UNITS[`${lc}-${k + 1}`])) continue;
         const doneN = ks.filter(k => (D.units[`${lc}-${k + 1}`] || {}).done).length;
         const cur = ks.find(k => !(D.units[`${lc}-${k + 1}`] || {}).done);
-        const isOpen = L === (st || 'A1') && (cur !== undefined || g === 0) && (g === 0 ? doneN < ks.length || !UNITS[`${lc}-${SUB + 1}`] : true);
-        path += `<details class="lvl" ${isOpen ? 'open' : ''}><summary><span class="lvb">${L}.${g + 1}</span><b>${LVNAME[L]}</b><span class="muted">${doneN} / ${ks.length}</span></summary><div class="ugrid">${ks.map(k => card(PATH[L][k], k)).join('')}</div></details>`;
+        const isOpen = screen.lv ? L === screen.lv : L === (st || 'A1') && (cur !== undefined || g === 0) && (g === 0 ? doneN < ks.length || !UNITS[`${lc}-${SUB + 1}`] : true);
+        path += `<details class="lvl" data-lv="${L}" ${isOpen ? 'open' : ''}><summary><span class="lvb">${L}.${g + 1}</span><b>${LVNAME[L]}</b><span class="muted">${doneN} / ${ks.length}</span></summary><div class="ugrid">${ks.map(k => card(PATH[L][k], k)).join('')}</div></details>`;
       }
     }
     el.innerHTML = head + `
@@ -232,6 +231,7 @@ export function initLessons(ctx) {
     if ($('prGo')) $('prGo').onclick = () => goto({ name: 'practice' });
     el.querySelectorAll('[data-plus]').forEach(b => b.onclick = () => ctx.plus(course('de')));
     el.querySelectorAll('[data-unit]').forEach(b => b.onclick = () => goto({ name: 'unit', id: b.dataset.unit, step: (D.units[b.dataset.unit] || {}).last || 'words' }));
+    if (screen.lv) { const t = el.querySelector(`details[data-lv="${screen.lv}"]`); if (t) setTimeout(() => t.scrollIntoView({ block: 'start', behavior: 'smooth' }), 60); screen.lv = null; }
   }
 
   /* ── SEVİYE TESTİ ── */
