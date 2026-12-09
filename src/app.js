@@ -486,13 +486,16 @@ const BOXI='<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="
 const SETI='<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="6" width="13" height="15" rx="2" transform="rotate(-8 10 13)"/><path d="M9 3.5h9a2 2 0 0 1 2 2V17"/></svg>';
 const boxOf=st=>st&&st.kid?S.boxes.find(b=>b.id===st.kid):null;
 // Eğitimden kutu ekleme: kullanıcı "Kutu ekle"ye basınca bölümün ünite setleriyle bir kutu oluşur (b.src ile tanınır)
+// Ders içeriğine yeni kelimeler eklendiğinde kullanıcının mevcut ünite setine yalnızca eksik kartlar eklenir (set yeniden yaratılmaz)
+function syncCatalogSet(x){const st=S.sets.find(s=>s.catalogId===x.catalogId);if(!st)return 0;const have=new Set(st.cards.map(c=>c.t));let n=0;
+  for(const [t,d] of x.cards)if(!have.has(t)){st.cards.push({id:uid(),t,d,box:1});have.add(t);n++}return n}
 const courseBoxOf=key=>S.boxes.find(b=>b.src===key);
 function addCourseBox(key,title,sets){
   let b=courseBoxOf(key);
   if(!b){b={id:uid(),title,at:Date.now(),src:key};S.boxes.push(b)}
   for(const x of sets){
     const ex=S.sets.find(s=>s.catalogId===x.catalogId);
-    if(ex){if(!boxOf(ex))ex.kid=b.id;continue}
+    if(ex){if(!boxOf(ex))ex.kid=b.id;syncCatalogSet(x);continue}
     S.sets.push({id:uid(),catalogId:x.catalogId,title:x.title,from:x.from,to:x.to,best:null,at:Date.now(),kid:b.id,cards:x.cards.map(([t,d])=>({id:uid(),t,d,box:1}))});
   }
   save();sideSets();return b;
@@ -1110,7 +1113,7 @@ const sources=()=>{const fc=ss=>ss.reduce((a,x)=>a+x.cards.filter(c=>c.t&&c.d).l
   {const ss=S.sets.filter(st=>!boxOf(st));if(fc(ss))all.push(['loose','Kutusuz setler',fc(ss),ss])}
   for(const st of S.sets)if(fc([st])>=4)all.push(['s:'+st.id,st.title||'Adsız set',fc([st]),[st]]);return all};
 const P=initPractice({$,esc,shuf,norm,fold,S,save,toast,tap,sfx,gain,grade,CATALOG,CATEGORIES,log,sources});
-const L=initLessons({$,esc,shuf,S,save,tap,openSet,go,gain,toast,openBox,courseBoxOf,addCourseBox,plus:c=>plus(c),owned:id=>S.sets.find(s=>s.catalogId===id),
+const L=initLessons({$,esc,shuf,S,save,tap,openSet,go,gain,toast,openBox,courseBoxOf,addCourseBox,syncCatalogSet,sideSets:()=>sideSets(),plus:c=>plus(c),owned:id=>S.sets.find(s=>s.catalogId===id),
   addSet:({catalogId,title,from,to,cards})=>{const st={id:uid(),catalogId,title,from,to,best:null,at:Date.now(),cards:cards.map(([t,d])=>({id:uid(),t,d,box:1}))};S.sets.push(st);save();sideSets();return st}});
 // Bir önceki sürümün kendiliğinden oluşturduğu seviye kutularını kaldır: üzerinde çalışılmamış setler silinir,
 // çalışılanlar kutusuz setler olarak kalır. Kutular yalnızca kullanıcının eklediklerinden oluşur.

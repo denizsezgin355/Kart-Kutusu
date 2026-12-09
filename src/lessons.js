@@ -504,6 +504,14 @@ export function initLessons(ctx) {
     el.querySelectorAll('[data-xg]').forEach(b => b.onclick = () => { const [id, k] = b.dataset.xg.split('|'); open({ name: 'unit', id, step: 'grammar', focus: +k }); });
   }
 
+  // Açılışta: kullanıcının sahip olduğu ünite setlerine sonradan eklenen kelimeleri tamamla
+  (async () => {
+    const ids = ctx.S.sets.map(s => s.catalogId).filter(c => c && c.startsWith('unit:')).map(c => c.slice(5)).filter(id => UNITS[id]);
+    let n = 0;
+    for (const id of ids) { try { n += ctx.syncCatalogSet(setData(await load(id))); } catch { /* yüklenemedi */ } }
+    if (n) { ctx.save(); ctx.sideSets(); }
+  })();
+
   return { show, back, explore, open, isOpen: () => screen.name !== 'courses', reset() { screen = { name: 'courses' }; } };
 }
 
