@@ -13,7 +13,7 @@ import { exportBackup, readBackup } from './backup.js';
 import { initLessons } from './lessons.js';
 import { speak, stop as stopSpeak, canSpeak } from './tts.js';
 import { sfx, setSfx } from './sfx.js';
-import { PLUS } from './courses.js';
+import { PLUS, COURSES } from './courses.js';
 import { makeLink, readLink, sendLink } from './sharelink.js';
 import { initPractice } from './practice.js';
 
@@ -603,8 +603,6 @@ function libAct(el){
   const goals=S.goals.filter(g=>!g.done).sort((a,b)=>(a.due||'9')<(b.due||'9')?-1:1);
   const soon=goals.filter(g=>g.due&&dd(g)<=3);
   const dueTxt=n=>n<0?`<em class="late">${-n} gün gecikti</em>`:n===0?'<em class="late">Bugün son gün</em>':n===1?'<em>Yarın</em>':`<em>${n} gün kaldı</em>`;
-  const groups=[];const tS=new Date().toDateString(),yS=new Date(Date.now()-DAY).toDateString();
-  for(const a of S.log.slice(0,actAll?150:12)){const d=new Date(a.at),k=d.toDateString(),n=k===tS?'Bugün':k===yS?'Dün':d.toLocaleDateString('tr-TR',{day:'numeric',month:'long',weekday:'long'});let g=groups.find(x=>x[0]===n);if(!g)groups.push(g=[n,[]]);g[1].push(a)}
   el.innerHTML=`<div class="adash">
   <section class="acard quests"><div class="ahd"><h2>Günlük görevler</h2><span class="chip">${qDone}/3</span></div>
     ${qs.map(q=>{const ok=q.pr[0]>=q.pr[1];return `<div class="quest ${ok?'ok':''}"><span class="qi" aria-hidden="true">${ok?'✓':q.ic}</span><span class="qb"><b>${esc(q.t())}</b><span class="prog"><b style="width:${q.pr[0]/q.pr[1]*100}%"></b></span></span><em>${ok?'+5':`${q.pr[0]}/${q.pr[1]}`}</em></div>`}).join('')}
@@ -618,23 +616,17 @@ function libAct(el){
     <div class="binl">${bins.map((n,i)=>`<span><i class="b${i+1}"></i>Bölme ${i+1} · ${n}</span>`).join('')}</div></section>
   <section class="acard"><div class="ahd"><h2>Hedeflerin</h2><button class="lnk" id="agDef">Defter'de aç</button></div>
     <form class="gadd" id="agF"><input class="inp" id="agT" placeholder="Yeni hedef: ör. Bu ay A1'i bitir" maxlength="120" autocomplete="off"><input class="inp" type="date" id="agD" aria-label="Son tarih"><button class="btn pri">Ekle</button></form>
-    ${goals.length?`<ul class="glist2">${goals.slice(0,6).map(g=>`<li class="gl"><button class="ck" data-agk="${g.id}" aria-label="Tamamlandı"></button><span class="gt">${esc(g.t)}${g.due?' '+dueTxt(dd(g)):''}</span></li>`).join('')}</ul>${goals.length>6?`<p class="muted">+${goals.length-6} hedef daha Defter'de</p>`:''}`:'<p class="muted">Henüz hedefin yok. Bir hedef koy; son tarihi gelince sabah bildiriminde hatırlatalım.</p>'}</section>
+    ${goals.length?`<ul class="glist2">${goals.slice(0,6).map(g=>`<li class="gl"><button class="ck" data-agk="${g.id}" aria-label="Tamamlandı"></button><button class="gopen" data-agb="${g.id}"><span class="gt">${esc(g.t)}${g.due?' '+dueTxt(dd(g)):''}</span><span class="gsub">${(g.items||[]).length?(g.items||[]).length+' öğe':'Pano boş'} · panoyu aç →</span></button></li>`).join('')}</ul>${goals.length>6?`<p class="muted">+${goals.length-6} hedef daha Defter'de</p>`:''}`:'<p class="muted">Henüz hedefin yok. Bir hedef koy; son tarihi gelince sabah bildiriminde hatırlatalım.</p>'}</section>
   <section class="acard"><div class="ahd"><h2>Hatırlatıcılar</h2></div>
     ${soon.length?`<div class="soonl">${soon.map(g=>`<div><span aria-hidden="true">⏰</span><b>${esc(g.t)}</b>${dueTxt(dd(g))}</div>`).join('')}</div>`:''}
     ${notifHTML('a')}</section>
-  </div>
-  <div class="ahd hist"><h2>Aktivite geçmişi</h2></div>
-  ${groups.length?groups.map(([n,list])=>`<div class="shead"><h3>${esc(n)}</h3></div><div class="alist">${list.map(a=>{const [ic,lb]=ACTK[a.k]||['•',''];return `<button class="arow" data-a="${S.log.indexOf(a)}"><span class="aico" aria-hidden="true">${ic}</span><span><b>${esc(a.title)}</b><span class="meta">${lb} · ${new Date(a.at).toLocaleTimeString('tr-TR',{hour:'2-digit',minute:'2-digit'})}</span></span>${a.r?`<em>${esc(a.r)}</em>`:''}</button>`}).join('')}</div>`).join('')+(S.log.length>12&&!actAll?'<button class="btn soft" id="actMore">Tüm geçmişi göster</button>':'')
-  :`<p class="muted">Bir set çalıştığında, test çözdüğünde ya da bir çözümü incelediğinde burada görünür.</p>`}`;
+  </div>`;
   bindNotif('a');
   $('agDef').onclick=()=>go('notes');
-  $('agF').onsubmit=e=>{e.preventDefault();const t=$('agT').value.trim();if(!t)return;S.goals.push({id:uid(),t,due:$('agD').value,done:false,at:Date.now()});save();tap(true);lib()};
+  el.querySelectorAll('[data-agb]').forEach(b=>b.onclick=()=>{N.openGoal(b.dataset.agb,'act');go('notes')});
+  $('agF').onsubmit=e=>{e.preventDefault();const t=$('agT').value.trim();if(!t)return;S.goals.push({id:uid(),t,due:$('agD').value,done:false,at:Date.now(),items:[]});save();tap(true);lib()};
   el.querySelectorAll('[data-agk]').forEach(b=>b.onclick=()=>{const g=S.goals.find(x=>x.id===b.dataset.agk);if(!g)return;g.done=true;g.doneAt=Date.now();toast('🎯 Hedef tamamlandı: '+g.t);gain(5);save();lib()});
-  if($('actMore'))$('actMore').onclick=()=>{actAll=true;lib()};
-  el.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{const a=S.log[+b.dataset.a];if(!a)return;
-    if(a.sol){P.openSol(a.sol);lib()}else if(a.sid&&S.sets.some(s=>s.id===a.sid))openSet(a.sid);else if(a.k==='test')libTab('tests');else if(a.cid&&S.classes.some(c=>c.id===a.cid)){clsOpen=a.cid;lib()}else toast('Bu içerik artık yok')});
 }
-let actAll=false;
 function libCls(el){
   el.innerHTML=`<p class="sub ltsub">Bir ders, öğretmen ya da çalışma grubu için setleri bir araya getir; bağlantıyla paylaş.</p>
   <div class="bgrid">${S.classes.map(c=>{const ss=clsSets(c);return `<button class="bxc cls" data-cls="${esc(c.id)}"><span class="bxi" aria-hidden="true">${CLSI}</span><b>${esc(c.title)}</b><span class="meta">${ss.length} set · ${ss.reduce((a,x)=>a+x.cards.length,0)} kart${c.joined?' · katıldın':''}</span>${c.desc?`<span class="bxs"><i class="e">${esc(c.desc)}</i></span>`:''}</button>`}).join('')}
@@ -955,7 +947,16 @@ $('sets').onclick=e=>{const id=e.target.dataset.id;if(!id)return;S.cur=id;save()
 panel.addEventListener('click',e=>{const g=e.target.dataset.go;if(g){S.mode=g;save();render(true)}});
 $('newSet').onclick=()=>{const s={id:uid(),title:'Yeni set',from:'en',to:'tr',best:null,cards:[{id:uid(),t:'',d:'',box:1}]};if(S.view==='lib'&&libBox)s.kid=libBox;S.sets.push(s);S.cur=s.id;S.mode='edit';go('study');$('st').select()};
 C.init(()=>{if(S.view==='profile')account();fire();refreshView()}).then(()=>{if(C.enabled)refreshView()}).catch(()=>{});
-const N=initNotes({$,esc,S,save,uid,toast,gain});
+const N=initNotes({$,esc,S,save,uid,toast,gain,
+  refs:()=>[...S.boxes.map(b=>({kind:'box',id:b.id,title:b.title,sub:inBox(b.id).length+' set'})),...S.sets.map(st=>({kind:'set',id:st.id,title:st.title||'Adsız set',sub:st.cards.length+' kart'})),
+    ...COURSES.filter(c=>c.status==='live').map(c=>({kind:'course',id:c.id,title:c.title,sub:c.tag||''})),...P.bookList().map(b=>({kind:'book',id:b.id,title:b.title,sub:b.sub}))],
+  openRef:(kind,id)=>{
+    if(kind==='act'){libTab('act');return true}
+    if(kind==='set'){if(!S.sets.some(x=>x.id===id))return false;openSet(id);return true}
+    if(kind==='box'){if(!S.boxes.some(x=>x.id===id))return false;openBox(id);return true}
+    if(kind==='course'){if(id==='de')L.open({name:'home'});else go('learn');return true}
+    if(kind==='book'){if(!P.openBook(id))return false;S.lt='sol';libBox=null;clsOpen=null;rev=null;go('lib');return true}
+    return false}});
 const sources=()=>{const fc=ss=>ss.reduce((a,x)=>a+x.cards.filter(c=>c.t&&c.d).length,0);const all=[['all','Tüm setlerim',fc(S.sets),S.sets]];
   for(const b of S.boxes){const ss=inBox(b.id);if(fc(ss))all.push(['b:'+b.id,'📦 '+b.title,fc(ss),ss])}
   for(const c of S.classes){const ss=clsSets(c);if(fc(ss))all.push(['c:'+c.id,'🎓 '+c.title,fc(ss),ss])}
