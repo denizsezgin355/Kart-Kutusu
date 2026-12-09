@@ -1,10 +1,11 @@
-// Dersler: seviye testi, eksik haritası, ünite oynatıcı.
+// Eğitimlerim: eğitim kataloğu + Almanca eğitimi (seviye testi, eksik haritası, ünite oynatıcı, hikâyeler, gramer).
 import { TOPICS, LEVELS } from './content/de/topics.js';
 import { PLACEMENT, PL_TR } from './content/de/placement.js';
 import { sfx } from './sfx.js';
 import { storyPlayer, SERIES } from './story.js';
 import { PATH, UNITS, SUB } from './content/de/path.js';
 import { speak, stop, canSpeak } from './tts.js';
+import { COURSES, ACCESS, hasAccess, course } from './courses.js';
 
 const REPO = 'https://github.com/denizsezgin355/Kart-Kutusu';
 const STEPS = [['words', 'Kelimeler'], ['grammar', 'Gramer'], ['ex', 'Alıştırma'], ['read', 'Okuma'], ['listen', 'Dinleme'], ['test', 'Ünite testi']];
@@ -16,7 +17,8 @@ export function initLessons(ctx) {
   const D = S.de;
   const root = () => $('vLearn');
   const cache = {};
-  let screen = { name: 'home' };
+  let screen = { name: 'courses' };
+  let cTab = 'path';
   let player = null;
 
   const load = async id => cache[id] || (cache[id] = (await UNITS[id]()).default);
@@ -50,10 +52,11 @@ export function initLessons(ctx) {
     if (screen.name === 'unit') return unit(screen.id, screen.step);
     if (screen.name === 'practice') return practice();
     if (screen.name === 'story') return story(screen.id);
+    if (screen.name === 'courses' || !hasAccess(S, 'de')) return courses();
     overview();
   }
   function goto(s) { screen = s; show(); window.scrollTo(0, 0); }
-  function back() { if (screen.name === 'home') return false; goto({ name: 'home' }); return true; }
+  function back() { if (screen.name === 'courses') return false; goto({ name: screen.name === 'home' ? 'courses' : 'home' }); return true; }
 
   /* ── GENEL SORU OYNATICI ── */
   // items: {type:'mc'|'gap'|'order'|'tf', q, a, why?, topic?}; mc'de a[0] doğru.
@@ -176,6 +179,15 @@ export function initLessons(ctx) {
     const el = root();
     const loaded = Object.fromEntries(await Promise.all(Object.keys(UNITS).map(async id => [id, await load(id)])));
     if (screen.name !== 'home') return;
+    const C0 = course('de');
+    const head = `<div class="ltop"><button class="btn ghost" id="cBack">← Eğitimlerim</button></div>
+      <div class="chead"><div><p class="hi">${esc(C0.tag)} · ${esc(ACCESS[C0.access])}</p><h1>${esc(C0.title)}</h1></div></div>
+      <div class="seg2" id="cTabs">${[['path', 'Ders yolu'], ['stories', 'Hikâyeler'], ['grammar', 'Gramer rehberi']].map(([k, n]) => `<button data-ct="${k}" class="${cTab === k ? 'on' : ''}">${n}</button>`).join('')}</div>`;
+    const bindHead = () => {
+      $('cBack').onclick = () => goto({ name: 'courses' });
+      $('cTabs').onclick = e => { const b = e.target.closest('[data-ct]'); if (b) { cTab = b.dataset.ct; show(); } };
+    };
+    if (cTab !== 'path') { el.innerHTML = head + '<div id="cRes"></div>'; bindHead(); explore(cTab, $('cRes')); return; }
     const learned = Object.values(loaded).reduce((a, u) => a + learnedIn(u), 0);
     const totalW = Object.values(loaded).reduce((a, u) => a + u.words.length, 0);
     const doneU = Object.values(D.units).filter(x => x.done).length;
@@ -201,7 +213,7 @@ export function initLessons(ctx) {
         path += `<details class="lvl" ${isOpen ? 'open' : ''}><summary><span class="lvb">${L}.${g + 1}</span><b>${LVNAME[L]}</b><span class="muted">${doneN} / ${ks.length}</span></summary><div class="ugrid">${ks.map(k => card(PATH[L][k], k)).join('')}</div></details>`;
       }
     }
-    el.innerHTML = `<div class="hero"><p class="hi">Almanca · A1 → C1</p><h1>Derslerin</h1></div>
+    el.innerHTML = head + `
       ${st ? `<div class="lvcard"><div><span class="muted">Çalışma seviyen</span><div class="big">${st}</div><p>${D.known ? `${D.known} seviyesini biliyorsun.` : 'Temelden başlıyorsun.'} ${D.placedAt ? `<span class="muted">Test: ${new Date(D.placedAt).toLocaleDateString('tr')}</span>` : ''}</p></div><button class="btn" id="plGo">Seviye testini ${D.placedAt ? 'tekrarla' : 'çöz'}</button></div>`
         : `<div class="lvcard start"><div><h2>Önce seviyeni bulalım</h2><p>30 soruluk uyarlanabilir test: doğru bildikçe sorular zorlaşır, bilemediğinde kolaylaşır. Yaklaşık 10 dakika. Sonunda seviyeni ve eksik konularını görürsün.</p></div><div class="row"><button class="btn pri" id="plGo">Teste başla</button><button class="btn" id="plA1">Sıfırdan başla (A1)</button></div></div>`}
       <div class="stats"><div><b class="cnt" data-n="${learned}">${learned}</b><span>öğrendiğin kelime</span></div><div><b>${doneU}</b><span>tamamlanan ünite</span></div><div><b>${totalW}</b><span>derslerdeki kelime</span></div></div>
@@ -209,6 +221,7 @@ export function initLessons(ctx) {
         : `<p class="muted">${Object.keys(D.topics).length ? 'Şu an belirgin bir eksiğin yok. Harika!' : 'Seviye testi ve alıştırmalardaki cevapların burada konulara göre toplanır. En zayıf konularını burada göreceksin.'}</p>`}</section>
       <section class="sec2"><h2>Ders yolu</h2>${path}</section>
       <p class="note">Ders içerikleri Kart Kutusu tarafından hazırlanır. Örnek cümlelerin bir kısmı <a href="https://tatoeba.org" target="_blank" rel="noopener">Tatoeba</a>'dan alınmıştır (CC BY 2.0 FR). Bir hata görürsen her içeriğin yanındaki “Hata bildir” bağlantısını kullan.</p>`;
+    bindHead();
     $('plGo').onclick = () => goto({ name: 'placement' });
     if ($('plA1')) $('plA1').onclick = () => { D.level = 'A1'; save(); show(); };
     if ($('prGo')) $('prGo').onclick = () => goto({ name: 'practice' });
@@ -218,7 +231,7 @@ export function initLessons(ctx) {
   /* ── SEVİYE TESTİ ── */
   function placement() {
     const el = root();
-    el.innerHTML = `<div class="ltop"><button class="btn ghost" id="lBack">← Dersler</button><h2>Seviye testi</h2></div><div class="panel" id="qBox"></div>`;
+    el.innerHTML = `<div class="ltop"><button class="btn ghost" id="lBack">← Almanca</button><h2>Seviye testi</h2></div><div class="panel" id="qBox"></div>`;
     $('lBack').onclick = () => { if (confirm('Testten çıkılsın mı? Cevapların kaydedilmez.')) goto({ name: 'home' }); };
     // Merdiven: aynı seviyede art arda 3 doğru → bir üst seviye, 1 yanlış → bir alt seviye.
     // Böylece test, doğru oranının ~%80 olduğu seviyede dolaşır; şansla yükselmek zorlaşır.
@@ -284,7 +297,7 @@ export function initLessons(ctx) {
   /* ── EKSİK ÇALIŞMASI ── */
   async function practice() {
     const el = root();
-    el.innerHTML = `<div class="ltop"><button class="btn ghost" id="lBack">← Dersler</button><h2>Eksiklerini çalış</h2></div><div class="panel" id="qBox"><p class="muted">Hazırlanıyor…</p></div>`;
+    el.innerHTML = `<div class="ltop"><button class="btn ghost" id="lBack">← Almanca</button><h2>Eksiklerini çalış</h2></div><div class="panel" id="qBox"><p class="muted">Hazırlanıyor…</p></div>`;
     $('lBack').onclick = () => goto({ name: 'home' });
     const units = await Promise.all(Object.keys(UNITS).map(load));
     const ids = weak(4).map(([id]) => id);
@@ -308,7 +321,7 @@ export function initLessons(ctx) {
     const P = D.units[id] || (D.units[id] = {});
     P.steps = P.steps || {}; P.last = step; save();
     const mark = s => { if (!P.steps[s]) { P.steps[s] = true; save(); } };
-    el.innerHTML = `<div class="ltop"><button class="btn ghost" id="lBack">← Dersler</button></div>
+    el.innerHTML = `<div class="ltop"><button class="btn ghost" id="lBack">← Almanca</button></div>
       <div class="uhead"><span class="lvb">${u.level} · Ünite ${u.n}</span><h1>${esc(u.title)}</h1><p class="muted">Bu ünitenin sonunda: ${esc(u.can)}</p></div>
       <div class="tabs steps" role="tablist">${STEPS.map(([k, t], i) => `<button data-st="${k}" class="${k === step ? 'on' : ''}">${P.steps[k] ? '✓ ' : `${i + 1}. `}${t}</button>`).join('')}</div>
       <div class="panel" id="uBox"></div>`;
@@ -411,11 +424,39 @@ export function initLessons(ctx) {
     el.innerHTML = `<div class="ltop"><button class="btn ghost" id="lBack">← Geri</button></div>
       <div class="uhead"><span class="lvb">${esc(SERIES)} · Bölüm ${Object.keys(UNITS).indexOf(id) + 1}</span><h1>${esc(u.listening.title)}</h1><p class="muted">${u.level} · ${esc(u.title)}</p></div>
       <div class="panel" id="stBox"></div><div class="row end"><button class="btn" id="toU">Bu bölümün dersine git</button><span class="sp"></span>${UNITS[nextId(id)] ? '<button class="btn pri" id="nxE">Sonraki bölüm →</button>' : ''}</div>`;
-    $('lBack').onclick = () => { screen = { name: 'home' }; ctx.go('explore'); };
+    $('lBack').onclick = () => { cTab = 'stories'; goto({ name: 'home' }); };
     player = storyPlayer($('stBox'), u.listening);
     $('toU').onclick = () => goto({ name: 'unit', id, step: 'words' });
     if ($('nxE')) $('nxE').onclick = () => goto({ name: 'story', id: nextId(id) });
   }
+  /* ── EĞİTİM KATALOĞU ── */
+  function courses() {
+    screen = { name: 'courses' };
+    const el = root();
+    const started = !!(D.level || Object.keys(D.units).length);
+    const doneU = Object.values(D.units).filter(x => x.done).length;
+    const mine = COURSES.filter(c => hasAccess(S, c.id));
+    const card = c => {
+      const ok = hasAccess(S, c.id), live = c.status === 'live';
+      const prog = c.id === 'de' && started ? `<span class="prog"><b style="width:${Math.round(doneU / Object.keys(UNITS).length * 100)}%"></b></span><span class="meta">${doneU} / ${Object.keys(UNITS).length} ünite tamamlandı${D.level ? ` · Seviye ${esc(D.level)}` : ''}</span>` : '';
+      return `<button class="crs${live ? '' : ' soon'}" data-crs="${c.id}"><span class="crow"><span class="ctag">${esc(c.tag)}</span><span class="cacc ${live ? c.access : 'soon'}">${live ? (ok && c.access !== 'free' ? '✓ Sende' : ACCESS[c.access]) : 'Yakında'}</span></span>
+        <b>${esc(c.title)}</b><span class="ds">${esc(c.desc)}</span>${prog}
+        ${live ? `<span class="ft">${c.meta.map(m => `<em>${esc(m)}</em>`).join('')}</span>` : ''}
+        <span class="cgo">${!live ? 'Haber ver' : ok ? (started && c.id === 'de' ? 'Devam et' : 'Başla') : (c.access === 'plus' ? 'Plus ile aç' : 'İncele')}</span></button>`;
+    };
+    el.innerHTML = `<div class="hero"><p class="hi">Kart setlerinden ayrı, adım adım ilerleyen eğitimler</p><h1>Eğitimlerim</h1></div>
+      ${mine.length ? `<div class="shead"><h2>Kayıtlı olduğun eğitimler</h2></div><div class="cgrid wide">${mine.map(card).join('')}</div>` : ''}
+      <div class="shead"><h2>Tüm eğitimler</h2></div><div class="cgrid wide">${COURSES.filter(c => !mine.includes(c)).map(card).join('')}</div>
+      <div class="plusband"><div><b>Kart Kutusu Plus</b><span>Yeni eğitimler yayına girdikçe tek üyelikle hepsine eriş.</span></div><button class="btn yel" id="cPlus">Plus'ı keşfet</button></div>`;
+    $('cPlus').onclick = () => ctx.plus();
+    el.querySelectorAll('[data-crs]').forEach(b => b.onclick = () => {
+      const c = course(b.dataset.crs);
+      if (c.status !== 'live') { ctx.toast(`${c.title} yayına girince sana haber vereceğiz.`); (S.wish = S.wish || {})[c.id] = 1; save(); return; }
+      if (!hasAccess(S, c.id)) return ctx.plus(c);
+      if (c.module === 'de') { cTab = 'path'; goto({ name: 'home' }); }
+    });
+  }
+
   const nextId = id => { const k = Object.keys(UNITS); return k[k.indexOf(id) + 1]; };
   function open(s) { screen = s; ctx.go('learn'); }
 
@@ -437,7 +478,7 @@ export function initLessons(ctx) {
     el.querySelectorAll('[data-xg]').forEach(b => b.onclick = () => { const [id, k] = b.dataset.xg.split('|'); open({ name: 'unit', id, step: 'grammar', focus: +k }); });
   }
 
-  return { show, back, explore, open, isOpen: () => screen.name !== 'home' };
+  return { show, back, explore, open, isOpen: () => screen.name !== 'courses' };
 }
 
 const LVDESC = {

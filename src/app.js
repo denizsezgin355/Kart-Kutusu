@@ -12,6 +12,7 @@ import { exportBackup, readBackup } from './backup.js';
 import { initLessons } from './lessons.js';
 import { speak, stop as stopSpeak, canSpeak } from './tts.js';
 import { sfx, setSfx } from './sfx.js';
+import { PLUS } from './courses.js';
 
 async function start(){
 const KEY='kartkutusu.v1';
@@ -41,7 +42,7 @@ const $=id=>document.getElementById(id);
 const panel=$('panel');
 let run={};let tick=null;
 function toast(t){const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),2800)}
-function fire(){const s=streak(S),x=todayXP(S),g=S.prog.goal;$('fireN').textContent=s;$('fireR').setAttribute('stroke-dasharray',`${Math.min(100,x/g*100)} 100`);$('fire').classList.toggle('done',x>=g);$('fire').setAttribute('aria-label',`Seri ${s} gün, bugün ${Math.min(x,g)}/${g} puan`);const u=C.user&&C.user();$('avaT').textContent=(u&&u.username?u.username[0]:'K').toUpperCase()}
+function fire(){const s=streak(S),x=todayXP(S),g=S.prog.goal;$('fireN').textContent=s;$('fireR').setAttribute('stroke-dasharray',`${Math.min(100,x/g*100)} 100`);$('fire').classList.toggle('done',x>=g);$('fire').setAttribute('aria-label',`Seri ${s} gün, bugün ${Math.min(x,g)}/${g} puan`);const u=C.user&&C.user();$('avaT').textContent=(u&&u.username?u.username[0]:'K').toUpperCase();bell()}
 function remind(){return scheduleReminders({...S.rem,streak:streak(S),skipToday:doneToday(S)})}
 function gain(n=1){if(addXP(S,n)){sfx('level');tap(true);toast(`🔥 Günlük hedef tamam! Seri: ${streak(S)} gün`);$('fire').classList.add('pop');setTimeout(()=>$('fire').classList.remove('pop'),900);remind()}save();fire()}
 function streakCard(){const w=week(S),s=streak(S),x=todayXP(S),g=S.prog.goal;
@@ -85,7 +86,7 @@ function settings(msg=''){
   <div class="sec"><h3>Ses efektleri</h3><div class="row"><span class="muted">Doğru/yanlış ve tamamlama sesleri.</span><span class="sp"></span><button class="btn ${S.ui.sfx?'yel':''}" id="sfxT">${S.ui.sfx?'Açık':'Kapalı'}</button></div></div>
   <div class="sec"><h3>Yedek</h3><div class="muted">Tüm setlerini dosya olarak sakla ya da başka cihaza taşı.</div>
   <div class="row" style="margin-top:10px"><button class="btn" id="exp">Dışa aktar</button><label class="btn" for="impf" tabindex="0">Yedekten yükle</label><input type="file" id="impf" accept=".json,application/json" hidden></div><div id="bkmsg" class="muted" style="margin-top:8px">${esc(msg)}</div></div>
-  <div class="sec muted">Kart Kutusu · sürüm 0.8<br><small>Almanca sesler: Piper (Thorsten, Kerstin — CC0); diyaloglardaki erkek sesleri: Kyutai Pocket TTS (CC BY 4.0).</small></div>`;
+  <div class="sec muted">Kart Kutusu · sürüm 1.0<br><small>Almanca sesler: Piper (Thorsten, Kerstin — CC0); diyaloglardaki erkek sesleri: Kyutai Pocket TTS (CC BY 4.0).</small></div>`;
   if(C.enabled){$('setBody').querySelector('.sec').insertAdjacentHTML('beforebegin',`<div class="sec" id="acct" style="border:0;margin-top:8px;padding-top:0"></div>`);account()}
   $('setBody').querySelectorAll('[data-goal]').forEach(b=>b.onclick=()=>{S.prog.goal=+b.dataset.goal;save();fire();remind();settings()});
   $('sfxT').onclick=()=>{S.ui.sfx=!S.ui.sfx;setSfx(S.ui.sfx);save();sfx('ok');settings()};
@@ -130,7 +131,6 @@ function account(msg=''){
 }
 function refreshView(){if(S.view==='home')home();else if(S.view==='explore')explore();else if(S.mode==='edit')edit()}
 function needLogin(){go('profile');setTimeout(()=>$('acct')?.scrollIntoView({block:'start'}),50)}
-$('openSettings').onclick=()=>go(S.view==='profile'?(S.prev||'home'):'profile');
 $('fire').onclick=()=>go('profile');
 dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
 
@@ -252,15 +252,32 @@ function test(reset){
 function edit(){
   const st=set();run={m:'edit'};
   const lo=v=>`<option value="">Dil seçilmedi</option>${LANGS.map(([k,n])=>`<option value="${k}" ${v===k?'selected':''}>${n}</option>`).join('')}`;
-  panel.innerHTML=`<h2>Seti düzenle</h2><label class="muted" for="st">Set adı</label><input class="inp" id="st" value="${esc(st.title)}" style="margin:4px 0 14px">
+  const row=(c,i)=>`<div class="er" data-id="${esc(c.id)}"><div class="erh"><b>${i+1}</b><span class="sp"></span><button class="del" aria-label="${i+1}. kartı sil"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg></button></div>
+    <div class="erf"><label><input class="inp" data-f="t" value="${esc(c.t)}" placeholder="Terim gir" aria-label="Terim ${i+1}"><span>Terim</span></label><label><input class="inp" data-f="d" value="${esc(c.d)}" placeholder="Tanım gir" aria-label="Tanım ${i+1}"><span>Tanım</span></label></div><div class="sug"></div></div>`;
+  panel.innerHTML=`<div class="edHead"><h2>Seti düzenle</h2><span class="sp"></span><button class="btn" id="edDone">Bitti</button><button class="btn pri" id="edStudy">Kaydet ve çalış</button></div>
+  <label class="fld"><span>Adı</span><input id="st" value="${esc(st.title)}" placeholder="Ör. Almanca A1 kelimeler"></label>
+  <label class="fld"><span>Açıklama</span><textarea id="sdsc" rows="1" placeholder="Açıklama yaz…">${esc(st.desc||'')}</textarea></label>
   <div class="langs"><label>Öğrendiğin dil (terim)<select class="inp" id="lf">${lo(st.from)}</select></label><span class="arr">→</span><label>Kendi dilin (tanım)<select class="inp" id="lt">${lo(st.to)}</select></label></div>
-  <p class="muted" style="margin:-6px 0 10px" id="lhint">${st.from&&st.to&&st.from!==st.to?'Bir kelime yazınca çeviri önerileri altında belirir; dokunarak seç.':'Çeviri önerileri için iki farklı dil seç.'}</p>
-  <div id="rows">${st.cards.map((c,i)=>`<div class="er" data-id="${esc(c.id)}"><em>${i+1}</em><input class="inp" data-f="t" value="${esc(c.t)}" placeholder="Terim" aria-label="Terim ${i+1}"><input class="inp" data-f="d" value="${esc(c.d)}" placeholder="Tanım" aria-label="Tanım ${i+1}"><button class="del" aria-label="Kartı sil">×</button><div class="sug"></div></div>`).join('')}</div>
-  <div class="row" style="margin-top:10px"><button class="btn pri" id="add">+ Kart ekle</button><span class="sp"></span><button class="btn" id="delSet">Seti sil</button></div>
-  <details><summary>Toplu içe aktar</summary><p class="muted">Her satıra bir kart: terim ve tanımı sekme, “ - ” veya “;” ile ayır.</p><textarea class="inp" id="bulk" placeholder="apple - elma&#10;book - kitap"></textarea><div class="row" style="margin-top:8px"><button class="btn" id="imp">Kartları ekle</button><span class="muted" id="impMsg"></span></div></details>
-  <div id="confirm"></div>${C.enabled?'<div class="sec" id="shr"></div>':''}`;
+  <div class="edTools"><button class="btn soft" id="bulkB">+ Veri al</button><span class="sp"></span>
+    <label class="tgl"><span>Öneriler</span><input type="checkbox" id="sugT" ${S.ui.sug!==false?'checked':''}><i aria-hidden="true"></i></label>
+    <button class="ib" id="swap" aria-label="Terim ve tanımların yerini değiştir" title="Terim ⇄ tanım"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h14l-4-4M20 16H6l4 4"/></svg></button>
+    <button class="ib danger" id="delSet" aria-label="Seti sil" title="Seti sil"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg></button></div>
+  <p class="muted" style="margin:0 0 10px" id="lhint">${st.from&&st.to&&st.from!==st.to?'Bir kelime yazınca çeviri önerileri altında belirir; dokunarak seç.':'Çeviri önerileri için iki farklı dil seç.'}</p>
+  <div id="bulkBox" class="bulk" hidden><p class="muted">Her satıra bir kart: terim ve tanımı sekme, “ - ” veya “;” ile ayır.</p><textarea class="inp" id="bulk" placeholder="apple - elma&#10;book - kitap"></textarea><div class="row" style="margin-top:8px"><button class="btn pri" id="imp">Kartları ekle</button><span class="muted" id="impMsg"></span></div></div>
+  <div id="confirm"></div>
+  <div id="rows">${st.cards.map(row).join('')}</div>
+  <button class="addc" id="add">+ Kart ekle</button>
+  ${C.enabled?'<div class="sec" id="shr"></div>':''}`;
   if(C.enabled)shareBox(st);
-  $('st').oninput=e=>{st.title=e.target.value;save();renderTop()};
+  $('st').oninput=e=>{st.title=e.target.value;save();renderTop();sideSets()};
+  const grow=t=>{t.style.height='auto';t.style.height=t.scrollHeight+'px'};grow($('sdsc'));
+  $('sdsc').oninput=e=>{st.desc=e.target.value;grow(e.target);save()};
+  $('edDone').onclick=()=>{S.mode='cards';save();render(true)};
+  $('edStudy').onclick=()=>{S.mode=st.cards.filter(c=>c.t&&c.d).length>=4?'learn':'cards';save();render(true)};
+  $('bulkB').onclick=()=>{$('bulkBox').hidden=!$('bulkBox').hidden;if(!$('bulkBox').hidden)$('bulk').focus()};
+  $('sugT').onchange=e=>{S.ui.sug=e.target.checked;save();if(!e.target.checked)$('rows').querySelectorAll('.sug').forEach(x=>x.innerHTML='')};
+  $('swap').onclick=()=>{st.cards.forEach(c=>{[c.t,c.d]=[c.d,c.t]});[st.from,st.to]=[st.to,st.from];save();edit();renderTop();toast('Terimler ve tanımlar yer değiştirdi')};
+  $('rows').addEventListener('focusin',e=>{const r=e.target.closest('.er');$('rows').querySelectorAll('.er.fo').forEach(x=>x!==r&&x.classList.remove('fo'));r&&r.classList.add('fo')});
   const langChange=()=>{st.from=$('lf').value;st.to=$('lt').value;save();$('lhint').textContent=st.from&&st.to&&st.from!==st.to?'Bir kelime yazınca çeviri önerileri altında belirir; dokunarak seç.':'Çeviri önerileri için iki farklı dil seç.'};
   $('lf').onchange=langChange;$('lt').onchange=langChange;
   let sugT=null;
@@ -268,7 +285,7 @@ function edit(){
     const box=r.querySelector('.sug');clearTimeout(sugT);
     // terim yazılınca tanım önerilir; tanım boşken değil, terim boşken tanım yazılırsa terim önerilir
     const target=f==='t'?'d':'t';
-    if(f==='d'&&c.t.trim()){box.innerHTML='';return}
+    if(S.ui.sug===false||(f==='d'&&c.t.trim())){box.innerHTML='';return}
     const text=c[f],from=f==='t'?st.from:st.to,to=f==='t'?st.to:st.from;
     if(!from||!to||from===to||text.trim().length<2){box.innerHTML='';return}
     sugT=setTimeout(async()=>{
@@ -282,8 +299,8 @@ function edit(){
     },450);
   };
   $('rows').oninput=e=>{const r=e.target.closest('.er'),c=st.cards.find(x=>x.id===r.dataset.id),f=e.target.dataset.f;c[f]=e.target.value;save();renderTop();suggest(r,c,f)};
-  $('rows').onclick=e=>{if(!e.target.classList.contains('del'))return;const id=e.target.closest('.er').dataset.id;st.cards=st.cards.filter(c=>c.id!==id);save();edit();renderBox();renderTop()};
-  $('add').onclick=()=>{st.cards.push({id:uid(),t:'',d:'',box:1});save();edit();renderBox();renderTop();const ins=$('rows').querySelectorAll('input');ins[ins.length-2]?.focus()};
+  $('rows').onclick=e=>{const del=e.target.closest('.del');if(!del)return;const id=del.closest('.er').dataset.id;st.cards=st.cards.filter(c=>c.id!==id);save();edit();renderBox();renderTop()};
+  $('add').onclick=()=>{st.cards.push({id:uid(),t:'',d:'',box:1});save();edit();renderBox();renderTop();const ins=$('rows').querySelectorAll('input');ins[ins.length-2]?.focus();ins[ins.length-2]?.scrollIntoView({block:'center'})};
   $('imp').onclick=()=>{let n=0;for(const l of $('bulk').value.split('\n')){const p=l.split(/\t| - |;/);if(p.length>=2&&p[0].trim()){st.cards.push({id:uid(),t:p[0].trim(),d:p.slice(1).join(' - ').trim(),box:1});n++}}save();edit();renderBox();renderTop();$('impMsg').textContent=n+' kart eklendi'};
   $('delSet').onclick=()=>{$('confirm').innerHTML=`<div class="row" style="margin-top:14px;padding:14px;border-radius:12px;background:color-mix(in oklab,var(--bad) 10%,var(--card))"><span>“${esc(st.title)}” ve ${st.cards.length} kartı silinsin mi?</span><span class="sp"></span><button class="btn" id="cNo">Vazgeç</button><button class="btn pri" id="cYes" style="background:var(--bad);border-color:var(--bad)">Sil</button></div>`;
     $('cNo').onclick=()=>$('confirm').innerHTML='';
@@ -302,7 +319,8 @@ let exQ='',exCat='all';
 function go(v){
   stopSpeak();if(run)run.tok=null;
   S.view=v;save();document.body.dataset.view=v;
-  for(const b of $('bnav').children)b.classList.toggle('on',b.dataset.v===v);
+  for(const b of [...$('bnav').children,...$('snav').children])b.classList.toggle('on',b.dataset.v===v);
+  closePops();sideSets();
   if(v!=='profile')S.prev=v;
   for(const x of ['Home','Learn','Explore','Study','Notes','Profile'])$('v'+x).hidden=('v'+x)!=='v'+v[0].toUpperCase()+v.slice(1);
   $('openSettings').classList.toggle('on',v==='profile');
@@ -310,7 +328,7 @@ function go(v){
   if(v==='home')home();else if(v==='explore')explore();else if(v==='learn')L.show();else if(v==='notes')N.show();else if(v==='profile')settings();else render(true);
   window.scrollTo(0,0);
 }
-function openSet(id,mode='cards'){S.cur=id;S.mode=mode;go('study')}
+function openSet(id,mode='cards'){S.cur=id;S.mode=mode;const st=S.sets.find(x=>x.id===id);if(st)st.at=Date.now();go('study')}
 
 function catCard(c,q=''){
   const hit=q?c.cards.filter(([t,d])=>fold(t+' '+d).includes(q)).length:0;
@@ -331,36 +349,46 @@ function bindCards(root){
 
 function home(){
   const h=new Date().getHours(),hi=h<11?'Günaydın':h<18?'İyi günler':'İyi akşamlar';
-  const total=S.sets.reduce((a,x)=>a+due(x),0);
-  const next=[...S.sets].sort((a,b)=>due(b)-due(a))[0];
+  const recent=[...S.sets].sort((a,b)=>(b.at||0)-(a.at||0));
   const feat=CATALOG.filter(c=>!owned(c.id)).slice(0,6);
+  const de=S.de||{},deStarted=!!(de.level||Object.keys(de.units||{}).length);
+  const deDone=Object.values(de.units||{}).filter(x=>x.done).length;
+  const slides=[
+    ...(deStarted?[`<div class="cont edu"><span class="ctag">Eğitim</span><h3>Almanca ${esc(de.level||'A1')}</h3><span class="prog"><b style="width:${Math.min(100,deDone/80*100)}%"></b></span><p>${deDone} / 80 ünite tamamlandı</p><button class="btn pri" data-v2="learn">Devam et</button><div class="cart" aria-hidden="true"><i></i><i></i><i></i></div></div>`]:[]),
+    ...recent.slice(0,6).map(st=>{const d=due(st),m=mastery(st);
+      return `<div class="cont"><h3>${esc(st.title||'Adsız set')}</h3><span class="prog"><b style="width:${m}%"></b></span><p>${!st.cards.length?'Bu sette henüz kart yok':d?`${d} kart tekrar bekliyor · ustalık %${m}`:'Tüm kartlar gözden geçirildi 🎉'}</p><button class="btn pri" data-open="${esc(st.id)}" data-mode="${d?'cards':'test'}">${!st.cards.length?'Kart ekle':d?'Devam et':'Testi başlat'}</button><div class="cart" aria-hidden="true"><i></i><i></i><i></i></div></div>`})
+  ];
+  const by=st=>st.catalogId?'hazır set':st.communityId?'topluluk seti':'siz oluşturdunuz';
   $('vHome').innerHTML=`<div class="hero"><p class="hi">${hi}</p><h1>Bugün ne öğreniyoruz?</h1>
-  <form class="search" id="hs" role="search"><input id="hq" type="search" placeholder="Set, kelime ya da konu ara" aria-label="Ara" autocomplete="off"><button class="btn pri" aria-label="Ara">Ara</button></form></div>
+  <form class="search hsearch" id="hs" role="search"><input id="hq" type="search" placeholder="Set, kelime ya da konu ara" aria-label="Ara" autocomplete="off"></form></div>
+  <div class="carousel"><div class="track" id="car">${slides.join('')}</div>
+  ${slides.length>1?`<button class="cnav prev" id="carP" aria-label="Önceki">‹</button><button class="cnav next" id="carN" aria-label="Sonraki">›</button><div class="dots" id="carD">${slides.map((_,i)=>`<i class="${i?'':'on'}"></i>`).join('')}</div>`:''}</div>
   ${streakCard()}
-  <div class="today"><div><div class="big">${total}</div><p>${total?'kart bugün tekrar bekliyor':'Bugünlük tekrar yok. Yeni bir set keşfet!'}</p></div>
-  ${next&&total?`<button class="btn" data-open="${esc(next.id)}">Devam et: ${esc(next.title)}</button>`:`<button class="btn" id="toEx">Keşfet</button>`}</div>
-  <button class="lpromo" data-v2="learn"><span class="lvb">${S.de&&S.de.level?esc(S.de.level):'A1–C1'}</span><span><b>Almanca dersleri</b><span class="meta">${S.de&&S.de.level?'Ders yoluna devam et':'Seviye testini çöz, sana uygun yoldan başla'}</span></span><span aria-hidden="true">→</span></button>
-  <div class="shead"><h2>Setlerim</h2><button class="lnk" data-v2="study">Tümü</button></div>
-  <div class="hscroll">${S.sets.map(mineCard).join('')}<button class="mc add" id="hNew"><b>+ Yeni set</b><span class="meta">Kendi kartlarını yaz</span></button></div>
+  <div class="shead"><h2>En yeniler</h2><button class="lnk" data-v2="study">Tümü</button></div>
+  <div class="rlist">${recent.slice(0,6).map(st=>`<button class="ri" data-open="${esc(st.id)}"><span class="rico" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="4" y="6" width="13" height="15" rx="2" transform="rotate(-8 10 13)"/><path d="M9 3.5h9a2 2 0 0 1 2 2V17"/></svg></span><span><b>${esc(st.title||'Adsız set')}</b><span class="meta">${st.cards.length} kart · ${by(st)}</span></span></button>`).join('')}
+  <button class="ri" id="hNew"><span class="rico add" aria-hidden="true">+</span><span><b>Yeni set oluştur</b><span class="meta">Kendi kartlarını yaz</span></span></button></div>
+  <div class="shead"><h2>Eğitimlerim</h2></div>
+  <div class="promo"><div><span class="lvb">A1 → C1</span><h3>${deStarted?'Almanca yolunda kaldığın yerden devam et':'Almanca eğitimiyle adım adım ilerle'}</h3><p>Seviye testi, 80 ünite, sesli diyaloglar ve gramer rehberi. Öğrendiğin kelimeler otomatik olarak kart kutuna girer.</p><button class="btn pri" data-v2="learn">${deStarted?'Eğitime devam et':'Eğitimlerime git'}</button></div>
+  <div class="pArt" aria-hidden="true"><div class="pa"><i></i><b style="width:78%"></b></div><div class="pa"><i></i><b style="width:52%"></b></div><div class="pa"><i></i><b style="width:30%"></b></div></div></div>
   ${feat.length?`<div class="shead"><h2>Hazır setler</h2><button class="lnk" data-v2="explore">Tümünü keşfet</button></div><div class="cgrid">${feat.map(c=>catCard(c)).join('')}</div>`:''}
   ${C.enabled?`<div class="shead"><h2>Toplulukta yeni</h2><button class="lnk" data-v2="explore">Tümü</button></div><div id="hcomm" class="cgrid"><p class="muted">Yükleniyor…</p></div>`:''}`;
   if(C.enabled)loadComm($('hcomm'),'',6);
   bindCards($('vHome'));
+  $('vHome').querySelectorAll('.cont [data-open]').forEach(b=>b.onclick=()=>{const st=S.sets.find(x=>x.id===b.dataset.open);openSet(b.dataset.open,st&&!st.cards.length?'edit':b.dataset.mode)});
   $('hs').onsubmit=e=>{e.preventDefault();exQ=$('hq').value;go('explore')};
   $('hNew').onclick=()=>$('newSet').click();
-  $('toEx')&&($('toEx').onclick=()=>go('explore'));
   $('vHome').querySelectorAll('[data-v2]').forEach(b=>b.onclick=()=>go(b.dataset.v2));
+  const car=$('car');
+  if($('carN')){
+    const step=d=>car.scrollBy({left:d*car.firstElementChild.getBoundingClientRect().width+d*16,behavior:'smooth'});
+    $('carN').onclick=()=>step(1);$('carP').onclick=()=>step(-1);
+    const sync=()=>{const w=car.firstElementChild.getBoundingClientRect().width+16,i=Math.round(car.scrollLeft/w);[...$('carD').children].forEach((d,k)=>d.classList.toggle('on',k===i));$('carP').disabled=car.scrollLeft<4;$('carN').disabled=car.scrollLeft+car.clientWidth>=car.scrollWidth-4};
+    car.addEventListener('scroll',sync,{passive:true});sync();
+  }
 }
 
-let exTab='cards';
-const EXTABS=[['cards','Kart setleri'],['lessons','Dersler'],['stories','Hikâyeler'],['grammar','Gramer rehberi']];
 function explore(){
-  if(exTab!=='cards'){
-    $('vExplore').innerHTML=`<div class="hero"><h1>Keşfet</h1><div class="seg2" id="exT">${EXTABS.map(([k,n])=>`<button data-t="${k}" class="${exTab===k?'on':''}">${n}</button>`).join('')}</div></div><div id="res"></div>`;
-    $('exT').onclick=e=>{const b=e.target.closest('[data-t]');if(b){exTab=b.dataset.t;explore()}};
-    L.explore(exTab,$('res'));return;
-  }
-  $('vExplore').innerHTML=`<div class="hero"><h1>Keşfet</h1><div class="seg2" id="exT">${EXTABS.map(([k,n])=>`<button data-t="${k}" class="${exTab===k?'on':''}">${n}</button>`).join('')}</div>
+  $('vExplore').innerHTML=`<div class="hero"><h1>Keşfet</h1><p class="sub" style="margin:-6px 0 14px">Hazır ve topluluk kart setleri. Almanca dersleri, hikâyeler ve gramer rehberi <button class="lnk inl" id="toEdu">Eğitimlerim</button>'de.</p>
   <form class="search" id="es" role="search"><input id="eq" type="search" placeholder="Örn. Almanca B1, türev, başkent, apple" aria-label="Ara" autocomplete="off" value="${esc(exQ)}"></form>
   <div class="chips">${CATEGORIES.map(([k,n])=>`<button data-c="${k}" class="${exCat===k?'on':''}">${n}</button>`).join('')}</div></div>
   <div id="res"></div>`;
@@ -380,7 +408,7 @@ function explore(){
   draw();
   let t=null;$('eq').oninput=e=>{exQ=e.target.value;clearTimeout(t);t=setTimeout(draw,150)};
   $('es').onsubmit=e=>{e.preventDefault();$('eq').blur()};
-  $('exT').onclick=e=>{const b=e.target.closest('[data-t]');if(b){exTab=b.dataset.t;explore()}};
+  $('toEdu').onclick=()=>go('learn');
   $('vExplore').querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{exCat=b.dataset.c;$('vExplore').querySelectorAll('[data-c]').forEach(x=>x.classList.toggle('on',x===b));draw()});
 }
 
@@ -440,7 +468,89 @@ function preview(id){
 }
 pv.addEventListener('click',e=>{if(e.target===pv)pv.close()});
 $('bnav').onclick=e=>{const b=e.target.closest('[data-v]');if(b)go(b.dataset.v)};
+$('snav').onclick=e=>{const b=e.target.closest('[data-v],[data-act]');if(!b)return;if(b.dataset.v)go(b.dataset.v);else{e.stopPropagation();toggleNotif()}};
+$('logoBtn').onclick=()=>go('home');
+$('ts').onsubmit=e=>{e.preventDefault();exQ=$('tq').value;$('tq').blur();go('explore')};
+$('topNew').onclick=$('sideNew').onclick=()=>$('newSet').click();
+$('plusBtn').onclick=()=>plus();
+$('slist').onclick=e=>{const b=e.target.closest('[data-open]');if(b)openSet(b.dataset.open)};
+function sideSets(){
+  const list=[...S.sets].sort((a,b)=>(b.at||0)-(a.at||0)).slice(0,8);
+  $('slist').innerHTML=list.map(st=>`<button data-open="${esc(st.id)}" class="${S.view==='study'&&st.id===S.cur?'on':''}"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="6" width="13" height="15" rx="2"/><path d="M8 3h10a2 2 0 0 1 2 2v12"/></svg><span>${esc(st.title||'Adsız set')}</span></button>`).join('');
+}
+
+/* AÇILIR MENÜLER: profil menüsü ve bildirimler */
+function closePops(){for(const id of ['avaMenu','notifBox'])$(id).hidden=true;$('openSettings').setAttribute('aria-expanded','false');$('bellBtn').setAttribute('aria-expanded','false')}
+document.addEventListener('click',e=>{if(!e.target.closest('.pop,#openSettings,#bellBtn'))closePops()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closePops()});
+const isDark=()=>S.ui.theme==='dark'||(S.ui.theme==='system'&&matchMedia('(prefers-color-scheme: dark)').matches);
+function avaMenu(){
+  const m=$('avaMenu'),open=m.hidden;closePops();if(!open)return;
+  const u=C.user&&C.user();const name=u&&u.username?'@'+u.username:'Misafir';
+  const I=d=>`<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+  m.innerHTML=`<div class="mhead"><span class="ava big">${esc(name[0]==='@'?name[1].toUpperCase():'K')}</span><div><b>${esc(name)}</b><span>${esc(u&&u.email||'Hesabın yok · setlerin bu cihazda')}</span></div></div>
+  <button role="menuitem" data-m="ach">${I('<path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/>')}Başarıların</button>
+  <button role="menuitem" data-m="set">${I('<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 0 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 0 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 0 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 0 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>')}Ayarlar</button>
+  <button role="menuitem" data-m="theme">${isDark()?I('<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>')+'Açık mod':I('<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>')+'Koyu mod'}</button>
+  <hr>
+  ${u?`<button role="menuitem" data-m="out">Oturumu kapat</button>`:C.enabled?`<button role="menuitem" data-m="in">Giriş yap / Kayıt ol</button>`:''}
+  <a role="menuitem" href="https://github.com/denizsezgin355/Kart-Kutusu/issues/new" target="_blank" rel="noopener">Yardım ve öneriler</a>
+  <button role="menuitem" data-m="plus">Plus'a yükselt</button>`;
+  m.hidden=false;$('openSettings').setAttribute('aria-expanded','true');
+  m.onclick=async e=>{const b=e.target.closest('[data-m]');if(!b)return;const k=b.dataset.m;closePops();
+    if(k==='ach'||k==='set'){go('profile');if(k==='set')setTimeout(()=>$('setBody').querySelector('.sec')?.scrollIntoView({block:'start'}),50)}
+    else if(k==='theme'){S.ui.theme=isDark()?'light':'dark';save();theme()}
+    else if(k==='out'){await C.signOut();refreshView()}
+    else if(k==='in')needLogin();
+    else if(k==='plus')plus()};
+}
+$('openSettings').onclick=e=>{e.stopPropagation();avaMenu()};
+
+function notifs(){
+  const out=[],s=streak(S),x=todayXP(S),g=S.prog.goal;
+  const dueAll=S.sets.reduce((a,st)=>a+due(st),0);
+  if(s>=2)out.push(['🔥',`Tebrikler! ${s} günlük çalışma serin sürüyor. <b>${doneToday(S)?'Bugünkü hedef tamam.':'Bugün de hedefini tamamla, seri bozulmasın.'}</b>`,'profile']);
+  else if(!doneToday(S))out.push(['🔥',`Bugün ${x}/${g} puandasın. <b>Birkaç kart çalışarak serini başlat.</b>`,'home']);
+  if(dueAll){const st=[...S.sets].sort((a,b)=>due(b)-due(a))[0];out.push(['🗂️',`${dueAll} kart tekrar bekliyor. <b>${esc(st.title)} setiyle başla.</b>`,'set:'+st.id+':cards'])}
+  const weak=S.sets.filter(st=>st.cards.length>=4&&mastery(st)<60).sort((a,b)=>mastery(a)-mastery(b))[0];
+  if(weak)out.push(['❓',`${esc(weak.title)} setinde ustalığın %${mastery(weak)}. <b>Öğren modunda çalış.</b>`,'set:'+weak.id+':learn']);
+  if(S.de&&S.de.level)out.push(['🎓',`Almanca ${esc(S.de.level)} yolun seni bekliyor. <b>Eğitimine devam et.</b>`,'learn']);
+  else out.push(['🎓','Almanca eğitimi Eğitimlerim\'de. <b>Seviye testini çöz, sana uygun yerden başla.</b>','learn']);
+  return out;
+}
+const nKey=()=>notifs().map(n=>n[1]).join('|');
+function bell(){$('bellDot').hidden=S.seenN===nKey()}
+function toggleNotif(){
+  const box=$('notifBox'),open=box.hidden;closePops();if(!open)return;
+  const list=notifs();
+  box.innerHTML=`<h3>Bildirimler</h3>${list.map(([i,t,to],k)=>`<button class="ni" data-to="${esc(to)}"><span class="nic" aria-hidden="true">${i}</span><span>${t}</span></button>`).join('')}`;
+  box.hidden=false;$('bellBtn').setAttribute('aria-expanded','true');
+  S.seenN=nKey();save();bell();
+  box.onclick=e=>{const b=e.target.closest('[data-to]');if(!b)return;closePops();const t=b.dataset.to;
+    if(t.startsWith('set:')){const [,id,m]=t.split(':');openSet(id,m)}else go(t)};
+}
+$('bellBtn').onclick=e=>{e.stopPropagation();toggleNotif()};
+
+/* PLUS: üyelik penceresi (ödeme bağlanınca PLUS.buy dolar) */
+const plusDlg=$('plus');
+function plus(c){
+  const I={learn:'<path d="M2 8.5 12 4l10 4.5-10 4.5z"/><path d="M6 10.5V16c0 1.5 2.7 3 6 3s6-1.5 6-3v-5.5"/>',chart:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',audio:'<path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/>'};
+  plusDlg.innerHTML=`<div class="plTop"><button class="x plX" id="plX" aria-label="Kapat">×</button>
+    <div class="plTx"><span class="plBrand"><span class="wm"><span class="wk">kart</span><span class="wb">kutusu</span></span><b>plus</b></span>
+    <h2 id="plH">${c?esc(c.title)+'<br>Plus ile açılıyor':'Daha fazla eğitim,<br>daha hızlı ilerleme'}</h2>
+    <p>${c?esc(c.desc):'Kart setlerin her zaman ücretsiz. Plus, yayına giren tüm eğitimleri tek üyelikte toplar.'}</p>
+    <button class="btn yel" id="plBuy">Üyelik seçeneklerine göz at</button></div>
+    <div class="plArt" aria-hidden="true"><i></i><i></i><i></i></div></div>
+  <div class="plBody"><h3>Plus üyeliğini neden denemelisin?</h3>
+    ${PLUS.perks.map(([t,d,k])=>`<div class="perk"><span><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${I[k]}</svg></span><div><b>${esc(t)}</b><p>${esc(d)}</p></div></div>`).join('')}</div>`;
+  $('plX').onclick=()=>plusDlg.close();
+  $('plBuy').onclick=()=>{if(PLUS.buy)return PLUS.buy();S.wish=S.wish||{};S.wish.plus=1;save();plusDlg.close();toast('Plus üyelikleri çok yakında. Açıldığında ilk sen duyacaksın!')};
+  plusDlg.showModal();
+}
+plusDlg.addEventListener('click',e=>{if(e.target===plusDlg)plusDlg.close()});
 onBack(()=>{
+  if(plusDlg.open){plusDlg.close();return true}
+  if(!$('avaMenu').hidden||!$('notifBox').hidden){closePops();return true}
   if(pv.open){pv.close();return true}
   if(dlg.open){dlg.close();return true}
   if(S.view==='learn'&&L.back())return true;
@@ -457,22 +567,20 @@ function shareBox(st,msg=''){
   if(!u||!u.username){box.innerHTML=`<h3>Toplulukla paylaş</h3><div class="row"><span class="muted">Setini başkaları da kullansın. Bunun için giriş yapman gerekiyor.</span><span class="sp"></span><button class="btn" id="lgn">Giriş yap</button></div>`;$('lgn').onclick=needLogin;return}
   box.innerHTML=`<h3>Toplulukla paylaş</h3>
   <p class="muted" style="margin:0 0 8px">${st.sharedId?'Bu set toplulukta yayında. Değişikliklerini yayınlamak için güncelle.':'Paylaşınca herkes Keşfet\'te görüp kendi kütüphanesine ekleyebilir.'}</p>
-  <textarea class="inp" id="sdesc" maxlength="500" placeholder="Kısa açıklama (isteğe bağlı): kime, hangi sınav için…" style="min-height:70px">${esc(st.desc||'')}</textarea>
   <div class="row" style="margin-top:8px"><button class="btn pri" id="sbtn">${st.sharedId?'Paylaşımı güncelle':'Paylaş'}</button>${st.sharedId?'<button class="btn" id="sdel">Paylaşımdan kaldır</button>':''}<span class="muted" id="smsg">${esc(msg)}</span></div>`;
-  $('sdesc').oninput=e=>{st.desc=e.target.value;save()};
   $('sbtn').onclick=async()=>{$('sbtn').disabled=true;$('smsg').textContent='Gönderiliyor…';
     try{const r=await C.share(st,st.desc||'');st.sharedId=r.id;st.sharedHidden=!!r.hidden;save();tap(!r.hidden);shareBox(st,r.hidden?(r.hidden_reason==='otomatik'?'Sette uygunsuz bir ifade bulundu, set gizlendi. Düzeltip yeniden güncellediğinde otomatik açılır.':'Bu set bildirimler nedeniyle incelemede.'):'Yayında ✓')}catch(e){$('smsg').textContent=e.message;$('sbtn').disabled=false}};
   if($('sdel'))$('sdel').onclick=async()=>{try{await C.unshare(st.id);delete st.sharedId;save();shareBox(st,'Paylaşımdan kaldırıldı.')}catch(e){$('smsg').textContent=e.message}};
 }
 const modes={cards,learn,match,test,edit};
-function render(reset){renderTop();renderBox();clearInterval(tick);modes[S.mode](reset)}
+function render(reset){document.body.dataset.mode=S.mode;renderTop();renderBox();clearInterval(tick);modes[S.mode](reset)}
 $('tabs').onclick=e=>{const m=e.target.dataset.m;if(!m)return;S.mode=m;save();render(true)};
 $('sets').onclick=e=>{const id=e.target.dataset.id;if(!id)return;S.cur=id;save();render(true)};
 panel.addEventListener('click',e=>{const g=e.target.dataset.go;if(g){S.mode=g;save();render(true)}});
 $('newSet').onclick=()=>{const s={id:uid(),title:'Yeni set',from:'en',to:'tr',best:null,cards:[{id:uid(),t:'',d:'',box:1}]};S.sets.push(s);S.cur=s.id;S.mode='edit';go('study');$('st').select()};
 C.init(()=>{if(S.view==='profile')account();fire();refreshView()}).then(()=>{if(C.enabled)refreshView()}).catch(()=>{});
 const N=initNotes({$,esc,S,save,uid,toast,gain});
-const L=initLessons({$,esc,shuf,S,save,tap,openSet,go,gain,owned:id=>S.sets.find(s=>s.catalogId===id),
+const L=initLessons({$,esc,shuf,S,save,tap,openSet,go,gain,toast,plus:c=>plus(c),owned:id=>S.sets.find(s=>s.catalogId===id),
   addSet:({catalogId,title,from,to,cards})=>{const st={id:uid(),catalogId,title,from,to,best:null,cards:cards.map(([t,d])=>({id:uid(),t,d,box:1}))};S.sets.push(st);save();return st}});
 if(!['home','learn','explore','study','notes'].includes(S.view))S.view='home';
 fire();remind();

@@ -37,14 +37,27 @@
   <span class="wm big" aria-label="Kart Kutusu"><span class="wk">kart</span><span class="wb">kutusu</span></span>
 </div>
 <header class="top">
-  <div class="logo"><i></i><span class="wm" aria-label="Kart Kutusu"><span class="wk">kart</span><span class="wb">kutusu</span></span></div>
+  <button class="logo" id="logoBtn" aria-label="Ana sayfa"><i></i><span class="wm"><span class="wk">kart</span><span class="wb">kutusu</span></span></button>
+  <form class="tsearch" id="ts" role="search"><input id="tq" type="search" placeholder="Setler, kelimeler, eğitimler" aria-label="Ara" autocomplete="off"></form>
   <span class="sp"></span>
+  <button class="ib plusb" id="topNew" aria-label="Yeni set oluştur" title="Yeni set"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+  <button class="ib bell" id="bellBtn" aria-label="Bildirimler" aria-expanded="false"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 8 3 8H3s3-1 3-8"/><path d="M10.3 21a2 2 0 0 0 3.4 0"/></svg><i class="dot" id="bellDot" hidden></i></button>
+  <button class="plusCta" id="plusBtn">Plus'ı keşfet</button>
   <button class="fire" id="fire" aria-label="Günlük seri"><svg class="ring" viewBox="0 0 36 36" aria-hidden="true"><circle class="bg" cx="18" cy="18" r="15.5"/><circle class="fg" id="fireR" cx="18" cy="18" r="15.5" pathLength="100" stroke-dasharray="0 100"/></svg><span class="fl" aria-hidden="true">🔥</span><b id="fireN">0</b></button>
-  <button class="ava" id="openSettings" aria-label="Profil ve ayarlar"><span id="avaT">K</span></button>
+  <button class="ava" id="openSettings" aria-label="Profil menüsü" aria-expanded="false" aria-haspopup="menu"><span id="avaT">K</span></button>
+  <div class="pop menu" id="avaMenu" role="menu" hidden></div>
+  <div class="pop notif" id="notifBox" hidden></div>
 </header>
+<aside class="side" id="side" aria-label="Yan menü">
+  <nav class="snav" id="snav"><button data-v="home"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span>Ana sayfa</span></button><button data-v="study"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="9" width="18" height="12" rx="2"/><path d="M6 9V5.5A1.5 1.5 0 0 1 7.5 4h9A1.5 1.5 0 0 1 18 5.5V9"/><path d="M10 14h4"/></svg><span>Setlerim</span></button><button data-v="learn"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 8.5 12 4l10 4.5-10 4.5z"/><path d="M6 10.5V16c0 1.5 2.7 3 6 3s6-1.5 6-3v-5.5"/><path d="M22 8.5V14"/></svg><span>Eğitimlerim</span></button><button data-v="explore"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>Keşfet</span></button><button data-v="notes"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h11a2 2 0 0 1 2 2v16H7a2 2 0 0 1-2-2V4a1 1 0 0 1 1-1z"/><path d="M5 17a2 2 0 0 1 2-2h12"/><path d="M9 7h6M9 11h4"/></svg><span>Defter</span></button><button data-act="bell"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 8 3 8H3s3-1 3-8"/><path d="M10.3 21a2 2 0 0 0 3.4 0"/></svg><span>Bildirimler</span></button></nav>
+  <hr>
+  <h4>Setlerin</h4>
+  <div class="slist" id="slist"></div>
+  <button class="snew" id="sideNew"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>Yeni set</span></button>
+</aside>
 <main>
 <section id="vHome" class="view" aria-label="Ana sayfa"></section>
-<section id="vLearn" class="view" aria-label="Dersler"></section>
+<section id="vLearn" class="view" aria-label="Eğitimlerim"></section>
 <section id="vExplore" class="view" aria-label="Keşfet"></section>
 <section id="vNotes" class="view" aria-label="Defter"></section>
 <section id="vProfile" class="view" aria-label="Profil"><div id="setBody"></div></section>
@@ -64,14 +77,15 @@
 </section>
 </main>
 <nav class="bnav" id="bnav" aria-label="Ana menü">
-  <button data-v="home"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span>Ana sayfa</span></button>
-  <button data-v="learn"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 8.5 12 4l10 4.5-10 4.5z"/><path d="M6 10.5V16c0 1.5 2.7 3 6 3s6-1.5 6-3v-5.5"/><path d="M22 8.5V14"/></svg><span>Dersler</span></button>
-  <button data-v="explore"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>Keşfet</span></button>
-  <button data-v="study"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="9" width="18" height="12" rx="2"/><path d="M6 9V5.5A1.5 1.5 0 0 1 7.5 4h9A1.5 1.5 0 0 1 18 5.5V9"/><path d="M10 14h4"/></svg><span>Setlerim</span></button>
-  <button data-v="notes"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h11a2 2 0 0 1 2 2v16H7a2 2 0 0 1-2-2V4a1 1 0 0 1 1-1z"/><path d="M5 17a2 2 0 0 1 2-2h12"/><path d="M9 7h6M9 11h4"/></svg><span>Defter</span></button>
+  <button data-v="home"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span>Ana sayfa</span></button>
+  <button data-v="study"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="9" width="18" height="12" rx="2"/><path d="M6 9V5.5A1.5 1.5 0 0 1 7.5 4h9A1.5 1.5 0 0 1 18 5.5V9"/><path d="M10 14h4"/></svg><span>Setlerim</span></button>
+  <button data-v="learn"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 8.5 12 4l10 4.5-10 4.5z"/><path d="M6 10.5V16c0 1.5 2.7 3 6 3s6-1.5 6-3v-5.5"/><path d="M22 8.5V14"/></svg><span>Eğitimlerim</span></button>
+  <button data-v="explore"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>Keşfet</span></button>
+  <button data-v="notes"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h11a2 2 0 0 1 2 2v16H7a2 2 0 0 1-2-2V4a1 1 0 0 1 1-1z"/><path d="M5 17a2 2 0 0 1 2-2h12"/><path d="M9 7h6M9 11h4"/></svg><span>Defter</span></button>
 </nav>
 <dialog id="preview" aria-labelledby="pvH"><div id="pvBody"></div></dialog>
 <dialog id="settings"></dialog>
+<dialog id="plus" aria-labelledby="plH"></dialog>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script type="module" src="./src/main.js"></script>
 </body>
