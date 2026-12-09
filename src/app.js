@@ -479,16 +479,19 @@ function lib(){
     v.querySelectorAll('[data-unc]').forEach(b=>b.onclick=()=>{cl.sids=cl.sids.filter(x=>x!==b.dataset.unc);save();lib()});
   }else{
     const t=LT.some(x=>x[0]===S.lt)?S.lt:'boxes';
-    v.innerHTML=`<div class="head"><div><h1>Kutular</h1></div><div class="row">${dueIn(S.sets).length?`<button class="btn yel" id="lbRev">Bugünkü tekrarlar (${dueIn(S.sets).length})</button>`:''}${hardIn(S.sets).length?`<button class="btn" id="lbHard">Zorlandıkların (${hardIn(S.sets).length})</button>`:''}<button class="btn pri" id="lbNewS">+ Yeni set</button></div></div>
-    <div class="ltabs" role="tablist">${LT.map(([k,n])=>`<button role="tab" aria-selected="${k===t}" data-lt="${k}" class="${k===t?'on':''}">${n}</button>`).join('')}</div>
-    <div id="ltBody"></div>`;
+    const kutu=t==='boxes'||t==='sets';
+    const SUBT={act:'Son çalışmaların, testlerin ve incelediğin çözümler.',class:'',tests:'',sol:''};
+    v.innerHTML=kutu?`<div class="head"><div><h1>Kutular</h1></div><div class="row">${dueIn(S.sets).length?`<button class="btn yel" id="lbRev">Bugünkü tekrarlar (${dueIn(S.sets).length})</button>`:''}${hardIn(S.sets).length?`<button class="btn" id="lbHard">Zorlandıkların (${hardIn(S.sets).length})</button>`:''}<button class="btn" id="lbNewB">+ Yeni kutu</button><button class="btn pri" id="lbNewS">+ Yeni set</button></div></div>
+    <div class="seg kseg" role="tablist"><button role="tab" aria-selected="${t==='boxes'}" data-lt="boxes" class="${t==='boxes'?'on':''}">Kutular (${S.boxes.length})</button><button role="tab" aria-selected="${t==='sets'}" data-lt="sets" class="${t==='sets'?'on':''}">Setler (${S.sets.length})</button></div>
+    <div id="ltBody"></div>`
+    :`<div class="head"><div><h1>${LT.find(x=>x[0]===t)[1]}</h1>${SUBT[t]?`<p class="sub">${SUBT[t]}</p>`:''}</div></div><div id="ltBody"></div>`;
     const b=$('ltBody');
     ({boxes:libBoxes,sets:libSets,act:libAct,class:libCls,tests:el=>P.tests(el,lib),sol:el=>P.sols(el,lib)})[t](b);
     if($('lbRev'))$('lbRev').onclick=()=>startReview(S.sets,'Bugünkü tekrarlar');
     if($('lbHard'))$('lbHard').onclick=()=>startReview(S.sets,'Zorlandıkların',true);
-    $('lbNewS').onclick=()=>$('newSet').click();
-    v.querySelectorAll('[data-lt]').forEach(x=>x.onclick=()=>{libTab(x.dataset.lt);x.scrollIntoView?.({block:'nearest',inline:'center'})});
-    const on=v.querySelector('.ltabs .on');if(on&&on.offsetLeft>v.querySelector('.ltabs').clientWidth-80)v.querySelector('.ltabs').scrollLeft=on.offsetLeft-40;
+    if($('lbNewS'))$('lbNewS').onclick=()=>$('newSet').click();
+    if($('lbNewB'))$('lbNewB').onclick=()=>boxForm();
+    v.querySelectorAll('.kseg [data-lt]').forEach(x=>x.onclick=()=>libTab(x.dataset.lt));
   }
   v.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>openSet(b.dataset.open));
   v.querySelectorAll('[data-pick]').forEach(b=>b.onclick=()=>pickBox(S.sets.find(x=>x.id===b.dataset.pick),lib));
@@ -500,8 +503,8 @@ function libBoxes(el){
   el.innerHTML=`<p class="sub ltsub">Setlerini konulara göre kutularda topla, dağınık kalmasın.</p>
   <div class="bgrid">${boxes.map(b=>{const ss=inBox(b.id);return `<button class="bxc" data-box="${esc(b.id)}"><span class="bxi" aria-hidden="true">${BOXI}</span><b>${esc(b.title)}</b><span class="meta">${ss.length} set · ${ss.reduce((a,x)=>a+x.cards.length,0)} kart</span>${ss.length?`<span class="bxs">${ss.slice(0,3).map(x=>`<i>${esc(x.title||'Adsız set')}</i>`).join('')}${ss.length>3?`<i>+${ss.length-3}</i>`:''}</span>`:'<span class="bxs"><i class="e">Boş kutu</i></span>'}</button>`}).join('')}
   <button class="bxc add" id="lbNewB2"><span class="bxi" aria-hidden="true">+</span><b>Yeni kutu</b><span class="meta">Ör. Göthe A1, Biyoloji, YDS</span></button></div>
-  <div class="shead"><h2>${S.boxes.length?`Kutuya eklenmemiş setler (${loose.length})`:`Setlerin (${loose.length})`}</h2></div>
-  ${loose.length?`<div class="slib">${loose.map(setRow).join('')}</div>`:'<p class="muted">Bütün setlerin bir kutuda. Düzenli! 👌</p>'}`;
+  ${loose.length?`<button class="looseL" id="toLoose"><span>${SETI}</span><b>Kutuya eklenmemiş ${loose.length} set var</b><em>Setler sayfasında →</em></button>`:''}`;
+  if($('toLoose'))$('toLoose').onclick=()=>libTab('sets');
   $('lbNewB2').onclick=()=>boxForm();
   el.querySelectorAll('[data-box]').forEach(b=>b.onclick=()=>openBox(b.dataset.box));
 }
@@ -510,7 +513,10 @@ function libSets(el){
     const q=fold(setQ.trim());
     const by={recent:(a,b)=>(b.at||0)-(a.at||0),name:(a,b)=>String(a.title).localeCompare(String(b.title),'tr'),due:(a,b)=>due(b)-due(a),weak:(a,b)=>mastery(a)-mastery(b)}[setSort];
     const list=S.sets.filter(st=>!q||fold(st.title||'').includes(q)||st.cards.some(c=>fold(c.t+' '+c.d).includes(q))).sort(by);
-    $('stR').innerHTML=list.length?`<div class="slib">${list.map(setRow).join('')}</div>`:'<p class="muted">Bu aramayla eşleşen set yok.</p>';
+    const loose=list.filter(st=>!boxOf(st)),boxed=list.filter(st=>boxOf(st));
+    $('stR').innerHTML=!list.length?(q?'<p class="muted">Bu aramayla eşleşen set yok.</p>':'<div class="empty"><h2>Henüz set yok</h2><p class="muted">İlk setini oluştur ya da Keşfet\'ten hazır set ekle.</p></div>')
+      :`<div class="shead"><h2>Kutuya eklenmemiş setler (${loose.length})</h2></div>${loose.length?`<div class="slib">${loose.map(setRow).join('')}</div>`:'<p class="muted">Bütün setlerin bir kutuda. Düzenli! 👌</p>'}
+      ${boxed.length?`<div class="shead"><h2>Kutulardaki setler (${boxed.length})</h2></div><div class="slib">${boxed.map(setRow).join('')}</div>`:''}`;
     $('stR').querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>openSet(b.dataset.open));
     $('stR').querySelectorAll('[data-pick]').forEach(b=>b.onclick=()=>pickBox(S.sets.find(x=>x.id===b.dataset.pick),lib));
   };
@@ -727,17 +733,23 @@ function preview(id){
   pv.showModal();$('pvBody').scrollTop=0;
 }
 pv.addEventListener('click',e=>{if(e.target===pv)pv.close()});
-$('bnav').onclick=e=>{const b=e.target.closest('[data-v]');if(!b)return;if(b.dataset.v==='lib'){libBox=null;rev=null;clsOpen=null;P.closeSol()}go(b.dataset.v)};
-$('snav').onclick=e=>{const b=e.target.closest('[data-v],[data-act]');if(!b)return;if(b.dataset.v){if(b.dataset.v==='lib'){libBox=null;rev=null;clsOpen=null;P.closeSol()}go(b.dataset.v)}else{e.stopPropagation();toggleNotif()}};
+$('bnav').onclick=e=>{const b=e.target.closest('[data-v]');if(!b)return;if(b.dataset.v==='lib'){libBox=null;rev=null;clsOpen=null;P.closeSol();S.lt='boxes'}go(b.dataset.v)};
+$('snav').onclick=e=>{const b=e.target.closest('[data-v],[data-act],[data-lt]');if(!b)return;if(b.dataset.lt){P.closeSol();libTab(b.dataset.lt)}else if(b.dataset.v){if(b.dataset.v==='lib'){libBox=null;rev=null;clsOpen=null;P.closeSol();S.lt='boxes'}go(b.dataset.v)}else{e.stopPropagation();toggleNotif()}};
 $('logoBtn').onclick=()=>go('home');
 $('ts').onsubmit=e=>{e.preventDefault();exQ=$('tq').value;$('tq').blur();go('explore')};
 $('topNew').onclick=()=>$('newSet').click();
 $('sideNew').onclick=()=>boxForm();
+const sideC=()=>{document.body.classList.toggle('sideC',!!S.ui.sideC);const t=S.ui.sideC?'Yan menüyü genişlet':'Yan menüyü daralt';$('sideT').title=t;$('sideT').setAttribute('aria-label',t);$('sideT').setAttribute('aria-expanded',String(!S.ui.sideC));
+  for(const b of $('side').querySelectorAll('button')){const sp=b.querySelector('span');if(sp)b.title=S.ui.sideC?sp.textContent:''}};
+$('sideT').onclick=()=>{S.ui.sideC=!S.ui.sideC;save();sideC()};
+sideC();
 $('plusBtn').onclick=()=>plus();
 $('sstart').onclick=e=>{const b=e.target.closest('[data-lt]');if(b){P.closeSol();libTab(b.dataset.lt)}};
 $('slist').onclick=e=>{const b=e.target.closest('[data-box]');if(b)openBox(b.dataset.box)};
 function sideSets(){
   const root=S.view==='lib'&&!libBox&&!clsOpen&&!rev;for(const b of $('sstart').children)b.classList.toggle('on',root&&S.lt===b.dataset.lt);
+  const lb=S.view==='lib'&&!rev,inSets=lb&&S.lt==='sets'&&!libBox&&!clsOpen;$('snav').querySelector('[data-lt=sets]').classList.toggle('on',inSets);$('snav').querySelector('[data-v=lib]').classList.toggle('on',S.view==='study'||(lb&&(!!libBox||(!clsOpen&&S.lt==='boxes'))));
+  if(clsOpen&&lb)$('sstart').querySelector('[data-lt=class]').classList.add('on');
   const list=[...S.boxes].sort((a,b)=>(b.at||0)-(a.at||0)).slice(0,10);
   $('slist').innerHTML=list.map(b=>`<button data-box="${esc(b.id)}" class="${S.view==='lib'&&libBox===b.id?'on':''}">${BOXI}<span>${esc(b.title)}</span></button>`).join('')||'<p class="muted sideE">Setlerini kutularda topla.</p>';
 }
@@ -752,6 +764,7 @@ function avaMenu(){
   const u=C.user&&C.user();const name=u&&u.username?'@'+u.username:'Misafir';
   const I=d=>`<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
   m.innerHTML=`<div class="mhead"><span class="ava big">${esc(name[0]==='@'?name[1].toUpperCase():'K')}</span><div><b>${esc(name)}</b><span>${esc(u&&u.email||'Hesabın yok · setlerin bu cihazda')}</span></div></div>
+  <button role="menuitem" data-m="act">${I('<path d="M3 12h4l3-8 4 16 3-8h4"/>')}Aktivitelerin</button>
   <button role="menuitem" data-m="ach">${I('<path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/>')}Başarıların</button>
   <button role="menuitem" data-m="set">${I('<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 0 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 0 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 0 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 0 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>')}Ayarlar</button>
   <button role="menuitem" data-m="theme">${isDark()?I('<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>')+'Açık mod':I('<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>')+'Koyu mod'}</button>
@@ -763,6 +776,7 @@ function avaMenu(){
   <button role="menuitem" data-m="plus">Plus'a yükselt</button>`;
   m.hidden=false;$('openSettings').setAttribute('aria-expanded','true');
   m.onclick=async e=>{const b=e.target.closest('[data-m]');if(!b)return;const k=b.dataset.m;closePops();
+    if(k==='act'){closePops();P.closeSol();libTab('act');return}
     if(k==='ach'||k==='set'){go('profile');setTimeout(()=>(k==='ach'?$('ach'):$('setBody').querySelector('#ach+.sec'))?.scrollIntoView({block:'start'}),50)}
     else if(k==='theme'){S.ui.theme=isDark()?'light':'dark';save();theme()}
     else if(k==='out'){await C.signOut();refreshView()}

@@ -851,3 +851,21 @@ body[data-view=study] .setbar .sets{display:flex}
 .exnav{margin-top:18px}
 .bcov,.bcov *{letter-spacing:normal;word-spacing:normal}
 .exnav .btn:disabled{visibility:hidden}
+/* yan menü: daraltılabilir, kaydırma çubuğu gizli ama kayar */
+.side{scrollbar-width:none;-ms-overflow-style:none}.side::-webkit-scrollbar{display:none}
+.sideT{display:none}
+.looseL{display:flex;align-items:center;gap:14px;width:100%;margin-top:16px;text-align:left;background:var(--card);border:1px dashed var(--line);border-radius:16px;padding:14px 16px;color:var(--ink)}
+.looseL:hover{border-color:var(--blu)}.looseL>span{width:40px;height:40px;border-radius:12px;background:var(--soft);display:grid;place-items:center;flex:none}
+.looseL b{flex:1}.looseL em{font-style:normal;color:var(--blu);font-weight:700}
+@media(min-width:1100px){
+  .sideT{display:grid;place-items:center;width:44px;height:44px;border:0;border-radius:12px;background:none;color:var(--ink);flex:none;margin-right:4px}
+  .sideT:hover{background:var(--soft)}
+  .side,main{transition:width .2s,margin-left .2s}
+  body.sideC{--sideW:76px}
+  body.sideC .side{padding-inline:10px}
+  body.sideC .side span,body.sideC .side h4{display:none}
+  body.sideC .side button{justify-content:center;padding:10px}
+  body.sideC .side hr{margin:10px 4px}
+}
+.kseg{max-width:360px;margin:0 0 18px}
+@media(max-width:560px){.looseL em{display:none}}
