@@ -99,18 +99,24 @@ export default {
   },
 
   listening: {
-    title: 'Wo bleibt Jonas?', scene: 'kurs', cast: { A: 'elif', B: 'anna' },
+    title: 'Wo bleibt Jonas?', scene: 'kurs', cast: { A: 'elif', B: 'anna', C: 'jonas' },
     lines: [
       ['A', 'Der Kurs fängt gleich an. Wo bleibt Jonas denn?', 'Kurs birazdan başlıyor. Jonas nerede kaldı?'],
-      ['B', 'Er wird wohl im Stau stehen. Auf der Brücke ist heute eine Baustelle.', 'Herhâlde trafikte. Bugün köprüde bir yol çalışması var.'],
-      ['A', 'Oder er wird verschlafen haben. Gestern war er lange auf der Party.', 'Ya da uyuyakalmıştır. Dün partide geç saate kadar kaldı.'],
-      ['B', 'Das kann auch sein. Ich schreibe ihm eine Nachricht.', 'O da olabilir. Ona bir mesaj yazayım.'],
-      ['A', 'Bis er kommt, werden wir die Hälfte der Übungen schon gemacht haben!', 'O gelene kadar alıştırmaların yarısını çoktan yapmış olacağız!'],
+      ['B', 'Er wird wohl im Stau stehen. Auf der Brücke ist heute eine Baustelle.', 'Herhalde trafikte kalmıştır. Bugün köprüde yol çalışması var.'],
+      ['A', 'Jonas fährt Fahrrad. Er wird eher verschlafen haben. Gestern war er lange auf der Party.', 'Jonas bisiklete biniyor. Büyük ihtimalle uyuyakalmıştır. Dün partide çok kaldı.'],
+      ['B', 'Oder er wird sein Handy verloren haben – deshalb antwortet er nicht.', 'Ya da telefonunu kaybetmiştir – o yüzden cevap vermiyor.'],
+      ['A', 'Bis er kommt, werden wir die Hälfte der Übungen schon gemacht haben.', 'O gelene kadar alıştırmaların yarısını bitirmiş olacağız.'],
+      ['C', 'Guten Morgen! Entschuldigung! Ihr werdet nicht glauben, was passiert ist.', 'Günaydın! Pardon! Ne olduğuna inanmayacaksınız.'],
+      ['B', 'Lass mich raten: Stau, verschlafen oder Handy verloren?', 'Tahmin edeyim: trafik, uyuyakalma ya da telefon kaybı?'],
+      ['C', 'Nichts davon. Ich habe einer Ente geholfen, die mit ihren Küken über die Straße wollte.', 'Hiçbiri. Yavrularıyla yolun karşısına geçmek isteyen bir ördeğe yardım ettim.'],
+      ['A', 'Das ist die beste Ausrede, die ich je gehört habe.', 'Bu duyduğum en iyi bahane.'],
+      ['C', 'Es ist keine Ausrede. Ich habe ein Video!', 'Bahane değil. Videom var!'],
     ],
     questions: [
       { type: 'mc', q: 'Was vermutet Anna zuerst?', a: ['Jonas steht im Stau.', 'Jonas ist krank.', 'Jonas hat verschlafen.', 'Jonas ist im Urlaub.'] },
       { type: 'mc', q: 'Was vermutet Elif?', a: ['Er hat verschlafen.', 'Er steht im Stau.', 'Er hat den Kurs vergessen.', 'Er ist umgezogen.'] },
-      { type: 'tf', q: 'Elif und Anna wissen genau, wo Jonas ist.', a: false },
+      { type: 'mc', q: 'Warum kam Jonas wirklich zu spät?', a: ['Er hat einer Ente geholfen.', 'Er hat verschlafen.', 'Er stand im Stau.', 'Er hat sein Handy verloren.'] },
+      { type: 'tf', q: 'Jonas kann seine Geschichte beweisen.', a: true },
     ],
   },
 };

@@ -113,17 +113,21 @@ export default {
   listening: {
     title: 'Das neue Handy', scene: 'home', cast: { A: 'becker', B: 'elif' },
     lines: [
-      ['A', 'Elif, hast du kurz Zeit? Ich habe ein neues Handy und weiß nicht, wie es funktioniert.', 'Elif, biraz vaktin var mı? Yeni bir telefonum var ve nasıl çalıştığını bilmiyorum.'],
+      ['A', 'Elif, hast du kurz Zeit? Ich habe ein neues Handy und weiß nicht, wie es funktioniert.', 'Elif, bir dakikan var mı? Yeni bir telefonum var ve nasıl çalıştığını bilmiyorum.'],
       ['B', 'Klar, Herr Becker! Was möchten Sie denn machen?', 'Tabii, Bay Becker! Ne yapmak istiyorsunuz?'],
       ['A', 'Mein Enkel schickt mir Fotos. Können Sie mir zeigen, wo ich sie finde?', 'Torunum bana fotoğraf gönderiyor. Onları nerede bulacağımı gösterebilir misiniz?'],
-      ['B', 'Natürlich. Hier ist die App. Sehen Sie? Da sind die Fotos von Ihrem Enkel.', 'Tabii ki. Uygulama burada. Görüyor musunuz? Torununuzun fotoğrafları burada.'],
-      ['A', 'Wunderbar! Und wissen Sie, ob ich sie auch speichern kann?', 'Harika! Peki onları kaydedip kaydedemeyeceğimi biliyor musunuz?'],
-      ['B', 'Ja, Sie drücken einfach hier. Fertig!', 'Evet, sadece buraya basıyorsunuz. Bu kadar!'],
+      ['B', 'Natürlich. Hier ist die App. Sehen Sie? Da sind die Fotos von Ihrem Enkel.', 'Tabii. Uygulama burada. Görüyor musunuz? İşte torununuzun fotoğrafları.'],
+      ['A', 'Aha. Und warum bin ich auf allen Fotos ein Hund?', 'Hımm. Peki neden bütün fotoğraflarda köpeğim?'],
+      ['B', 'Haha! Das ist ein Filter. Ihr Enkel macht einen Witz.', 'Haha! Bu bir filtre. Torununuz şaka yapıyor.'],
+      ['A', 'Wissen Sie, ob ich auch so einen Filter benutzen kann?', 'Ben de böyle bir filtre kullanabilir miyim, biliyor musunuz?'],
+      ['B', 'Ja, Sie drücken hier. Was möchten Sie sein?', 'Evet, buraya basıyorsunuz. Ne olmak istersiniz?'],
+      ['A', 'Eine Katze. Mein Enkel hat Angst vor Katzen. Jetzt bekommt er seine Antwort!', 'Bir kedi. Torunum kedilerden korkar. Şimdi cevabını alacak!'],
     ],
     questions: [
       { type: 'mc', q: 'Was ist Herrn Beckers Problem?', a: ['Er weiß nicht, wie das Handy funktioniert.', 'Sein Handy ist kaputt.', 'Er hat kein Internet.', 'Er hat sein Passwort vergessen.'] },
       { type: 'mc', q: 'Wer schickt ihm Fotos?', a: ['sein Enkel', 'seine Tochter', 'Elif', 'seine Frau'] },
-      { type: 'tf', q: 'Er kann die Fotos speichern.', a: true },
+      { type: 'mc', q: 'Was ist Herr Becker auf den Fotos?', a: ['ein Hund', 'eine Katze', 'ein Pirat', 'ein Baby'] },
+      { type: 'tf', q: 'Herr Becker möchte seinem Enkel auch einen Witz schicken.', a: true },
     ],
   },
 };

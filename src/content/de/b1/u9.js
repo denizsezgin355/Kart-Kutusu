@@ -126,18 +126,21 @@ export default {
   listening: {
     title: 'Bei der Hausaufgabenhilfe', scene: 'kurs', cast: { A: 'klein', B: 'elif' },
     lines: [
-      ['A', 'Schön, dass du da bist, Elif. Heute kommen mehr Kinder als sonst.', 'Gelmene sevindim Elif. Bugün her zamankinden fazla çocuk geliyor.'],
+      ['A', 'Schön, dass du da bist, Elif. Heute kommen mehr Kinder als sonst.', 'İyi ki geldin, Elif. Bugün her zamankinden fazla çocuk geliyor.'],
       ['B', 'Kein Problem. Mit wem arbeite ich heute?', 'Sorun değil. Bugün kiminle çalışıyorum?'],
       ['A', 'Mit Amira und Luca. Das sind die zwei, denen du letzte Woche bei Mathe geholfen hast.', 'Amira ve Luca ile. Geçen hafta matematikte yardım ettiğin iki çocuk.'],
-      ['B', 'Ah, super! Amira hat mir erzählt, dass sie jetzt eine Zwei in Mathe hat.', 'Aa, süper! Amira matematikte artık iki aldığını anlattı.'],
-      ['A', 'Wirklich? Das ist toll. Ohne dich hätte sie das nicht geschafft.', 'Gerçekten mi? Harika. Sen olmasan bunu başaramazdı.'],
-      ['B', 'Ach was! Sie hat viel gelernt. Ich bin einfach froh, dass ich hier helfen kann.', 'Yok canım! Kendisi çok çalıştı. Burada yardım edebildiğim için mutluyum, o kadar.'],
+      ['B', 'Ah, super! Amira hat mir erzählt, dass sie jetzt eine Zwei in Mathe hat.', 'Aa, süper! Amira bana matematikte artık iki aldığını anlattı.'],
+      ['A', 'Wirklich? Und Luca?', 'Gerçekten mi? Ya Luca?'],
+      ['B', 'Luca hat mir erklärt, warum Mathe in der Zukunft nicht wichtig ist. Er hat sehr gut argumentiert.', 'Luca bana matematiğin gelecekte neden önemli olmadığını açıkladı. Çok iyi savundu.'],
+      ['A', 'Typisch Luca. Er wäre ein toller Anwalt.', 'Tam Luca. Harika bir avukat olurdu.'],
+      ['B', 'Ich habe ihm gesagt: Anwälte müssen auch ihre Rechnungen rechnen. Seitdem macht er mit.', 'Ona dedim ki: Avukatlar da faturalarını hesaplamak zorunda. O günden beri katılıyor.'],
+      ['A', 'Ohne dich hätten die beiden das nicht geschafft.', 'Sen olmasan ikisi de başaramazdı.'],
     ],
     questions: [
       { type: 'mc', q: 'Mit wem arbeitet Elif heute?', a: ['Mit Amira und Luca.', 'Mit Anna.', 'Allein.', 'Mit fünf Kindern.'] },
       { type: 'mc', q: 'Welche Note hat Amira jetzt in Mathe?', a: ['Eine Zwei.', 'Eine Fünf.', 'Eine Eins.', 'Eine Vier.'] },
+      { type: 'mc', q: 'Wie hat Elif Luca motiviert?', a: ['Auch Anwälte müssen rechnen.', 'Mit Süßigkeiten.', 'Mit einer schlechten Note.', 'Mit einem Spiel.'] },
       { type: 'tf', q: 'Heute kommen weniger Kinder als sonst.', a: false },
-      { type: 'tf', q: 'Elif hat Amira schon letzte Woche geholfen.', a: true },
     ],
   },
 };

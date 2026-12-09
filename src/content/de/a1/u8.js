@@ -124,16 +124,19 @@ export default {
   listening: {
     title: 'Beim Arzt', scene: 'doctor', cast: { A: 'lena', B: 'elif' },
     lines: [
-      ['A', 'Guten Morgen, Frau Yılmaz. Was fehlt Ihnen?', 'Günaydın Yılmaz Hanım. Şikâyetiniz nedir?'],
+      ['A', 'Guten Morgen, Frau Yılmaz. Was fehlt Ihnen?', 'Günaydın, Bayan Yılmaz. Neyiniz var?'],
       ['B', 'Ich habe Kopfschmerzen und Fieber. Und mein Hals tut weh.', 'Başım ağrıyor ve ateşim var. Bir de boğazım ağrıyor.'],
       ['A', 'Seit wann haben Sie Fieber?', 'Ne zamandan beri ateşiniz var?'],
-      ['B', 'Seit gestern. Ich habe schlecht geschlafen.', 'Dünden beri. Kötü uyudum.'],
+      ['B', 'Seit gestern. Ich bin am Wochenende im Regen gejoggt.', 'Dünden beri. Hafta sonu yağmurda koştum.'],
+      ['A', 'Im Regen? In Hamburg? Das machen nur Touristen.', 'Yağmurda mı? Hamburg’da mı? Bunu sadece turistler yapar.'],
+      ['B', 'Ich habe gedacht, das ist gesund…', 'Sağlıklı sanmıştım…'],
       ['A', 'Sie haben eine Erkältung. Nehmen Sie dreimal am Tag eine Tablette und bleiben Sie im Bett.', 'Soğuk algınlığınız var. Günde üç kez bir tablet alın ve yatakta kalın.'],
       ['B', 'Darf ich zum Deutschkurs gehen?', 'Almanca kursuna gidebilir miyim?'],
-      ['A', 'Nein, diese Woche nicht. Gute Besserung!', 'Hayır, bu hafta olmaz. Geçmiş olsun!'],
+      ['A', 'Nein, diese Woche nicht. Lernen Sie im Bett. Gute Besserung!', 'Hayır, bu hafta olmaz. Yatakta çalışın. Geçmiş olsun!'],
     ],
     questions: [
       { type: 'mc', q: 'Seit wann hat Elif Fieber?', a: ['seit gestern', 'seit einer Woche', 'seit heute Morgen', 'seit drei Tagen'] },
+      { type: 'mc', q: 'Was hat Elif am Wochenende gemacht?', a: ['Sie ist im Regen gejoggt.', 'Sie ist geschwommen.', 'Sie hat Fußball gespielt.', 'Sie war im Kino.'] },
       { type: 'mc', q: 'Wie oft soll sie eine Tablette nehmen?', a: ['dreimal am Tag', 'einmal am Tag', 'zweimal am Tag', 'am Abend'] },
       { type: 'tf', q: 'Elif darf diese Woche zum Kurs gehen.', a: false },
     ],

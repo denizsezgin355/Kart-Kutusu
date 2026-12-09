@@ -114,18 +114,21 @@ export default {
   listening: {
     title: 'Das erste Teammeeting', scene: 'office', cast: { A: 'elif', B: 'jonas', C: 'becker' },
     lines: [
-      ['C', 'Liebes Team, ab heute übernimmt Frau Yılmaz die Teamleitung. Ich bin sicher, sie wird das hervorragend machen.', 'Sevgili ekip, bugünden itibaren ekip liderliğini Bayan Yılmaz üstleniyor. Eminim harika yapacak.'],
+      ['C', 'Liebes Team, ab heute übernimmt Frau Yılmaz die Teamleitung. Ich bin sicher, sie wird das hervorragend machen.', 'Sevgili ekip, bugünden itibaren ekip liderliğini Bayan Yılmaz üstleniyor. Bunu mükemmel yapacağından eminim.'],
       ['A', 'Danke. Mir ist wichtig, dass alle ihre Meinung zum Ausdruck bringen können. Meine Tür steht immer offen.', 'Teşekkürler. Herkesin fikrini ifade edebilmesi benim için önemli. Kapım her zaman açık.'],
-      ['B', 'Eine Frage: Das Kundenprojekt muss bis Ende des Monats abgeschlossen werden. Schaffen wir das?', 'Bir sorum var: Müşteri projesi ay sonuna kadar bitirilmeli. Yetiştirebilir miyiz?'],
+      ['B', 'Wir sitzen im Großraumbüro. Du hast gar keine Tür.', 'Açık ofiste oturuyoruz. Senin kapın bile yok.'],
+      ['A', 'Dann steht meine nicht existierende Tür besonders weit offen.', 'O zaman var olmayan kapım özellikle ardına kadar açık.'],
+      ['B', 'Eine Frage: Das Kundenprojekt muss bis Ende des Monats abgeschlossen werden. Schaffen wir das?', 'Bir soru: Müşteri projesinin ay sonuna kadar bitirilmesi gerekiyor. Yetiştirebilir miyiz?'],
       ['A', 'Wenn die Aufgaben neu verteilt werden, ja. Jonas, könntest du die Präsentation übernehmen?', 'Görevler yeniden dağıtılırsa evet. Jonas, sunumu üstlenebilir misin?'],
-      ['B', 'Gern. Dann brauche ich aber Unterstützung bei den Zahlen.', 'Memnuniyetle. Ama o zaman rakamlarda desteğe ihtiyacım var.'],
+      ['B', 'Gern. Dann brauche ich aber Unterstützung bei den Zahlen. Zahlen und ich – das ist eine komplizierte Beziehung.', 'Memnuniyetle. Ama o zaman rakamlarda desteğe ihtiyacım var. Rakamlarla benim aramda karmaşık bir ilişki var.'],
       ['A', 'Kein Problem. Darum kümmere ich mich selbst.', 'Sorun değil. Onunla ben ilgilenirim.'],
+      ['C', 'Sehen Sie? Erster Tag, und schon wird Verantwortung übernommen.', 'Görüyor musunuz? İlk gün ve sorumluluk şimdiden üstleniliyor.'],
     ],
     questions: [
       { type: 'mc', q: 'Bis wann muss das Kundenprojekt fertig sein?', a: ['Bis Ende des Monats.', 'Bis morgen.', 'Bis Freitag.', 'Bis Jahresende.'] },
       { type: 'mc', q: 'Was übernimmt Jonas?', a: ['Die Präsentation.', 'Die Zahlen.', 'Die Teamleitung.', 'Nichts.'] },
+      { type: 'tf', q: 'Elif hat ein eigenes Büro mit Tür.', a: false },
       { type: 'tf', q: 'Elif kümmert sich selbst um die Zahlen.', a: true },
-      { type: 'tf', q: 'Herr Becker zweifelt an Elif.', a: false },
     ],
   },
 };

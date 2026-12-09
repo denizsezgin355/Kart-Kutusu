@@ -121,12 +121,15 @@ export default {
   listening: {
     title: 'Auf der Versammlung', scene: 'office', cast: { A: 'schmidt', B: 'elif', C: 'lena' },
     lines: [
-      ['A', 'Ich bin ganz klar dagegen. Seit die Straße autofrei ist, habe ich dreißig Prozent weniger Umsatz.', 'Kesinlikle karşıyım. Sokak arabasız olduğundan beri cirom yüzde otuz düştü.'],
-      ['B', 'Das verstehe ich. Aber meiner Meinung nach kommen jetzt mehr Leute zu Fuß und mit dem Rad.', 'Bunu anlıyorum. Ama bence artık daha çok insan yürüyerek ve bisikletle geliyor.'],
-      ['C', 'Da stimme ich Ihnen zu. Mein Café hat sowohl mehr Gäste als auch mehr Platz draußen.', 'Size katılıyorum. Kafemin hem müşterisi hem de dışarıda yeri arttı.'],
-      ['A', 'Für ein Café ist das vielleicht gut. Aber wer trägt einen Schrank zu Fuß nach Hause?', 'Bir kafe için belki iyi. Ama kim yürüyerek eve dolap taşır?'],
-      ['B', 'Das ist ein gutes Argument. Wie wäre es mit einer Lieferzone am Morgen?', 'İyi bir argüman. Sabahları bir teslimat bölgesine ne dersiniz?'],
-      ['A', 'Hm. Mit so einem Kompromiss könnte ich leben.', 'Hmm. Böyle bir orta yolla yaşayabilirim.'],
+      ['A', 'Ich bin ganz klar dagegen. Seit die Straße autofrei ist, habe ich dreißig Prozent weniger Umsatz.', 'Kesinlikle karşıyım. Sokak araçlara kapandığından beri cirom yüzde otuz düştü.'],
+      ['B', 'Das verstehe ich. Aber meiner Meinung nach kommen jetzt mehr Leute zu Fuß und mit dem Rad.', 'Anlıyorum. Ama bence şimdi daha fazla insan yürüyerek ve bisikletle geliyor.'],
+      ['C', 'Da stimme ich Ihnen zu. Mein Café hat sowohl mehr Gäste als auch mehr Platz draußen.', 'Size katılıyorum. Kafemin hem daha çok müşterisi hem de dışarıda daha çok yeri var.'],
+      ['A', 'Für ein Café ist das vielleicht gut. Aber wer trägt einen Schrank zu Fuß nach Hause?', 'Bir kafe için belki iyi. Ama kim eve yürüyerek dolap taşır?'],
+      ['C', 'Meine Gäste tragen nur Kuchen. Das ist leichter.', 'Benim müşterilerim sadece pasta taşıyor. O daha hafif.'],
+      ['A', 'Sehen Sie! Genau das ist mein Problem.', 'Gördünüz mü! Benim sorunum tam olarak bu.'],
+      ['B', 'Das ist ein gutes Argument. Es ist wichtig, beide Seiten zu hören. Wie wäre es mit einer Lieferzone am Morgen?', 'Bu iyi bir argüman. İki tarafı da dinlemek önemli. Sabahları bir teslimat alanına ne dersiniz?'],
+      ['A', 'Hm. Entweder das oder ich verkaufe ab jetzt Kuchen.', 'Hmm. Ya o ya da bundan sonra ben de pasta satarım.'],
+      ['C', 'Bitte nicht! Dann nehmen wir lieber die Lieferzone.', 'Lütfen yapmayın! O zaman teslimat alanını tercih ederiz.'],
     ],
     questions: [
       { type: 'mc', q: 'Was verkauft der erste Sprecher wahrscheinlich?', a: ['Möbel.', 'Kaffee.', 'Fahrräder.', 'Bücher.'] },

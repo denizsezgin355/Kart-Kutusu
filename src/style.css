@@ -340,27 +340,43 @@ mark.gl{background:transparent;color:inherit;text-decoration:underline dotted va
 .glist button{width:100%;text-align:left;display:grid;gap:2px;border:1px solid var(--line);background:var(--card);border-radius:14px;padding:12px 14px}
 .glist button:hover{border-color:var(--blu)}
 .story{display:grid;gap:10px}
-.stage2{position:relative;border-radius:16px;overflow:hidden;border:2px solid var(--ink);background:#fff;aspect-ratio:360/220}
+.stage2{position:relative;border-radius:16px;overflow:hidden;border:2px solid var(--ink);background:#fff;aspect-ratio:360/260}
 .stage2 svg{display:block;width:100%;height:100%}
-.bub{position:absolute;top:8px;left:8px;max-width:72%;background:#fff;color:#14161c;border:2px solid #14161c;border-radius:16px;padding:8px 12px;font-size:clamp(14px,2.6vw,18px);font-weight:600;line-height:1.35;box-shadow:0 4px 0 #14161c33;display:grid}
-.bub.r{left:auto;right:8px}
-.bub.hasav{grid-template-columns:52px 1fr;column-gap:10px;max-width:80%}
-.bub.hasav>*:not(.bav){grid-column:2}
-.bav{grid-row:1/span 3;width:52px;height:52px;border-radius:50%;object-fit:cover;border:2px solid #14161c;background:#eee;align-self:start}
+.bub{position:absolute;z-index:3;top:8px;left:8px;max-width:74%;background:#fff;color:#14161c;border:1px solid #14161c22;border-radius:16px 16px 16px 4px;padding:8px 12px;font-size:clamp(14px,2.6vw,18px);font-weight:600;line-height:1.35;box-shadow:0 10px 24px -10px #0006;display:grid}
+.bub.r{left:auto;right:8px;border-radius:16px 16px 4px 16px}
+.bub.c{left:50%;transform:translateX(-50%);border-radius:16px}
 .bub small{font-size:11px;color:#5b6070;font-weight:700}
 .bub em{font-size:.8em;color:#5b6070;font-weight:400}
 .scount{margin:0}
-.pp .hd{transform-origin:0 20px}
+/* Karakter madalyonları */
+.cast{position:absolute;inset:auto 0 3% 0;height:44%;pointer-events:none;z-index:2}
+.ch{position:absolute;bottom:0;height:100%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:3px;transition:transform .35s cubic-bezier(.3,1.4,.5,1),filter .35s,opacity .35s;transform-origin:50% 100%}
+.mdl{position:relative;height:calc(100% - 22px);aspect-ratio:1;flex:none;border-radius:50%;padding:3px;background:linear-gradient(145deg,#fff,#b9bec8 45%,#f4f5f7 60%,#8e95a1);box-shadow:0 10px 22px -10px #000a}
+.mdl>img,.mdl>svg{display:block;width:100%;height:100%;border-radius:50%;object-fit:cover;background:radial-gradient(circle at 50% 35%,#fff,#e6e8ec)}
+.ch span{font-size:clamp(9px,1.8vw,12px);font-weight:700;color:#14161c;background:#fffffff0;border-radius:99px;padding:1px 8px;white-space:nowrap;box-shadow:0 2px 6px -2px #0004}
+.ch.on{transform:translateX(-50%) scale(1.14);z-index:2}
+.ch.on .mdl{background:linear-gradient(145deg,#fff,var(--acc,#2f45ff) 50%,#fff);box-shadow:0 0 0 3px color-mix(in oklab,var(--acc,#2f45ff) 35%,transparent),0 14px 28px -10px #000b}
+.ch.off{filter:saturate(.55) brightness(.92);opacity:.85;transform:translateX(-50%) scale(.94)}
+.eq{position:absolute;right:2%;bottom:6%;display:none;gap:2px;align-items:flex-end;height:22%;padding:4px 5px;border-radius:10px;background:#14161ccc}
+.eq b{width:3px;height:40%;border-radius:2px;background:#fff}
+.speaking .ch.on .eq{display:flex}
 @media(prefers-reduced-motion:no-preference){
   .bub{animation:bubIn .3s cubic-bezier(.3,1.5,.5,1)}
-  .pp.talk .hd{animation:nod 1.2s ease-in-out infinite}
-  .pp.talk .mo{animation:talk .3s ease-in-out infinite alternate}
-  .pp{transition:opacity .3s}
+  .bub.c{animation:bubInC .3s cubic-bezier(.3,1.5,.5,1)}
+  .ch{animation:chIn .55s cubic-bezier(.3,1.4,.5,1) backwards;animation-delay:var(--d,0ms)}
+  .speaking .ch.on .mdl{animation:bob 1.6s ease-in-out infinite}
+  .ch.swp img{animation:swp .35s ease-out}
+  .eq b{animation:eq .5s ease-in-out infinite alternate}.eq b:nth-child(2){animation-delay:.15s}.eq b:nth-child(3){animation-delay:.3s}
 }
-.pp:not(.talk){opacity:.92}
+@keyframes chIn{from{opacity:0;transform:translateX(-50%) translateY(40%) scale(.7)}}
+@keyframes bob{50%{transform:translateY(-4%) rotate(-1.5deg)}}
+@keyframes swp{from{opacity:.4;transform:scale(1.06)}}
+@keyframes eq{to{height:100%}}
+.mdl .mo{transform-box:fill-box;transform-origin:center}
+@media(prefers-reduced-motion:no-preference){.speaking .ch.on .mo{animation:talk .28s ease-in-out infinite alternate}}
+@keyframes talk{to{transform:scaleY(.3)}}
 @keyframes bubIn{from{opacity:0;transform:translateY(8px) scale(.92)}}
-@keyframes nod{50%{transform:rotate(3deg)}}
-@keyframes talk{to{transform:scaleY(.4) translateY(14px)}}
+@keyframes bubInC{from{opacity:0;transform:translateX(-50%) translateY(8px) scale(.92)}}
 
 /* ---- v0.8: seri, profil, defter, kaydırma ---- */
 .top .sp{flex:1}

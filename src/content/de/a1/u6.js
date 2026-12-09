@@ -116,17 +116,21 @@ export default {
   listening: {
     title: 'Kino oder Konzert?', scene: 'street', cast: { A: 'max', B: 'elif' },
     lines: [
-      ['A', 'Hallo Elif! Hast du heute Abend Lust auf Kino?', 'Merhaba Elif! Bu akşam sinemaya gitmek ister misin?'],
-      ['B', 'Heute kann ich leider nicht. Ich muss für den Test lernen.', 'Bugün maalesef olmaz. Sınav için çalışmam lazım.'],
-      ['A', 'Schade! Und am Freitag? Da gibt es ein Konzert im Park.', 'Yazık! Ya cuma? Parkta bir konser var.'],
-      ['B', 'Ein Konzert? Super, ich höre sehr gern Musik! Wann fängt es an?', 'Konser mi? Süper, müzik dinlemeyi çok severim! Ne zaman başlıyor?'],
+      ['A', 'Hallo Elif! Hast du heute Abend Lust auf Kino?', 'Selam Elif! Bu akşam sinemaya gelmek ister misin?'],
+      ['B', 'Heute kann ich leider nicht. Ich muss für den Test lernen.', 'Bugün maalesef olmaz. Sınava çalışmam lazım.'],
+      ['A', 'Schade! Der Film ist auf Deutsch. Das ist auch Lernen!', 'Yazık! Film Almanca. Bu da öğrenmek sayılır!'],
+      ['B', 'Guter Trick, Max. Aber nein.', 'İyi numara, Max. Ama hayır.'],
+      ['A', 'Und am Freitag? Da gibt es ein Konzert im Park.', 'Peki cuma? Parkta bir konser var.'],
+      ['B', 'Ein Konzert? Ich höre sehr gern Musik! Wann fängt es an?', 'Konser mi? Müzik dinlemeyi çok severim! Ne zaman başlıyor?'],
       ['A', 'Um acht. Wir können um sieben zusammen essen.', 'Sekizde. Yedide birlikte yemek yiyebiliriz.'],
-      ['B', 'Gute Idee! Bis Freitag!', 'İyi fikir! Cumaya kadar!'],
+      ['B', 'Gern! Aber du zahlst. Du hast mich zweimal gefragt.', 'Olur! Ama sen ödüyorsun. Bana iki kere sordun.'],
+      ['A', 'Okay, okay. Das ist fair.', 'Tamam, tamam. Bu adil.'],
     ],
     questions: [
       { type: 'mc', q: 'Warum kann Elif heute nicht?', a: ['Sie muss lernen.', 'Sie muss arbeiten.', 'Sie ist krank.', 'Sie hat keine Lust.'] },
       { type: 'mc', q: 'Was machen sie am Freitag?', a: ['Sie gehen ins Konzert.', 'Sie gehen ins Kino.', 'Sie spielen Fußball.', 'Sie lernen zusammen.'] },
       { type: 'mc', q: 'Wann essen sie zusammen?', a: ['um 19 Uhr', 'um 20 Uhr', 'um 18 Uhr', 'um 21 Uhr'] },
+      { type: 'tf', q: 'Elif bezahlt das Essen.', a: false },
     ],
   },
 };

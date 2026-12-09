@@ -114,18 +114,20 @@ export default {
   listening: {
     title: 'Elifs Rede', scene: 'park', cast: { A: 'elif', B: 'mehmet', C: 'selin' },
     lines: [
-      ['A', 'Liebe Selin, lieber Mehmet, liebe Gäste! Als ich vor drei Jahren nach Hamburg kam, war Mehmets Laden mein erstes Zuhause.', 'Sevgili Selin, sevgili Mehmet, sevgili konuklar! Üç yıl önce Hamburg\'a geldiğimde Mehmet\'in dükkânı ilk yuvam oldu.'],
-      ['A', 'Dort habe ich nicht nur Brot gekauft, sondern auch Selin kennengelernt – genau wie Mehmet.', 'Orada sadece ekmek almadım, Selin\'le de tanıştım – tıpkı Mehmet gibi.'],
-      ['B', 'Das stimmt! Sie wollte nur Oliven kaufen und ist geblieben.', 'Doğru! Sadece zeytin almak istemişti ve kaldı.'],
-      ['A', 'Ihr zeigt uns, dass zwei Kulturen nicht zweierlei Herzen brauchen. Liebe braucht keine Übersetzung.', 'Bize iki kültürün iki ayrı kalbe ihtiyaç duymadığını gösteriyorsunuz. Aşkın çeviriye ihtiyacı yok.'],
+      ['A', 'Liebe Selin, lieber Mehmet, liebe Gäste! Als ich vor drei Jahren nach Hamburg kam, war Mehmets Laden mein erstes Zuhause.', 'Sevgili Selin, sevgili Mehmet, değerli konuklar! Üç yıl önce Hamburg’a geldiğimde Mehmet’in dükkânı benim ilk evim oldu.'],
+      ['A', 'Dort habe ich nicht nur Tomaten gekauft, sondern auch Selin kennengelernt – genau wie Mehmet.', 'Orada sadece domates almadım, Selin’le de tanıştım – tıpkı Mehmet gibi.'],
+      ['B', 'Das stimmt! Sie wollte nur Oliven kaufen und ist geblieben.', 'Doğru! Sadece zeytin almak istedi ve kaldı.'],
+      ['A', 'Mehmet sagt, er habe es sofort gewusst. Selin sagt, er habe ihr drei Monate lang zu viele Oliven eingepackt.', 'Mehmet hemen anladığını söylüyor. Selin ise onun üç ay boyunca kendisine fazla zeytin koyduğunu söylüyor.'],
+      ['C', 'Es waren vier Monate. Ich hatte irgendwann zwölf Gläser im Schrank.', 'Dört aydı. Bir noktada dolabımda on iki kavanoz vardı.'],
+      ['A', 'Ihr zeigt uns, dass zwei Kulturen nicht zwei verschiedene Herzen brauchen. Liebe braucht keine Übersetzung – nur manchmal ein paar Oliven.', 'Bize iki kültürün iki ayrı kalbe ihtiyaç duymadığını gösteriyorsunuz. Aşkın tercümeye ihtiyacı yok – sadece bazen birkaç zeytine.'],
       ['C', 'Elif, jetzt muss ich weinen!', 'Elif, şimdi ağlayacağım!'],
-      ['A', 'Dann lasst uns anstoßen: Auf das Brautpaar! Şerefe!', 'O zaman kadeh kaldıralım: Gelin ve damadın şerefine! Şerefe!'],
+      ['A', 'Dann lasst uns anstoßen: Auf das Brautpaar! Şerefe!', 'O zaman kadeh kaldıralım: Gelin ve damada! Şerefe!'],
     ],
     questions: [
-      { type: 'mc', q: 'Wo hat Selin Mehmet kennengelernt?', a: ['In seinem Laden.', 'Im Deutschkurs.', 'Auf einer Hochzeit.', 'In Izmir.'] },
+      { type: 'mc', q: 'Wo hat Selin Mehmet kennengelernt?', a: ['In seinem Laden.', 'Im Deutschkurs.', 'Auf einer Hochzeit.', 'In İzmir.'] },
       { type: 'mc', q: 'Was wollte Selin damals kaufen?', a: ['Oliven.', 'Brot.', 'Blumen.', 'Tee.'] },
+      { type: 'mc', q: 'Wie viele Gläser Oliven hatte Selin irgendwann?', a: ['Zwölf.', 'Vier.', 'Drei.', 'Zwanzig.'] },
       { type: 'tf', q: 'Elif kam vor drei Jahren nach Hamburg.', a: true },
-      { type: 'tf', q: 'Selin findet die Rede langweilig.', a: false },
     ],
   },
 };

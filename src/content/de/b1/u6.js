@@ -106,16 +106,21 @@ export default {
   listening: {
     title: 'Straßenumfrage', scene: 'street', cast: { A: 'klein', B: 'becker', C: 'aylin' },
     lines: [
-      ['A', 'Guten Tag! Wir machen eine Umfrage: Sollte das Wahlalter auf 16 Jahre gesenkt werden?', 'İyi günler! Bir anket yapıyoruz: Seçme yaşı 16\'ya düşürülmeli mi?'],
-      ['B', 'Nein, meiner Meinung nach sind Jugendliche mit 16 noch nicht reif genug.', 'Hayır, bence gençler 16 yaşında henüz yeterince olgun değil.'],
-      ['C', 'Da bin ich anderer Meinung! Die Entscheidungen der Politik betreffen vor allem die Zukunft der Jugend.', 'Ben farklı düşünüyorum! Siyasetin kararları özellikle gençlerin geleceğini ilgilendiriyor.'],
-      ['B', 'Das stimmt, aber viele interessieren sich doch gar nicht für Politik.', 'Doğru, ama birçoğu siyasete hiç ilgi duymuyor ki.'],
-      ['C', 'Wegen dieses Vorurteils werden sie nicht ernst genommen! Ich engagiere mich seit zwei Jahren.', 'Bu önyargı yüzünden ciddiye alınmıyorlar! Ben iki yıldır aktif olarak katılıyorum.'],
+      ['A', 'Guten Tag! Wir machen eine Umfrage: Sollte das Wahlalter auf 16 Jahre gesenkt werden?', 'İyi günler! Bir anket yapıyoruz: Oy verme yaşı 16’ya düşürülmeli mi?'],
+      ['B', 'Nein, meiner Meinung nach sind Jugendliche mit 16 noch nicht reif genug.', 'Hayır, bence gençler 16 yaşında yeterince olgun değil.'],
+      ['C', 'Da bin ich anderer Meinung! Die Entscheidungen der Politik betreffen vor allem die Zukunft der Jugend.', 'Ben farklı düşünüyorum! Siyasetin kararları en çok gençlerin geleceğini etkiliyor.'],
+      ['B', 'Aber viele interessieren sich doch gar nicht für Politik.', 'Ama birçoğu siyasetle hiç ilgilenmiyor ki.'],
+      ['C', 'Viele Erwachsene auch nicht. Trotzdem dürfen sie wählen.', 'Birçok yetişkin de ilgilenmiyor. Yine de oy verebiliyorlar.'],
+      ['B', 'Hm… das ist ein Argument. Ein unangenehmes Argument.', 'Hmm… bu bir argüman. Rahatsız edici bir argüman.'],
+      ['C', 'Wegen dieses Vorurteils werden junge Leute nicht ernst genommen. Ich engagiere mich seit zwei Jahren.', 'Bu önyargı yüzünden gençler ciddiye alınmıyor. İki yıldır gönüllü çalışıyorum.'],
+      ['A', 'Herr Becker, haben Sie Ihre Meinung geändert?', 'Bay Becker, fikrinizi değiştirdiniz mi?'],
+      ['B', 'Sagen wir so: Statt „Nein“ sage ich jetzt „vielleicht“. In meinem Alter ist das eine Revolution.', 'Şöyle diyelim: “Hayır” yerine artık “belki” diyorum. Benim yaşımda bu bir devrim.'],
     ],
     questions: [
       { type: 'mc', q: 'Worum geht es in der Umfrage?', a: ['Wahlalter 16', 'Steuern', 'Ehrenamt', 'Umweltschutz'] },
-      { type: 'mc', q: 'Was denkt Herr Becker?', a: ['Jugendliche sind nicht reif genug.', 'Jugendliche sollten wählen.', 'Er hat keine Meinung.', 'Das Wahlalter sollte 14 sein.'] },
-      { type: 'tf', q: 'Aylin ist für das Wahlalter 16.', a: true },
+      { type: 'mc', q: 'Was denkt Herr Becker am Anfang?', a: ['Jugendliche sind nicht reif genug.', 'Jugendliche sollten wählen.', 'Er hat keine Meinung.', 'Das Wahlalter sollte 14 sein.'] },
+      { type: 'mc', q: 'Welches Argument bringt Aylin?', a: ['Viele Erwachsene interessieren sich auch nicht für Politik.', 'Jugendliche zahlen Steuern.', 'In anderen Ländern ist es so.', 'Sie selbst ist 16.'] },
+      { type: 'tf', q: 'Am Ende sagt Herr Becker „vielleicht“.', a: true },
     ],
   },
 };

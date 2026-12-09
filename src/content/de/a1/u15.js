@@ -142,13 +142,15 @@ export default {
   listening: {
     title: 'Telefonat mit Selin', scene: 'home', cast: { A: 'selin', B: 'elif' },
     lines: [
-      ['A', 'Hallo Elif! Wie geht\'s? Was machst du heute?', 'Merhaba Elif! Nasılsın? Bugün ne yapıyorsun?'],
-      ['B', 'Hallo Selin! Ich wollte joggen, aber es regnet schon wieder.', 'Merhaba Selin! Koşmak istiyordum ama yine yağmur yağıyor.'],
-      ['A', 'Ja, typisch Hamburg! Gestern war es so schön sonnig.', 'Evet, tipik Hamburg! Dün hava ne güzel güneşliydi.'],
-      ['B', 'Und morgen? Was sagt der Wetterbericht?', 'Peki yarın? Hava durumu ne diyor?'],
+      ['A', 'Hallo Elif! Wie geht’s? Was machst du heute?', 'Selam Elif! Nasılsın? Bugün ne yapıyorsun?'],
+      ['B', 'Hallo Selin! Ich wollte joggen, aber es regnet schon wieder.', 'Selam Selin! Koşmak istiyordum ama yine yağmur yağıyor.'],
+      ['A', 'Typisch Hamburg! Weißt du, was man hier sagt? „Es gibt kein schlechtes Wetter, nur schlechte Kleidung.“', 'Tipik Hamburg! Burada ne derler biliyor musun? “Kötü hava yoktur, sadece kötü kıyafet vardır.”'],
+      ['B', 'Dann habe ich sehr schlechte Kleidung. Gestern war es so schön sonnig!', 'O zaman benim kıyafetlerim çok kötü. Dün hava çok güzel güneşliydi!'],
+      ['A', 'Ja, Hamburg hat jeden Tag vier Jahreszeiten.', 'Evet, Hamburg’da her gün dört mevsim yaşanır.'],
+      ['B', 'Und morgen? Was sagt der Wetterbericht?', 'Ya yarın? Hava durumu ne diyor?'],
       ['A', 'Morgen ist es bewölkt, aber trocken. Es sind nur zwölf Grad.', 'Yarın bulutlu ama kuru. Sadece on iki derece.'],
-      ['B', 'Dann gehen wir morgen spazieren? Am Samstag, den vierten Mai?', 'O zaman yarın yürüyüşe çıkalım mı? Cumartesi, dört mayıs?'],
-      ['A', 'Gern! Aber zieh eine Jacke an. Es ist windig an der Elbe.', 'Seve seve! Ama bir ceket giy. Elbe kıyısı rüzgârlı.'],
+      ['B', 'Dann gehen wir morgen spazieren? Am Samstag, den vierten Mai?', 'O zaman yarın yürüyüşe çıkalım mı? Dört Mayıs cumartesi?'],
+      ['A', 'Gern! Aber zieh eine Jacke an. Und nimm einen Schirm mit. Und eine Mütze…', 'Olur! Ama ceket giy. Bir de şemsiye al. Bir de bere…'],
     ],
     questions: [
       { type: 'mc', q: 'Wie ist das Wetter heute?', a: ['Es regnet.', 'Es ist sonnig.', 'Es schneit.', 'Es ist heiß.'] },

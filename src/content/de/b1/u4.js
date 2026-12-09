@@ -104,19 +104,23 @@ export default {
   },
 
   listening: {
-    title: 'Was würdest du tun?', scene: 'cafe', cast: { A: 'selin', B: 'elif' },
+    title: 'Was würdest du tun?', scene: 'cafe', cast: { A: 'anna', B: 'elif' },
     lines: [
-      ['A', 'Elif, ich brauche deinen Rat. Mein Mann bekommt ein Jobangebot in München.', 'Elif, tavsiyene ihtiyacım var. Kocama Münih\'te bir iş teklifi geldi.'],
+      ['A', 'Elif, ich brauche deinen Rat. Mein Freund bekommt ein Jobangebot in München.', 'Elif, tavsiyene ihtiyacım var. Erkek arkadaşıma Münih’ten bir iş teklifi geliyor.'],
       ['B', 'Das ist doch toll! Oder nicht?', 'Bu harika değil mi! Yoksa değil mi?'],
       ['A', 'Für ihn schon. Aber wenn wir umziehen würden, müsste ich meine Arbeit hier aufgeben.', 'Onun için evet. Ama taşınırsak buradaki işimi bırakmam gerekir.'],
-      ['B', 'Hm. Wenn ich du wäre, würde ich zuerst in München nach einer Stelle suchen.', 'Hmm. Senin yerinde olsam önce Münih\'te bir iş arardım.'],
-      ['A', 'Gute Idee. Und wenn ich nichts finde?', 'İyi fikir. Peki bir şey bulamazsam?'],
-      ['B', 'Dann könntet ihr vielleicht eine Fernbeziehung für ein paar Monate probieren.', 'O zaman belki birkaç ay uzak mesafe ilişkisi deneyebilirsiniz.'],
+      ['B', 'Hm. Wenn ich du wäre, würde ich zuerst in München nach einer Stelle suchen.', 'Hmm. Senin yerinde olsam önce Münih’te iş arardım.'],
+      ['A', 'Und wenn ich nichts finde?', 'Ya bir şey bulamazsam?'],
+      ['B', 'Dann könntet ihr eine Fernbeziehung probieren. Manche Paare sagen, das ist das Geheimnis einer langen Beziehung.', 'O zaman uzak mesafe ilişkisi deneyebilirsiniz. Bazı çiftler bunun uzun ilişkinin sırrı olduğunu söylüyor.'],
+      ['A', 'Haha! Mein Freund würde sagen: Das Geheimnis ist, dass ich nicht koche.', 'Haha! Erkek arkadaşım derdi ki: Sır, benim yemek yapmamam.'],
+      ['B', 'Dann hättet ihr in München ja schon ein Problem weniger.', 'O zaman Münih’te bir sorununuz zaten eksik olurdu.'],
+      ['A', 'Du bist schrecklich. Aber du hast recht: Ich schicke heute noch Bewerbungen.', 'Berbatsın. Ama haklısın: Daha bugün başvuru göndereceğim.'],
     ],
     questions: [
-      { type: 'mc', q: 'Wo hat Selins Mann ein Jobangebot?', a: ['in München', 'in Hamburg', 'in Wien', 'in Kanada'] },
-      { type: 'mc', q: 'Was ist Selins Problem?', a: ['Sie müsste ihre Arbeit aufgeben.', 'Sie mag München nicht.', 'Ihr Mann will nicht umziehen.', 'Sie hat keine Arbeit.'] },
+      { type: 'mc', q: 'Wo hat Annas Freund ein Jobangebot?', a: ['in München', 'in Hamburg', 'in Wien', 'in Kanada'] },
+      { type: 'mc', q: 'Was ist Annas Problem?', a: ['Sie müsste ihre Arbeit aufgeben.', 'Sie mag München nicht.', 'Ihr Freund will nicht umziehen.', 'Sie hat keine Arbeit.'] },
       { type: 'mc', q: 'Was rät Elif zuerst?', a: ['In München eine Stelle suchen.', 'In Hamburg bleiben.', 'Sich trennen.', 'Den Job ablehnen.'] },
+      { type: 'tf', q: 'Anna will heute Bewerbungen schicken.', a: true },
     ],
   },
 };

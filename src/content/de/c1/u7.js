@@ -103,17 +103,21 @@ export default {
   listening: {
     title: 'Interview: Faire Kleidung', scene: 'shop', cast: { A: 'becker', B: 'aylin' },
     lines: [
-      ['A', 'Frau Aydın, Sie verkaufen nur fair produzierte Kleidung. Warum?', 'Bayan Aydın, sadece adil üretilmiş kıyafet satıyorsunuz. Neden?'],
-      ['B', 'Billige Kleidung ist nur deshalb so billig, weil Arbeiterinnen in Schwellenländern ausgebeutet werden.', 'Ucuz kıyafet sadece gelişmekte olan ülkelerdeki kadın işçiler sömürüldüğü için bu kadar ucuz.'],
-      ['A', 'Aber profitieren diese Länder nicht auch vom Handel?', 'Ama bu ülkeler de ticaretten yararlanmıyor mu?'],
-      ['B', 'Doch, natürlich. Es geht nicht darum, den Handel zu stoppen, sondern ihn fair zu gestalten.', 'Elbette yararlanıyorlar. Mesele ticareti durdurmak değil, onu adil hâle getirmek.'],
+      ['A', 'Frau Aydın, Sie verkaufen nur fair produzierte Kleidung. Warum?', 'Bayan Aydın, sadece adil üretilmiş giysiler satıyorsunuz. Neden?'],
+      ['B', 'Billige Kleidung ist nur deshalb so billig, weil jemand anderes den Preis bezahlt – meistens Arbeiterinnen in Schwellenländern.', 'Ucuz giysiler sadece fiyatını başka biri ödediği için bu kadar ucuz – çoğunlukla gelişmekte olan ülkelerdeki kadın işçiler.'],
+      ['A', 'Aber profitieren diese Länder nicht auch vom Handel?', 'Ama bu ülkeler de ticaretten kazanmıyor mu?'],
+      ['B', 'Doch, natürlich. Es geht nicht darum, den Handel zu stoppen, sondern ihn fair zu gestalten.', 'Elbette kazanıyor. Mesele ticareti durdurmak değil, onu adil hâle getirmek.'],
       ['A', 'Und die Kunden zahlen den höheren Preis?', 'Peki müşteriler daha yüksek fiyatı ödüyor mu?'],
       ['B', 'Zunehmend ja. Vor allem junge Leute fragen heute, wo und wie ihre Kleidung hergestellt wurde.', 'Giderek daha çok evet. Özellikle gençler bugün kıyafetlerinin nerede ve nasıl üretildiğini soruyor.'],
+      ['A', 'Was kostet bei Ihnen ein T-Shirt?', 'Sizde bir tişört ne kadar?'],
+      ['B', 'Fünfunddreißig Euro. Und es hält zehnmal länger als eins für fünf. Rechnen Sie selbst: Fair ist am Ende oft billiger.', 'Otuz beş avro. Ve beş avroluk birinden on kat uzun dayanıyor. Kendiniz hesaplayın: Adil olan sonunda çoğu zaman daha ucuz.'],
+      ['A', 'Eine Rechnung, die man selten im Schaufenster sieht.', 'Vitrinde pek görülmeyen bir hesap.'],
     ],
     questions: [
       { type: 'mc', q: 'Was verkauft Aylin?', a: ['fair produzierte Kleidung', 'billige Kleidung', 'Lebensmittel', 'Möbel'] },
       { type: 'tf', q: 'Aylin will den Handel mit Schwellenländern stoppen.', a: false },
       { type: 'mc', q: 'Wer fragt laut Aylin besonders nach der Herkunft?', a: ['junge Leute', 'ältere Kunden', 'Touristen', 'Firmen'] },
+      { type: 'mc', q: 'Warum ist faire Kleidung laut Aylin am Ende oft billiger?', a: ['Sie hält viel länger.', 'Sie wird subventioniert.', 'Sie ist im Angebot.', 'Sie braucht weniger Stoff.'] },
     ],
   },
 };

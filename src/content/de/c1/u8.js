@@ -106,15 +106,20 @@ export default {
     title: 'Ethikseminar', scene: 'kurs', cast: { A: 'klein', B: 'jonas', C: 'selin' },
     lines: [
       ['A', 'Heute diskutieren wir über Tierversuche in der Medizin. Wer möchte anfangen?', 'Bugün tıpta hayvan deneylerini tartışıyoruz. Kim başlamak ister?'],
-      ['B', 'Ich halte sie für vertretbar, wenn es keine Alternative gibt und Leben gerettet werden.', 'Başka bir alternatif yoksa ve hayat kurtarılıyorsa savunulabilir buluyorum.'],
+      ['B', 'Ich halte sie für vertretbar, wenn es keine Alternative gibt und Leben gerettet werden.', 'Alternatif yoksa ve hayat kurtarılıyorsa savunulabilir buluyorum.'],
       ['C', 'Für mich sind sie verwerflich. Tiere können leiden, das ist mit ihrer Würde unvereinbar.', 'Bana göre kınanacak bir şey. Hayvanlar acı çekebilir, bu onların onuruyla bağdaşmaz.'],
+      ['B', 'Aber würdest du ein Medikament ablehnen, das an Tieren getestet wurde?', 'Ama hayvanlarda test edilmiş bir ilacı reddeder miydin?'],
+      ['C', 'Das ist ein unfaires Argument. Ich habe mir das System nicht ausgesucht.', 'Bu haksız bir argüman. Sistemi ben seçmedim.'],
+      ['A', 'Unfair vielleicht, aber philosophisch spannend: Kann man ein System kritisieren und gleichzeitig von ihm profitieren?', 'Haksız belki ama felsefi açıdan ilginç: Bir sistemi eleştirip aynı zamanda ondan yararlanılabilir mi?'],
+      ['C', 'Ich denke ja – sonst dürfte niemand, der Auto fährt, über Klimapolitik sprechen.', 'Bence evet – yoksa araba kullanan hiç kimse iklim politikası hakkında konuşamazdı.'],
       ['A', 'Man könnte also sagen: Es geht um eine Abwägung zwischen dem Nutzen für Menschen und dem Leid der Tiere.', 'Yani şöyle diyebiliriz: Mesele insanlar için fayda ile hayvanların acısı arasında bir tartma.'],
-      ['B', 'Genau. Und gegebenenfalls muss man Alternativen wie Computermodelle stärker fördern.', 'Aynen. Ve gerekirse bilgisayar modelleri gibi alternatifleri daha çok desteklemek gerek.'],
+      ['B', 'Genau. Und gegebenenfalls muss man Alternativen wie Computermodelle stärker fördern. Da sind wir uns sogar einig.', 'Aynen. Gerekirse bilgisayar modelleri gibi alternatifler daha güçlü desteklenmeli. Bunda hemfikiriz bile.'],
     ],
     questions: [
       { type: 'mc', q: 'Wann hält Jonas Tierversuche für vertretbar?', a: ['wenn es keine Alternative gibt', 'immer', 'nie', 'nur bei Kosmetik'] },
       { type: 'mc', q: 'Wie bewertet Selin Tierversuche?', a: ['als verwerflich', 'als zweckmäßig', 'als vertretbar', 'als wertneutral'] },
-      { type: 'tf', q: 'Jonas schlägt vor, Alternativen stärker zu fördern.', a: true },
+      { type: 'mc', q: 'Welches Beispiel nennt Selin?', a: ['Autofahren und Klimapolitik', 'Fleisch essen', 'Fliegen', 'Rauchen'] },
+      { type: 'tf', q: 'Jonas und Selin sind sich bei den Alternativen einig.', a: true },
     ],
   },
 };

@@ -60,7 +60,11 @@ const PORTRAIT = new Set(['elif', 'jonas', 'selin', 'weber', 'mehmet']);
 const mood = t => /^(oh|was\?|wirklich|echt|wow|ach)\b|\?!|!\?/i.test(t) ? 'surprised'
   : /\?$|\bhm+\b|vielleicht|ich glaube|keine ahnung/i.test(t) ? 'thinking'
   : /!|danke|super|toll|gern|schön|prima|freut|genau/i.test(t) ? 'happy' : 'neutral';
-const portrait = (id, t) => PORTRAIT.has(id) ? `<img class="bav" alt="" src="${import.meta.env.BASE_URL}art/char/${id}-${mood(t)}.webp">` : '';
+const BASE = import.meta.env.BASE_URL;
+// Madalyon içi yüz: portre varsa resim, yoksa çizim kafa+omuz
+const face = id => PORTRAIT.has(id)
+  ? `<img alt="" src="${BASE}art/char/${id}-neutral.webp">`
+  : `<svg viewBox="-44 104 88 88" aria-hidden="true">${person(id, 0, false, false)}</svg>`;
 
 /** box: kapsayıcı · L: {title, scene, cast:{A:'elif',…}, lines:[[A, de, tr?]]} */
 export function storyPlayer(box, L, { onEnd } = {}) {
@@ -68,25 +72,33 @@ export function storyPlayer(box, L, { onEnd } = {}) {
   const pos = {}; speakers.forEach((s, i) => pos[s] = speakers.length === 1 ? 180 : 80 + i * (200 / Math.max(1, speakers.length - 1)));
   let i = -1, playing = false, showTr = false;
   const ch = s => (L.cast && L.cast[s]) || s;
-  box.innerHTML = `<div class="story"><div class="stage2"><svg viewBox="0 0 360 220" role="img" aria-label="${esc(L.title)}"><g id="scn">${SCENES[L.scene] || SCENES.kurs}</g><g id="ppl"></g></svg>
+  box.innerHTML = `<div class="story"><div class="stage2"><svg viewBox="0 0 360 220" preserveAspectRatio="xMidYMid slice" role="img" aria-label="${esc(L.title)}"><g id="scn">${SCENES[L.scene] || SCENES.kurs}</g></svg>
+    <div class="cast" id="cast">${speakers.map((s, k) => `<div class="ch" data-s="${esc(s)}" style="left:${(k + .5) / speakers.length * 100}%;--d:${k * 120}ms"><div class="mdl">${face(ch(s))}<i class="eq"><b></b><b></b><b></b></i></div><span>${esc((CAST[ch(s)] || { name: s }).name)}</span></div>`).join('')}</div>
     <div class="bub" id="bub" hidden></div></div>
     <div class="row sctl"><button class="btn sq" id="sPrev" aria-label="Önceki">←</button>${canSpeak ? '<button class="btn yel" id="sPlay">▶ Oynat</button>' : ''}<button class="btn sq" id="sNext" aria-label="Sonraki">→</button><span class="sp"></span><button class="btn ghost" id="sTr">Çeviri</button></div>
     <p class="muted scount" id="sCnt"></p></div>`;
   const draw = () => {
     const sp = i >= 0 ? L.lines[i][0] : null;
-    document.getElementById('ppl').innerHTML = speakers.map(s => person(ch(s), pos[s], pos[s] > 180, s === sp)).join('');
+    box.querySelectorAll('.ch').forEach(el => {
+      const s = el.dataset.s, on = s === sp;
+      el.classList.toggle('on', on); el.classList.toggle('off', !!sp && !on);
+      const img = el.querySelector('img');
+      if (img) {
+        const src = `${BASE}art/char/${ch(s)}-${on ? mood(L.lines[i][1]) : 'neutral'}.webp`;
+        if (!img.src.endsWith(src)) { img.src = src; el.classList.remove('swp'); void el.offsetWidth; el.classList.add('swp'); }
+      }
+    });
     const b = document.getElementById('bub');
     if (i < 0) { b.hidden = true; } else {
       const [s, de, tr] = L.lines[i];
       b.hidden = false;
-      const av = portrait(ch(s), de);
-      b.className = 'bub' + (pos[s] > 180 ? ' r' : '') + (av ? ' hasav' : '');
-      b.innerHTML = `${av}<small>${esc((CAST[ch(s)] || { name: s }).name)}</small><span lang="de">${esc(de)}</span>${showTr && tr ? `<em>(${esc(tr)})</em>` : ''}`;
+      b.className = 'bub' + (pos[s] > 180 ? ' r' : pos[s] === 180 ? ' c' : '');
+      b.innerHTML = `<small>${esc((CAST[ch(s)] || { name: s }).name)}</small><span lang="de">${esc(de)}</span>${showTr && tr ? `<em>(${esc(tr)})</em>` : ''}`;
       b.style.animation = 'none'; void b.offsetWidth; b.style.animation = '';
     }
     document.getElementById('sCnt').textContent = i < 0 ? `${L.lines.length} replik · ${canSpeak ? 'Oynat\'a bas ya da okları kullan' : 'okları kullan'}` : `${i + 1} / ${L.lines.length}`;
   };
-  const say = async () => { const [s, de] = L.lines[i]; await stop(); await speak(de, 0.9 * ((CAST[ch(s)] || {}).pitch > 1 ? 1 : 0.97), 'de', ch(s)); };
+  const say = async () => { const [s, de] = L.lines[i]; await stop(); const st = box.querySelector('.stage2'); st.classList.add('speaking'); try { await speak(de, 0.9 * ((CAST[ch(s)] || {}).pitch > 1 ? 1 : 0.97), 'de', ch(s)); } finally { st.classList.remove('speaking'); } };
   const go = async d => { i = Math.max(0, Math.min(L.lines.length - 1, i + d)); draw(); if (canSpeak && !playing) say(); };
   document.getElementById('sNext').onclick = () => { playing = false; go(1); if (i === L.lines.length - 1 && onEnd) onEnd(); };
   document.getElementById('sPrev').onclick = () => { playing = false; go(-1); };

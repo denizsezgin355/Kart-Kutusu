@@ -112,18 +112,20 @@ export default {
   listening: {
     title: 'Beim Gründungsberater', scene: 'office', cast: { A: 'schmidt', B: 'aylin' },
     lines: [
-      ['A', 'Ihr Businessplan ist überzeugend. Aber wie hoch sind Ihre monatlichen Fixkosten?', 'İş planınız ikna edici. Ama aylık sabit giderleriniz ne kadar?'],
-      ['B', 'Mit Miete, Strom und Versicherung etwa dreitausend Euro.', 'Kira, elektrik ve sigortayla yaklaşık üç bin euro.'],
-      ['A', 'Dann müssen Sie jeden Tag mindestens hundertfünfzig Euro Umsatz machen. Rechnet sich das?', 'O zaman her gün en az yüz elli euro ciro yapmanız gerekiyor. Bu kârlı olur mu?'],
-      ['B', 'Ich glaube schon. Je mehr Lesungen wir anbieten, desto mehr Stammkunden gewinnen wir.', 'Bence evet. Ne kadar çok okuma etkinliği düzenlersek o kadar çok sadık müşteri kazanırız.'],
-      ['A', 'Haben Sie schon Fördermittel beantragt? Für Gründerinnen gibt es spezielle Programme.', 'Teşvik fonlarına başvurdunuz mu? Kadın girişimciler için özel programlar var.'],
-      ['B', 'Noch nicht. Bis Ende des Monats werde ich alle Anträge gestellt haben.', 'Henüz değil. Ay sonuna kadar tüm başvuruları yapmış olacağım.'],
+      ['A', 'Ihr Businessplan ist überzeugend: eine Buchhandlung mit Keramik und Café. Aber wie hoch sind Ihre monatlichen Fixkosten?', 'İş planınız ikna edici: seramik ve kafeli bir kitapçı. Ama aylık sabit giderleriniz ne kadar?'],
+      ['B', 'Mit Miete, Strom und Versicherung etwa dreitausend Euro.', 'Kira, elektrik ve sigortayla yaklaşık üç bin avro.'],
+      ['A', 'Dann müssen Sie jeden Tag mindestens hundertfünfzig Euro Umsatz machen. Rechnet sich das?', 'O zaman her gün en az yüz elli avro ciro yapmanız gerekiyor. Bu hesap tutuyor mu?'],
+      ['B', 'Ich glaube schon. Je mehr Lesungen wir anbieten, desto mehr Stammkunden gewinnen wir.', 'Bence tutuyor. Ne kadar çok okuma etkinliği sunarsak o kadar çok sadık müşteri kazanırız.'],
+      ['A', 'Und je mehr Stammkunden, desto mehr Kaffee. Der Kaffee wird Ihre Bücher finanzieren.', 'Ne kadar çok sadık müşteri, o kadar çok kahve. Kitaplarınızı kahve finanse edecek.'],
+      ['B', 'Genau so habe ich es kalkuliert. Die Bücher sind die Seele, der Kaffee ist die Miete.', 'Tam olarak böyle hesapladım. Kitaplar ruhu, kahve kirayı karşılıyor.'],
+      ['A', 'Haben Sie schon Fördermittel beantragt? Für Gründerinnen gibt es spezielle Programme.', 'Destek fonlarına başvurdunuz mu? Kadın girişimciler için özel programlar var.'],
+      ['B', 'Noch nicht. Bis Ende des Monats werde ich alle Anträge gestellt haben.', 'Henüz değil. Ay sonuna kadar bütün başvuruları yapmış olacağım.'],
     ],
     questions: [
       { type: 'mc', q: 'Wie hoch sind die Fixkosten pro Monat?', a: ['Etwa 3.000 Euro.', 'Etwa 150 Euro.', 'Etwa 18.000 Euro.', 'Etwa 300 Euro.'] },
       { type: 'mc', q: 'Wie viel Umsatz braucht Aylin mindestens pro Tag?', a: ['150 Euro.', '3.000 Euro.', '50 Euro.', '1.000 Euro.'] },
+      { type: 'mc', q: 'Was soll laut Aylin die Miete bezahlen?', a: ['der Kaffee', 'die Bücher', 'die Keramik', 'die Fördermittel'] },
       { type: 'tf', q: 'Aylin hat schon alle Fördermittel beantragt.', a: false },
-      { type: 'tf', q: 'Der Berater findet den Businessplan überzeugend.', a: true },
     ],
   },
 };

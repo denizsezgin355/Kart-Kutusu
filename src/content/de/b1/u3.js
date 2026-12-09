@@ -104,19 +104,24 @@ export default {
   },
 
   listening: {
-    title: 'Müll trennen', scene: 'home', cast: { A: 'aylin', B: 'anna' },
+    title: 'Müll trennen', scene: 'home', cast: { A: 'elif', B: 'anna' },
     lines: [
-      ['A', 'Anna, wohin kommt eigentlich der Joghurtbecher?', 'Anna, yoğurt kabı aslında nereye atılıyor?'],
-      ['B', 'In die gelbe Tonne. Dort werden alle Verpackungen aus Plastik und Metall gesammelt.', 'Sarı çöp kutusuna. Plastik ve metal ambalajların hepsi orada toplanıyor.'],
-      ['A', 'Und das Papier?', 'Ya kâğıt?'],
-      ['B', 'Das kommt in die blaue Tonne. Bioabfall wird in der braunen Tonne gesammelt.', 'O mavi kutuya. Organik atık kahverengi kutuda toplanıyor.'],
-      ['A', 'Das ist ja kompliziert! In Istanbul wurde bei uns alles zusammen weggeworfen.', 'Ne kadar karmaşık! İstanbul\'da bizde her şey birlikte atılıyordu.'],
-      ['B', 'Man gewöhnt sich daran. Und Glasflaschen werden zum Container gebracht – nach Farben sortiert!', 'İnsan alışıyor. Cam şişeler de konteynere götürülüyor – renklere göre ayrılarak!'],
+      ['A', 'Anna, wohin kommt eigentlich der Joghurtbecher?', 'Anna, yoğurt kabı aslında nereye gidiyor?'],
+      ['B', 'In die gelbe Tonne. Dort werden alle Verpackungen aus Plastik und Metall gesammelt.', 'Sarı çöp kutusuna. Orada bütün plastik ve metal ambalajlar toplanır.'],
+      ['A', 'Und muss er vorher gespült werden?', 'Önceden yıkanması gerekiyor mu?'],
+      ['B', 'Nein, nur leer gemacht. Wer Joghurtbecher spült, verschwendet Wasser für die Umwelt.', 'Hayır, sadece boşaltılır. Yoğurt kabını yıkayan, çevre için su israf eder.'],
+      ['A', 'Das ist ja philosophisch. Und das Papier?', 'Bu felsefi oldu. Peki kâğıt?'],
+      ['B', 'Das kommt in die blaue Tonne. Bioabfall wird in der braunen Tonne gesammelt.', 'O mavi kutuya gider. Organik atık kahverengi kutuda toplanır.'],
+      ['A', 'In İzmir wurde bei uns alles zusammen weggeworfen. Hier brauche ich ein Studium dafür.', 'İzmir’de bizde her şey birlikte atılırdı. Burada bunun için üniversite okumam lazım.'],
+      ['B', 'Und Glasflaschen werden zum Container gebracht – nach Farben sortiert. Aber nicht sonntags!', 'Cam şişeler de konteynere götürülür – renklerine göre ayrılarak. Ama pazar günü değil!'],
+      ['A', 'Warum nicht sonntags?', 'Neden pazar değil?'],
+      ['B', 'Wegen des Lärms. Am Sonntag ist in Deutschland sogar das Glas still.', 'Gürültü yüzünden. Almanya’da pazar günü cam bile sessizdir.'],
     ],
     questions: [
       { type: 'mc', q: 'Wohin kommt Plastikverpackung?', a: ['in die gelbe Tonne', 'in die blaue Tonne', 'in die braune Tonne', 'in den Container'] },
+      { type: 'tf', q: 'Joghurtbecher müssen gespült werden.', a: false },
       { type: 'mc', q: 'Was kommt in die blaue Tonne?', a: ['Papier', 'Glas', 'Bioabfall', 'Metall'] },
-      { type: 'tf', q: 'In Istanbul hat Aylin den Müll getrennt.', a: false },
+      { type: 'mc', q: 'Warum bringt man am Sonntag kein Glas zum Container?', a: ['wegen des Lärms', 'weil er voll ist', 'weil es regnet', 'weil er geschlossen ist'] },
     ],
   },
 };

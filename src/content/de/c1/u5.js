@@ -102,18 +102,22 @@ export default {
   },
 
   listening: {
-    title: 'Radionachrichten', scene: 'office', cast: { A: 'klein' },
+    title: 'Radionachrichten', scene: 'office', cast: { A: 'klein', B: 'becker' },
     lines: [
       ['A', 'Hamburg. Wie die Hafenbehörde heute mitteilte, ist es in der Nacht zu einem Brand auf einem Containerschiff gekommen.', 'Hamburg. Liman idaresinin bugün bildirdiğine göre gece bir konteyner gemisinde yangın çıktı.'],
-      ['A', 'Nach Angaben der Feuerwehr wurde niemand verletzt.', 'İtfaiyenin verdiği bilgiye göre kimse yaralanmadı.'],
-      ['A', 'Die Reederei wies Berichte zurück, wonach Sicherheitsvorschriften missachtet worden seien.', 'Armatör şirket, güvenlik kurallarının ihlal edildiğine dair haberleri reddetti.'],
+      ['A', 'Nach Angaben der Feuerwehr wurde niemand verletzt.', 'İtfaiyenin verdiği bilgiye göre yaralanan olmadı.'],
+      ['A', 'Die Reederei wies Berichte zurück, wonach Sicherheitsvorschriften missachtet worden seien.', 'Armatör şirket, güvenlik kurallarının çiğnendiğine dair haberleri reddetti.'],
       ['A', 'Ein Sprecher räumte jedoch ein, dass ein Feuermelder defekt gewesen sei.', 'Ancak bir sözcü, bir yangın alarmının arızalı olduğunu kabul etti.'],
-      ['A', 'Die Polizei hat Ermittlungen aufgenommen.', 'Polis soruşturma başlattı.'],
+      ['A', 'Die Polizei hat Ermittlungen aufgenommen. Und nun zu unserem Experten im Studio.', 'Polis soruşturma başlattı. Şimdi stüdyodaki uzmanımıza geçiyoruz.'],
+      ['B', 'Auffällig ist die Formulierung: Die Vorschriften seien nicht missachtet worden – aber ein Melder war defekt. Beides zugleich ist schwer vorstellbar.', 'Dikkat çekici olan ifade: Kurallar çiğnenmemiş – ama bir alarm arızalıymış. İkisinin aynı anda olması pek düşünülemez.'],
+      ['A', 'Sie halten die Stellungnahme also für widersprüchlich?', 'Yani açıklamayı çelişkili mi buluyorsunuz?'],
+      ['B', 'Sagen wir: Sie ist juristisch vorsichtig formuliert. Wer „wies zurück“ hört, sollte immer auch hören, was eingeräumt wird.', 'Şöyle diyelim: Hukuki açıdan temkinli formüle edilmiş. “Reddetti”yi duyan, neyin kabul edildiğini de mutlaka duymalı.'],
     ],
     questions: [
       { type: 'mc', q: 'Wo brannte es?', a: ['auf einem Containerschiff', 'im Hafenamt', 'in einer Fabrik', 'am Bahnhof'] },
       { type: 'tf', q: 'Es gab mehrere Verletzte.', a: false },
       { type: 'mc', q: 'Was räumte der Sprecher ein?', a: ['Ein Feuermelder war defekt.', 'Die Regeln wurden missachtet.', 'Es gab Verletzte.', 'Das Schiff war zu alt.'] },
+      { type: 'mc', q: 'Wie beurteilt der Experte die Stellungnahme?', a: ['Sie ist vorsichtig und widersprüchlich formuliert.', 'Sie ist völlig klar.', 'Sie ist eine Lüge.', 'Sie ist unwichtig.'] },
     ],
   },
 };

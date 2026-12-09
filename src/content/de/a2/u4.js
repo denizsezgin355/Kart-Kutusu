@@ -112,16 +112,21 @@ export default {
   listening: {
     title: 'Ein Geschenk für Jonas', scene: 'shop', cast: { A: 'anna', B: 'elif' },
     lines: [
-      ['A', 'Jonas hat am Freitag Geburtstag. Was schenken wir ihm?', 'Jonas\'ın cuma günü doğum günü. Ona ne hediye edelim?'],
+      ['A', 'Jonas hat am Freitag Geburtstag. Was schenken wir ihm?', 'Jonas’ın cuma günü doğum günü. Ona ne hediye edelim?'],
       ['B', 'Vielleicht ein Buch? Er liest doch gern.', 'Belki bir kitap? Okumayı seviyor ya.'],
-      ['A', 'Hm, Bücher hat er so viele. Wie gefällt dir dieser Schal?', 'Hmm, çok kitabı var. Bu atkı hoşuna gidiyor mu?'],
-      ['B', 'Der gefällt mir sehr! Die Farbe passt ihm bestimmt gut.', 'Çok hoşuma gitti! Rengi ona kesin yakışır.'],
-      ['A', 'Gut, dann nehmen wir den Schal. Und wir backen ihm eine Torte!', 'Tamam, o zaman atkıyı alalım. Bir de ona pasta yapalım!'],
+      ['A', 'Er hat schon dreihundert Bücher. Und hundert davon hat er noch nicht gelesen.', 'Zaten üç yüz kitabı var. Yüzünü daha okumadı bile.'],
+      ['B', 'Dann schenken wir ihm Zeit zum Lesen!', 'O zaman ona okuma zamanı hediye edelim!'],
+      ['A', 'Schön gesagt, aber das kann man nicht einpacken. Wie gefällt dir dieser Schal?', 'Güzel söyledin ama bu paketlenmez. Bu atkı nasıl?'],
+      ['B', 'Der gefällt mir sehr! Die Farbe passt ihm bestimmt gut. Er trägt immer Grün.', 'Çok beğendim! Rengi kesin ona yakışır. Hep yeşil giyiyor.'],
+      ['A', 'Gut, dann nehmen wir den Schal. Und wir backen ihm eine Torte!', 'Tamam, atkıyı alıyoruz. Bir de ona pasta yapalım!'],
+      ['B', 'Wir? Du weißt, was beim letzten Mal mit dem Ofen passiert ist.', 'Biz mi? Geçen sefer fırına ne olduğunu biliyorsun.'],
+      ['A', 'Stimmt. Dann kaufen wir ihm eine Torte. Und wir sagen, wir haben sie gebacken.', 'Doğru. O zaman pasta satın alalım. Ve biz yaptık diyelim.'],
     ],
     questions: [
       { type: 'mc', q: 'Wann hat Jonas Geburtstag?', a: ['am Freitag', 'am Sonntag', 'heute', 'am Montag'] },
-      { type: 'mc', q: 'Was kaufen sie?', a: ['einen Schal', 'ein Buch', 'eine Torte', 'Blumen'] },
-      { type: 'tf', q: 'Sie backen eine Torte für Jonas.', a: true },
+      { type: 'mc', q: 'Warum schenken sie kein Buch?', a: ['Jonas hat schon sehr viele Bücher.', 'Bücher sind zu teuer.', 'Jonas liest nicht gern.', 'Der Laden hat keine Bücher.'] },
+      { type: 'mc', q: 'Was kaufen sie?', a: ['einen Schal', 'ein Buch', 'einen Ofen', 'Blumen'] },
+      { type: 'tf', q: 'Am Ende backen Anna und Elif die Torte selbst.', a: false },
     ],
   },
 };

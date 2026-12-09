@@ -116,12 +116,15 @@ export default {
   listening: {
     title: 'Was bedeutet das Ende?', scene: 'cafe', cast: { A: 'lena', B: 'jonas', C: 'elif' },
     lines: [
-      ['A', 'Für mich ist das Ende eindeutig: Sie bleibt im Dorf. Sie hat ihre Wurzeln wiedergefunden.', 'Bana göre son çok açık: Köyde kalıyor. Köklerini yeniden buldu.'],
-      ['B', 'Das sehe ich anders. Im letzten Satz schließt sie die Tür hinter sich. Das ist doch ein Abschied.', 'Ben farklı düşünüyorum. Son cümlede kapıyı arkasından kapatıyor. Bu bir veda değil mi?'],
-      ['C', 'Interessant, dass ihr genau das Gegenteil herauslest. Vielleicht will die Autorin gerade diese Unsicherheit.', 'İlginç, tam tersini çıkarıyorsunuz. Belki yazar tam da bu belirsizliği istiyor.'],
-      ['A', 'Also ein offenes Ende als Botschaft?', 'Yani mesaj olarak açık uçlu bir son mu?'],
-      ['C', 'Genau. Wer zwischen zwei Ländern lebt, kennt das Gefühl: Man ist nie ganz angekommen und nie ganz weg.', 'Aynen. İki ülke arasında yaşayan bu hissi bilir: İnsan ne tam varmıştır ne de tam gitmiştir.'],
+      ['A', 'Für mich ist das Ende eindeutig: Sie bleibt im Dorf. Sie hat ihre Wurzeln wiedergefunden.', 'Bana göre son çok net: Köyde kalıyor. Köklerini yeniden bulmuş.'],
+      ['B', 'Das sehe ich anders. Im letzten Satz schließt sie die Tür hinter sich. Das ist doch ein Abschied.', 'Ben farklı görüyorum. Son cümlede kapıyı arkasından kapatıyor. Bu bir veda.'],
+      ['A', 'Oder sie schließt die Tür, weil sie drinnen ist. Türen haben zwei Seiten, Jonas.', 'Ya da içeride olduğu için kapıyı kapatıyor. Kapıların iki tarafı var, Jonas.'],
+      ['C', 'Interessant, dass ihr genau das Gegenteil herauslest. Vielleicht will die Autorin gerade diese Unsicherheit.', 'İkinizin tam tersini çıkarması ilginç. Belki yazar tam da bu belirsizliği istiyor.'],
+      ['A', 'Also ein offenes Ende als Botschaft?', 'Yani mesaj olarak açık bir son mu?'],
+      ['C', 'Genau. Wer zwischen zwei Ländern lebt, kennt das Gefühl: Man ist nie ganz angekommen und nie ganz weg.', 'Aynen. İki ülke arasında yaşayan bu duyguyu bilir: İnsan ne tam varmıştır ne de tam gitmiştir.'],
       ['B', 'Das hast du schön gesagt. Das sollte auf den Klappentext!', 'Çok güzel söyledin. Bu arka kapağa yazılmalı!'],
+      ['C', 'Dann will ich aber Tantiemen.', 'O zaman telif isterim ama.'],
+      ['A', 'Typisch C1: Erst interpretiert man Literatur, dann verhandelt man darüber.', 'Tam C1: Önce edebiyatı yorumlarsın, sonra pazarlığını yaparsın.'],
     ],
     questions: [
       { type: 'mc', q: 'Wie deutet Lena das Ende?', a: ['Die Erzählerin bleibt im Dorf.', 'Die Erzählerin geht weg.', 'Die Mutter lebt noch.', 'Es gibt kein Ende.'] },

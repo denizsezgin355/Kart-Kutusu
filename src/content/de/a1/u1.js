@@ -140,16 +140,21 @@ export default {
   listening: {
     title: 'Im Kurs', scene: 'kurs', cast: { A: 'becker', B: 'selin' },
     lines: [
-      ['A', 'Guten Tag! Ich heiße Tom Becker. Und wie heißen Sie?', 'İyi günler! Adım Tom Becker. Sizin adınız ne?'],
-      ['B', 'Guten Tag, Herr Becker. Mein Name ist Selin Kaya.', 'İyi günler, Bay Becker. Benim adım Selin Kaya.'],
-      ['A', 'Woher kommen Sie, Frau Kaya?', 'Nerelisiniz, Kaya Hanım?'],
-      ['B', 'Ich komme aus der Türkei, aus Ankara. Und Sie?', 'Türkiye\'den, Ankara\'dan geliyorum. Ya siz?'],
-      ['A', 'Ich komme aus Deutschland, aus München.', 'Ben Almanya\'dan, Münih\'ten geliyorum.'],
+      ['A', 'Guten Tag! Ist hier der Deutschkurs?', 'İyi günler! Almanca kursu burası mı?'],
+      ['B', 'Ja, hier ist der Kurs. Sind Sie der Lehrer?', 'Evet, kurs burası. Öğretmen siz misiniz?'],
+      ['A', 'Nein, nein! Ich bin auch Student. Ich heiße Tom Becker.', 'Yok, yok! Ben de öğrenciyim. Adım Tom Becker.'],
+      ['B', 'Oh, Entschuldigung! Ich heiße Selin Kaya.', 'Ah, pardon! Benim adım Selin Kaya.'],
+      ['A', 'Kein Problem. Woher kommen Sie, Frau Kaya?', 'Sorun değil. Nerelisiniz, Bayan Kaya?'],
+      ['B', 'Ich komme aus der Türkei, aus Ankara. Und Sie?', 'Türkiye’den, Ankara’dan geliyorum. Ya siz?'],
+      ['A', 'Aus München. Ich lerne Deutsch für meine Frau – sie ist Spanierin!', 'Münih’ten. Almancayı karım için öğreniyorum – o İspanyol!'],
+      ['B', 'Aber Sie sind Deutscher! Sie sprechen schon Deutsch!', 'Ama siz Almansınız! Zaten Almanca konuşuyorsunuz!'],
+      ['A', 'Ja, aber ich schreibe sehr schlecht. Das ist mein Geheimnis.', 'Evet, ama çok kötü yazıyorum. Bu benim sırrım.'],
     ],
     questions: [
       { type: 'mc', q: 'Wie heißt die Frau?', a: ['Selin Kaya', 'Tom Becker', 'Selin Becker', 'Tom Kaya'] },
-      { type: 'mc', q: 'Woher kommt Herr Becker?', a: ['Aus München.', 'Aus Ankara.', 'Aus Berlin.', 'Aus der Türkei.'] },
-      { type: 'mc', q: 'Sprechen die zwei formell oder informell?', a: ['Formell (Sie)', 'Informell (du)'] },
+      { type: 'mc', q: 'Woher kommt Herr Becker?', a: ['Aus München.', 'Aus Ankara.', 'Aus Spanien.', 'Aus der Türkei.'] },
+      { type: 'tf', q: 'Herr Becker ist der Lehrer.', a: false },
+      { type: 'mc', q: 'Was ist das Problem von Herrn Becker?', a: ['Er schreibt schlecht.', 'Er spricht kein Deutsch.', 'Er hat keine Frau.', 'Er kommt zu spät.'] },
     ],
   },
 };

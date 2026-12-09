@@ -105,18 +105,20 @@ export default {
   listening: {
     title: 'Ein Gespräch mit Frau Klein', scene: 'kurs', cast: { A: 'klein', B: 'elif' },
     lines: [
-      ['A', 'Elif, ich habe Ihren Text gelesen. Ich bin wirklich gerührt.', 'Elif, yazınızı okudum. Gerçekten duygulandım.'],
-      ['B', 'Danke. Ohne Sie hätte ich den Mut wahrscheinlich nicht gehabt.', 'Teşekkürler. Siz olmasaydınız muhtemelen cesaretim olmazdı.'],
+      ['A', 'Elif, ich habe Ihren Text gelesen. Ich bin wirklich gerührt.', 'Elif, metninizi okudum. Gerçekten çok duygulandım.'],
+      ['B', 'Danke. Ohne Sie hätte ich den Mut wahrscheinlich nicht gehabt.', 'Teşekkürler. Siz olmasaydınız muhtemelen bu cesareti bulamazdım.'],
       ['A', 'Unsinn. Sie waren immer beharrlich. Das war Ihre eigene Leistung.', 'Saçma. Siz hep azimliydiniz. Bu sizin kendi başarınız.'],
-      ['B', 'Wissen Sie noch, wie ich am ersten Tag „der Mädchen" gesagt habe?', 'Hatırlıyor musunuz, ilk gün „der Mädchen" demiştim?'],
-      ['A', 'Natürlich! Und jetzt schreiben Sie Texte auf B2-Niveau. Was kommt als Nächstes?', 'Elbette! Ve şimdi B2 seviyesinde metinler yazıyorsunuz. Sırada ne var?'],
-      ['B', 'C1. Bis zum Sommer werde ich mich angemeldet haben – versprochen!', 'C1. Yaza kadar kaydolmuş olacağım, söz!'],
+      ['B', 'Wissen Sie noch, wie ich am ersten Tag „der Mädchen“ gesagt habe?', 'İlk gün “der Mädchen” dediğimi hatırlıyor musunuz?'],
+      ['A', 'Natürlich! Und Sie haben gefragt, warum ein Mädchen sächlich ist, ein Löffel aber männlich.', 'Elbette! Bir de kızın neden nötr, kaşığın ise neden eril olduğunu sormuştunuz.'],
+      ['B', 'Und Sie haben geantwortet: „Das weiß niemand. Nicht einmal die Deutschen.“', 'Siz de “Bunu kimse bilmiyor. Almanlar bile.” diye cevap vermiştiniz.'],
+      ['A', 'Das war die ehrlichste Grammatikerklärung meiner Karriere. Und jetzt schreiben Sie Texte auf B2-Niveau. Was kommt als Nächstes?', 'Kariyerimin en dürüst gramer açıklamasıydı. Şimdi de B2 düzeyinde metinler yazıyorsunuz. Sırada ne var?'],
+      ['B', 'C1. Bis zum Sommer werde ich mich angemeldet haben – versprochen! Und dann frage ich wieder nach dem Löffel.', 'C1. Yaza kadar kaydolmuş olacağım – söz! Sonra da yine kaşığı soracağım.'],
     ],
     questions: [
-      { type: 'mc', q: 'Welchen Fehler hat Elif am ersten Tag gemacht?', a: ['„der Mädchen".', '„die Tisch".', '„das Frau".', '„der Kind".'] },
-      { type: 'mc', q: 'Was plant Elif als Nächstes?', a: ['Den C1-Kurs.', 'Eine Reise nach Izmir.', 'Eine neue Stelle.', 'Ein Studium in München.'] },
+      { type: 'mc', q: 'Welchen Fehler hat Elif am ersten Tag gemacht?', a: ['„der Mädchen“.', '„die Tisch“.', '„das Frau“.', '„der Kind“.'] },
+      { type: 'mc', q: 'Was hat Frau Klein auf Elifs Frage geantwortet?', a: ['Das weiß niemand.', 'Das ist eine alte Regel.', 'Das lernen Sie später.', 'Das ist ein Fehler im Buch.'] },
       { type: 'tf', q: 'Frau Klein meint, Elifs Erfolg sei ihre eigene Leistung.', a: true },
-      { type: 'tf', q: 'Frau Klein hat den Text nicht gelesen.', a: false },
+      { type: 'mc', q: 'Was plant Elif als Nächstes?', a: ['Den C1-Kurs.', 'Eine Reise nach İzmir.', 'Eine neue Stelle.', 'Ein Studium in München.'] },
     ],
   },
 };

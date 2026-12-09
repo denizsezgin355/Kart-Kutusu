@@ -110,17 +110,20 @@ export default {
   listening: {
     title: 'Ein neuer Job', scene: 'office', cast: { A: 'max', B: 'elif' },
     lines: [
-      ['A', 'Willkommen im Team, Elif! Ich bin Max, dein Kollege.', 'Ekibe hoş geldin Elif! Ben Max, iş arkadaşınım.'],
-      ['B', 'Hallo Max! Ich bin ein bisschen nervös, weil heute mein erster Tag ist.', 'Merhaba Max! Biraz gerginim çünkü bugün ilk günüm.'],
-      ['A', 'Kein Problem. Wenn du Fragen hast, kannst du mich immer fragen.', 'Sorun değil. Sorun olursa bana her zaman sorabilirsin.'],
-      ['B', 'Danke! Wann beginnt die Besprechung?', 'Teşekkürler! Toplantı ne zaman başlıyor?'],
-      ['A', 'Um zehn. Der Chef sagt, dass er dich allen vorstellen will.', 'Onda. Şef seni herkesle tanıştırmak istediğini söylüyor.'],
-      ['B', 'Super. Dann hole ich mir schnell einen Kaffee!', 'Süper. O zaman hemen bir kahve alayım!'],
+      ['A', 'Willkommen im Copyshop, Elif! Ich bin Max. Ich mache das hier seit zwei Jahren – neben dem Studium.', 'Fotokopi dükkânına hoş geldin, Elif! Ben Max. Bu işi iki yıldır yapıyorum – okulun yanında.'],
+      ['B', 'Hallo Max! Ich bin ein bisschen nervös, weil heute mein erster Tag ist.', 'Selam Max! Biraz gerginim, çünkü bugün ilk günüm.'],
+      ['A', 'Kein Problem. Wenn du Fragen hast, kannst du mich immer fragen. Nur nicht den Kopierer.', 'Sorun değil. Sorun olursa bana her zaman sorabilirsin. Yalnız fotokopi makinesine sorma.'],
+      ['B', 'Warum nicht den Kopierer?', 'Neden fotokopi makinesine değil?'],
+      ['A', 'Weil er nie antwortet. Er blinkt nur rot. Wir nennen ihn „den Chef“.', 'Çünkü asla cevap vermez. Sadece kırmızı yanıp söner. Ona “şef” diyoruz.'],
+      ['B', 'Haha! Und wo ist der echte Chef?', 'Haha! Peki gerçek şef nerede?'],
+      ['A', 'Er kommt um zehn. Er sagt, dass er dich allen vorstellen will. Alle – das sind ich und der Kopierer.', 'Saat onda geliyor. Seni herkesle tanıştırmak istediğini söylüyor. Herkes dediği – ben ve fotokopi makinesi.'],
+      ['B', 'Dann hole ich mir schnell einen Kaffee. Für meine Nerven.', 'O zaman hemen bir kahve alayım. Sinirlerim için.'],
     ],
     questions: [
       { type: 'mc', q: 'Warum ist Elif nervös?', a: ['Es ist ihr erster Arbeitstag.', 'Sie ist zu spät.', 'Sie hat keinen Kaffee.', 'Der Chef ist streng.'] },
-      { type: 'mc', q: 'Wann ist die Besprechung?', a: ['um 10 Uhr', 'um 9 Uhr', 'um 11 Uhr', 'am Nachmittag'] },
-      { type: 'tf', q: 'Der Chef will Elif allen vorstellen.', a: true },
+      { type: 'mc', q: 'Wen nennen sie „den Chef“?', a: ['den Kopierer', 'Max', 'den Kunden', 'den Computer'] },
+      { type: 'mc', q: 'Wann kommt der echte Chef?', a: ['um 10 Uhr', 'um 9 Uhr', 'um 11 Uhr', 'am Nachmittag'] },
+      { type: 'tf', q: 'Max arbeitet neben dem Studium im Copyshop.', a: true },
     ],
   },
 };

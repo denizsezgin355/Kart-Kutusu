@@ -115,17 +115,21 @@ export default {
   listening: {
     title: 'Am Bahnhof', scene: 'station', cast: { A: 'elif', B: 'verk' },
     lines: [
-      ['A', 'Guten Tag. Ich möchte eine Fahrkarte nach Berlin, bitte.', 'İyi günler. Berlin\'e bir bilet istiyorum, lütfen.'],
+      ['A', 'Guten Tag. Ich möchte eine Fahrkarte nach Berlin, bitte.', 'İyi günler. Berlin’e bir bilet istiyorum, lütfen.'],
       ['B', 'Einfach oder hin und zurück?', 'Tek yön mü, gidiş dönüş mü?'],
       ['A', 'Hin und zurück. Wann fährt der nächste Zug?', 'Gidiş dönüş. Bir sonraki tren ne zaman kalkıyor?'],
-      ['B', 'Um 14:32 von Gleis 7. Sie kommen um 16:20 in Berlin an.', '14:32\'de 7. perondan. Berlin\'e 16:20\'de varırsınız.'],
-      ['A', 'Muss ich umsteigen?', 'Aktarma yapmam gerekiyor mu?'],
-      ['B', 'Nein, der Zug fährt direkt. Das macht 79 Euro.', 'Hayır, tren direkt gidiyor. 79 avro tutuyor.'],
+      ['B', 'Um 14:32 von Gleis 7. Sie kommen um 16:20 in Berlin an. Theoretisch.', '14.32’de, 7. perondan. Berlin’e 16.20’de varıyorsunuz. Teoride.'],
+      ['A', 'Theoretisch? Und praktisch?', 'Teoride mi? Ya pratikte?'],
+      ['B', 'Praktisch ist das die Deutsche Bahn. Nehmen Sie ein gutes Buch mit.', 'Pratikte burası Alman demiryolları. Yanınıza iyi bir kitap alın.'],
+      ['A', 'Haha, verstanden. Muss ich umsteigen?', 'Haha, anladım. Aktarma yapmam gerekiyor mu?'],
+      ['B', 'Nein, der Zug fährt direkt. Das macht 79 Euro. Mit BahnCard nur 59.', 'Hayır, tren direkt gidiyor. 79 avro tutuyor. BahnCard ile sadece 59.'],
+      ['A', 'Ich habe keine BahnCard. Aber ich habe ein sehr dickes Buch.', 'BahnCard’ım yok. Ama çok kalın bir kitabım var.'],
     ],
     questions: [
       { type: 'mc', q: 'Von welchem Gleis fährt der Zug?', a: ['Gleis 7', 'Gleis 14', 'Gleis 2', 'Gleis 17'] },
-      { type: 'mc', q: 'Wann kommt Elif in Berlin an?', a: ['um 16:20', 'um 14:32', 'um 16:32', 'um 14:20'] },
+      { type: 'mc', q: 'Wann kommt der Zug theoretisch in Berlin an?', a: ['um 16:20', 'um 14:32', 'um 16:32', 'um 14:20'] },
       { type: 'tf', q: 'Elif muss umsteigen.', a: false },
+      { type: 'mc', q: 'Wie viel bezahlt Elif?', a: ['79 Euro', '59 Euro', '97 Euro', '29 Euro'] },
     ],
   },
 };

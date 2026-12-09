@@ -114,18 +114,21 @@ export default {
   listening: {
     title: 'Am Ufer der Elbe', scene: 'park', cast: { A: 'klein', B: 'jonas', C: 'elif' },
     lines: [
-      ['A', 'So, jeder nimmt eine Flasche. Wir entnehmen die Probe immer einen Meter vom Ufer entfernt.', 'Evet, herkes bir şişe alsın. Numuneyi her zaman kıyıdan bir metre uzakta alıyoruz.'],
-      ['B', 'Warum nicht direkt am Ufer?', 'Neden doğrudan kıyıdan değil?'],
-      ['A', 'Weil dort zu viel Sand ist. Das würde die Messung verfälschen.', 'Çünkü orada çok fazla kum var. Bu ölçümü bozar.'],
-      ['C', 'Und wie viele Proben brauchen wir, damit die Ergebnisse repräsentativ sind?', 'Sonuçların temsil edici olması için kaç numuneye ihtiyacımız var?'],
-      ['A', 'Pro Stelle drei. Dann können wir einen Mittelwert berechnen und Abweichungen erkennen.', 'Her nokta için üç. O zaman ortalama hesaplayıp sapmaları görebiliriz.'],
-      ['B', 'Ich hätte nie gedacht, dass ich im Deutschkurs mal Wissenschaftler werde!', 'Almanca kursunda bir gün bilim insanı olacağım aklıma gelmezdi!'],
+      ['A', 'So, jeder nimmt eine Flasche. Wir entnehmen die Probe immer einen Meter vom Ufer entfernt.', 'Evet, herkes bir şişe alsın. Numuneyi her zaman kıyıdan bir metre uzaktan alıyoruz.'],
+      ['B', 'Warum nicht direkt am Ufer? Da würden meine Schuhe trocken bleiben.', 'Neden doğrudan kıyıdan değil? Orada ayakkabılarım kuru kalırdı.'],
+      ['A', 'Weil dort zu viel Sand ist. Das würde die Messung verfälschen. Trockene Schuhe sind keine wissenschaftliche Methode.', 'Çünkü orada çok kum var. Bu ölçümü bozardı. Kuru ayakkabı bilimsel bir yöntem değil.'],
+      ['C', 'Und wie viele Proben brauchen wir, damit die Ergebnisse repräsentativ sind?', 'Sonuçların temsil edici olması için kaç numune lazım?'],
+      ['A', 'Pro Stelle drei. Dann können wir einen Mittelwert berechnen und Abweichungen erkennen.', 'Her nokta için üç. Böylece ortalama hesaplayıp sapmaları görebiliriz.'],
+      ['B', 'Frau Klein, in meiner Flasche schwimmt etwas. Es bewegt sich.', 'Bayan Klein, şişemde bir şey yüzüyor. Hareket ediyor.'],
+      ['A', 'Das ist eine Wasserassel. Ein gutes Zeichen – sie lebt nur in relativ sauberem Wasser.', 'Bu bir su kurtçuğu. İyi bir işaret – sadece nispeten temiz suda yaşar.'],
+      ['C', 'Also ist das kein Problem, sondern ein Messergebnis!', 'Yani bu bir sorun değil, bir ölçüm sonucu!'],
+      ['B', 'Ich hätte nie gedacht, dass ich im Deutschkurs mal Wissenschaftler werde. Und dass ich eine Assel beschütze.', 'Almanca kursunda bir gün bilim insanı olacağımı hiç düşünmezdim. Bir de su kurtçuğu koruyacağımı.'],
     ],
     questions: [
       { type: 'mc', q: 'Wo wird die Probe entnommen?', a: ['Einen Meter vom Ufer entfernt.', 'Direkt am Ufer.', 'In der Mitte des Flusses.', 'Im Labor.'] },
       { type: 'mc', q: 'Wie viele Proben pro Stelle?', a: ['Drei.', 'Eine.', 'Zehn.', 'Fünf.'] },
       { type: 'tf', q: 'Sand am Ufer würde die Messung verfälschen.', a: true },
-      { type: 'tf', q: 'Jonas findet das Projekt langweilig.', a: false },
+      { type: 'mc', q: 'Was zeigt die Wasserassel?', a: ['Das Wasser ist relativ sauber.', 'Das Wasser ist sehr schmutzig.', 'Die Flasche ist kaputt.', 'Es ist zu warm.'] },
     ],
   },
 };

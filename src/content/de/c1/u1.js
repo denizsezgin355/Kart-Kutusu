@@ -104,16 +104,21 @@ export default {
   listening: {
     title: 'Sprechstunde', scene: 'office', cast: { A: 'klein', B: 'selin' },
     lines: [
-      ['A', 'Frau Yıldız, Ihre Hausarbeit ist inhaltlich gut, aber der Stil ist zu mündlich.', 'Bayan Yıldız, ödeviniz içerik olarak iyi ama üslup fazla konuşma dili gibi.'],
+      ['A', 'Frau Kaya, Ihre Hausarbeit ist inhaltlich gut, aber der Stil ist zu mündlich.', 'Bayan Kaya, ödeviniz içerik olarak iyi ama üslup fazla konuşma dili.'],
       ['B', 'Was meinen Sie genau?', 'Tam olarak ne demek istiyorsunuz?'],
-      ['A', 'Statt „Weil wir zu wenig Leute gefragt haben" schreiben Sie besser „Aufgrund der geringen Stichprobengröße".', '"Çok az kişiye sorduğumuz için" yerine "Örneklem büyüklüğünün düşük olması nedeniyle" yazsanız daha iyi.'],
-      ['B', 'Verstehe. Und die Fragestellung am Anfang?', 'Anlıyorum. Peki başlangıçtaki araştırma sorusu?'],
-      ['A', 'Die ist gut. Aber leiten Sie Ihre Schlussfolgerungen klarer aus den Daten ab.', 'O iyi. Ama çıkarımlarınızı verilerden daha açık türetin.'],
+      ['A', 'Statt „Weil wir zu wenig Leute gefragt haben“ schreiben Sie besser „Aufgrund der geringen Stichprobengröße“.', '“Çok az kişiye sorduğumuz için” yerine “Örneklem büyüklüğünün düşük olması nedeniyle” yazsanız daha iyi olur.'],
+      ['B', 'Das klingt, als hätte ich mehr gearbeitet, obwohl es genau dasselbe bedeutet.', 'Kulağa daha çok çalışmışım gibi geliyor, oysa tamamen aynı anlama geliyor.'],
+      ['A', 'Willkommen in der Wissenschaft. Der Nominalstil verdichtet Information – und manchmal auch das Selbstbewusstsein.', 'Bilim dünyasına hoş geldiniz. İsim üslubu bilgiyi yoğunlaştırır – bazen de özgüveni.'],
+      ['B', 'Verstehe. Und die Fragestellung am Anfang?', 'Anladım. Peki baştaki araştırma sorusu?'],
+      ['A', 'Die ist gut. Aber leiten Sie Ihre Schlussfolgerungen klarer aus den Daten ab. Im Moment steht das Ergebnis schon in der Einleitung.', 'O iyi. Ama sonuçlarınızı verilerden daha açık türetin. Şu an sonuç daha girişte yazıyor.'],
+      ['B', 'Ich wollte keine Spannung aufbauen.', 'Merak uyandırmak istemedim.'],
+      ['A', 'Eine Hausarbeit ist kein Krimi – aber der Mörder sollte trotzdem erst am Ende überführt werden.', 'Ödev bir polisiye değil – ama katil yine de ancak sonda yakalanmalı.'],
     ],
     questions: [
       { type: 'mc', q: 'Was kritisiert Frau Klein?', a: ['den zu mündlichen Stil', 'den Inhalt', 'die Länge', 'die Quellen'] },
       { type: 'tf', q: 'Die Fragestellung findet sie gut.', a: true },
       { type: 'mc', q: 'Was soll Selin klarer machen?', a: ['die Schlussfolgerungen aus den Daten ableiten', 'mehr Leute befragen', 'die Arbeit kürzen', 'neue Quellen suchen'] },
+      { type: 'mc', q: 'Was meint Frau Klein mit dem Vergleich zum Krimi?', a: ['Das Ergebnis gehört nicht in die Einleitung.', 'Die Arbeit ist zu spannend.', 'Selin soll einen Krimi lesen.', 'Die Arbeit hat zu viele Figuren.'] },
     ],
   },
 };

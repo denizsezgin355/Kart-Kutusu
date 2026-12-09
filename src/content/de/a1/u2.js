@@ -140,17 +140,20 @@ export default {
   listening: {
     title: 'Familienfotos', scene: 'home', cast: { A: 'jonas', B: 'elif' },
     lines: [
-      ['A', 'Elif, wer ist das auf dem Foto?', 'Elif, fotoğraftaki kim?'],
-      ['B', 'Das ist mein Bruder Mehmet. Er ist vierundzwanzig.', 'Bu erkek kardeşim Mehmet. Yirmi dört yaşında.'],
+      ['A', 'Elif, wer ist das auf dem Foto? Der Mann mit dem Hut?', 'Elif, fotoğraftaki kim? Şapkalı adam?'],
+      ['B', 'Das ist mein Bruder Mehmet. Er ist vierundzwanzig.', 'Bu ağabeyim Mehmet. Yirmi dört yaşında.'],
       ['A', 'Und die Frau hier? Ist das deine Mutter?', 'Ya buradaki kadın? Annen mi?'],
       ['B', 'Nein, das ist meine Tante Ayten. Sie hat drei Kinder.', 'Hayır, bu teyzem Ayten. Üç çocuğu var.'],
-      ['A', 'Drei Kinder! Hast du viele Cousins?', 'Üç çocuk! Çok kuzenin var mı?'],
-      ['B', 'Ja, ich habe elf Cousins und Cousinen!', 'Evet, on bir kuzenim var!'],
+      ['A', 'Und wo sind die Kinder? Ich sehe nur eine Katze.', 'Peki çocuklar nerede? Sadece bir kedi görüyorum.'],
+      ['B', 'Die Kinder machen das Foto! Die Katze heißt Paşa.', 'Fotoğrafı çocuklar çekiyor! Kedinin adı Paşa.'],
+      ['A', 'Hast du viele Cousins?', 'Çok kuzenin var mı?'],
+      ['B', 'Elf! Mein Vater hat sechs Geschwister. Unsere Familienfeste sind sehr laut.', 'On bir! Babamın altı kardeşi var. Aile toplantılarımız çok gürültülü.'],
     ],
     questions: [
       { type: 'mc', q: 'Wie alt ist Mehmet?', a: ['24', '42', '14', '34'] },
-      { type: 'mc', q: 'Wer ist die Frau auf dem Foto?', a: ['Elifs Tante', 'Elifs Mutter', 'Elifs Schwester', 'Jonas\' Mutter'] },
-      { type: 'tf', q: 'Die Tante hat drei Kinder.', a: true },
+      { type: 'mc', q: 'Wer ist die Frau auf dem Foto?', a: ['Elifs Tante', 'Elifs Mutter', 'Elifs Schwester', 'Jonas’ Mutter'] },
+      { type: 'mc', q: 'Wer macht das Foto?', a: ['Die Kinder', 'Die Tante', 'Mehmet', 'Elif'] },
+      { type: 'tf', q: 'Elifs Vater hat sechs Geschwister.', a: true },
     ],
   },
 };

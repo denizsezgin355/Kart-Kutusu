@@ -113,18 +113,21 @@ export default {
   listening: {
     title: 'Im Krisenteam', scene: 'office', cast: { A: 'becker', B: 'elif', C: 'selin' },
     lines: [
-      ['A', 'Der Beitrag hat schon zwanzigtausend Shares. Wir müssen sofort Stellung nehmen.', 'Gönderi şimdiden yirmi bin kez paylaşıldı. Hemen açıklama yapmalıyız.'],
+      ['A', 'Der Beitrag hat schon zwanzigtausend Shares. Wir müssen sofort Stellung nehmen.', 'Paylaşım şimdiden yirmi bin kez paylaşıldı. Hemen açıklama yapmalıyız.'],
       ['C', 'Ein Journalist hat angerufen. Er sagt, er habe noch weitere Mails.', 'Bir gazeteci aradı. Elinde başka e-postalar da olduğunu söylüyor.'],
-      ['B', 'Dann sollten wir nichts dementieren, was stimmt. Die Mail ist echt – nur die Interpretation ist falsch.', 'O zaman doğru olan hiçbir şeyi yalanlamamalıyız. E-posta gerçek, sadece yorum yanlış.'],
-      ['A', 'Richtig. Wenn wir lügen, wird der Imageschaden noch größer.', 'Doğru. Yalan söylersek itibar kaybı daha da büyür.'],
-      ['B', 'Ich schlage vor, wir zeigen Fotos von den Spenden und die Bestätigung der Tafel.', 'Bağışların fotoğraflarını ve gıda bankasının onayını göstermemizi öneriyorum.'],
-      ['C', 'Gute Idee. Bilder sind glaubwürdiger als jede Pressemitteilung.', 'İyi fikir. Fotoğraflar her basın bülteninden daha inandırıcı.'],
+      ['A', 'Können wir nicht einfach sagen, die Mail sei gefälscht?', 'Basitçe e-postanın sahte olduğunu söyleyemez miyiz?'],
+      ['B', 'Nein. Die Mail ist echt – nur die Interpretation ist falsch. Wer echte Dinge dementiert, wird morgen selbst zur Schlagzeile.', 'Hayır. E-posta gerçek – sadece yorumu yanlış. Gerçek şeyleri yalanlayan, yarın kendisi manşet olur.'],
+      ['A', 'Richtig. Wenn wir lügen, wird der Imageschaden noch größer.', 'Doğru. Yalan söylersek imaj zararı daha da büyür.'],
+      ['B', 'Ich schlage vor, wir zeigen Fotos von den Spenden und die Bestätigung der Tafel.', 'Bağışların fotoğraflarını ve gıda bankasının onayını göstermeyi öneriyorum.'],
+      ['C', 'Gute Idee. Bilder sind glaubwürdiger als jede Pressemitteilung.', 'İyi fikir. Görüntüler her basın bülteninden daha inandırıcıdır.'],
+      ['A', 'Und wer schreibt den Text?', 'Metni kim yazacak?'],
+      ['B', 'Ich. Kurz, ehrlich, ohne das Wort „bedauerlicherweise“. Niemand glaubt Sätzen mit „bedauerlicherweise“.', 'Ben. Kısa, dürüst, “maalesef” kelimesi olmadan. “Maalesef”li cümlelere kimse inanmaz.'],
     ],
     questions: [
       { type: 'mc', q: 'Wie oft wurde der Beitrag geteilt?', a: ['Zwanzigtausendmal.', 'Zweihundertmal.', 'Zweitausendmal.', 'Zwei Millionen Mal.'] },
       { type: 'mc', q: 'Was schlägt Elif vor?', a: ['Fotos der Spenden zu zeigen.', 'Alles zu dementieren.', 'Nichts zu sagen.', 'Den Journalisten zu verklagen.'] },
       { type: 'tf', q: 'Laut Elif ist die E-Mail gefälscht.', a: false },
-      { type: 'tf', q: 'Der Journalist sagt, er habe weitere Mails.', a: true },
+      { type: 'mc', q: 'Welches Wort will Elif nicht benutzen?', a: ['bedauerlicherweise', 'Spende', 'ehrlich', 'Entschuldigung'] },
     ],
   },
 };

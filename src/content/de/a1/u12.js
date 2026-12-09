@@ -143,19 +143,21 @@ export default {
   listening: {
     title: 'In der Apotheke', scene: 'doctor', cast: { A: 'klein', B: 'elif' },
     lines: [
-      ['A', 'Guten Tag! Was kann ich für Sie tun?', 'İyi günler! Size nasıl yardımcı olabilirim?'],
+      ['A', 'Guten Tag! Was kann ich für Sie tun?', 'İyi günler! Sizin için ne yapabilirim?'],
       ['B', 'Guten Tag. Hier ist mein Rezept. Ich habe eine Erkältung.', 'İyi günler. Reçetem burada. Soğuk algınlığım var.'],
       ['A', 'Gut. Das sind Nasentropfen und Tabletten gegen Halsschmerzen.', 'Tamam. Bunlar burun damlası ve boğaz ağrısı için tabletler.'],
       ['B', 'Wie oft soll ich die Tabletten nehmen?', 'Tabletleri ne sıklıkla almalıyım?'],
       ['A', 'Dreimal täglich, nach dem Essen. Und die Tropfen nicht länger als eine Woche.', 'Günde üç kez, yemekten sonra. Damlayı da bir haftadan uzun kullanmayın.'],
-      ['B', 'Danke. Haben Sie auch etwas gegen Husten?', 'Teşekkürler. Öksürük için de bir şeyiniz var mı?'],
-      ['A', 'Ja, diesen Tee hier. Gute Besserung!', 'Evet, şu çay. Geçmiş olsun!'],
+      ['B', 'Und wenn ich nichts esse? Ich habe keinen Appetit.', 'Ya hiç yemezsem? İştahım yok.'],
+      ['A', 'Dann essen Sie wenigstens eine Suppe. Die Tabletten mögen keinen leeren Magen.', 'O zaman en azından bir çorba için. Tabletler boş mideyi sevmez.'],
+      ['B', 'Verstanden. Haben Sie auch etwas gegen Husten?', 'Anladım. Öksürük için de bir şeyiniz var mı?'],
+      ['A', 'Ja, diesen Tee hier. Und schlafen Sie viel. Das ist die beste Medizin – und sie ist gratis.', 'Evet, şu çay. Bir de bol uyuyun. En iyi ilaç budur – üstelik bedava.'],
     ],
     questions: [
       { type: 'mc', q: 'Wie oft soll Elif die Tabletten nehmen?', a: ['Dreimal täglich.', 'Einmal täglich.', 'Zweimal täglich.', 'Jede Stunde.'] },
       { type: 'mc', q: 'Wann soll sie die Tabletten nehmen?', a: ['Nach dem Essen.', 'Vor dem Essen.', 'Am Abend.', 'In der Nacht.'] },
       { type: 'tf', q: 'Gegen Husten bekommt Elif eine Salbe.', a: false },
-      { type: 'tf', q: 'Elif hat ein Rezept.', a: true },
+      { type: 'mc', q: 'Was ist laut Frau Klein die beste Medizin?', a: ['Schlaf', 'Tee', 'Suppe', 'Tabletten'] },
     ],
   },
 };
