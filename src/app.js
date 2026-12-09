@@ -34,6 +34,7 @@ S.ui=Object.assign({theme:'system',pal:'sari',sfx:true},S.ui);
 if(!PALETTES[S.ui.pal])S.ui.pal='sari';
 setSfx(S.ui.sfx);
 initProg(S);
+S.boxes=Array.isArray(S.boxes)?S.boxes:[];
 S.rem=Object.assign({on:!!S.remind,h:20,m:0},S.rem);delete S.remind;
 const theme=()=>setBarColor(applyTheme(S.ui.theme,S.ui.pal));
 theme();
@@ -56,7 +57,8 @@ function renderTop(){
   const st=set();
   $('title').textContent=st.title||'Adsız set';
   const m=st.cards.filter(c=>c.box>=5).length;
-  $('sub').textContent=`${st.cards.length} kart · ${m} tanesi tam öğrenildi`;
+  const bx=boxOf(st);$('sub').innerHTML=`${bx?`<button class="lnk inl" id="subBox">📦 ${esc(bx.title)}</button> · `:''}${st.cards.length} kart · ${m} tanesi tam öğrenildi`;
+  if(bx)$('subBox').onclick=()=>openBox(bx.id);
   for(const b of $('tabs').children)b.classList.toggle('on',b.dataset.m===S.mode);
   const on=$('sets').querySelector('.on');if(on)$('sets').scrollLeft=on.offsetLeft-$('sets').offsetLeft-16;
 }
@@ -64,7 +66,7 @@ const BOXN=['Her gün','2 günde bir','4 günde bir','Haftada bir','Öğrenildi'
 function renderBox(){
   const st=set(),n=st.cards.length||1;
   const counts=[1,2,3,4,5].map(b=>st.cards.filter(c=>c.box===b).length);
-  $('box').innerHTML=`<h2>Kart kutusu</h2><div class="muted">Bildiğin kart bir sonraki bölmeye geçer, yanlışlar başa döner.</div>
+  $('box').innerHTML=`<h2>Tekrar bölmeleri</h2><div class="muted">Bildiğin kart bir sonraki bölmeye geçer, yanlışlar başa döner.</div>
   <div class="slots">${counts.map((c,i)=>{const col=`color-mix(in oklab,var(--yel) ${i*25}%,var(--blu))`;const k=Math.min(c,10);
    return `<div class="slot" style="--c:${col}"><b>Bölme ${i+1}<span>${BOXN[i]}</span></b><div class="pile">${Array.from({length:k},(_,j)=>`<i style="left:${j*9}px;background:${col};opacity:${.55+.45*(j+1)/k}"></i>`).join('')}</div><div class="cnt">${c}</div></div>`}).join('')}</div>
   <div class="mast"><div class="row"><span>Ustalık</span><span class="sp"></span><b>${Math.round(st.cards.reduce((a,c)=>a+(c.box-1),0)/(n*4)*100)}%</b></div><div class="prog"><b style="width:${st.cards.reduce((a,c)=>a+(c.box-1),0)/(n*4)*100}%"></b></div></div>
@@ -94,6 +96,7 @@ function settings(msg=''){
   $('setBody').querySelectorAll('[data-pal]').forEach(b=>b.onclick=()=>{S.ui.pal=b.dataset.pal;save();theme();renderBox();settings()});
   $('exp').onclick=async()=>{try{await exportBackup(S);$('bkmsg').textContent='Yedek hazırlandı.'}catch(e){if(!/cancel/i.test(e.message))$('bkmsg').textContent='Dışa aktarılamadı: '+e.message}};
   $('impf').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const sets=await readBackup(f);if(!sets.length)throw new Error('Dosyada set yok.');
+    for(const b of sets.boxes||[])if(!S.boxes.some(x=>x.id===b.id))S.boxes.push(b);
     const ids=new Set(S.sets.map(x=>x.id));let n=0;for(const x of sets){if(ids.has(x.id))S.sets=S.sets.map(y=>y.id===x.id?x:y);else S.sets.push(x);n++}
     save();render(true);settings(n+' set yüklendi.')}catch(err){$('bkmsg').textContent='Yüklenemedi: '+err.message}};
   if($('remind'))$('remind').onclick=async()=>{const on=!S.rem.on;if(on&&!(await remindPermission())){$('remind').textContent='İzin verilmedi';return}S.rem.on=on;save();await remind();settings()};
@@ -129,7 +132,7 @@ function account(msg=''){
       account();refreshView();
     }catch(err){$('amsg').textContent=err.message;btn.disabled=false}};
 }
-function refreshView(){if(S.view==='home')home();else if(S.view==='explore')explore();else if(S.mode==='edit')edit()}
+function refreshView(){if(S.view==='lib')lib();else if(S.view==='home')home();else if(S.view==='explore')explore();else if(S.mode==='edit')edit()}
 function needLogin(){go('profile');setTimeout(()=>$('acct')?.scrollIntoView({block:'start'}),50)}
 $('fire').onclick=()=>go('profile');
 dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
@@ -256,6 +259,7 @@ function edit(){
     <div class="erf"><label><input class="inp" data-f="t" value="${esc(c.t)}" placeholder="Terim gir" aria-label="Terim ${i+1}"><span>Terim</span></label><label><input class="inp" data-f="d" value="${esc(c.d)}" placeholder="Tanım gir" aria-label="Tanım ${i+1}"><span>Tanım</span></label></div><div class="sug"></div></div>`;
   panel.innerHTML=`<div class="edHead"><h2>Seti düzenle</h2><span class="sp"></span><button class="btn" id="edDone">Bitti</button><button class="btn pri" id="edStudy">Kaydet ve çalış</button></div>
   <label class="fld"><span>Adı</span><input id="st" value="${esc(st.title)}" placeholder="Ör. Almanca A1 kelimeler"></label>
+  <button class="fld kutuf" id="kutuB" type="button"><span>Kutu</span><b>${boxOf(st)?'📦 '+esc(boxOf(st).title):'Kutuya eklenmedi · seç'}</b></button>
   <label class="fld"><span>Açıklama</span><textarea id="sdsc" rows="1" placeholder="Açıklama yaz…">${esc(st.desc||'')}</textarea></label>
   <div class="langs"><label>Öğrendiğin dil (terim)<select class="inp" id="lf">${lo(st.from)}</select></label><span class="arr">→</span><label>Kendi dilin (tanım)<select class="inp" id="lt">${lo(st.to)}</select></label></div>
   <div class="edTools"><button class="btn soft" id="bulkB">+ Veri al</button><span class="sp"></span>
@@ -272,6 +276,7 @@ function edit(){
   $('st').oninput=e=>{st.title=e.target.value;save();renderTop();sideSets()};
   const grow=t=>{t.style.height='auto';t.style.height=t.scrollHeight+'px'};grow($('sdsc'));
   $('sdsc').oninput=e=>{st.desc=e.target.value;grow(e.target);save()};
+  $('kutuB').onclick=()=>pickBox(st,()=>{edit();renderTop()});
   $('edDone').onclick=()=>{S.mode='cards';save();render(true)};
   $('edStudy').onclick=()=>{S.mode=st.cards.filter(c=>c.t&&c.d).length>=4?'learn':'cards';save();render(true)};
   $('bulkB').onclick=()=>{$('bulkBox').hidden=!$('bulkBox').hidden;if(!$('bulkBox').hidden)$('bulk').focus()};
@@ -319,13 +324,14 @@ let exQ='',exCat='all';
 function go(v){
   stopSpeak();if(run)run.tok=null;
   S.view=v;save();document.body.dataset.view=v;
-  for(const b of [...$('bnav').children,...$('snav').children])b.classList.toggle('on',b.dataset.v===v);
+  const nv=v==='study'?'lib':v;
+  for(const b of [...$('bnav').children,...$('snav').children])b.classList.toggle('on',b.dataset.v===nv);
   closePops();sideSets();
   if(v!=='profile')S.prev=v;
-  for(const x of ['Home','Learn','Explore','Study','Notes','Profile'])$('v'+x).hidden=('v'+x)!=='v'+v[0].toUpperCase()+v.slice(1);
+  for(const x of ['Home','Lib','Learn','Explore','Study','Notes','Profile'])$('v'+x).hidden=('v'+x)!=='v'+v[0].toUpperCase()+v.slice(1);
   $('openSettings').classList.toggle('on',v==='profile');
   clearInterval(tick);
-  if(v==='home')home();else if(v==='explore')explore();else if(v==='learn')L.show();else if(v==='notes')N.show();else if(v==='profile')settings();else render(true);
+  if(v==='home')home();else if(v==='lib')lib();else if(v==='explore')explore();else if(v==='learn')L.show();else if(v==='notes')N.show();else if(v==='profile')settings();else render(true);
   window.scrollTo(0,0);
 }
 function openSet(id,mode='cards'){S.cur=id;S.mode=mode;const st=S.sets.find(x=>x.id===id);if(st)st.at=Date.now();go('study')}
@@ -347,6 +353,84 @@ function bindCards(root){
   root.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>openSet(b.dataset.open));
 }
 
+/* KUTULAR: setleri konulara göre toplayan klasörler. S.boxes=[{id,title,at}], set.kid = kutu id */
+const BOXI='<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h18v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M5 8V5a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3"/><path d="M10 12h4"/></svg>';
+const SETI='<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="6" width="13" height="15" rx="2" transform="rotate(-8 10 13)"/><path d="M9 3.5h9a2 2 0 0 1 2 2V17"/></svg>';
+const boxOf=st=>st&&st.kid?S.boxes.find(b=>b.id===st.kid):null;
+const inBox=id=>S.sets.filter(st=>st.kid===id);
+let libBox=null;
+function openBox(id){const b=S.boxes.find(x=>x.id===id);if(!b)return;b.at=Date.now();save();libBox=id;go('lib')}
+function setRow(st){
+  const bx=boxOf(st);
+  return `<div class="srow"><button class="sopen" data-open="${esc(st.id)}"><span class="rico" aria-hidden="true">${SETI}</span><span><b>${esc(st.title||'Adsız set')}</b><span class="meta">${st.cards.length} kart · ustalık %${mastery(st)}${due(st)?` · ${due(st)} tekrar`:''}${!libBox&&bx?` · 📦 ${esc(bx.title)}`:''}</span></span></button><button class="btn soft sm" data-pick="${esc(st.id)}">${bx?'Taşı':'Kutuya ekle'}</button></div>`;
+}
+function lib(){
+  const v=$('vLib'),bx=libBox&&S.boxes.find(b=>b.id===libBox);
+  if(libBox&&!bx)libBox=null;
+  if(bx){
+    const sets=inBox(bx.id);
+    v.innerHTML=`<div class="ltop"><button class="btn ghost" id="lbBack">← Kutular</button></div>
+    <div class="head"><div><p class="hi">📦 Kutu</p><h1>${esc(bx.title)}</h1><p class="sub">${sets.length} set · ${sets.reduce((a,x)=>a+x.cards.length,0)} kart</p></div>
+    <div class="row"><button class="btn pri" id="bxAdd">+ Set ekle</button><button class="btn" id="bxNew">Yeni set yaz</button><button class="btn" id="bxRen">Yeniden adlandır</button><button class="ib danger" id="bxDel" aria-label="Kutuyu sil" title="Kutuyu sil"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg></button></div></div>
+    ${sets.length?`<div class="slib">${sets.map(setRow).join('')}</div>`:`<div class="empty"><h2>Bu kutu boş</h2><p class="muted">Var olan setlerini buraya ekle ya da yeni bir set yaz.</p></div>`}`;
+    $('lbBack').onclick=()=>{libBox=null;lib();sideSets()};
+    $('bxAdd').onclick=()=>addSets(bx);
+    $('bxNew').onclick=()=>$('newSet').click();
+    $('bxRen').onclick=()=>boxForm(bx);
+    $('bxDel').onclick=()=>delBox(bx);
+  }else{
+    const loose=S.sets.filter(st=>!boxOf(st));
+    const boxes=[...S.boxes].sort((a,b)=>(b.at||0)-(a.at||0));
+    v.innerHTML=`<div class="head"><div><h1>Kutular</h1><p class="sub">Setlerini konulara göre kutularda topla, dağınık kalmasın.</p></div><div class="row"><button class="btn" id="lbNewB">+ Yeni kutu</button><button class="btn pri" id="lbNewS">+ Yeni set</button></div></div>
+    <div class="bgrid">${boxes.map(b=>{const ss=inBox(b.id);return `<button class="bxc" data-box="${esc(b.id)}"><span class="bxi" aria-hidden="true">${BOXI}</span><b>${esc(b.title)}</b><span class="meta">${ss.length} set · ${ss.reduce((a,x)=>a+x.cards.length,0)} kart</span>${ss.length?`<span class="bxs">${ss.slice(0,3).map(x=>`<i>${esc(x.title||'Adsız set')}</i>`).join('')}${ss.length>3?`<i>+${ss.length-3}</i>`:''}</span>`:'<span class="bxs"><i class="e">Boş kutu</i></span>'}</button>`}).join('')}
+    <button class="bxc add" id="lbNewB2"><span class="bxi" aria-hidden="true">+</span><b>Yeni kutu</b><span class="meta">Ör. Göthe A1, Biyoloji, YDS</span></button></div>
+    <div class="shead"><h2>${S.boxes.length?`Kutuya eklenmemiş setler (${loose.length})`:`Setlerin (${loose.length})`}</h2></div>
+    ${loose.length?`<div class="slib">${loose.map(setRow).join('')}</div>`:'<p class="muted">Bütün setlerin bir kutuda. Düzenli! 👌</p>'}`;
+    $('lbNewB').onclick=$('lbNewB2').onclick=()=>boxForm();
+    $('lbNewS').onclick=()=>$('newSet').click();
+    v.querySelectorAll('[data-box]').forEach(b=>b.onclick=()=>openBox(b.dataset.box));
+  }
+  v.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>openSet(b.dataset.open));
+  v.querySelectorAll('[data-pick]').forEach(b=>b.onclick=()=>pickBox(S.sets.find(x=>x.id===b.dataset.pick),lib));
+}
+function modal(html){$('pvBody').innerHTML=html;pv.showModal();$('pvBody').scrollTop=0}
+function boxForm(bx,after){
+  modal(`<div class="pvh"><h2 id="pvH">${bx?'Kutuyu yeniden adlandır':'Yeni kutu'}</h2><button class="btn" id="pvX">Kapat</button></div>
+  <form id="bxF" class="bxf"><label class="fld"><span>Kutunun adı</span><input id="bxT" maxlength="60" required value="${esc(bx?bx.title:'')}" placeholder="Ör. Almanca kelimeler"></label>
+  <div class="pvf"><span class="sp"></span><button class="btn pri">${bx?'Kaydet':'Kutuyu oluştur'}</button></div></form>`);
+  $('pvX').onclick=()=>pv.close();$('bxT').focus();
+  $('bxF').onsubmit=e=>{e.preventDefault();const t=$('bxT').value.trim();if(!t)return;
+    let b=bx;if(b)b.title=t;else{b={id:uid(),title:t,at:Date.now()};S.boxes.push(b)}
+    save();pv.close();tap(true);sideSets();if(after)after(b);else if(!bx)openBox(b.id);else refreshView()};
+}
+function pickBox(st,after){
+  if(!st)return;
+  const done=()=>{save();pv.close();tap(true);sideSets();toast(boxOf(st)?`“${st.title}” → 📦 ${boxOf(st).title}`:`“${st.title}” kutudan çıkarıldı`);(after||refreshView)()};
+  modal(`<div class="pvh"><h2 id="pvH">Kutu seç</h2><button class="btn" id="pvX">Kapat</button></div>
+  <p class="muted">“${esc(st.title||'Adsız set')}” setini hangi kutuya koyalım?</p>
+  <div class="bpick">${S.boxes.map(b=>`<button data-k="${esc(b.id)}" class="${st.kid===b.id?'on':''}">${BOXI}<span>${esc(b.title)}</span><em>${inBox(b.id).length} set</em></button>`).join('')}
+  <button data-new="1" class="nw">+ Yeni kutu oluştur</button>${st.kid?'<button data-k="" class="rm">Kutudan çıkar</button>':''}</div>`);
+  $('pvX').onclick=()=>pv.close();
+  $('pvBody').querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{if(b.dataset.k)st.kid=b.dataset.k;else delete st.kid;done()});
+  $('pvBody').querySelector('[data-new]').onclick=()=>boxForm(null,b=>{st.kid=b.id;done()});
+}
+function addSets(bx){
+  const cand=S.sets.filter(st=>st.kid!==bx.id);
+  modal(`<div class="pvh"><h2 id="pvH">“${esc(bx.title)}” kutusuna set ekle</h2><button class="btn" id="pvX">Kapat</button></div>
+  ${cand.length?`<div class="bpick multi">${cand.map(st=>`<label><input type="checkbox" value="${esc(st.id)}"><span><b>${esc(st.title||'Adsız set')}</b><em>${st.cards.length} kart${boxOf(st)?` · şu an 📦 ${esc(boxOf(st).title)}`:''}</em></span></label>`).join('')}</div>
+  <div class="pvf"><span class="sp"></span><button class="btn pri" id="bxOk">Seçilenleri ekle</button></div>`:'<p class="muted">Eklenecek başka set yok. Yeni bir set yazabilirsin.</p>'}`);
+  $('pvX').onclick=()=>pv.close();
+  if($('bxOk'))$('bxOk').onclick=()=>{let n=0;$('pvBody').querySelectorAll('input:checked').forEach(i=>{const st=S.sets.find(x=>x.id===i.value);if(st){st.kid=bx.id;n++}});save();pv.close();if(n){tap(true);toast(`${n} set eklendi`)}lib();sideSets()};
+}
+function delBox(bx){
+  const n=inBox(bx.id).length;
+  modal(`<div class="pvh"><h2 id="pvH">Kutu silinsin mi?</h2><button class="btn" id="pvX">Vazgeç</button></div>
+  <p>“${esc(bx.title)}” kutusu silinecek.${n?` İçindeki ${n} set silinmez, “Kutuya eklenmemiş setler” bölümüne geçer.`:''}</p>
+  <div class="pvf"><span class="sp"></span><button class="btn pri" id="bxDelOk" style="background:var(--bad);border-color:var(--bad)">Kutuyu sil</button></div>`);
+  $('pvX').onclick=()=>pv.close();
+  $('bxDelOk').onclick=()=>{S.sets.forEach(st=>{if(st.kid===bx.id)delete st.kid});S.boxes=S.boxes.filter(b=>b!==bx);libBox=null;save();pv.close();lib();sideSets()};
+}
+
 function home(){
   const h=new Date().getHours(),hi=h<11?'Günaydın':h<18?'İyi günler':'İyi akşamlar';
   const recent=[...S.sets].sort((a,b)=>(b.at||0)-(a.at||0));
@@ -364,8 +448,8 @@ function home(){
   <div class="carousel"><div class="track" id="car">${slides.join('')}</div>
   ${slides.length>1?`<button class="cnav prev" id="carP" aria-label="Önceki">‹</button><button class="cnav next" id="carN" aria-label="Sonraki">›</button><div class="dots" id="carD">${slides.map((_,i)=>`<i class="${i?'':'on'}"></i>`).join('')}</div>`:''}</div>
   ${streakCard()}
-  <div class="shead"><h2>En yeniler</h2><button class="lnk" data-v2="study">Tümü</button></div>
-  <div class="rlist">${recent.slice(0,6).map(st=>`<button class="ri" data-open="${esc(st.id)}"><span class="rico" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="4" y="6" width="13" height="15" rx="2" transform="rotate(-8 10 13)"/><path d="M9 3.5h9a2 2 0 0 1 2 2V17"/></svg></span><span><b>${esc(st.title||'Adsız set')}</b><span class="meta">${st.cards.length} kart · ${by(st)}</span></span></button>`).join('')}
+  <div class="shead"><h2>En yeniler</h2><button class="lnk" data-v2="lib">Tümü</button></div>
+  <div class="rlist">${[...S.boxes].sort((a,b)=>(b.at||0)-(a.at||0)).slice(0,2).map(b=>`<button class="ri" data-hbox="${esc(b.id)}"><span class="rico bx" aria-hidden="true">${BOXI}</span><span><b>${esc(b.title)}</b><span class="meta">Kutu · ${inBox(b.id).length} set</span></span></button>`).join('')}${recent.slice(0,6).map(st=>`<button class="ri" data-open="${esc(st.id)}"><span class="rico" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="4" y="6" width="13" height="15" rx="2" transform="rotate(-8 10 13)"/><path d="M9 3.5h9a2 2 0 0 1 2 2V17"/></svg></span><span><b>${esc(st.title||'Adsız set')}</b><span class="meta">${st.cards.length} kart · ${boxOf(st)?'📦 '+esc(boxOf(st).title):by(st)}</span></span></button>`).join('')}
   <button class="ri" id="hNew"><span class="rico add" aria-hidden="true">+</span><span><b>Yeni set oluştur</b><span class="meta">Kendi kartlarını yaz</span></span></button></div>
   <div class="shead"><h2>Eğitimlerim</h2></div>
   <div class="promo"><div><span class="lvb">A1 → C1</span><h3>${deStarted?'Almanca yolunda kaldığın yerden devam et':'Almanca eğitimiyle adım adım ilerle'}</h3><p>Seviye testi, 80 ünite, sesli diyaloglar ve gramer rehberi. Öğrendiğin kelimeler otomatik olarak kart kutuna girer.</p><button class="btn pri" data-v2="learn">${deStarted?'Eğitime devam et':'Eğitimlerime git'}</button></div>
@@ -377,6 +461,7 @@ function home(){
   $('vHome').querySelectorAll('.cont [data-open]').forEach(b=>b.onclick=()=>{const st=S.sets.find(x=>x.id===b.dataset.open);openSet(b.dataset.open,st&&!st.cards.length?'edit':b.dataset.mode)});
   $('hs').onsubmit=e=>{e.preventDefault();exQ=$('hq').value;go('explore')};
   $('hNew').onclick=()=>$('newSet').click();
+  $('vHome').querySelectorAll('[data-hbox]').forEach(b=>b.onclick=()=>openBox(b.dataset.hbox));
   $('vHome').querySelectorAll('[data-v2]').forEach(b=>b.onclick=()=>go(b.dataset.v2));
   const car=$('car');
   if($('carN')){
@@ -467,16 +552,17 @@ function preview(id){
   pv.showModal();$('pvBody').scrollTop=0;
 }
 pv.addEventListener('click',e=>{if(e.target===pv)pv.close()});
-$('bnav').onclick=e=>{const b=e.target.closest('[data-v]');if(b)go(b.dataset.v)};
-$('snav').onclick=e=>{const b=e.target.closest('[data-v],[data-act]');if(!b)return;if(b.dataset.v)go(b.dataset.v);else{e.stopPropagation();toggleNotif()}};
+$('bnav').onclick=e=>{const b=e.target.closest('[data-v]');if(!b)return;if(b.dataset.v==='lib')libBox=null;go(b.dataset.v)};
+$('snav').onclick=e=>{const b=e.target.closest('[data-v],[data-act]');if(!b)return;if(b.dataset.v){if(b.dataset.v==='lib')libBox=null;go(b.dataset.v)}else{e.stopPropagation();toggleNotif()}};
 $('logoBtn').onclick=()=>go('home');
 $('ts').onsubmit=e=>{e.preventDefault();exQ=$('tq').value;$('tq').blur();go('explore')};
-$('topNew').onclick=$('sideNew').onclick=()=>$('newSet').click();
+$('topNew').onclick=()=>$('newSet').click();
+$('sideNew').onclick=()=>boxForm();
 $('plusBtn').onclick=()=>plus();
-$('slist').onclick=e=>{const b=e.target.closest('[data-open]');if(b)openSet(b.dataset.open)};
+$('slist').onclick=e=>{const b=e.target.closest('[data-box]');if(b)openBox(b.dataset.box)};
 function sideSets(){
-  const list=[...S.sets].sort((a,b)=>(b.at||0)-(a.at||0)).slice(0,8);
-  $('slist').innerHTML=list.map(st=>`<button data-open="${esc(st.id)}" class="${S.view==='study'&&st.id===S.cur?'on':''}"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="6" width="13" height="15" rx="2"/><path d="M8 3h10a2 2 0 0 1 2 2v12"/></svg><span>${esc(st.title||'Adsız set')}</span></button>`).join('');
+  const list=[...S.boxes].sort((a,b)=>(b.at||0)-(a.at||0)).slice(0,10);
+  $('slist').innerHTML=list.map(b=>`<button data-box="${esc(b.id)}" class="${S.view==='lib'&&libBox===b.id?'on':''}">${BOXI}<span>${esc(b.title)}</span></button>`).join('')||'<p class="muted sideE">Setlerini kutularda topla.</p>';
 }
 
 /* AÇILIR MENÜLER: profil menüsü ve bildirimler */
@@ -577,12 +663,12 @@ function render(reset){document.body.dataset.mode=S.mode;renderTop();renderBox()
 $('tabs').onclick=e=>{const m=e.target.dataset.m;if(!m)return;S.mode=m;save();render(true)};
 $('sets').onclick=e=>{const id=e.target.dataset.id;if(!id)return;S.cur=id;save();render(true)};
 panel.addEventListener('click',e=>{const g=e.target.dataset.go;if(g){S.mode=g;save();render(true)}});
-$('newSet').onclick=()=>{const s={id:uid(),title:'Yeni set',from:'en',to:'tr',best:null,cards:[{id:uid(),t:'',d:'',box:1}]};S.sets.push(s);S.cur=s.id;S.mode='edit';go('study');$('st').select()};
+$('newSet').onclick=()=>{const s={id:uid(),title:'Yeni set',from:'en',to:'tr',best:null,cards:[{id:uid(),t:'',d:'',box:1}]};if(S.view==='lib'&&libBox)s.kid=libBox;S.sets.push(s);S.cur=s.id;S.mode='edit';go('study');$('st').select()};
 C.init(()=>{if(S.view==='profile')account();fire();refreshView()}).then(()=>{if(C.enabled)refreshView()}).catch(()=>{});
 const N=initNotes({$,esc,S,save,uid,toast,gain});
 const L=initLessons({$,esc,shuf,S,save,tap,openSet,go,gain,toast,plus:c=>plus(c),owned:id=>S.sets.find(s=>s.catalogId===id),
   addSet:({catalogId,title,from,to,cards})=>{const st={id:uid(),catalogId,title,from,to,best:null,cards:cards.map(([t,d])=>({id:uid(),t,d,box:1}))};S.sets.push(st);save();return st}});
-if(!['home','learn','explore','study','notes'].includes(S.view))S.view='home';
+if(!['home','lib','learn','explore','study','notes'].includes(S.view))S.view='home';
 fire();remind();
 go(S.view);
 const intro=$('intro');

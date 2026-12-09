@@ -657,3 +657,49 @@ body[data-mode=edit] .panel{background:transparent;border:0;box-shadow:none;padd
 body[data-view=study] .setbar .sets{display:flex}
 @media(min-width:1100px){.setbar{display:none}}
 @media(max-width:560px){.cart{display:none}.cont h3,.cont p,.cont .prog{max-width:none}.cont{min-height:0}}
+
+/* ---- Kutular: setleri toplayan klasörler ---- */
+.bgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:14px;margin-bottom:8px}
+.bxc{position:relative;text-align:left;display:grid;gap:6px;align-content:start;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px;box-shadow:var(--sh);color:var(--ink);min-height:170px;overflow:hidden}
+.bxc:hover{border-color:color-mix(in oklab,var(--ink) 30%,var(--line))}
+.bxc>b{font-size:18px;line-height:1.25;overflow-wrap:anywhere}
+.bxi{width:48px;height:48px;border-radius:14px;background:var(--yel);color:#14161c;display:grid;place-items:center;margin-bottom:4px;font-size:24px;font-weight:700}
+.bxi svg{width:26px;height:26px}
+.bxs{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}
+.bxs i{font-style:normal;font-size:12px;font-weight:600;background:var(--soft);border-radius:8px;padding:2px 8px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bxs i.e{color:var(--mut)}
+.bxc.add{background:transparent;box-shadow:none;border:2px dashed var(--line)}
+.bxc.add .bxi{background:var(--soft);color:var(--ink)}
+.slib{display:grid;gap:8px}
+.srow{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:8px 12px 8px 8px;box-shadow:var(--sh)}
+.sopen{flex:1;display:flex;gap:14px;align-items:center;text-align:left;border:0;background:none;padding:4px;color:var(--ink);min-width:0}
+.sopen>span:last-child{display:grid;min-width:0}
+.sopen b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.btn.sm{min-height:38px;padding:6px 14px;font-size:14px;flex:none}
+.rico.bx{background:var(--yel);color:#14161c}
+.sideE{margin:0 12px;font-size:13px}
+.kutuf{display:grid;width:100%;text-align:left;cursor:pointer;color:var(--ink)}
+.kutuf b{font-size:16px;padding:2px 0}
+.bpick{display:grid;gap:6px;margin:12px 0 16px}
+.bpick button,.bpick label{display:flex;align-items:center;gap:12px;width:100%;text-align:left;border:1px solid var(--line);background:var(--card);border-radius:14px;padding:12px 14px;min-height:52px;font-weight:600;color:var(--ink);cursor:pointer}
+.bpick button span,.bpick label span{flex:1;min-width:0}
+.bpick em{font-style:normal;font-size:13px;color:var(--mut);font-weight:500}
+.bpick label span{display:grid}
+.bpick button:hover,.bpick label:hover{border-color:var(--blu)}
+.bpick button.on{border-color:var(--yel);box-shadow:0 0 0 1px var(--yel);background:color-mix(in oklab,var(--yel) 14%,var(--card))}
+.bpick .nw{color:var(--blu);border-style:dashed}
+.bpick .rm{color:var(--bad)}
+.bpick input{width:20px;height:20px;accent-color:var(--blu)}
+.bxf{margin-top:14px}
+#pvBody .pvh h2{margin:0;font-size:22px}
+#pvBody .pvf{padding-bottom:22px}
+
+/* ---- Ücretsiz tanıtım bölümleri ---- */
+.trial{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.02em;background:color-mix(in oklab,var(--ok) 16%,transparent);color:var(--ok);border-radius:99px;padding:2px 8px;margin-left:6px;vertical-align:middle}
+.trialbar{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;font-size:14px;color:var(--mut);margin:-4px 0 14px}
+.trialbar .trial{margin:0}
+.tnote{font-size:13px;color:var(--mut);display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.tnote .trial{margin:0}
+.uc.paid{cursor:pointer;opacity:.75}
+.sc.paid{opacity:.7}
+@media(max-width:560px){.bgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.bxc{min-height:140px;padding:14px}.bxc>b{font-size:16px}}
