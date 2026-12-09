@@ -52,3 +52,11 @@ Hedef: yalnızca ücretsiz kotalarla üretmek; kota bitince durmak.
 | cheaper-inference/OmniRoute (★93k, MIT) | Ücretsiz LLM kotalarını tek uç noktada toplar, kota dolunca sıradakine geçer, harcama limiti ve "sadece ücretsiz" modu var | Claude'dan bağımsız otomatik içerik hattı kurulunca, kalıcı bir sunucuda. Sınırlar: yalnızca resmi API anahtarları, free-only modu açık, abonelik OAuth bağlantıları ve MITM özellikleri KAPALI (sağlayıcı kurallarına aykırı, hesap kapatma riski) |
 | apify/apify-mcp-server (★20k) | Sosyal medya, arama, e-ticaret verisi çekme (trend, rakip analizi) | Kullanıcı Apify anahtarı verince; anahtar güvenli formla alınır |
 | sindresorhus/awesome | Konu bazlı araç listeleri | Yeni araç ararken kaynak olarak |
+
+## Bağlı API anahtarları
+
+- **Gemini (AI Studio):** ortamın ağ sırrı olarak `generativelanguage.googleapis.com` için kayıtlı;
+  proxy `Authorization: Bearer` başlığına ekler. OpenAI uyumlu uç nokta kullan:
+  `https://generativelanguage.googleapis.com/v1beta/openai/` ve anahtar yerine `proxy-injected` yaz.
+  Ortam değişkeni bekleyen script'lere `GEMINI_API_KEY=proxy-injected` ver. Ücretsiz katman —
+  faturalandırma açılmamalı; 429/RESOURCE_EXHAUSTED görülünce dur.
