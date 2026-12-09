@@ -12,7 +12,7 @@ async function pipe(bytes, stream) { return new Uint8Array(await new Response(ne
 
 const pack = st => ({ t: String(st.title || 'Adsız set'), f: st.from || '', o: st.to || '', c: st.cards.filter(c => c.t || c.d).map(c => [c.t, c.d]) });
 
-/** kind: 'box' | 'set' · title · sets: set nesneleri */
+/** kind: 'box' | 'class' | 'set' · title · sets: set nesneleri */
 export async function makeLink(kind, title, sets) {
   const json = JSON.stringify({ v: 1, k: kind, t: title, s: sets.map(pack) });
   const bytes = new TextEncoder().encode(json);
@@ -31,7 +31,7 @@ export async function readLink(hash = location.hash) {
   const j = JSON.parse(new TextDecoder().decode(bytes));
   if (!j || !Array.isArray(j.s)) throw new Error('Paylaşım bağlantısı okunamadı.');
   return {
-    kind: j.k === 'box' ? 'box' : 'set', title: String(j.t || 'Paylaşılan kutu').slice(0, 80),
+    kind: ['box', 'class'].includes(j.k) ? j.k : 'set', title: String(j.t || 'Paylaşılan kutu').slice(0, 80),
     sets: j.s.filter(x => x && Array.isArray(x.c)).slice(0, 200).map(x => ({
       title: String(x.t || 'Adsız set').slice(0, 120), from: String(x.f || ''), to: String(x.o || ''),
       cards: x.c.filter(Array.isArray).slice(0, 2000).map(([t, d]) => [String(t ?? '').slice(0, 500), String(d ?? '').slice(0, 1000)]),

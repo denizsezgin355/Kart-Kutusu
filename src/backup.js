@@ -10,7 +10,7 @@ const today = () => {
 
 export async function exportBackup(state) {
   const name = `kart-kutusu-yedek-${today()}.json`;
-  const data = JSON.stringify({ app: 'kart-kutusu', version: 1, savedAt: new Date().toISOString(), sets: state.sets, boxes: state.boxes || [] }, null, 2);
+  const data = JSON.stringify({ app: 'kart-kutusu', version: 1, savedAt: new Date().toISOString(), sets: state.sets, boxes: state.boxes || [], classes: state.classes || [] }, null, 2);
   if (Capacitor.isNativePlatform()) {
     const { uri } = await Filesystem.writeFile({ path: name, data, directory: Directory.Cache, encoding: Encoding.UTF8 });
     await Share.share({ title: 'Kart Kutusu yedeği', files: [uri] });
@@ -42,5 +42,6 @@ export async function readBackup(file) {
   }));
   // Kutular (set klasörleri): {id, title}
   out.boxes = (Array.isArray(j.boxes) ? j.boxes : []).filter(b => b && b.id).map(b => ({ id: String(b.id), title: String(b.title || 'Adsız kutu'), at: Number(b.at) || 0 }));
+  out.classes = (Array.isArray(j.classes) ? j.classes : []).filter(c => c && c.id && Array.isArray(c.sids)).map(c => ({ id: String(c.id), title: String(c.title || 'Adsız sınıf'), desc: String(c.desc || ''), sids: c.sids.map(String), at: Number(c.at) || 0 }));
   return out;
 }

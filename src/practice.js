@@ -1,0 +1,182 @@
+// Uygulama testleri (setlerden ya da hazır setlerden sınav) ve adım adım çözümlü sorular.
+import { SOLUTIONS, SUBJECTS } from './solutions.js';
+
+export function initPractice(x) {
+  const { $, esc, shuf, norm, fold, S, save, toast, tap, sfx, gain, grade, CATALOG, CATEGORIES, log, sources } = x;
+  let T = null, timer = null, tCat = 'all', solId = null, solStep = 0, solSub = 'all', solQ = '';
+  S.tests = Array.isArray(S.tests) ? S.tests : [];
+  S.solSeen = Array.isArray(S.solSeen) ? S.solSeen : [];
+  S.solSaved = Array.isArray(S.solSaved) ? S.solSaved : [];
+  const TO = Object.assign({ n: 10, mc: true, wr: true, tf: true, time: false, src: 'all' }, S.tOpt); S.tOpt = TO;
+
+  /* ---------- TEST OLUŞTURMA ---------- */
+  function makeQs(pool, n) {
+    const ds = [...new Set(pool.map(p => p.d))];
+    const types = [TO.mc && ds.length >= 4 && 'mc', TO.wr && 'wr', TO.tf && ds.length >= 2 && 'tf'].filter(Boolean);
+    if (!types.length) types.push(ds.length >= 4 ? 'mc' : 'wr');
+    return shuf(pool).slice(0, n).map((p, i) => {
+      const type = types[i % types.length];
+      if (type === 'mc') return { p, type, o: shuf([p.d, ...shuf(ds.filter(d => d !== p.d)).slice(0, 3)]) };
+      if (type === 'tf') { const truth = Math.random() < .5; return { p, type, truth, shown: truth ? p.d : shuf(ds.filter(d => d !== p.d))[0] }; }
+      return { p, type };
+    });
+  }
+  function start(title, pool, n, src) {
+    pool = pool.filter(p => p.t && p.d);
+    if (pool.length < 4) { toast('Test için en az 4 dolu kart gerekiyor'); return false; }
+    const qs = makeQs(pool, n);
+    T = { title, qs, i: 0, t0: Date.now(), lim: TO.time ? qs.length * 20 : 0, src, done: false };
+    return true;
+  }
+  function libPool(sets) { return sets.flatMap(st => st.cards.map(c => ({ t: c.t, d: c.d, c }))); }
+
+  function builder(el, redraw) {
+    const src = sources();
+    if (!src.some(s => s[0] === TO.src)) TO.src = 'all';
+    const cats = CATALOG.filter(c => c.cards.length >= 8 && (tCat === 'all' || c.cat === tCat));
+    const hist = S.tests.slice(0, 8);
+    el.innerHTML = `<section class="tbuild panel">
+      <h2>Kendi testini oluştur</h2><p class="muted">Setlerinden karışık bir sınav hazırla. Doğru bildiklerin bir sonraki bölmeye geçer.</p>
+      <label class="fld"><span>Kaynak</span><select id="tSrc">${src.map(([k, n, c]) => `<option value="${esc(k)}" ${TO.src === k ? 'selected' : ''}>${esc(n)} · ${c} kart</option>`).join('')}</select></label>
+      <div class="tgrid">
+        <div><span class="lbl">Soru sayısı</span><div class="seg">${[10, 20, 30].map(n => `<button data-n="${n}" class="${TO.n === n ? 'on' : ''}">${n}</button>`).join('')}</div></div>
+        <div><span class="lbl">Soru türleri</span><div class="ttypes">
+          <label class="tgl"><span>Çoktan seçmeli</span><input type="checkbox" data-t="mc" ${TO.mc ? 'checked' : ''}><i aria-hidden="true"></i></label>
+          <label class="tgl"><span>Yazılı</span><input type="checkbox" data-t="wr" ${TO.wr ? 'checked' : ''}><i aria-hidden="true"></i></label>
+          <label class="tgl"><span>Doğru / Yanlış</span><input type="checkbox" data-t="tf" ${TO.tf ? 'checked' : ''}><i aria-hidden="true"></i></label>
+          <label class="tgl"><span>Süreli (soru başı 20 sn)</span><input type="checkbox" data-t="time" ${TO.time ? 'checked' : ''}><i aria-hidden="true"></i></label></div></div>
+      </div>
+      <div class="pvf"><span class="sp"></span><button class="btn pri" id="tGo">Testi başlat</button></div></section>
+    <div class="shead"><h2>Hazır deneme testleri</h2></div>
+    <p class="muted" style="margin-top:-6px">Hazır setlerden anında test çöz; setin kütüphanende olması gerekmez.</p>
+    <div class="chips">${CATEGORIES.map(([k, n]) => `<button data-tc="${k}" class="${tCat === k ? 'on' : ''}">${n}</button>`).join('')}</div>
+    <div class="tlist">${cats.map(c => `<button class="tcard" data-cat="${esc(c.id)}"><span class="ico" aria-hidden="true">📝</span><span><b>${esc(c.title)}</b><span class="meta">${Math.min(TO.n, c.cards.length)} soru · ${esc(c.level)}</span></span><span class="go">Başla</span></button>`).join('')}</div>
+    ${hist.length ? `<div class="shead"><h2>Son testlerin</h2></div><div class="rlist">${hist.map(h => `<div class="tres"><b class="sc ${h.ok / h.n >= .7 ? 'ok' : h.ok / h.n >= .4 ? 'mid' : 'no'}">%${Math.round(h.ok / h.n * 100)}</b><span><b>${esc(h.title)}</b><span class="meta">${h.ok}/${h.n} doğru · ${fmtT(h.sec)} · ${new Date(h.at).toLocaleDateString('tr-TR', { day: 'numeric', month: 'short' })}</span></span></div>`).join('')}</div>` : ''}`;
+    $('tSrc').onchange = e => { TO.src = e.target.value; save(); };
+    el.querySelectorAll('[data-n]').forEach(b => b.onclick = () => { TO.n = +b.dataset.n; save(); el.querySelectorAll('[data-n]').forEach(z => z.classList.toggle('on', z === b)); });
+    el.querySelectorAll('[data-t]').forEach(b => b.onchange = () => { TO[b.dataset.t] = b.checked; save(); });
+    el.querySelectorAll('[data-tc]').forEach(b => b.onclick = () => { tCat = b.dataset.tc; builder(el, redraw); });
+    $('tGo').onclick = () => { const s = src.find(z => z[0] === TO.src); if (s && start(s[1], libPool(s[3]), TO.n, 'lib')) redraw(); };
+    el.querySelectorAll('[data-cat]').forEach(b => b.onclick = () => { const c = CATALOG.find(z => z.id === b.dataset.cat); if (c && start(c.title, c.cards.map(([t, d]) => ({ t, d })), TO.n, 'cat')) redraw(); });
+  }
+  const fmtT = s => s >= 60 ? `${Math.floor(s / 60)} dk ${s % 60} sn` : `${s} sn`;
+
+  /* ---------- TEST ÇÖZME ---------- */
+  function finish() {
+    clearInterval(timer);
+    if (T.done) return;
+    T.done = true; T.sec = Math.round((Date.now() - T.t0) / 1000);
+    let ok = 0;
+    for (const q of T.qs) {
+      q.ok = q.type === 'mc' ? q.a === q.p.d : q.type === 'tf' ? q.a === q.truth : !!q.a && norm(q.a) === norm(q.p.t);
+      if (q.ok) ok++;
+      if (q.p.c && q.a !== undefined) grade(q.p.c, q.ok);
+    }
+    T.ok = ok;
+    S.tests.unshift({ at: Date.now(), title: T.title, n: T.qs.length, ok, sec: T.sec }); S.tests.length = Math.min(S.tests.length, 30);
+    log('test', T.title, { r: `${ok}/${T.qs.length}` });
+    gain(Math.max(1, ok)); sfx('level'); save();
+  }
+  function runner(v, back) {
+    clearInterval(timer);
+    if (T.done) return result(v, back);
+    const q = T.qs[T.i], n = T.qs.length;
+    const left = () => Math.max(0, T.lim - Math.round((Date.now() - T.t0) / 1000));
+    v.innerHTML = `<div class="ltop"><button class="btn ghost" id="tX">← Testten çık</button><span class="sp"></span>${T.lim ? `<span class="tclock" id="tClk">⏱ ${fmtT(left())}</span>` : ''}<span class="muted">${T.i + 1} / ${n}</span></div>
+    <div class="head"><div><p class="hi">Uygulama testi</p><h1>${esc(T.title)}</h1></div></div>
+    <section class="panel tq1"><div class="prog"><b style="width:${T.i / n * 100}%"></b></div>
+    ${q.type === 'mc' ? `<span class="qt">Tanımı seç</span><p class="qp">${esc(q.p.t)}</p><div class="opts">${q.o.map((o, k) => `<button class="opt ${q.a === o ? 'sel' : ''}" data-k="${k}"><kbd>${k + 1}</kbd>${esc(o)}</button>`).join('')}</div>`
+      : q.type === 'tf' ? `<span class="qt">Doğru mu, yanlış mı?</span><p class="qp">${esc(q.p.t)}</p><p class="qtf">${esc(q.shown)}</p><div class="opts two"><button class="opt ${q.a === true ? 'sel' : ''}" data-tf="1"><kbd>1</kbd>Doğru</button><button class="opt ${q.a === false ? 'sel' : ''}" data-tf="0"><kbd>2</kbd>Yanlış</button></div>`
+      : `<span class="qt">Terimi yaz</span><p class="qp">${esc(q.p.d)}</p><form id="tW" class="trow"><input class="inp" id="tIn" autocomplete="off" autocapitalize="off" placeholder="Cevabın" value="${esc(q.a || '')}"><button class="btn pri">Cevapla</button></form>`}
+    <div class="row ctl"><button class="btn" id="tPrev" ${T.i ? '' : 'disabled'}>← Önceki</button><span class="sp"></span>${T.i < n - 1 ? '<button class="btn" id="tNext">Atla →</button>' : ''}<button class="btn pri" id="tEnd">Testi bitir</button></div></section>`;
+    const go = d => { T.i = Math.min(n - 1, Math.max(0, T.i + d)); runner(v, back); };
+    const pick = a => { q.a = a; tap(true); sfx('flip'); if (T.i < n - 1) setTimeout(() => go(1), 180); else runner(v, back); };
+    v.querySelectorAll('[data-k]').forEach(b => b.onclick = () => pick(q.o[+b.dataset.k]));
+    v.querySelectorAll('[data-tf]').forEach(b => b.onclick = () => pick(b.dataset.tf === '1'));
+    if ($('tW')) { $('tIn').focus(); $('tW').onsubmit = e => { e.preventDefault(); q.a = $('tIn').value.trim(); if (T.i < n - 1) go(1); else runner(v, back); }; $('tIn').oninput = e => { q.a = e.target.value; }; }
+    $('tPrev').onclick = () => go(-1);
+    if ($('tNext')) $('tNext').onclick = () => go(1);
+    $('tEnd').onclick = () => {
+      const empty = T.qs.filter(z => z.a === undefined || z.a === '').length;
+      if (empty && !confirm(`${empty} soru boş. Yine de bitirilsin mi?`)) return;
+      finish(); runner(v, back);
+    };
+    $('tX').onclick = () => { if (confirm('Test kapatılsın mı? Cevapların kaydedilmez.')) { clearInterval(timer); T = null; back(); } };
+    if (T.lim) timer = setInterval(() => { const l = left(), c = $('tClk'); if (!c) return clearInterval(timer); c.textContent = '⏱ ' + fmtT(l); c.classList.toggle('low', l <= 15); if (!l) { finish(); toast('Süre doldu'); runner(v, back); } }, 1000);
+  }
+  function result(v, back) {
+    const p = Math.round(T.ok / T.qs.length * 100), wrong = T.qs.filter(q => !q.ok);
+    const ans = q => q.type === 'tf' ? (q.a === undefined ? '(boş)' : q.a ? 'Doğru' : 'Yanlış') : (q.a || '(boş)');
+    const right = q => q.type === 'mc' ? q.p.d : q.type === 'tf' ? `${q.truth ? 'Doğru' : 'Yanlış'} (${q.p.t} = ${q.p.d})` : q.p.t;
+    v.innerHTML = `<div class="ltop"><button class="btn ghost" id="tX">← Testler</button></div>
+    <section class="panel tdone"><div class="ring ${p >= 70 ? 'ok' : p >= 40 ? 'mid' : 'no'}" style="--p:${p}"><b>%${p}</b></div>
+    <div><h1>${p >= 85 ? 'Harika iş!' : p >= 60 ? 'İyi gidiyorsun' : 'Biraz daha tekrar'}</h1><p class="muted">${esc(T.title)} · ${T.qs.length} sorudan ${T.ok} doğru · ${fmtT(T.sec)}</p>
+    <div class="row"><button class="btn pri" id="tAgain">Yeniden çöz</button>${wrong.length ? `<button class="btn" id="tWrong">Yanlışlarla yeni test (${wrong.length})</button>` : ''}</div></div></section>
+    ${wrong.length ? `<div class="shead"><h2>Yanlış ve boş bıraktıkların</h2></div><div class="rlist">${wrong.map(q => `<div class="tq"><p>${esc(q.type === 'wr' ? q.p.d : q.p.t)}</p><div class="fb no">Senin cevabın: ${esc(ans(q))} · Doğrusu: <b>${esc(right(q))}</b></div></div>`).join('')}</div>` : '<p class="muted">Hepsi doğru, tebrikler! 🎉</p>'}`;
+    $('tX').onclick = () => { T = null; back(); };
+    $('tAgain').onclick = () => { start(T.title, T.qs.map(q => q.p), T.qs.length, T.src); runner(v, back); };
+    if ($('tWrong')) $('tWrong').onclick = () => { T.qs = makeQs(wrong.map(q => q.p), wrong.length); Object.assign(T, { i: 0, t0: Date.now(), done: false, lim: TO.time ? T.qs.length * 20 : 0 }); runner(v, back); };
+  }
+  document.addEventListener('keydown', e => {
+    if (!T || T.done || S.view !== 'lib' || /INPUT|TEXTAREA|SELECT/.test(e.target.tagName)) return;
+    const b = document.querySelector(`#vLib .tq1 [data-k="${+e.key - 1}"], #vLib .tq1 [data-tf="${e.key === '1' ? 1 : e.key === '2' ? 0 : 'x'}"]`);
+    if (b) { e.preventDefault(); b.click(); }
+  });
+
+  /* ---------- ÇÖZÜMLÜ SORULAR ---------- */
+  const subName = k => (SUBJECTS.find(s => s[0] === k) || [, ''])[1];
+  function solCard(s) {
+    return `<button class="solc" data-sol="${esc(s.id)}"><span class="solt"><span class="lv">${esc(s.lv)}</span><em>${esc(subName(s.sub))}</em>${S.solSaved.includes(s.id) ? '<i aria-label="Kaydedildi">★</i>' : ''}</span><b>${esc(s.title)}</b><span class="ds">${esc(s.q)}</span><span class="meta">✓ ${s.s.length} adımlı çözüm</span></button>`;
+  }
+  function solList(el, redraw) {
+    const q = fold(solQ.trim());
+    const list = SOLUTIONS.filter(s => (solSub === 'all' || s.sub === solSub) && (!q || fold([s.title, s.q, s.lv, subName(s.sub), ...s.s].join(' ')).includes(q)));
+    const seen = S.solSeen.map(id => SOLUTIONS.find(s => s.id === id)).filter(Boolean).slice(0, 4);
+    const saved = S.solSaved.map(id => SOLUTIONS.find(s => s.id === id)).filter(Boolean);
+    el.innerHTML = `<section class="solhero"><div><h2>Adım adım çözümlü sorular</h2><ul><li>Her adım ayrı ayrı açıklanır</li><li>TYT, AYT ve LGS konularından seçilmiş sorular</li><li>Kendi kendine dene, takıldığında bir sonraki adımı aç</li></ul></div>
+      <form class="search" id="solF" role="search"><input id="solQ" type="search" placeholder="Soru, konu ya da formül ara (ör. türev, mol, Pisagor)" aria-label="Çözümlerde ara" autocomplete="off" value="${esc(solQ)}"></form></section>
+    ${!q && seen.length ? `<div class="shead"><h2>En son açtıkların</h2></div><div class="solg">${seen.map(solCard).join('')}</div>` : ''}
+    ${!q && saved.length ? `<div class="shead"><h2>Kaydettiklerin</h2></div><div class="solg">${saved.map(solCard).join('')}</div>` : ''}
+    <div class="shead"><h2>Konuya göre bul</h2></div>
+    <div class="utabs">${SUBJECTS.map(([k, n]) => `<button data-sub="${k}" class="${solSub === k ? 'on' : ''}">${n}</button>`).join('')}</div>
+    <div class="solg" id="solR">${list.map(solCard).join('') || '<p class="muted">Sonuç yok. Başka bir kelime dene.</p>'}</div>`;
+    let t = null;
+    $('solQ').oninput = e => { solQ = e.target.value; clearTimeout(t); t = setTimeout(() => { const p = e.target.selectionStart; solList(el, redraw); $('solQ').focus(); $('solQ').setSelectionRange(p, p); }, 200); };
+    $('solF').onsubmit = e => { e.preventDefault(); $('solQ').blur(); };
+    el.querySelectorAll('[data-sub]').forEach(b => b.onclick = () => { solSub = b.dataset.sub; solList(el, redraw); });
+    el.querySelectorAll('[data-sol]').forEach(b => b.onclick = () => { openSol(b.dataset.sol); redraw(); });
+  }
+  function openSol(id) {
+    const s = SOLUTIONS.find(z => z.id === id); if (!s) return;
+    solId = id; solStep = 0;
+    S.solSeen = [id, ...S.solSeen.filter(z => z !== id)].slice(0, 12);
+    log('sol', s.title, { sol: id }); save();
+  }
+  function solView(v, back) {
+    const s = SOLUTIONS.find(z => z.id === solId);
+    if (!s) { solId = null; return back(); }
+    const all = solStep >= s.s.length, saved = S.solSaved.includes(s.id);
+    const sim = shuf(SOLUTIONS.filter(z => z.sub === s.sub && z.id !== s.id)).slice(0, 3);
+    v.innerHTML = `<div class="ltop"><button class="btn ghost" id="sX">← Çözümlü sorular</button><span class="sp"></span><button class="btn ${saved ? 'yel' : ''}" id="sSave">${saved ? '★ Kaydedildi' : '☆ Kaydet'}</button></div>
+    <div class="head"><div><p class="hi">${esc(subName(s.sub))} · ${esc(s.lv)}</p><h1>${esc(s.title)}</h1></div></div>
+    <section class="panel solq"><span class="qt">Soru</span><p>${esc(s.q)}</p></section>
+    <div class="steps">${s.s.map((t, i) => i < solStep ? `<div class="step"><span class="no">Adım ${i + 1}</span><p>${esc(t)}</p></div>` : '').join('')}
+    ${all ? `<div class="step ans"><span class="no">Sonuç</span><p>${esc(s.a)}</p></div>` : `<div class="step next"><p class="muted">${solStep ? 'Bir sonraki adımı tahmin etmeye çalış, sonra aç.' : 'Önce kendin çözmeyi dene. Takılırsan adımları tek tek aç.'}</p><div class="row"><button class="btn pri" id="sNext">${solStep ? 'Sonraki adım' : 'İlk adımı göster'} (${solStep + 1}/${s.s.length})</button><button class="btn ghost" id="sAll">Tüm çözümü göster</button></div></div>`}</div>
+    ${all ? `<div class="row solok"><span class="muted">Bu çözüm işine yaradı mı?</span><button class="btn soft sm" data-fb="1">👍 Anladım</button><button class="btn soft sm" data-fb="0">🤔 Hâlâ karışık</button></div>` : ''}
+    ${sim.length ? `<div class="shead"><h2>Benzer sorular</h2></div><div class="solg">${sim.map(solCard).join('')}</div>` : ''}`;
+    $('sX').onclick = () => { solId = null; back(); };
+    $('sSave').onclick = () => { S.solSaved = saved ? S.solSaved.filter(z => z !== s.id) : [s.id, ...S.solSaved]; save(); tap(true); solView(v, back); };
+    if ($('sNext')) $('sNext').onclick = () => { solStep++; sfx('flip'); if (solStep >= s.s.length) gain(1); solView(v, back); };
+    if ($('sAll')) $('sAll').onclick = () => { solStep = s.s.length; gain(1); solView(v, back); };
+    v.querySelectorAll('[data-fb]').forEach(b => b.onclick = () => { toast(b.dataset.fb === '1' ? 'Süper! Benzer bir soruyla pekiştir 💪' : 'Adımları tekrar oku; takıldığın adımı Defter\'e not alabilirsin.'); });
+    v.querySelectorAll('[data-sol]').forEach(b => b.onclick = () => { openSol(b.dataset.sol); solView(v, back); window.scrollTo(0, 0); });
+  }
+
+  return {
+    busy: () => !!T || !!solId,
+    full(v, back) { if (T) return runner(v, back); if (solId) return solView(v, back); },
+    tests: builder, sols: solList, openSol, closeSol() { solId = null; },
+    startFrom(title, sets) { return start(title, libPool(sets), TO.n, 'lib'); },
+    count: SOLUTIONS.length,
+  };
+}
