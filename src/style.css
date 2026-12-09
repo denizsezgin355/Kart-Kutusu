@@ -547,3 +547,6 @@ body.editing main{outline:2px dashed var(--acc);outline-offset:-4px}
 .editbar{bottom:calc(96px + env(safe-area-inset-bottom))}
 .editbar .btn,.editbar b{white-space:nowrap}
 .bnav.many button span:last-child{white-space:nowrap;font-size:10.5px}
+
+#logoHome[data-mode=mark] span{display:none}
+#logoHome[data-mode=text] .lm{display:none}

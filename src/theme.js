@@ -8,8 +8,9 @@ export const PALETTES = {
 };
 export const MODES = [['system', 'Sistem'], ['light', 'Açık'], ['dark', 'Koyu']];
 
-export function applyTheme(mode = 'system', pal = 'gumus') {
-  const p = PALETTES[pal] || PALETTES.gumus;
+export function customPalette(c) { return { name: 'Özel', field: c, act: ['#15171c', '#e6e9ee'], acc: c }; }
+export function applyTheme(mode = 'system', pal = 'gumus', custom = '') {
+  const p = pal === 'ozel' && /^#[0-9a-f]{6}$/i.test(custom) ? customPalette(custom) : (PALETTES[pal] || PALETTES.gumus);
   const r = document.documentElement;
   if (mode === 'system') r.removeAttribute('data-theme'); else r.dataset.theme = mode;
   r.style.setProperty('--yel', p.field);
