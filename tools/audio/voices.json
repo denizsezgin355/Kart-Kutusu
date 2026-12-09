@@ -8,40 +8,32 @@
   "speed": 1.05
  },
  "jonas": {
-  "model": "de_DE-thorsten_emotional-medium",
-  "speaker": 4,
-  "pitch": 1.5
+  "engine": "pocket",
+  "voice": "stuart_bell"
  },
  "max": {
-  "model": "de_DE-thorsten_emotional-medium",
-  "speaker": 4,
-  "pitch": 2.5,
-  "speed": 0.95
+  "engine": "pocket",
+  "voice": "rafael"
  },
  "mehmet": {
-  "model": "de_DE-thorsten-high",
-  "pitch": -2.5,
-  "speed": 1.05
+  "engine": "pocket",
+  "voice": "bill_boerst"
  },
  "becker": {
-  "model": "de_DE-thorsten_emotional-medium",
-  "speaker": 4,
-  "pitch": -1.5,
-  "speed": 1.05
+  "engine": "pocket",
+  "voice": "michael"
  },
  "wolf": {
-  "model": "de_DE-thorsten-high",
-  "pitch": -1,
-  "speed": 1.12
+  "engine": "pocket",
+  "voice": "javert"
  },
  "schmidt": {
-  "model": "de_DE-thorsten-high",
-  "pitch": -2,
-  "speed": 1.18
+  "engine": "pocket",
+  "voice": "peter_yearsley"
  },
  "verk": {
-  "model": "de_DE-thorsten-high",
-  "pitch": 1
+  "engine": "pocket",
+  "voice": "george"
  },
  "weber": {
   "model": "de_DE-kerstin-medium",

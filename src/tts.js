@@ -15,7 +15,7 @@ function pickVoice() { for (const k in voices) delete voices[k]; }
 if (!native && 'speechSynthesis' in window) { pickVoice(); speechSynthesis.onvoiceschanged = pickVoice; }
 export const canSpeak = native || 'speechSynthesis' in window;
 
-// Hazır ses dosyaları (Piper ile üretilir: tools/audio). Yoksa cihaz sesine düşer.
+// Hazır ses dosyaları (Piper ve Kyutai Pocket TTS ile üretilir: tools/audio). Yoksa cihaz sesine düşer.
 const cyrb53 = (str, seed = 0) => {
   let h1 = 0xdeadbeef ^ seed, h2 = 0x41c6ce57 ^ seed;
   for (let i = 0, ch; i < str.length; i++) { ch = str.charCodeAt(i); h1 = Math.imul(h1 ^ ch, 2654435761); h2 = Math.imul(h2 ^ ch, 1597334677); }
