@@ -14,8 +14,8 @@ export const COURSES = [
   {
     id: 'de', module: 'de', status: 'live', access: 'free', launch: true,
     title: 'Almanca A1 → C1', lang: 'de', tag: 'Dil',
-    desc: 'Seviye testi, 80 ünite, gramer rehberi, okuma ve dinleme diyalogları. Kelimeler otomatik olarak kart kutuna girer.',
-    meta: ['80 ünite', 'Seviye testi', 'Sesli diyaloglar'],
+    desc: '6000 kelime, seviye testi, 80 ünite, gramer rehberi, okuma ve dinleme diyalogları. Her kelime sesli ve örnek cümleli; kelimeler otomatik olarak kart kutuna girer.',
+    meta: ['6000 kelime', '80 ünite', 'Seviye testi', 'Sesli diyaloglar'],
     trial: { units: ['a1-1', 'a1-2'], placement: true, note: 'Seviye testi ve ilk 2 ünite' },
   },
   {
