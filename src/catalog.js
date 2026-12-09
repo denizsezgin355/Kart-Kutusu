@@ -1,4 +1,4 @@
-// Uygulamayla gelen hazır setler. Hepsi Flash Cards için sıfırdan hazırlandı.
+// Uygulamayla gelen hazır setler. Hepsi Kart Kutusu için sıfırdan hazırlandı.
 // Yeni set eklemek için bu diziye bir nesne eklemek yeterli.
 // cards: [terim, tanım]  ·  from/to: dil kodu ('' = dil seti değil)
 

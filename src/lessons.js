@@ -208,7 +208,7 @@ export function initLessons(ctx) {
       <section class="sec2"><h2>Eksik haritası</h2>${w.length ? `<ul class="wmap">${w.map(([id, t]) => `<li><span><b>${esc(TOPICS[id].tr)}</b> ${TOPICS[id].level ? `<span class="lvb sm">${TOPICS[id].level}</span>` : ''}</span><span class="prog"><b style="width:${t.score}%"></b></span><span class="muted">%${t.score}</span></li>`).join('')}</ul><button class="btn yel" id="prGo">Eksiklerini çalış</button>`
         : `<p class="muted">${Object.keys(D.topics).length ? 'Şu an belirgin bir eksiğin yok. Harika!' : 'Seviye testi ve alıştırmalardaki cevapların burada konulara göre toplanır. En zayıf konularını burada göreceksin.'}</p>`}</section>
       <section class="sec2"><h2>Ders yolu</h2>${path}</section>
-      <p class="note">Ders içerikleri Flash Cards tarafından hazırlanır. Örnek cümlelerin bir kısmı <a href="https://tatoeba.org" target="_blank" rel="noopener">Tatoeba</a>'dan alınmıştır (CC BY 2.0 FR). Bir hata görürsen her içeriğin yanındaki “Hata bildir” bağlantısını kullan.</p>`;
+      <p class="note">Ders içerikleri Kart Kutusu tarafından hazırlanır. Örnek cümlelerin bir kısmı <a href="https://tatoeba.org" target="_blank" rel="noopener">Tatoeba</a>'dan alınmıştır (CC BY 2.0 FR). Bir hata görürsen her içeriğin yanındaki “Hata bildir” bağlantısını kullan.</p>`;
     $('plGo').onclick = () => goto({ name: 'placement' });
     if ($('plA1')) $('plA1').onclick = () => { D.level = 'A1'; save(); show(); };
     if ($('prGo')) $('prGo').onclick = () => goto({ name: 'practice' });

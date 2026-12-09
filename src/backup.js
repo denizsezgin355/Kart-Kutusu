@@ -13,7 +13,7 @@ export async function exportBackup(state) {
   const data = JSON.stringify({ app: 'kart-kutusu', version: 1, savedAt: new Date().toISOString(), sets: state.sets }, null, 2);
   if (Capacitor.isNativePlatform()) {
     const { uri } = await Filesystem.writeFile({ path: name, data, directory: Directory.Cache, encoding: Encoding.UTF8 });
-    await Share.share({ title: 'Flash Cards yedeği', files: [uri] });
+    await Share.share({ title: 'Kart Kutusu yedeği', files: [uri] });
   } else {
     const a = document.createElement('a');
     a.href = URL.createObjectURL(new Blob([data], { type: 'application/json' }));
@@ -27,7 +27,7 @@ export async function exportBackup(state) {
 export async function readBackup(file) {
   const j = JSON.parse(await file.text());
   const sets = Array.isArray(j) ? j : j.sets;
-  if (!Array.isArray(sets)) throw new Error('Bu dosya bir Flash Cards yedeği değil.');
+  if (!Array.isArray(sets)) throw new Error('Bu dosya bir Kart Kutusu yedeği değil.');
   return sets.filter(s => s && Array.isArray(s.cards)).map(s => ({
     id: String(s.id || Math.random().toString(36).slice(2, 9)),
     title: String(s.title || 'Adsız set'),

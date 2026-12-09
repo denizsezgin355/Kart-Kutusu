@@ -1,14 +1,9 @@
 {
   "appId": "com.kartkutusu.app",
-  "appName": "Flash Cards",
+  "appName": "Kart Kutusu",
   "webDir": "dist",
   "plugins": {
-    "SplashScreen": {
-      "launchAutoHide": false,
-      "backgroundColor": "#14161b"
-    },
-    "LocalNotifications": {
-      "iconColor": "#2f45ff"
-    }
+    "SplashScreen": { "launchAutoHide": false, "backgroundColor": "#ffd400" },
+    "LocalNotifications": { "iconColor": "#2f45ff" }
   }
 }

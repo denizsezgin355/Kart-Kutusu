@@ -3,48 +3,41 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#f3f4f6">
-<title>Flash Cards</title>
-<meta name="description" content="Flash Cards: kendi kelime ve kavram kartlarını oluştur, Leitner kutusuyla çalış, Almanca öğren.">
+<meta name="theme-color" content="#ffd400">
+<title>Kart Kutusu</title>
+<meta name="description" content="Kart Kutusu: kendi kelime ve kavram kartlarını oluştur, Leitner kutusuyla çalış.">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Flash Cards">
+<meta name="apple-mobile-web-app-title" content="Kart Kutusu">
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
-    <linearGradient id="fcM" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#fbfcfd"/><stop offset=".3" stop-color="#cfd4db"/><stop offset=".47" stop-color="#8e96a2"/>
-      <stop offset=".58" stop-color="#eef1f4"/><stop offset=".8" stop-color="#aeb5bf"/><stop offset="1" stop-color="#737b87"/>
-    </linearGradient>
-    <linearGradient id="fcS" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#5d646f"/><stop offset=".5" stop-color="#a9b0ba"/><stop offset="1" stop-color="#4b525c"/></linearGradient>
-    <linearGradient id="fcE" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".55" stop-color="#fff" stop-opacity=".15"/><stop offset="1" stop-color="#fff" stop-opacity=".6"/></linearGradient>
-    <g id="fcP">
-      <rect x="-150" y="-84" width="300" height="184" rx="22" fill="url(#fcS)"/>
-      <rect x="-150" y="-92" width="300" height="184" rx="22" fill="url(#fcM)"/>
-      <rect x="-148.5" y="-90.5" width="297" height="181" rx="20.5" fill="none" stroke="url(#fcE)" stroke-width="3"/>
-    </g>
-  </defs></svg>
 <div id="intro" aria-hidden="true">
-  <div class="ic"><svg viewBox="0 0 512 512" aria-hidden="true">
-  <defs><clipPath id="fcClip"><g transform="translate(256 262) rotate(-24) skewX(14)"><rect x="-88" y="-154" width="300" height="184" rx="22"/><rect x="-150" y="-92" width="300" height="184" rx="22"/><rect x="-212" y="-30" width="300" height="184" rx="22"/></g></clipPath>
-  <linearGradient id="fcShine" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".85"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>
+  <div class="ic"><svg viewBox="150 130 724 724" aria-hidden="true">
+  <defs>
+    <linearGradient id="kkBox" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#23262f"/><stop offset="1" stop-color="#14161c"/></linearGradient>
+    <linearGradient id="kkCard" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#eef0f6"/></linearGradient>
+  </defs>
   
-  <g class="pl" transform="translate(256 262) rotate(-24) skewX(14)">
-    <g class="p3"><use href="#fcP" transform="translate(-62 62)" opacity=".42"/></g>
-    <g class="p2"><use href="#fcP" opacity=".68"/></g>
-    <g class="p1"><use href="#fcP" transform="translate(62 -62)" opacity=".95"/></g>
+  <ellipse class="sh" cx="512" cy="822" rx="300" ry="34" fill="#14161c" opacity=".14"/>
+  <g class="c1"><rect x="262" y="190" width="420" height="300" rx="34" fill="#2f45ff" transform="rotate(-11 472 340)"/></g>
+  <g class="c2"><rect x="352" y="214" width="420" height="300" rx="34" fill="#ff6b57" transform="rotate(9 562 364)"/></g>
+  <g class="c3">
+    <rect x="302" y="262" width="420" height="300" rx="34" fill="url(#kkCard)" stroke="#14161c" stroke-width="20"/>
+    <line x1="350" y1="336" x2="674" y2="336" stroke="#ff6b57" stroke-width="12" stroke-linecap="round"/>
+    <rect x="372" y="388" width="280" height="36" rx="18" fill="#14161c"/>
+    <rect x="422" y="446" width="180" height="28" rx="14" fill="#14161c" opacity=".3"/>
   </g>
-
-  <g clip-path="url(#fcClip)"><g transform="rotate(20 256 256)"><rect class="shine" x="-160" y="-60" width="120" height="640" fill="url(#fcShine)"/></g></g>
-</svg></div>
-  <div class="wm"><b>Flash</b><b>Cards</b></div>
-  <i class="ln"></i>
-  <small class="tg">öğren · tekrarla · hatırla</small>
+  <g class="bx"><path d="M222 520 h580 l-34 262 a40 40 0 0 1 -40 35 h-432 a40 40 0 0 1 -40 -35 z" fill="url(#kkBox)"/>
+  <path d="M222 520 h580 l-5 36 h-570 z" fill="#2f45ff"/>
+  <rect x="442" y="636" width="140" height="34" rx="17" fill="#ffd400"/></g>
+</svg>
+</div>
+  <b>Kart Kutusu</b>
 </div>
 <header class="top">
-  <div class="logo"><svg class="lm" viewBox="40 40 432 432" aria-hidden="true"><g transform="translate(256 262) rotate(-24) skewX(14)"><use href="#fcP" transform="translate(-62 62)" opacity=".45"/><use href="#fcP" opacity=".72"/><use href="#fcP" transform="translate(62 -62)"/></g></svg><span>Flash <em>Cards</em></span></div>
+  <div class="logo"><i></i>Kart Kutusu</div>
   <span class="sp"></span>
   <button class="fire" id="fire" aria-label="Günlük seri"><svg class="ring" viewBox="0 0 36 36" aria-hidden="true"><circle class="bg" cx="18" cy="18" r="15.5"/><circle class="fg" id="fireR" cx="18" cy="18" r="15.5" pathLength="100" stroke-dasharray="0 100"/></svg><span class="fl" aria-hidden="true">🔥</span><b id="fireN">0</b></button>
   <button class="ava" id="openSettings" aria-label="Profil ve ayarlar"><span id="avaT">K</span></button>
@@ -58,7 +51,7 @@
 <section id="vStudy" class="view" aria-label="Setlerim">
   <div class="setbar"><nav class="sets" id="sets" aria-label="Setler"></nav><button class="new" id="newSet">+ Yeni set</button></div>
   <div class="head">
-    <div><h1 id="title">Flash Cards</h1><p class="sub" id="sub"></p></div>
+    <div><h1 id="title">Kart Kutusu</h1><p class="sub" id="sub"></p></div>
     <div class="tabs" role="tablist" id="tabs">
       <button data-m="cards">Kartlar</button><button data-m="learn">Öğren</button><button data-m="match">Eşleştir</button><button data-m="test">Test</button><button data-m="edit">Düzenle</button>
     </div>

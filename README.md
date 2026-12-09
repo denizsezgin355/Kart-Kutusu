@@ -1,4 +1,4 @@
-# Flash Cards
+# Kart Kutusu
 
 Leitner kutusu mantığıyla çalışan bilgi kartı uygulaması. Aynı kod web, Android ve iOS'ta çalışır ([Capacitor](https://capacitorjs.com)).
 

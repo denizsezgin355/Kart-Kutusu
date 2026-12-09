@@ -31,7 +31,7 @@ export async function scheduleReminders({ on, h = 20, m = 0, streak = 0, skipTod
       const body = k === 0 && streak > 0 ? `🔥 ${streak} günlük serin tehlikede! Hedefini tamamlamak için birkaç dakika yeter.`
         : k <= 1 && streak > 0 ? `🔥 Serini sürdür: bugün ${streak + 1}. gün olabilir.`
         : 'Bugünkü Almanca tekrarını yapmayı unutma. 5 dakika yeter!';
-      list.push({ id: 100 + k, title: 'Flash Cards', body, schedule: { at, allowWhileIdle: true } });
+      list.push({ id: 100 + k, title: 'Kart Kutusu', body, schedule: { at, allowWhileIdle: true } });
     }
     if (list.length) await LocalNotifications.schedule({ notifications: list });
     return true;
@@ -40,13 +40,12 @@ export async function scheduleReminders({ on, h = 20, m = 0, streak = 0, skipTod
 
 export function initNative() {
   if (!isNative) return;
+  StatusBar.setStyle({ style: Style.Light }).catch(() => {});
   SplashScreen.hide().catch(() => {});
 }
 
-export function setBarColor(color, dark) {
-  if (!isNative) return;
-  StatusBar.setStyle({ style: dark ? Style.Dark : Style.Light }).catch(() => {});
-  if (Capacitor.getPlatform() !== 'android') return;
+export function setBarColor(color) {
+  if (!isNative || Capacitor.getPlatform() !== 'android') return;
   StatusBar.setBackgroundColor({ color }).catch(() => {});
 }
 

@@ -1,7 +1,7 @@
 <?xml version='1.0' encoding='utf-8'?>
 <resources>
-    <string name="app_name">Flash Cards</string>
-    <string name="title_activity_main">Flash Cards</string>
+    <string name="app_name">Kart Kutusu</string>
+    <string name="title_activity_main">Kart Kutusu</string>
     <string name="package_name">com.kartkutusu.app</string>
     <string name="custom_url_scheme">com.kartkutusu.app</string>
 </resources>
