@@ -899,10 +899,10 @@ panel.addEventListener('click',e=>{const g=e.target.dataset.go;if(g){S.mode=g;sa
 $('newSet').onclick=()=>{const s={id:uid(),title:'Yeni set',from:'en',to:'tr',best:null,cards:[{id:uid(),t:'',d:'',box:1}]};if(S.view==='lib'&&libBox)s.kid=libBox;S.sets.push(s);S.cur=s.id;S.mode='edit';go('study');$('st').select()};
 C.init(()=>{if(S.view==='profile')account();fire();refreshView()}).then(()=>{if(C.enabled)refreshView()}).catch(()=>{});
 const N=initNotes({$,esc,S,save,uid,toast,gain});
-const sources=()=>{const all=[['all','Tüm setlerim',S.sets.reduce((a,x)=>a+x.cards.length,0),S.sets]];
-  for(const b of S.boxes){const ss=inBox(b.id);if(ss.length)all.push(['b:'+b.id,'📦 '+b.title,ss.reduce((a,x)=>a+x.cards.length,0),ss])}
-  for(const c of S.classes){const ss=clsSets(c);if(ss.length)all.push(['c:'+c.id,'🎓 '+c.title,ss.reduce((a,x)=>a+x.cards.length,0),ss])}
-  for(const st of S.sets)if(st.cards.length>=4)all.push(['s:'+st.id,st.title||'Adsız set',st.cards.length,[st]]);return all};
+const sources=()=>{const fc=ss=>ss.reduce((a,x)=>a+x.cards.filter(c=>c.t&&c.d).length,0);const all=[['all','Tüm setlerim',fc(S.sets),S.sets]];
+  for(const b of S.boxes){const ss=inBox(b.id);if(fc(ss))all.push(['b:'+b.id,'📦 '+b.title,fc(ss),ss])}
+  for(const c of S.classes){const ss=clsSets(c);if(fc(ss))all.push(['c:'+c.id,'🎓 '+c.title,fc(ss),ss])}
+  for(const st of S.sets)if(fc([st])>=4)all.push(['s:'+st.id,st.title||'Adsız set',fc([st]),[st]]);return all};
 const P=initPractice({$,esc,shuf,norm,fold,S,save,toast,tap,sfx,gain,grade,CATALOG,CATEGORIES,log,sources});
 const L=initLessons({$,esc,shuf,S,save,tap,openSet,go,gain,toast,plus:c=>plus(c),owned:id=>S.sets.find(s=>s.catalogId===id),
   addSet:({catalogId,title,from,to,cards})=>{const st={id:uid(),catalogId,title,from,to,best:null,cards:cards.map(([t,d])=>({id:uid(),t,d,box:1}))};S.sets.push(st);save();return st}});

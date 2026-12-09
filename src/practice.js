@@ -39,7 +39,7 @@ export function initPractice(x) {
     const hist = S.tests.slice(0, 8);
     el.innerHTML = `<section class="tbuild panel">
       <h2>Kendi testini oluştur</h2><p class="muted">Setlerinden karışık bir sınav hazırla. Doğru bildiklerin bir sonraki bölmeye geçer.</p>
-      <label class="fld"><span>Kaynak</span><select id="tSrc">${src.map(([k, n, c]) => `<option value="${esc(k)}" ${TO.src === k ? 'selected' : ''}>${esc(n)} · ${c} kart</option>`).join('')}</select></label>
+      <label class="fld"><span>Kaynak</span><select id="tSrc">${src.map(([k, n, c]) => `<option value="${esc(k)}" ${TO.src === k ? 'selected' : ''}>${esc(n)} · ${c} soru</option>`).join('')}</select></label>
       <div class="tgrid">
         <div><span class="lbl">Soru sayısı</span><div class="seg">${[10, 20, 30].map(n => `<button data-n="${n}" class="${TO.n === n ? 'on' : ''}">${n}</button>`).join('')}</div>
           <div class="nrange"><input type="range" id="tN" min="1" step="1" aria-label="Soru sayısını ayarla"><output id="tNo" for="tN"></output></div></div>
