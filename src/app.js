@@ -448,7 +448,7 @@ const QUESTS={
   review1:{ic:'🔁',t:()=>'Bir karışık tekrar yap',p:()=>[Math.min(todayLog('review').length,1),1]},
   hard3:{ic:'💪',t:()=>'Zorlandığın 3 kartı doğru bil',p:()=>[Math.min(dq().hard,3),3]},
   sets2:{ic:'📚',t:()=>'2 farklı set çalış',p:()=>[Math.min(new Set(todayLog('study').map(a=>a.sid)).size,2),2]},
-  sol1:{ic:'✅',t:()=>'Kütüphane\'den bir çözüm incele',p:()=>[Math.min(todayLog('sol').length,1),1]},
+  sol1:{ic:'✅',t:()=>'Çözümler\'den bir çözüm incele',p:()=>[Math.min(todayLog('sol').length,1),1]},
 };
 function quests(k=dayKey()){const h=[...k].reduce((a,c)=>a*31+c.charCodeAt(0)>>>0,7);const pool=['cards20','test1','review1','hard3','sets2','sol1','cards40'];
   const a=pool[h%pool.length],b=pool.filter(x=>x!==a)[(h>>>5)%(pool.length-1)];return ['goal',a,b]}
@@ -531,7 +531,7 @@ document.addEventListener('click',e=>{
     if(S.cur===st.id)S.cur=S.sets[0].id;
     save();toast('🗑️ Set silindi');render(true);if(S.view==='lib')lib()};
 });
-const LT=[['boxes','Kutular'],['sets','Setler'],['act','Aktiviteler'],['class','Sınıflar'],['tests','Uygulama testleri'],['sol','Kütüphane']];
+const LT=[['boxes','Kutular'],['sets','Setler'],['act','Aktiviteler'],['class','Sınıflar'],['tests','Uygulama testleri'],['sol','Çözümler'],['kit','Kütüphane']];
 let clsOpen=null,setQ='',setSort='recent';
 const CLSI='<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 20a6 6 0 0 1 12 0"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14.2A5 5 0 0 1 21 19"/></svg>';
 const clsSets=c=>c.sids.map(id=>S.sets.find(s=>s.id===id)).filter(Boolean);
@@ -575,13 +575,13 @@ function lib(){
   }else{
     const t=LT.some(x=>x[0]===S.lt)?S.lt:'boxes';
     const kutu=t==='boxes'||t==='sets';
-    const SUBT={act:'Günlük görevlerin, hedeflerin, hatırlatıcıların ve istatistiklerin.',class:'',tests:'',sol:''};
+    const SUBT={kit:'Kart Kutusu\'nun hazırladığı eğitim kitapları ve materyaller.',act:'Günlük görevlerin, hedeflerin, hatırlatıcıların ve istatistiklerin.',class:'',tests:'',sol:''};
     v.innerHTML=kutu?`<div class="head"><div><h1>Kutular</h1></div><div class="row">${dueIn(S.sets).length?`<button class="btn yel" id="lbRev">Bugünkü tekrarlar (${dueIn(S.sets).length})</button>`:''}${hardIn(S.sets).length?`<button class="btn" id="lbHard">Zorlandıkların (${hardIn(S.sets).length})</button>`:''}<button class="btn" id="lbNewB">+ Yeni kutu</button><button class="btn pri" id="lbNewS">+ Yeni set</button></div></div>
     <div class="seg kseg" role="tablist"><button role="tab" aria-selected="${t==='boxes'}" data-lt="boxes" class="${t==='boxes'?'on':''}">Kutular (${S.boxes.length})</button><button role="tab" aria-selected="${t==='sets'}" data-lt="sets" class="${t==='sets'?'on':''}">Setler (${S.sets.length})</button></div>
     <div id="ltBody"></div>`
     :`<div class="head"><div><h1>${LT.find(x=>x[0]===t)[1]}</h1>${SUBT[t]?`<p class="sub">${SUBT[t]}</p>`:''}</div></div><div id="ltBody"></div>`;
     const b=$('ltBody');
-    ({boxes:libBoxes,sets:libSets,act:libAct,class:libCls,tests:el=>P.tests(el,lib),sol:el=>P.sols(el,lib)})[t](b);
+    ({boxes:libBoxes,sets:libSets,act:libAct,class:libCls,tests:el=>P.tests(el,lib),sol:el=>P.sols(el,lib),kit:libKit})[t](b);
     if($('lbRev'))$('lbRev').onclick=()=>startReview(S.sets,'Bugünkü tekrarlar');
     if($('lbHard'))$('lbHard').onclick=()=>startReview(S.sets,'Zorlandıkların',true);
     if($('lbNewS'))$('lbNewS').onclick=()=>$('newSet').click();
@@ -591,6 +591,33 @@ function lib(){
   v.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>openSet(b.dataset.open));
   v.querySelectorAll('[data-pick]').forEach(b=>b.onclick=()=>pickBox(S.sets.find(x=>x.id===b.dataset.pick),lib));
   sideSets();
+}
+// KÜTÜPHANE: Kart Kutusu'nun hazırladığı eğitim kitapları ve materyaller
+const KITAP=[
+  {sec:'Almanca ders kitapları',items:[
+    {t:'Almanca A1',s:'Başlangıç · 16 ünite',c:['#2f45ff','#6f7dff'],by:'Kart Kutusu',go:{name:'home',tab:'path'}},
+    {t:'Almanca A2',s:'Temel · 16 ünite',c:['#0f9d76','#3fcf9f'],by:'Kart Kutusu',go:{name:'home',tab:'path'}},
+    {t:'Almanca B1',s:'Orta · 16 ünite',c:['#ff7a1f','#ffb347'],by:'Kart Kutusu',go:{name:'home',tab:'path'}},
+    {t:'Almanca B2',s:'Orta üstü · 16 ünite',c:['#c2185b','#f06292'],by:'Kart Kutusu',go:{name:'home',tab:'path'}},
+    {t:'Almanca C1',s:'İleri · 16 ünite',c:['#4a148c','#8e5bd6'],by:'Kart Kutusu',go:{name:'home',tab:'path'}},
+  ]},
+  {sec:'Başvuru kitapları',items:[
+    {t:'Almanca Gramer Rehberi',s:'A1–C1 bütün konular',c:['#14161c','#4b5563'],by:'Kart Kutusu',go:{name:'home',tab:'grammar'}},
+    {t:'Almanca Hikâyeler',s:'Sesli okuma ve dinleme',c:['#b45309','#f59e0b'],by:'Kart Kutusu',go:{name:'home',tab:'stories'}},
+  ]},
+  {sec:'Yakında',soon:true,items:[
+    {t:'İngilizce A1–C1',s:'Ders kitabı serisi',c:['#64748b','#94a3b8'],by:'Kart Kutusu'},
+    {t:'YDS / YÖKDİL Kelime Kitabı',s:'Sınav kelimeleri',c:['#64748b','#94a3b8'],by:'Kart Kutusu'},
+    {t:'KPSS Genel Kültür',s:'Konu özetleri',c:['#64748b','#94a3b8'],by:'Kart Kutusu'},
+  ]},
+];
+function libKit(el){
+  const cov=b=>`<span class="bcov kcov" style="--c1:${b.c[0]};--c2:${b.c[1]}" aria-hidden="true"><em>${esc(b.by)}</em><b>${esc(b.t)}</b><i>${esc(b.s)}</i></span>`;
+  el.innerHTML=KITAP.map((g,gi)=>`<section class="kshelf ${g.soon?'ksoon':''}"><div class="shead"><h2>${esc(g.sec)}</h2></div>
+    <div class="kbooks">${g.items.map((b,i)=>`<button class="kbook" ${g.soon?'disabled':`data-kit="${gi}-${i}"`}>${cov(b)}<span class="kt"><b>${esc(b.t)}</b><span class="meta">${g.soon?'Yakında':esc(b.s)}</span></span></button>`).join('')}</div><div class="kplank" aria-hidden="true"></div></section>`).join('')+
+  `<button class="kcta" id="kSol"><span aria-hidden="true">🧮</span><span><b>Kitap çözümleri</b><span class="meta">Bölüm bölüm, adım adım çözümler Çözümler bölümünde</span></span><em>→</em></button>`;
+  el.querySelectorAll('[data-kit]').forEach(b=>b.onclick=()=>{const [g,i]=b.dataset.kit.split('-').map(Number);L.open({...KITAP[g].items[i].go})});
+  $('kSol').onclick=()=>libTab('sol');
 }
 function libBoxes(el){
   const loose=S.sets.filter(st=>!boxOf(st));
@@ -745,7 +772,7 @@ function home(){
   ${slides.length>1?`<button class="cnav prev" id="carP" aria-label="Önceki">‹</button><button class="cnav next" id="carN" aria-label="Sonraki">›</button><div class="dots" id="carD">${slides.map((_,i)=>`<i class="${i?'':'on'}"></i>`).join('')}</div>`:''}</div>
   ${streakCard()}
   <div class="shead"><h2>Buradan başlayın</h2></div>
-  <div class="starts"><button data-hlt="tests"><span aria-hidden="true">📝</span><b>Uygulama testleri</b><em>Setlerinden ya da hazır setlerden sınav ol</em></button><button data-hlt="sol"><span aria-hidden="true">📚</span><b>Kütüphane</b><em>Kitap çözümleri, bölüm bölüm ve adım adım</em></button><button data-hlt="class"><span aria-hidden="true">👥</span><b>Sınıflar</b><em>Setleri grubunla bağlantıyla paylaş</em></button></div>
+  <div class="starts"><button data-hlt="tests"><span aria-hidden="true">📝</span><b>Uygulama testleri</b><em>Setlerinden ya da hazır setlerden sınav ol</em></button><button data-hlt="kit"><span aria-hidden="true">📚</span><b>Kütüphane</b><em>Kart Kutusu'nun hazırladığı eğitim kitapları</em></button><button data-hlt="sol"><span aria-hidden="true">🧮</span><b>Çözümler</b><em>Kitap çözümleri, bölüm bölüm ve adım adım</em></button><button data-hlt="class"><span aria-hidden="true">👥</span><b>Sınıflar</b><em>Setleri grubunla bağlantıyla paylaş</em></button></div>
   <div class="shead"><h2>En yeniler</h2><button class="lnk" data-v2="lib">Tümü</button></div>
   <div class="rlist">${[...S.boxes].sort((a,b)=>(b.at||0)-(a.at||0)).slice(0,2).map(b=>`<button class="ri" data-hbox="${esc(b.id)}"><span class="rico bx" aria-hidden="true">${BOXI}</span><span><b>${esc(b.title)}</b><span class="meta">Kutu · ${inBox(b.id).length} set</span></span></button>`).join('')}${recent.slice(0,6).map(st=>`<button class="ri" data-open="${esc(st.id)}"><span class="rico" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="4" y="6" width="13" height="15" rx="2" transform="rotate(-8 10 13)"/><path d="M9 3.5h9a2 2 0 0 1 2 2V17"/></svg></span><span><b>${esc(st.title||'Adsız set')}</b><span class="meta">${st.cards.length} kart · ${boxOf(st)?'📦 '+esc(boxOf(st).title):by(st)}</span></span></button>`).join('')}
   <button class="ri" id="hNew"><span class="rico add" aria-hidden="true">+</span><span><b>Yeni set oluştur</b><span class="meta">Kendi kartlarını yaz</span></span></button></div>
@@ -889,7 +916,7 @@ $('sstart').onclick=e=>{const b=e.target.closest('[data-lt]');if(b){P.closeSol()
 $('slist').onclick=e=>{const b=e.target.closest('[data-box]');if(b)openBox(b.dataset.box)};
 function sideSets(){
   const root=S.view==='lib'&&!libBox&&!clsOpen&&!rev;for(const b of $('sstart').children)b.classList.toggle('on',root&&S.lt===b.dataset.lt);
-  const lb=S.view==='lib'&&!rev,inSets=lb&&S.lt==='sets'&&!libBox&&!clsOpen;$('snav').querySelector('[data-lt=sets]').classList.toggle('on',inSets);$('snav').querySelector('[data-v=lib]').classList.toggle('on',S.view==='study'||(lb&&(!!libBox||(!clsOpen&&S.lt==='boxes'))));
+  const lb=S.view==='lib'&&!rev,inSets=lb&&S.lt==='sets'&&!libBox&&!clsOpen;$('snav').querySelector('[data-lt=sets]').classList.toggle('on',inSets);$('snav').querySelector('[data-lt=kit]').classList.toggle('on',lb&&S.lt==='kit'&&!libBox&&!clsOpen);$('snav').querySelector('[data-v=lib]').classList.toggle('on',S.view==='study'||(lb&&(!!libBox||(!clsOpen&&S.lt==='boxes'))));
   if(clsOpen&&lb)$('sstart').querySelector('[data-lt=class]').classList.add('on');
   const list=[...S.boxes].sort((a,b)=>(b.at||0)-(a.at||0)).slice(0,10);
   $('slist').innerHTML=list.map(b=>`<button data-box="${esc(b.id)}" class="${S.view==='lib'&&libBox===b.id?'on':''}">${BOXI}<span>${esc(b.title)}</span></button>`).join('')||'<p class="muted sideE">Setlerini kutularda topla.</p>';

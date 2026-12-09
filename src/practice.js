@@ -1,5 +1,5 @@
 import { chars } from './chars.js';
-// Uygulama testleri (setlerden ya da hazır setlerden sınav) ve Kütüphane (kitap çözümleri, adım adım).
+// Uygulama testleri (setlerden ya da hazır setlerden sınav) ve Çözümler (kitap çözümleri, adım adım).
 import { SOLUTIONS, SUBJECTS, BOOKS } from './solutions.js';
 
 export function initPractice(x) {
@@ -162,14 +162,14 @@ export function initPractice(x) {
     const seen = S.solSeen.map(sol).filter(Boolean).slice(0, 4);
     const saved = S.bookSaved.map(id => BOOKS.find(b => b.id === id)).filter(Boolean);
     el.innerHTML = `<section class="solhero"><div><h2>Güvenebileceğin kitap çözümlerini bul</h2><ul><li>Ayrıntılı, adım adım açıklamalar</li><li>Bölüm, alt bölüm ve egzersiz düzeninde</li><li>Kendin dene, takıldığında bir sonraki adımı aç</li></ul></div>
-      <form class="search" id="solF" role="search"><input id="solQ" type="search" placeholder="Kitaplarda, konularda ve sorularda ara" aria-label="Kütüphanede ara" autocomplete="off" value="${esc(solQ)}"></form></section>
+      <form class="search" id="solF" role="search"><input id="solQ" type="search" placeholder="Kitaplarda, konularda ve sorularda ara" aria-label="Çözümlerde ara" autocomplete="off" value="${esc(solQ)}"></form></section>
     ${!q && seen.length ? `<div class="shead"><h2>En son açıklamalar</h2></div><div class="solg">${seen.map(solCard).join('')}</div>` : ''}
     ${!q && saved.length ? `<div class="shead"><h2>Kaydettiğin kitaplar</h2></div><div class="bkg">${saved.map(bookCard).join('')}</div>` : ''}
     <div class="shead"><h2>Konuya göre bul</h2></div>
     <div class="utabs">${SUBJECTS.map(([k, n]) => `<button data-sub="${k}" class="${solSub === k ? 'on' : ''}">${n}</button>`).join('')}</div>
     ${books.length ? `<div class="bkg">${books.map(bookCard).join('')}</div>` : q ? '' : '<p class="muted">Bu konuda henüz kitap yok.</p>'}
     ${q ? `<div class="shead"><h2>Sorular (${hits.length})</h2></div>${hits.length ? `<div class="solg">${hits.map(solCard).join('')}</div>` : '<p class="muted">Eşleşen soru yok. Başka bir kelime dene.</p>'}` : ''}
-    <p class="muted bknote">Kütüphane taslak aşamasında: buradaki kitaplar Kart Kutusu'nun kendi örnek kitaplarıdır. Yeni kitaplar eklendikçe aynı düzende görünecek.</p>`;
+    <p class="muted bknote">Çözümler taslak aşamasında: buradaki kitaplar Kart Kutusu'nun kendi örnek kitaplarıdır. Yeni kitaplar eklendikçe aynı düzende görünecek.</p>`;
     let t = null;
     $('solQ').oninput = e => { solQ = e.target.value; clearTimeout(t); t = setTimeout(() => { const p = e.target.selectionStart; solList(el, redraw); $('solQ').focus(); $('solQ').setSelectionRange(p, p); }, 200); };
     $('solF').onsubmit = e => { e.preventDefault(); $('solQ').blur(); };
@@ -182,7 +182,7 @@ export function initPractice(x) {
     const b = BOOKS.find(x => x.id === bookId); if (!b) { bookId = null; return back(); }
     const saved = S.bookSaved.includes(b.id);
     const c = b.ch[chI], s = c && c.secs[secI], g = s && s.groups[grpI];
-    v.innerHTML = `<nav class="crumb"><button id="bkX">Kütüphane</button><span>/</span><button id="bkS">${esc(subName(b.sub))}</button></nav>
+    v.innerHTML = `<nav class="crumb"><button id="bkX">Çözümler</button><span>/</span><button id="bkS">${esc(subName(b.sub))}</button></nav>
     <section class="bkhead">${cover(b, true)}<div><h1>${esc(b.title)}</h1><p><b>${esc(b.ed)}</b></p><p>${esc(b.by)}</p>${b.draft ? '<p><span class="chip dr">Taslak kitap</span></p>' : ''}</div>
     <div class="bkact"><button class="ib ${saved ? 'on' : ''}" id="bkSave" aria-label="${saved ? 'Kaydedildi' : 'Kaydet'}" title="${saved ? 'Kaydedildi' : 'Kaydet'}"><svg viewBox="0 0 24 24" width="20" height="20" fill="${saved ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4z"/></svg></button></div></section>
     <div class="shead"><h2>Kitap çözümleri</h2><span class="chip">✓ ${bookCount(b)} çözüm</span></div>
@@ -211,7 +211,7 @@ export function initPractice(x) {
     if (!s) { solId = null; return back(); }
     const w = where(s.id), all = solStep >= s.s.length, saved = S.solSaved.includes(s.id);
     const nxt = w && w.g.ex[w.i + 1], prv = w && w.g.ex[w.i - 1];
-    v.innerHTML = `<nav class="crumb"><button id="sX">Kütüphane</button>${w ? `<span>/</span><button id="sB">${esc(w.b.title)}</button><span>/</span><span>Bölüm ${w.c.no} · ${esc(w.s.no)}</span>` : ''}</nav>
+    v.innerHTML = `<nav class="crumb"><button id="sX">Çözümler</button>${w ? `<span>/</span><button id="sB">${esc(w.b.title)}</button><span>/</span><span>Bölüm ${w.c.no} · ${esc(w.s.no)}</span>` : ''}</nav>
     <div class="head"><div><p class="hi">${w ? esc(w.g.t) : esc(subName(s.sub))} · ${esc(s.lv)}</p><h1>${w ? `Egzersiz ${w.i + 1}` : ''} <span class="soln">${esc(s.title)}</span></h1></div><div class="row"><button class="btn ${saved ? 'yel' : ''}" id="sSave">${saved ? '★ Kaydedildi' : '☆ Kaydet'}</button></div></div>
     <section class="panel solq"><span class="qt">Soru</span><p>${esc(s.q)}</p></section>
     <div class="steps">${s.s.map((t, i) => i < solStep ? `<div class="step"><span class="no">Adım ${i + 1}</span><p>${esc(t)}</p></div>` : '').join('')}

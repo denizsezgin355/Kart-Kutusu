@@ -463,7 +463,7 @@ export function initLessons(ctx) {
   }
 
   const nextId = id => { const k = Object.keys(UNITS); return k[k.indexOf(id) + 1]; };
-  function open(s) { screen = s; ctx.go('learn'); }
+  function open(s) { if (s.tab) cTab = s.tab; screen = s; ctx.go('learn'); }
 
   /* ── KEŞFET bölümleri ── */
   async function explore(kind, el) {

@@ -1052,3 +1052,16 @@ body[data-view=study] .setbar .sets{display:flex}
 .strk .sflame{align-self:flex-start;padding-top:4px}
 @media(max-width:520px){.strk{flex-direction:column;gap:8px}.strk .sflame{display:flex;align-items:center;gap:8px;align-self:stretch;text-align:left}.strk .sflame b{font-size:22px}.sflame.max::before{inset:-4px}.wk button i{display:none}}
 .tmore{display:flex;justify-content:center;margin:12px 0 4px}
+/* Kütüphane: raflar */
+.kshelf{margin-bottom:18px}
+.kbooks{display:flex;gap:18px;overflow-x:auto;padding:6px 4px 0;scrollbar-width:none}
+.kbook{flex:none;display:grid;gap:8px;width:120px;border:0;background:none;padding:0;text-align:left;color:var(--ink);cursor:pointer}
+.kbook .bcov.kcov{width:120px;height:166px;transition:transform .2s}
+.kbook .kcov b{font-size:15px}
+.kbook:hover .kcov{transform:translateY(-6px) rotate(-1.5deg)}
+.kbook .kt{display:grid;gap:2px}.kbook .kt b{font-size:14px;line-height:1.25}
+.kshelf.ksoon .kbook{cursor:default;opacity:.7}.kshelf.ksoon .kbook:hover .kcov{transform:none}
+.kplank{height:12px;margin-top:-80px;margin-bottom:70px;border-radius:4px;background:linear-gradient(#c8a27a,#a47c55);box-shadow:0 8px 14px -8px #0006;position:relative;z-index:-1;display:none}
+.kcta{display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;box-shadow:var(--sh);color:var(--ink);margin-top:6px}
+.kcta>span:first-child{font-size:26px}.kcta>span:nth-child(2){flex:1;display:grid}.kcta em{font-style:normal;font-weight:800;color:var(--blu);font-size:20px}
+.kcta:hover{border-color:var(--blu)}

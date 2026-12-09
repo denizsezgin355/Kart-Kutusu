@@ -21,7 +21,7 @@ export function initNotes({ $, esc, S, save, uid, toast, gain, refs, openRef }) 
     return n < 0 ? `<em class="late">${-n} gün gecikti</em>` : n === 0 ? '<em class="late">Bugün</em>' : n === 1 ? '<em>Yarın</em>' : `<em>${n} gün kaldı</em>`;
   };
   const G = id => S.goals.find(g => g.id === id);
-  const KIND = { set: ['🗂️', 'Set'], box: ['📦', 'Kutu'], course: ['🎓', 'Eğitim'], book: ['📚', 'Kütüphane'], url: ['🔗', 'Bağlantı'] };
+  const KIND = { set: ['🗂️', 'Set'], box: ['📦', 'Kutu'], course: ['🎓', 'Eğitim'], book: ['📚', 'Çözümler'], url: ['🔗', 'Bağlantı'] };
   const I = d => `<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
   const X = '<path d="M6 6l12 12M18 6 6 18"/>';
 
