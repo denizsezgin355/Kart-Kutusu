@@ -136,3 +136,38 @@ export const SOLUTIONS = [
     s: ['Mitoz: 1 hücreden kromozom sayısı aynı kalan 2 hücre oluşur → 2 hücre, her biri 2n = 46', 'Mayoz: 1 hücreden kromozom sayısı yarıya inen 4 hücre oluşur → 4 hücre, her biri n = 23', 'Mayoz üreme hücreleri (gametler) için, mitoz büyüme ve onarım için gerçekleşir.'],
     a: 'Mitoz: 2 hücre × 46 · Mayoz: 4 hücre × 23' },
 ];
+
+// KİTAPLAR: Kütüphane sekmesinin iskeleti. Şimdilik Kart Kutusu'nun kendi taslak soru kitapları;
+// ileride gerçek kitaplar (yayıncı izniyle) aynı yapıya eklenecek.
+// Yapı: kitap → bölüm (ch) → alt bölüm (sec) → sayfa grubu (grp) → egzersizler (çözüm id'leri)
+const sec = (no, title, groups) => ({ no, title, groups: groups.map(([t, ex]) => ({ t, ex })) });
+export const BOOKS = [
+  { id: 'kk-mat', sub: 'mat', title: 'TYT–AYT Matematik: Adım Adım', ed: '1. baskı · 2026', by: 'Kart Kutusu', draft: true, col: ['#2f45ff', '#121a8a'],
+    ch: [
+      { no: 1, title: 'Sayılar ve denklemler', secs: [sec('1A', 'Denklemler', [['Alıştırmalar – 1A', ['m-denklem-1', 'm-sistem-1', 'm-ikinci-1']]]), sec('1B', 'Sözel problemler', [['Alıştırmalar – 1B', ['m-yuzde-1', 'm-yas-1']], ['Problemler – 1B', ['m-oran-1']]])] },
+      { no: 2, title: 'Sayma ve olasılık', secs: [sec('2A', 'Permütasyon', [['Alıştırmalar – 2A', ['m-perm-1']]]), sec('2B', 'Olasılık', [['Alıştırmalar – 2B', ['m-olasilik-1']]])] },
+      { no: 3, title: 'Logaritma ve analiz', secs: [sec('3A', 'Logaritma', [['Alıştırmalar – 3A', ['m-log-1']]]), sec('3B', 'Türev ve integral', [['Alıştırmalar – 3B', ['m-turev-1', 'm-integral-1']]])] },
+    ] },
+  { id: 'kk-geo', sub: 'geo', title: 'Geometri: Temelden Sınava', ed: '1. baskı · 2026', by: 'Kart Kutusu', draft: true, col: ['#0f8a4a', '#0a4f2c'],
+    ch: [
+      { no: 1, title: 'Üçgenler', secs: [sec('1A', 'Açılar', [['Alıştırmalar – 1A', ['g-aci-1']]]), sec('1B', 'Dik üçgen', [['Alıştırmalar – 1B', ['g-pisagor-1']]])] },
+      { no: 2, title: 'Dörtgenler ve çember', secs: [sec('2A', 'Dikdörtgen', [['Alıştırmalar – 2A', ['g-dikdortgen-1']]]), sec('2B', 'Daire', [['Alıştırmalar – 2B', ['g-daire-1']]])] },
+    ] },
+  { id: 'kk-fiz', sub: 'fiz', title: 'Fizik: Formülden Çözüme', ed: '1. baskı · 2026', by: 'Kart Kutusu', draft: true, col: ['#ff6b57', '#9a2c1d'],
+    ch: [
+      { no: 1, title: 'Hareket ve kuvvet', secs: [sec('1A', 'Kinematik', [['Alıştırmalar – 1A', ['f-hareket-1', 'f-serbest-1']]]), sec('1B', 'Dinamik ve basınç', [['Alıştırmalar – 1B', ['f-newton-1', 'f-basinc-1']]])] },
+      { no: 2, title: 'İş ve enerji', secs: [sec('2A', 'Kinetik enerji', [['Alıştırmalar – 2A', ['f-enerji-1']]])] },
+      { no: 3, title: 'Elektrik', secs: [sec('3A', 'Ohm yasası', [['Alıştırmalar – 3A', ['f-ohm-1']]]), sec('3B', 'Direnç bağlama', [['Problemler – 3B', ['f-paralel-1']]])] },
+    ] },
+  { id: 'kk-kim', sub: 'kim', title: 'Kimya: Mol\'den pH\'a', ed: '1. baskı · 2026', by: 'Kart Kutusu', draft: true, col: ['#7a3cff', '#3b1680'],
+    ch: [
+      { no: 1, title: 'Mol kavramı ve gazlar', secs: [sec('1A', 'Mol', [['Alıştırmalar – 1A', ['k-mol-1']]]), sec('1B', 'Gazlar', [['Alıştırmalar – 1B', ['k-gaz-1']]])] },
+      { no: 2, title: 'Kimyasal tepkimeler', secs: [sec('2A', 'Denkleştirme', [['Alıştırmalar – 2A', ['k-denk-1']]]), sec('2B', 'Stokiyometri', [['Problemler – 2B', ['k-stok-1']]])] },
+      { no: 3, title: 'Çözeltiler, asitler ve bazlar', secs: [sec('3A', 'Derişim', [['Alıştırmalar – 3A', ['k-molar-1']]]), sec('3B', 'pH', [['Alıştırmalar – 3B', ['k-ph-1']]])] },
+    ] },
+  { id: 'kk-bio', sub: 'bio', title: 'Biyoloji: Hücreden Kalıtıma', ed: '1. baskı · 2026', by: 'Kart Kutusu', draft: true, col: ['#e0a800', '#7a5a00'],
+    ch: [
+      { no: 1, title: 'Hücre ve DNA', secs: [sec('1A', 'DNA', [['Alıştırmalar – 1A', ['b-dna-1']]]), sec('1B', 'Hücre bölünmesi', [['Alıştırmalar – 1B', ['b-mitoz-1']]])] },
+      { no: 2, title: 'Kalıtım', secs: [sec('2A', 'Mendel genetiği', [['Alıştırmalar – 2A', ['b-mendel-1']]]), sec('2B', 'Kan grupları', [['Problemler – 2B', ['b-kan-1']]])] },
+    ] },
+];

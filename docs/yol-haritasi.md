@@ -7,8 +7,9 @@ Hesap, ödeme, mağaza ve resmi süreçler projenin **sonuna** bırakıldı.
 - [x] Kutular, setler, aralıklı tekrar, karışık tekrar, zorlandıkların
 - [x] Eğitimlerim (Almanca A1–C1 ücretsiz; ileride her eğitimin tanıtım bölümü ücretsiz)
 - [x] Hazır setler (28 set / 793 kart), karşılama akışı, başarılar
-- [x] Kütüphane sekmeleri: Aktiviteler, Sınıflar (bağlantıyla), Uygulama testleri, Çözümlü sorular
-- [ ] Daha fazla hazır set ve çözümlü soru
+- [x] Kutular sayfası sekmeleri: Aktiviteler, Sınıflar (bağlantıyla), Uygulama testleri, Kütüphane (kitap çözümleri iskeleti)
+- [ ] Daha fazla hazır set
+- [ ] Kütüphane'yi yüksek içerikli kitaplarla doldurmak (yayıncılarla lisans anlaşması ya da özgün kitaplar; kapak, ISBN, yazar bilgileri; şu an 5 taslak kitap)
 - [ ] Yeni eğitimler: İngilizce, YDS, KPSS (şu an "Yakında")
 
 ## Sona bırakılanlar

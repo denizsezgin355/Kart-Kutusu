@@ -385,7 +385,7 @@ function catCard(c,q=''){
   return `<button class="sc" data-pv="${esc(c.id)}"><span class="lv">${esc(c.level)}</span><b>${esc(c.title)}</b>
   <span class="meta">${esc([pair(c),c.cards.length+' kart'].filter(Boolean).join(' · '))}</span>
   <span class="ds">${esc(c.desc)}</span>
-  <span class="ft">${hit?`<em>${hit} kartta geçiyor</em>`:''}${mine?'<em class="ok">✓ Kütüphanende</em>':'<em>Hazır set</em>'}</span></button>`;
+  <span class="ft">${hit?`<em>${hit} kartta geçiyor</em>`:''}${mine?'<em class="ok">✓ Eklendi</em>':'<em>Hazır set</em>'}</span></button>`;
 }
 function mineCard(st){
   const m=mastery(st),d=due(st);
@@ -436,7 +436,7 @@ function setRow(st){
   const bx=boxOf(st);
   return `<div class="srow"><button class="sopen" data-open="${esc(st.id)}"><span class="rico" aria-hidden="true">${SETI}</span><span><b>${esc(st.title||'Adsız set')}</b><span class="meta">${st.cards.length} kart · ustalık %${mastery(st)}${due(st)?` · ${due(st)} tekrar`:''}${!libBox&&bx?` · 📦 ${esc(bx.title)}`:''}</span></span></button><button class="btn soft sm" data-pick="${esc(st.id)}">${bx?'Taşı':'Kutuya ekle'}</button></div>`;
 }
-const LT=[['boxes','Kutular'],['sets','Setler'],['act','Aktiviteler'],['class','Sınıflar'],['tests','Uygulama testleri'],['sol','Çözümlü sorular']];
+const LT=[['boxes','Kutular'],['sets','Setler'],['act','Aktiviteler'],['class','Sınıflar'],['tests','Uygulama testleri'],['sol','Kütüphane']];
 let clsOpen=null,setQ='',setSort='recent';
 const CLSI='<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 20a6 6 0 0 1 12 0"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14.2A5 5 0 0 1 21 19"/></svg>';
 const clsSets=c=>c.sids.map(id=>S.sets.find(s=>s.id===id)).filter(Boolean);
@@ -479,7 +479,7 @@ function lib(){
     v.querySelectorAll('[data-unc]').forEach(b=>b.onclick=()=>{cl.sids=cl.sids.filter(x=>x!==b.dataset.unc);save();lib()});
   }else{
     const t=LT.some(x=>x[0]===S.lt)?S.lt:'boxes';
-    v.innerHTML=`<div class="head"><div><h1>Kütüphanen</h1></div><div class="row">${dueIn(S.sets).length?`<button class="btn yel" id="lbRev">Bugünkü tekrarlar (${dueIn(S.sets).length})</button>`:''}${hardIn(S.sets).length?`<button class="btn" id="lbHard">Zorlandıkların (${hardIn(S.sets).length})</button>`:''}<button class="btn pri" id="lbNewS">+ Yeni set</button></div></div>
+    v.innerHTML=`<div class="head"><div><h1>Kutular</h1></div><div class="row">${dueIn(S.sets).length?`<button class="btn yel" id="lbRev">Bugünkü tekrarlar (${dueIn(S.sets).length})</button>`:''}${hardIn(S.sets).length?`<button class="btn" id="lbHard">Zorlandıkların (${hardIn(S.sets).length})</button>`:''}<button class="btn pri" id="lbNewS">+ Yeni set</button></div></div>
     <div class="ltabs" role="tablist">${LT.map(([k,n])=>`<button role="tab" aria-selected="${k===t}" data-lt="${k}" class="${k===t?'on':''}">${n}</button>`).join('')}</div>
     <div id="ltBody"></div>`;
     const b=$('ltBody');
@@ -519,7 +519,7 @@ function libSets(el){
   $('stQ').oninput=e=>{setQ=e.target.value;draw()};
   draw();
 }
-const ACTK={study:['📖','Çalıştın'],review:['🔁','Karışık tekrar'],test:['📝','Test'],sol:['✅','Çözüm inceledin'],class:['🎓','Sınıf']};
+const ACTK={study:['📖','Çalıştın'],review:['🔁','Karışık tekrar'],test:['📝','Test'],sol:['📚','Kitap çözümü'],class:['🎓','Sınıf']};
 function libAct(el){
   const days=week(S),tot=days.reduce((a,d)=>a+(d.xp||0),0);
   const groups=[];const today=new Date().toDateString(),yest=new Date(Date.now()-DAY).toDateString();
@@ -620,7 +620,7 @@ function home(){
   ${slides.length>1?`<button class="cnav prev" id="carP" aria-label="Önceki">‹</button><button class="cnav next" id="carN" aria-label="Sonraki">›</button><div class="dots" id="carD">${slides.map((_,i)=>`<i class="${i?'':'on'}"></i>`).join('')}</div>`:''}</div>
   ${streakCard()}
   <div class="shead"><h2>Buradan başlayın</h2></div>
-  <div class="starts"><button data-hlt="tests"><span aria-hidden="true">📝</span><b>Uygulama testleri</b><em>Setlerinden ya da hazır setlerden sınav ol</em></button><button data-hlt="sol"><span aria-hidden="true">✅</span><b>Çözümlü sorular</b><em>${P.count} soru, adım adım çözüm</em></button><button data-hlt="class"><span aria-hidden="true">👥</span><b>Sınıflar</b><em>Setleri grubunla bağlantıyla paylaş</em></button></div>
+  <div class="starts"><button data-hlt="tests"><span aria-hidden="true">📝</span><b>Uygulama testleri</b><em>Setlerinden ya da hazır setlerden sınav ol</em></button><button data-hlt="sol"><span aria-hidden="true">📚</span><b>Kütüphane</b><em>Kitap çözümleri, bölüm bölüm ve adım adım</em></button><button data-hlt="class"><span aria-hidden="true">👥</span><b>Sınıflar</b><em>Setleri grubunla bağlantıyla paylaş</em></button></div>
   <div class="shead"><h2>En yeniler</h2><button class="lnk" data-v2="lib">Tümü</button></div>
   <div class="rlist">${[...S.boxes].sort((a,b)=>(b.at||0)-(a.at||0)).slice(0,2).map(b=>`<button class="ri" data-hbox="${esc(b.id)}"><span class="rico bx" aria-hidden="true">${BOXI}</span><span><b>${esc(b.title)}</b><span class="meta">Kutu · ${inBox(b.id).length} set</span></span></button>`).join('')}${recent.slice(0,6).map(st=>`<button class="ri" data-open="${esc(st.id)}"><span class="rico" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="4" y="6" width="13" height="15" rx="2" transform="rotate(-8 10 13)"/><path d="M9 3.5h9a2 2 0 0 1 2 2V17"/></svg></span><span><b>${esc(st.title||'Adsız set')}</b><span class="meta">${st.cards.length} kart · ${boxOf(st)?'📦 '+esc(boxOf(st).title):by(st)}</span></span></button>`).join('')}
   <button class="ri" id="hNew"><span class="rico add" aria-hidden="true">+</span><span><b>Yeni set oluştur</b><span class="meta">Kendi kartlarını yaz</span></span></button></div>
@@ -680,7 +680,7 @@ function commCard(x){
   return `<button class="sc" data-cpv="${esc(x.id)}"><b>${esc(x.title)}</b>
   <span class="meta">${esc([pair({from:x.from_lang,to:x.to_lang}),x.card_count+' kart'].filter(Boolean).join(' · '))}</span>
   ${x.description?`<span class="ds">${esc(x.description)}</span>`:''}
-  <span class="ft"><em>@${esc(x.author_name||'anonim')}</em>${x.copies?`<em>${x.copies} kez eklendi</em>`:''}${local?'<em class="ok">✓ Kütüphanende</em>':''}</span></button>`;
+  <span class="ft"><em>@${esc(x.author_name||'anonim')}</em>${x.copies?`<em>${x.copies} kez eklendi</em>`:''}${local?'<em class="ok">✓ Eklendi</em>':''}</span></button>`;
 }
 async function loadComm(el,q,limit=24){
   const n=++commReq;

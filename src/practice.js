@@ -1,5 +1,5 @@
-// Uygulama testleri (setlerden ya da hazır setlerden sınav) ve adım adım çözümlü sorular.
-import { SOLUTIONS, SUBJECTS } from './solutions.js';
+// Uygulama testleri (setlerden ya da hazır setlerden sınav) ve Kütüphane (kitap çözümleri, adım adım).
+import { SOLUTIONS, SUBJECTS, BOOKS } from './solutions.js';
 
 export function initPractice(x) {
   const { $, esc, shuf, norm, fold, S, save, toast, tap, sfx, gain, grade, CATALOG, CATEGORIES, log, sources } = x;
@@ -7,6 +7,7 @@ export function initPractice(x) {
   S.tests = Array.isArray(S.tests) ? S.tests : [];
   S.solSeen = Array.isArray(S.solSeen) ? S.solSeen : [];
   S.solSaved = Array.isArray(S.solSaved) ? S.solSaved : [];
+  S.bookSaved = Array.isArray(S.bookSaved) ? S.bookSaved : [];
   const TO = Object.assign({ n: 10, mc: true, wr: true, tf: true, time: false, src: 'all' }, S.tOpt); S.tOpt = TO;
 
   /* ---------- TEST OLUŞTURMA ---------- */
@@ -123,60 +124,99 @@ export function initPractice(x) {
     if (b) { e.preventDefault(); b.click(); }
   });
 
-  /* ---------- ÇÖZÜMLÜ SORULAR ---------- */
+  /* ---------- KÜTÜPHANE: kitaplar → bölümler → egzersizler → adım adım çözüm ---------- */
   const subName = k => (SUBJECTS.find(s => s[0] === k) || [, ''])[1];
+  const sol = id => SOLUTIONS.find(s => s.id === id);
+  const bookOf = id => BOOKS.find(b => b.ch.some(c => c.secs.some(s => s.groups.some(g => g.ex.includes(id)))));
+  const bookCount = b => b.ch.reduce((a, c) => a + c.secs.reduce((x, s) => x + s.groups.reduce((y, g) => y + g.ex.length, 0), 0), 0);
+  const where = id => { for (const b of BOOKS) for (const c of b.ch) for (const s of c.secs) for (const g of s.groups) { const i = g.ex.indexOf(id); if (i >= 0) return { b, c, s, g, i }; } return null; };
+  let bookId = null, chI = 0, secI = 0, grpI = 0;
+  const cover = (b, big) => `<span class="bcov ${big ? 'big' : ''}" style="--c1:${b.col[0]};--c2:${b.col[1]}" aria-hidden="true"><em>${esc(subName(b.sub))}</em><b>${esc(b.title)}</b><i>${esc(b.by)}</i></span>`;
+  function bookCard(b) {
+    return `<button class="bkc" data-book="${esc(b.id)}">${cover(b)}<span class="bki"><b>${esc(b.title)}</b><span class="meta">${esc(b.ed)}</span><span class="meta">${esc(b.by)}</span><span class="bkt"><span class="chip">✓ ${bookCount(b)} çözüm</span>${b.draft ? '<span class="chip dr">Taslak</span>' : ''}</span></span></button>`;
+  }
   function solCard(s) {
-    return `<button class="solc" data-sol="${esc(s.id)}"><span class="solt"><span class="lv">${esc(s.lv)}</span><em>${esc(subName(s.sub))}</em>${S.solSaved.includes(s.id) ? '<i aria-label="Kaydedildi">★</i>' : ''}</span><b>${esc(s.title)}</b><span class="ds">${esc(s.q)}</span><span class="meta">✓ ${s.s.length} adımlı çözüm</span></button>`;
+    const w = where(s.id);
+    return `<button class="solc" data-sol="${esc(s.id)}"><span class="solt"><span class="lv">${esc(s.lv)}</span><em>${esc(subName(s.sub))}</em>${S.solSaved.includes(s.id) ? '<i aria-label="Kaydedildi">★</i>' : ''}</span><b>${w ? `Egzersiz ${w.s.no}-${w.i + 1}` : esc(s.title)}</b><span class="ds">${esc(s.q)}</span><span class="meta">${w ? esc(w.b.title) + ' · ' : ''}${s.s.length} adım</span></button>`;
   }
   function solList(el, redraw) {
     const q = fold(solQ.trim());
-    const list = SOLUTIONS.filter(s => (solSub === 'all' || s.sub === solSub) && (!q || fold([s.title, s.q, s.lv, subName(s.sub), ...s.s].join(' ')).includes(q)));
-    const seen = S.solSeen.map(id => SOLUTIONS.find(s => s.id === id)).filter(Boolean).slice(0, 4);
-    const saved = S.solSaved.map(id => SOLUTIONS.find(s => s.id === id)).filter(Boolean);
-    el.innerHTML = `<section class="solhero"><div><h2>Adım adım çözümlü sorular</h2><ul><li>Her adım ayrı ayrı açıklanır</li><li>TYT, AYT ve LGS konularından seçilmiş sorular</li><li>Kendi kendine dene, takıldığında bir sonraki adımı aç</li></ul></div>
-      <form class="search" id="solF" role="search"><input id="solQ" type="search" placeholder="Soru, konu ya da formül ara (ör. türev, mol, Pisagor)" aria-label="Çözümlerde ara" autocomplete="off" value="${esc(solQ)}"></form></section>
-    ${!q && seen.length ? `<div class="shead"><h2>En son açtıkların</h2></div><div class="solg">${seen.map(solCard).join('')}</div>` : ''}
-    ${!q && saved.length ? `<div class="shead"><h2>Kaydettiklerin</h2></div><div class="solg">${saved.map(solCard).join('')}</div>` : ''}
+    const books = BOOKS.filter(b => (solSub === 'all' || b.sub === solSub) && (!q || fold([b.title, b.by, subName(b.sub), ...b.ch.flatMap(c => [c.title, ...c.secs.map(s => s.title)])].join(' ')).includes(q)));
+    const hits = q ? SOLUTIONS.filter(s => (solSub === 'all' || s.sub === solSub) && fold([s.title, s.q, s.lv, ...s.s].join(' ')).includes(q)) : [];
+    const seen = S.solSeen.map(sol).filter(Boolean).slice(0, 4);
+    const saved = S.bookSaved.map(id => BOOKS.find(b => b.id === id)).filter(Boolean);
+    el.innerHTML = `<section class="solhero"><div><h2>Güvenebileceğin kitap çözümlerini bul</h2><ul><li>Ayrıntılı, adım adım açıklamalar</li><li>Bölüm, alt bölüm ve egzersiz düzeninde</li><li>Kendin dene, takıldığında bir sonraki adımı aç</li></ul></div>
+      <form class="search" id="solF" role="search"><input id="solQ" type="search" placeholder="Kitaplarda, konularda ve sorularda ara" aria-label="Kütüphanede ara" autocomplete="off" value="${esc(solQ)}"></form></section>
+    ${!q && seen.length ? `<div class="shead"><h2>En son açıklamalar</h2></div><div class="solg">${seen.map(solCard).join('')}</div>` : ''}
+    ${!q && saved.length ? `<div class="shead"><h2>Kaydettiğin kitaplar</h2></div><div class="bkg">${saved.map(bookCard).join('')}</div>` : ''}
     <div class="shead"><h2>Konuya göre bul</h2></div>
     <div class="utabs">${SUBJECTS.map(([k, n]) => `<button data-sub="${k}" class="${solSub === k ? 'on' : ''}">${n}</button>`).join('')}</div>
-    <div class="solg" id="solR">${list.map(solCard).join('') || '<p class="muted">Sonuç yok. Başka bir kelime dene.</p>'}</div>`;
+    ${books.length ? `<div class="bkg">${books.map(bookCard).join('')}</div>` : q ? '' : '<p class="muted">Bu konuda henüz kitap yok.</p>'}
+    ${q ? `<div class="shead"><h2>Sorular (${hits.length})</h2></div>${hits.length ? `<div class="solg">${hits.map(solCard).join('')}</div>` : '<p class="muted">Eşleşen soru yok. Başka bir kelime dene.</p>'}` : ''}
+    <p class="muted bknote">Kütüphane taslak aşamasında: buradaki kitaplar Kart Kutusu'nun kendi örnek kitaplarıdır. Yeni kitaplar eklendikçe aynı düzende görünecek.</p>`;
     let t = null;
     $('solQ').oninput = e => { solQ = e.target.value; clearTimeout(t); t = setTimeout(() => { const p = e.target.selectionStart; solList(el, redraw); $('solQ').focus(); $('solQ').setSelectionRange(p, p); }, 200); };
     $('solF').onsubmit = e => { e.preventDefault(); $('solQ').blur(); };
     el.querySelectorAll('[data-sub]').forEach(b => b.onclick = () => { solSub = b.dataset.sub; solList(el, redraw); });
     el.querySelectorAll('[data-sol]').forEach(b => b.onclick = () => { openSol(b.dataset.sol); redraw(); });
+    el.querySelectorAll('[data-book]').forEach(b => b.onclick = () => { openBook(b.dataset.book); redraw(); });
+  }
+  function openBook(id) { bookId = id; chI = 0; secI = 0; grpI = 0; }
+  function bookView(v, back) {
+    const b = BOOKS.find(x => x.id === bookId); if (!b) { bookId = null; return back(); }
+    const saved = S.bookSaved.includes(b.id);
+    const c = b.ch[chI], s = c && c.secs[secI], g = s && s.groups[grpI];
+    v.innerHTML = `<nav class="crumb"><button id="bkX">Kütüphane</button><span>/</span><button id="bkS">${esc(subName(b.sub))}</button></nav>
+    <section class="bkhead">${cover(b, true)}<div><h1>${esc(b.title)}</h1><p><b>${esc(b.ed)}</b></p><p>${esc(b.by)}</p>${b.draft ? '<p><span class="chip dr">Taslak kitap</span></p>' : ''}</div>
+    <div class="bkact"><button class="ib ${saved ? 'on' : ''}" id="bkSave" aria-label="${saved ? 'Kaydedildi' : 'Kaydet'}" title="${saved ? 'Kaydedildi' : 'Kaydet'}"><svg viewBox="0 0 24 24" width="20" height="20" fill="${saved ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4z"/></svg></button></div></section>
+    <div class="shead"><h2>Kitap çözümleri</h2><span class="chip">✓ ${bookCount(b)} çözüm</span></div>
+    <div class="chs">${b.ch.map((ch, i) => `<div class="ch ${i === chI ? 'open' : ''}"><button class="chh" data-ch="${i}" aria-expanded="${i === chI}"><span><b>Bölüm ${ch.no}:</b> ${esc(ch.title)}</span><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+      ${i === chI ? `<div class="chb"><div class="col">${ch.secs.map((x, k) => `<button data-sec="${k}" class="${k === secI ? 'on' : ''}"><b>Alt bölüm ${esc(x.no)}:</b> ${esc(x.title)}</button>`).join('')}</div>
+      <div class="col">${s ? s.groups.map((x, k) => `<button data-grp="${k}" class="${k === grpI ? 'on' : ''}">${esc(x.t)}</button>`).join('') : ''}</div>
+      <div class="col exs">${g ? g.ex.map((id, k) => `<button data-ex="${esc(id)}">Egzersiz ${k + 1}${S.solSeen.includes(id) ? ' <i aria-label="Açıldı">✓</i>' : ''}</button>`).join('') : ''}</div></div>` : ''}</div>`).join('')}</div>`;
+    const re = () => bookView(v, back);
+    $('bkX').onclick = () => { bookId = null; back(); };
+    $('bkS').onclick = () => { solSub = b.sub; bookId = null; back(); };
+    $('bkSave').onclick = () => { S.bookSaved = saved ? S.bookSaved.filter(z => z !== b.id) : [b.id, ...S.bookSaved]; save(); tap(true); toast(saved ? 'Kitap kayıtlardan çıkarıldı' : 'Kitap kaydedildi'); re(); };
+    v.querySelectorAll('[data-ch]').forEach(x => x.onclick = () => { const i = +x.dataset.ch; chI = chI === i ? -1 : i; secI = 0; grpI = 0; re(); });
+    v.querySelectorAll('[data-sec]').forEach(x => x.onclick = () => { secI = +x.dataset.sec; grpI = 0; re(); });
+    v.querySelectorAll('[data-grp]').forEach(x => x.onclick = () => { grpI = +x.dataset.grp; re(); });
+    v.querySelectorAll('[data-ex]').forEach(x => x.onclick = () => { openSol(x.dataset.ex); solView(v, back); window.scrollTo(0, 0); });
   }
   function openSol(id) {
-    const s = SOLUTIONS.find(z => z.id === id); if (!s) return;
+    const s = sol(id); if (!s) return;
     solId = id; solStep = 0;
+    const w = where(id); if (w) { bookId = w.b.id; chI = w.b.ch.indexOf(w.c); secI = w.c.secs.indexOf(w.s); grpI = w.s.groups.indexOf(w.g); }
     S.solSeen = [id, ...S.solSeen.filter(z => z !== id)].slice(0, 12);
-    log('sol', s.title, { sol: id }); save();
+    log('sol', w ? `${w.b.title} · Egzersiz ${w.s.no}-${w.i + 1}` : s.title, { sol: id }); save();
   }
   function solView(v, back) {
-    const s = SOLUTIONS.find(z => z.id === solId);
+    const s = sol(solId);
     if (!s) { solId = null; return back(); }
-    const all = solStep >= s.s.length, saved = S.solSaved.includes(s.id);
-    const sim = shuf(SOLUTIONS.filter(z => z.sub === s.sub && z.id !== s.id)).slice(0, 3);
-    v.innerHTML = `<div class="ltop"><button class="btn ghost" id="sX">← Çözümlü sorular</button><span class="sp"></span><button class="btn ${saved ? 'yel' : ''}" id="sSave">${saved ? '★ Kaydedildi' : '☆ Kaydet'}</button></div>
-    <div class="head"><div><p class="hi">${esc(subName(s.sub))} · ${esc(s.lv)}</p><h1>${esc(s.title)}</h1></div></div>
+    const w = where(s.id), all = solStep >= s.s.length, saved = S.solSaved.includes(s.id);
+    const nxt = w && w.g.ex[w.i + 1], prv = w && w.g.ex[w.i - 1];
+    v.innerHTML = `<nav class="crumb"><button id="sX">Kütüphane</button>${w ? `<span>/</span><button id="sB">${esc(w.b.title)}</button><span>/</span><span>Bölüm ${w.c.no} · ${esc(w.s.no)}</span>` : ''}</nav>
+    <div class="head"><div><p class="hi">${w ? esc(w.g.t) : esc(subName(s.sub))} · ${esc(s.lv)}</p><h1>${w ? `Egzersiz ${w.i + 1}` : ''} <span class="soln">${esc(s.title)}</span></h1></div><div class="row"><button class="btn ${saved ? 'yel' : ''}" id="sSave">${saved ? '★ Kaydedildi' : '☆ Kaydet'}</button></div></div>
     <section class="panel solq"><span class="qt">Soru</span><p>${esc(s.q)}</p></section>
     <div class="steps">${s.s.map((t, i) => i < solStep ? `<div class="step"><span class="no">Adım ${i + 1}</span><p>${esc(t)}</p></div>` : '').join('')}
     ${all ? `<div class="step ans"><span class="no">Sonuç</span><p>${esc(s.a)}</p></div>` : `<div class="step next"><p class="muted">${solStep ? 'Bir sonraki adımı tahmin etmeye çalış, sonra aç.' : 'Önce kendin çözmeyi dene. Takılırsan adımları tek tek aç.'}</p><div class="row"><button class="btn pri" id="sNext">${solStep ? 'Sonraki adım' : 'İlk adımı göster'} (${solStep + 1}/${s.s.length})</button><button class="btn ghost" id="sAll">Tüm çözümü göster</button></div></div>`}</div>
     ${all ? `<div class="row solok"><span class="muted">Bu çözüm işine yaradı mı?</span><button class="btn soft sm" data-fb="1">👍 Anladım</button><button class="btn soft sm" data-fb="0">🤔 Hâlâ karışık</button></div>` : ''}
-    ${sim.length ? `<div class="shead"><h2>Benzer sorular</h2></div><div class="solg">${sim.map(solCard).join('')}</div>` : ''}`;
-    $('sX').onclick = () => { solId = null; back(); };
+    ${w ? `<div class="row exnav"><button class="btn" id="sPrev" ${prv ? '' : 'disabled'}>← Önceki egzersiz</button><span class="sp"></span><button class="btn" id="sNx" ${nxt ? '' : 'disabled'}>Sonraki egzersiz →</button></div>` : ''}`;
+    $('sX').onclick = () => { solId = null; bookId = null; back(); };
+    if ($('sB')) $('sB').onclick = () => { solId = null; back(); };
     $('sSave').onclick = () => { S.solSaved = saved ? S.solSaved.filter(z => z !== s.id) : [s.id, ...S.solSaved]; save(); tap(true); solView(v, back); };
     if ($('sNext')) $('sNext').onclick = () => { solStep++; sfx('flip'); if (solStep >= s.s.length) gain(1); solView(v, back); };
     if ($('sAll')) $('sAll').onclick = () => { solStep = s.s.length; gain(1); solView(v, back); };
-    v.querySelectorAll('[data-fb]').forEach(b => b.onclick = () => { toast(b.dataset.fb === '1' ? 'Süper! Benzer bir soruyla pekiştir 💪' : 'Adımları tekrar oku; takıldığın adımı Defter\'e not alabilirsin.'); });
-    v.querySelectorAll('[data-sol]').forEach(b => b.onclick = () => { openSol(b.dataset.sol); solView(v, back); window.scrollTo(0, 0); });
+    if ($('sPrev')) $('sPrev').onclick = () => { if (prv) { openSol(prv); solView(v, back); } };
+    if ($('sNx')) $('sNx').onclick = () => { if (nxt) { openSol(nxt); solView(v, back); } };
+    v.querySelectorAll('[data-fb]').forEach(b => b.onclick = () => { toast(b.dataset.fb === '1' ? 'Süper! Sonraki egzersizle pekiştir 💪' : 'Adımları tekrar oku; takıldığın adımı Defter\'e not alabilirsin.'); });
   }
 
   return {
-    busy: () => !!T || !!solId,
-    full(v, back) { if (T) return runner(v, back); if (solId) return solView(v, back); },
-    tests: builder, sols: solList, openSol, closeSol() { solId = null; },
+    busy: () => !!T || !!solId || !!bookId,
+    full(v, back) { if (T) return runner(v, back); if (solId) return solView(v, back); if (bookId) return bookView(v, back); },
+    tests: builder, sols: solList, openSol, closeSol() { solId = null; bookId = null; },
     startFrom(title, sets) { return start(title, libPool(sets), TO.n, 'lib'); },
-    count: SOLUTIONS.length,
+    count: SOLUTIONS.length, books: BOOKS.length,
   };
 }
