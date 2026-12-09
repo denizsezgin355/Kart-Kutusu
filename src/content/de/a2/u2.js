@@ -108,7 +108,7 @@ export default {
   },
 
   listening: {
-    title: 'Ein neuer Job', scene: 'office', cast: { A: 'max', B: 'elif' },
+    title: 'Ein neuer Job', cast: { A: 'max', B: 'elif' },
     lines: [
       ['A', 'Willkommen im Copyshop, Elif! Ich bin Max. Ich mache das hier seit zwei Jahren – neben dem Studium.', 'Fotokopi dükkânına hoş geldin, Elif! Ben Max. Bu işi iki yıldır yapıyorum – okulun yanında.'],
       ['B', 'Hallo Max! Ich bin ein bisschen nervös, weil heute mein erster Tag ist.', 'Selam Max! Biraz gerginim, çünkü bugün ilk günüm.'],

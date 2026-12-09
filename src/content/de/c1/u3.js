@@ -104,7 +104,7 @@ export default {
   },
 
   listening: {
-    title: 'Ein Missverständnis', scene: 'office', cast: { A: 'mehmet', B: 'schmidt' },
+    title: 'Ein Missverständnis', cast: { A: 'mehmet', B: 'schmidt' },
     lines: [
       ['A', 'Herr Schmidt, haben Sie mal einen Moment? Ich glaube, es gab ein Missverständnis.', 'Bay Schmidt, bir dakikanız var mı? Sanırım bir yanlış anlama oldu.'],
       ['B', 'Natürlich. Was ist denn passiert?', 'Tabii. Ne oldu ki?'],

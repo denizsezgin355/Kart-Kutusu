@@ -110,7 +110,7 @@ export default {
   },
 
   listening: {
-    title: 'Pläne für die Zukunft', scene: 'park', cast: { A: 'elif', B: 'jonas' },
+    title: 'Pläne für die Zukunft', cast: { A: 'elif', B: 'jonas' },
     lines: [
       ['A', 'Jonas, was wirst du nach dem Studium machen?', 'Jonas, okuldan sonra ne yapacaksın?'],
       ['B', 'Ich werde wahrscheinlich nach Wien zurückgehen. Meine Familie wohnt dort.', 'Muhtemelen Viyana’ya döneceğim. Ailem orada yaşıyor.'],

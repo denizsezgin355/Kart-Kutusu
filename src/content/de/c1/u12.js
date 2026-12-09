@@ -116,7 +116,7 @@ export default {
   },
 
   listening: {
-    title: 'Das erste Kundengespräch', scene: 'office', cast: { A: 'weber', B: 'jonas', C: 'elif' },
+    title: 'Das erste Kundengespräch', cast: { A: 'weber', B: 'jonas', C: 'elif' },
     lines: [
       ['A', 'Wir nehmen Bezug auf Ihren Kostenvoranschlag. Der Tagessatz erscheint uns etwas hoch.', 'Maliyet teklifinize atıfta bulunuyoruz. Günlük ücret bize biraz yüksek görünüyor.'],
       ['B', 'Das verstehe ich. Allerdings beinhaltet er nicht nur die Übersetzung, sondern auch die kulturelle Anpassung.', 'Anlıyorum. Ancak bu sadece çeviriyi değil, kültürel uyarlamayı da kapsıyor.'],

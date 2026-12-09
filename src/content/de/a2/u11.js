@@ -128,7 +128,7 @@ export default {
   },
 
   listening: {
-    title: 'Elif schreibt ihren Lebenslauf', scene: 'home', cast: { A: 'selin', B: 'elif' },
+    title: 'Elif schreibt ihren Lebenslauf', cast: { A: 'selin', B: 'elif' },
     lines: [
       ['A', 'Was machst du da? Schreibst du deine Bewerbung?', 'Ne yapıyorsun? Başvurunu mu yazıyorsun?'],
       ['B', 'Ja, für ein Praktikum bei „Nordlicht“. Kannst du meinen Lebenslauf lesen?', 'Evet, “Nordlicht”te bir staj için. Özgeçmişimi okuyabilir misin?'],

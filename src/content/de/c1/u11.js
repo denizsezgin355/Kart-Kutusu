@@ -110,7 +110,7 @@ export default {
   },
 
   listening: {
-    title: 'Nach der Sitzung', scene: 'office', cast: { A: 'jonas', B: 'elif' },
+    title: 'Nach der Sitzung', cast: { A: 'jonas', B: 'elif' },
     lines: [
       ['A', 'Ehrlich gesagt, ich verstehe die Aufregung nicht. Menschen sind doch auch voreingenommen.', 'Açıkçası bu heyecanı anlamıyorum. İnsanlar da önyargılı sonuçta.'],
       ['B', 'Stimmt. Aber einen Menschen kann man fragen, warum er so entschieden hat. Eine KI kann das oft nicht erklären.', 'Doğru. Ama bir insana neden böyle karar verdiğini sorabilirsin. Bir yapay zekâ bunu çoğu zaman açıklayamaz.'],

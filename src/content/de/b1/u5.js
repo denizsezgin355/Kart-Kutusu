@@ -103,7 +103,7 @@ export default {
   },
 
   listening: {
-    title: 'Der Drucker streikt', scene: 'office', cast: { A: 'elif', B: 'max' },
+    title: 'Der Drucker streikt', cast: { A: 'elif', B: 'max' },
     lines: [
       ['A', 'Max, kannst du mir helfen? Der Drucker funktioniert schon wieder nicht.', 'Max, yardım edebilir misin? Yazıcı yine çalışmıyor.'],
       ['B', 'Hast du schon versucht, ihn aus- und wieder einzuschalten?', 'Kapatıp yeniden açmayı denedin mi?'],

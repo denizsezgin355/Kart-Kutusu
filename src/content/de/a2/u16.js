@@ -126,7 +126,7 @@ export default {
   },
 
   listening: {
-    title: 'Auf dem Weihnachtsmarkt', scene: 'street', cast: { A: 'anna', B: 'elif' },
+    title: 'Auf dem Weihnachtsmarkt', cast: { A: 'anna', B: 'elif' },
     lines: [
       ['A', 'Na, wie gefällt dir dein erster Weihnachtsmarkt?', 'Eee, ilk Noel pazarını nasıl buldun?'],
       ['B', 'Super! Die Stimmung ist so festlich. Und es riecht überall nach Zimt.', 'Süper! Hava çok bayramsı. Her yer tarçın kokuyor.'],

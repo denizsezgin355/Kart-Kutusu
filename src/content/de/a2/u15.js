@@ -123,7 +123,7 @@ export default {
   },
 
   listening: {
-    title: 'Wohin fahren wir?', scene: 'cafe', cast: { A: 'jonas', B: 'selin', C: 'elif' },
+    title: 'Wohin fahren wir?', cast: { A: 'jonas', B: 'selin', C: 'elif' },
     lines: [
       ['A', 'Also, ich finde den Campingplatz am besten. Er ist am günstigsten!', 'Bence en iyisi kamp alanı. En ucuzu o!'],
       ['B', 'Aber im Mai ist es nachts noch kalt. Die Ferienwohnung ist viel bequemer.', 'Ama mayısta geceleri hâlâ soğuk. Tatil evi çok daha rahat.'],

@@ -111,7 +111,7 @@ export default {
   },
 
   listening: {
-    title: 'Das neue Handy', scene: 'home', cast: { A: 'becker', B: 'elif' },
+    title: 'Das neue Handy', cast: { A: 'becker', B: 'elif' },
     lines: [
       ['A', 'Elif, hast du kurz Zeit? Ich habe ein neues Handy und weiß nicht, wie es funktioniert.', 'Elif, bir dakikan var mı? Yeni bir telefonum var ve nasıl çalıştığını bilmiyorum.'],
       ['B', 'Klar, Herr Becker! Was möchten Sie denn machen?', 'Tabii, Bay Becker! Ne yapmak istiyorsunuz?'],

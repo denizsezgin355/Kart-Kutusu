@@ -140,7 +140,7 @@ export default {
   },
 
   listening: {
-    title: 'Bei Jonas', scene: 'home', cast: { A: 'jonas', B: 'elif', C: 'selin' },
+    title: 'Bei Jonas', cast: { A: 'jonas', B: 'elif', C: 'selin' },
     lines: [
       ['A', 'Hallo, kommt rein! Schön, dass ihr da seid.', 'Merhaba, girin içeri! İyi ki geldiniz.'],
       ['B', 'Alles Gute zum Geburtstag, Jonas! Die Blumen sind für dich.', 'İyi ki doğdun, Jonas! Çiçekler senin için.'],

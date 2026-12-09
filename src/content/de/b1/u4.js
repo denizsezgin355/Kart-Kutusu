@@ -104,7 +104,7 @@ export default {
   },
 
   listening: {
-    title: 'Was würdest du tun?', scene: 'cafe', cast: { A: 'anna', B: 'elif' },
+    title: 'Was würdest du tun?', cast: { A: 'anna', B: 'elif' },
     lines: [
       ['A', 'Elif, ich brauche deinen Rat. Mein Freund bekommt ein Jobangebot in München.', 'Elif, tavsiyene ihtiyacım var. Erkek arkadaşıma Münih’ten bir iş teklifi geliyor.'],
       ['B', 'Das ist doch toll! Oder nicht?', 'Bu harika değil mi! Yoksa değil mi?'],

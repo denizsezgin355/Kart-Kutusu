@@ -150,7 +150,7 @@ export default {
   },
 
   listening: {
-    title: 'Wo ist die Bibliothek?', scene: 'street', cast: { A: 'elif', B: 'schmidt' },
+    title: 'Wo ist die Bibliothek?', cast: { A: 'elif', B: 'schmidt' },
     lines: [
       ['A', 'Entschuldigung! Wissen Sie, wo die Bibliothek ist?', 'Affedersiniz! Kütüphanenin nerede olduğunu biliyor musunuz?'],
       ['B', 'Die Bibliothek? Ja, die ist nicht weit. Gehen Sie hier geradeaus bis zur Ampel.', 'Kütüphane mi? Evet, uzak değil. Buradan trafik ışığına kadar dümdüz gidin.'],

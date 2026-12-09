@@ -108,7 +108,7 @@ export default {
   },
 
   listening: {
-    title: 'Nach dem Spiel', scene: 'park', cast: { A: 'jonas', B: 'max' },
+    title: 'Nach dem Spiel', cast: { A: 'jonas', B: 'max' },
     lines: [
       ['A', 'Was für ein Spiel! Wir haben sowohl gut verteidigt als auch schöne Tore geschossen.', 'Ne maçtı! Hem iyi savunma yaptık hem de güzel goller attık.'],
       ['B', 'Ja, aber ich habe mich am Knie verletzt. Ich kann es weder strecken noch beugen.', 'Evet, ama dizimi sakatladım. Ne düzeltebiliyorum ne bükebiliyorum.'],

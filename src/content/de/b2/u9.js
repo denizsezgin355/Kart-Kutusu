@@ -112,7 +112,7 @@ export default {
   },
 
   listening: {
-    title: 'Das erste Teammeeting', scene: 'office', cast: { A: 'elif', B: 'jonas', C: 'becker' },
+    title: 'Das erste Teammeeting', cast: { A: 'elif', B: 'jonas', C: 'becker' },
     lines: [
       ['C', 'Liebes Team, ab heute übernimmt Frau Yılmaz die Teamleitung. Ich bin sicher, sie wird das hervorragend machen.', 'Sevgili ekip, bugünden itibaren ekip liderliğini Bayan Yılmaz üstleniyor. Bunu mükemmel yapacağından eminim.'],
       ['A', 'Danke. Mir ist wichtig, dass alle ihre Meinung zum Ausdruck bringen können. Meine Tür steht immer offen.', 'Teşekkürler. Herkesin fikrini ifade edebilmesi benim için önemli. Kapım her zaman açık.'],

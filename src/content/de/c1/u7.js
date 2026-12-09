@@ -101,7 +101,7 @@ export default {
   },
 
   listening: {
-    title: 'Interview: Faire Kleidung', scene: 'shop', cast: { A: 'becker', B: 'aylin' },
+    title: 'Interview: Faire Kleidung', cast: { A: 'becker', B: 'aylin' },
     lines: [
       ['A', 'Frau Aydın, Sie verkaufen nur fair produzierte Kleidung. Warum?', 'Bayan Aydın, sadece adil üretilmiş giysiler satıyorsunuz. Neden?'],
       ['B', 'Billige Kleidung ist nur deshalb so billig, weil jemand anderes den Preis bezahlt – meistens Arbeiterinnen in Schwellenländern.', 'Ucuz giysiler sadece fiyatını başka biri ödediği için bu kadar ucuz – çoğunlukla gelişmekte olan ülkelerdeki kadın işçiler.'],

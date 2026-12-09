@@ -111,7 +111,7 @@ export default {
   },
 
   listening: {
-    title: 'Im Krisenteam', scene: 'office', cast: { A: 'becker', B: 'elif', C: 'selin' },
+    title: 'Im Krisenteam', cast: { A: 'becker', B: 'elif', C: 'selin' },
     lines: [
       ['A', 'Der Beitrag hat schon zwanzigtausend Shares. Wir müssen sofort Stellung nehmen.', 'Paylaşım şimdiden yirmi bin kez paylaşıldı. Hemen açıklama yapmalıyız.'],
       ['C', 'Ein Journalist hat angerufen. Er sagt, er habe noch weitere Mails.', 'Bir gazeteci aradı. Elinde başka e-postalar da olduğunu söylüyor.'],

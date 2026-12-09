@@ -114,7 +114,7 @@ export default {
   },
 
   listening: {
-    title: 'Präsentation vor der Geschäftsführung', scene: 'office', cast: { A: 'elif', B: 'weber' },
+    title: 'Präsentation vor der Geschäftsführung', cast: { A: 'elif', B: 'weber' },
     lines: [
       ['A', 'Zusammenfassend lässt sich sagen: Unsere Abhängigkeit von nur zwei Zulieferern ist das größte Risiko.', 'Özetle şunu söyleyebiliriz: Sadece iki tedarikçiye bağımlı olmamız en büyük risk.'],
       ['B', 'Aber eine Diversifizierung erhöht doch die Kosten erheblich, oder?', 'Ama çeşitlendirme maliyetleri ciddi ölçüde artırır, değil mi?'],

@@ -126,7 +126,7 @@ export default {
   },
 
   listening: {
-    title: 'Am Schalter', scene: 'office', cast: { A: 'wolf', B: 'elif' },
+    title: 'Am Schalter', cast: { A: 'wolf', B: 'elif' },
     lines: [
       ['A', 'Guten Tag. Wartenummer 47? Bitte setzen Sie sich.', 'İyi günler. Sıra numarası 47? Lütfen oturun.'],
       ['B', 'Endlich! Ich warte seit zwei Stunden. Ich möchte mich anmelden. Ich habe eine neue Wohnung in Altona.', 'Nihayet! İki saattir bekliyorum. Adres kaydı yaptırmak istiyorum. Altona’da yeni bir dairem var.'],

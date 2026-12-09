@@ -96,7 +96,7 @@ export default {
   },
 
   listening: {
-    title: 'Im Lesekreis', scene: 'home', cast: { A: 'lena', B: 'elif', C: 'wolf' },
+    title: 'Im Lesekreis', cast: { A: 'lena', B: 'elif', C: 'wolf' },
     lines: [
       ['A', 'Wie habt ihr die Hauptfigur gedeutet?', 'Ana karakteri nasıl yorumladınız?'],
       ['B', 'Für mich verkörpert sie die Sehnsucht nach einer verlorenen Heimat. Das liegt doch auf der Hand.', 'Bana göre kaybedilmiş bir yurdun özlemini temsil ediyor. Bu apaçık ortada.'],

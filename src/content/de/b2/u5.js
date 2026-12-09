@@ -99,7 +99,7 @@ export default {
   },
 
   listening: {
-    title: 'Wo bleibt Jonas?', scene: 'kurs', cast: { A: 'elif', B: 'anna', C: 'jonas' },
+    title: 'Wo bleibt Jonas?', cast: { A: 'elif', B: 'anna', C: 'jonas' },
     lines: [
       ['A', 'Der Kurs fängt gleich an. Wo bleibt Jonas denn?', 'Kurs birazdan başlıyor. Jonas nerede kaldı?'],
       ['B', 'Er wird wohl im Stau stehen. Auf der Brücke ist heute eine Baustelle.', 'Herhalde trafikte kalmıştır. Bugün köprüde yol çalışması var.'],

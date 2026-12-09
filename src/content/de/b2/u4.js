@@ -96,7 +96,7 @@ export default {
   },
 
   listening: {
-    title: 'Ein eigenes Geschäft?', scene: 'home', cast: { A: 'aylin', B: 'mehmet' },
+    title: 'Ein eigenes Geschäft?', cast: { A: 'aylin', B: 'mehmet' },
     lines: [
       ['A', 'Onkel Mehmet, ich will einen Online-Shop für Keramik gründen.', 'Mehmet amca, seramik için bir online mağaza kurmak istiyorum.'],
       ['B', 'Das ist mutig. Die Zinsen sind hoch, folglich ist ein Kredit teuer.', 'Bu cesurca. Faizler yüksek, dolayısıyla kredi pahalı.'],

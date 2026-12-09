@@ -105,7 +105,7 @@ export default {
   },
 
   listening: {
-    title: 'In der Fragerunde', scene: 'kurs', cast: { A: 'wolf', B: 'elif' },
+    title: 'In der Fragerunde', cast: { A: 'wolf', B: 'elif' },
     lines: [
       ['A', 'Vielen Dank für den spannenden Vortrag. Aber ist es nicht so, dass Kinder durch zwei Sprachen verwirrt werden?', 'Heyecanlı sunum için çok teşekkürler. Ama çocukların iki dil yüzünden kafası karışmıyor mu?'],
       ['B', 'Das ist eine berechtigte Frage, die mir oft gestellt wird. Da muss ich etwas ausholen.', 'Bu bana sık sorulan haklı bir soru. Biraz geriden almam gerekiyor.'],

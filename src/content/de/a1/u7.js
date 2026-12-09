@@ -115,7 +115,7 @@ export default {
   },
 
   listening: {
-    title: 'Wo ist die Apotheke?', scene: 'street', cast: { A: 'elif', B: 'becker' },
+    title: 'Wo ist die Apotheke?', cast: { A: 'elif', B: 'becker' },
     lines: [
       ['A', 'Entschuldigung, wie komme ich zur Apotheke?', 'Affedersiniz, eczaneye nasıl giderim?'],
       ['B', 'Zur Apotheke? Gehen Sie hier geradeaus bis zur Kreuzung.', 'Eczaneye mi? Buradan kavşağa kadar dümdüz gidin.'],

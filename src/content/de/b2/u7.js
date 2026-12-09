@@ -98,7 +98,7 @@ export default {
   },
 
   listening: {
-    title: 'Ein verpasstes Gespräch', scene: 'cafe', cast: { A: 'selin', B: 'elif' },
+    title: 'Ein verpasstes Gespräch', cast: { A: 'selin', B: 'elif' },
     lines: [
       ['A', 'Du siehst aus, als hättest du die ganze Nacht nicht geschlafen.', 'Bütün gece uyumamış gibi görünüyorsun.'],
       ['B', 'Habe ich auch nicht. Ich habe mich gestern mit Jonas gestritten.', 'Uyumadım zaten. Dün Jonas’la tartıştım.'],

@@ -117,7 +117,7 @@ export default {
   },
 
   listening: {
-    title: 'Wie war es früher?', scene: 'cafe', cast: { A: 'selin', B: 'elif' },
+    title: 'Wie war es früher?', cast: { A: 'selin', B: 'elif' },
     lines: [
       ['A', 'Elif, seit wann wohnst du eigentlich in Hamburg?', 'Elif, sen aslında ne zamandan beri Hamburg’da yaşıyorsun?'],
       ['B', 'Seit acht Monaten. Vorher habe ich in İzmir als Grafikdesignerin gearbeitet.', 'Sekiz aydır. Daha önce İzmir’de grafik tasarımcı olarak çalıştım.'],

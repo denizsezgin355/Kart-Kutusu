@@ -110,7 +110,7 @@ export default {
   },
 
   listening: {
-    title: 'Ein Geschenk für Jonas', scene: 'shop', cast: { A: 'anna', B: 'elif' },
+    title: 'Ein Geschenk für Jonas', cast: { A: 'anna', B: 'elif' },
     lines: [
       ['A', 'Jonas hat am Freitag Geburtstag. Was schenken wir ihm?', 'Jonas’ın cuma günü doğum günü. Ona ne hediye edelim?'],
       ['B', 'Vielleicht ein Buch? Er liest doch gern.', 'Belki bir kitap? Okumayı seviyor ya.'],

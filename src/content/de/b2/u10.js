@@ -107,7 +107,7 @@ export default {
   },
 
   listening: {
-    title: 'Am Verhandlungstisch', scene: 'office', cast: { A: 'weber', B: 'elif' },
+    title: 'Am Verhandlungstisch', cast: { A: 'weber', B: 'elif' },
     lines: [
       ['A', 'Unser Angebot liegt bei zwei Euro pro Stück. Das ist ein sehr angemessener Preis.', 'Teklifimiz tanesi iki avro. Bu çok makul bir fiyat.'],
       ['B', 'Wir würden gern langfristig mit Ihnen arbeiten. Aber da kommen wir so nicht zusammen.', 'Sizinle uzun vadeli çalışmak isteriz. Ama bu şekilde anlaşamayız.'],

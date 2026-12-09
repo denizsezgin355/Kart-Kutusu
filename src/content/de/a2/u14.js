@@ -122,7 +122,7 @@ export default {
   },
 
   listening: {
-    title: 'Beim Kundenservice', scene: 'office', cast: { A: 'max', B: 'elif' },
+    title: 'Beim Kundenservice', cast: { A: 'max', B: 'elif' },
     lines: [
       ['A', 'Kundenservice Wohnwelt, mein Name ist Max Krüger. Was kann ich für Sie tun?', 'Wohnwelt müşteri hizmetleri, adım Max Krüger. Size nasıl yardımcı olabilirim?'],
       ['B', 'Guten Tag. Ich habe eine Lampe bestellt, aber sie ist zerbrochen angekommen.', 'İyi günler. Bir lamba sipariş ettim ama kırık geldi.'],

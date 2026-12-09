@@ -110,7 +110,7 @@ export default {
   },
 
   listening: {
-    title: 'Beim Gründungsberater', scene: 'office', cast: { A: 'schmidt', B: 'aylin' },
+    title: 'Beim Gründungsberater', cast: { A: 'schmidt', B: 'aylin' },
     lines: [
       ['A', 'Ihr Businessplan ist überzeugend: eine Buchhandlung mit Keramik und Café. Aber wie hoch sind Ihre monatlichen Fixkosten?', 'İş planınız ikna edici: seramik ve kafeli bir kitapçı. Ama aylık sabit giderleriniz ne kadar?'],
       ['B', 'Mit Miete, Strom und Versicherung etwa dreitausend Euro.', 'Kira, elektrik ve sigortayla yaklaşık üç bin avro.'],

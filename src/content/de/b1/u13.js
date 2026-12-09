@@ -119,7 +119,7 @@ export default {
   },
 
   listening: {
-    title: 'Stadtführung', scene: 'street', cast: { A: 'wolf', B: 'selin', C: 'elif' },
+    title: 'Stadtführung', cast: { A: 'wolf', B: 'selin', C: 'elif' },
     lines: [
       ['A', 'Meine Damen und Herren, hier sehen Sie das Holstentor. Es wurde 1478 fertiggestellt.', 'Bayanlar baylar, burada Holstentor’u görüyorsunuz. 1478’de tamamlandı.'],
       ['B', 'Warum steht es eigentlich so schief?', 'Neden bu kadar eğri duruyor?'],

@@ -129,7 +129,7 @@ export default {
   },
 
   listening: {
-    title: 'Was bedeutet das?', scene: 'kurs', cast: { A: 'weber', B: 'elif', C: 'jonas' },
+    title: 'Was bedeutet das?', cast: { A: 'weber', B: 'elif', C: 'jonas' },
     lines: [
       ['A', 'So, öffnet bitte das Buch auf Seite 42 und lest den Text.', 'Evet, lütfen kitabı 42. sayfada açın ve metni okuyun.'],
       ['B', 'Entschuldigung, Frau Weber, was bedeutet „Zettel“?', 'Affedersiniz, Bayan Weber, “Zettel” ne demek?'],

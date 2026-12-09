@@ -109,7 +109,7 @@ export default {
   },
 
   listening: {
-    title: 'Zweifel', scene: 'cafe', cast: { A: 'elif', B: 'aylin' },
+    title: 'Zweifel', cast: { A: 'elif', B: 'aylin' },
     lines: [
       ['A', 'Ich weiß nicht… Fühlt sich das nicht wie Verrat an?', 'Bilmiyorum… Bu bir ihanet gibi hissettirmiyor mu?'],
       ['B', 'Verrat? Du behältst doch deinen türkischen Pass! Du verlierst ja nichts.', 'İhanet mi? Türk pasaportunu tutuyorsun ki! Hiçbir şey kaybetmiyorsun.'],

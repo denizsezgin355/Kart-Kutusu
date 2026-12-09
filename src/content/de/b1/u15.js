@@ -117,7 +117,7 @@ export default {
   },
 
   listening: {
-    title: 'Am Telefon mit Max', scene: 'home', cast: { A: 'max', B: 'elif' },
+    title: 'Am Telefon mit Max', cast: { A: 'max', B: 'elif' },
     lines: [
       ['A', 'Hallo Elif! Wie ist es in İzmir? Bist du gut angekommen?', 'Selam Elif! İzmir nasıl? İyi vardın mı?'],
       ['B', 'Ja, super! Nachdem ich gelandet war, haben mich alle am Flughafen umarmt. Alle zwölf.', 'Evet, süper! İndikten sonra herkes havalimanında bana sarıldı. On iki kişinin hepsi.'],

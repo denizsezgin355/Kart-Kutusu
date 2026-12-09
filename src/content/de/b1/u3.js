@@ -104,7 +104,7 @@ export default {
   },
 
   listening: {
-    title: 'Müll trennen', scene: 'home', cast: { A: 'elif', B: 'anna' },
+    title: 'Müll trennen', cast: { A: 'elif', B: 'anna' },
     lines: [
       ['A', 'Anna, wohin kommt eigentlich der Joghurtbecher?', 'Anna, yoğurt kabı aslında nereye gidiyor?'],
       ['B', 'In die gelbe Tonne. Dort werden alle Verpackungen aus Plastik und Metall gesammelt.', 'Sarı çöp kutusuna. Orada bütün plastik ve metal ambalajlar toplanır.'],

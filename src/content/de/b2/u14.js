@@ -111,7 +111,7 @@ export default {
   },
 
   listening: {
-    title: 'Vor dem großen Foto', scene: 'street', cast: { A: 'lena', B: 'elif' },
+    title: 'Vor dem großen Foto', cast: { A: 'lena', B: 'elif' },
     lines: [
       ['A', 'Schau mal, dieses Foto. Der Mann im Vordergrund wirkt so einsam.', 'Şu fotoğrafa bak. Ön plandaki adam çok yalnız görünüyor.'],
       ['B', 'Ja, und die riesige Werft im Hintergrund macht ihn noch kleiner. Ein starker Kontrast.', 'Evet, arka plandaki dev tersane onu daha da küçültüyor. Güçlü bir zıtlık.'],

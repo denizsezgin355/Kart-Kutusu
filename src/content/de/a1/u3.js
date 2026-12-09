@@ -129,7 +129,7 @@ export default {
   },
 
   listening: {
-    title: 'Im Café', scene: 'cafe', cast: { A: 'verk', B: 'elif', C: 'jonas' },
+    title: 'Im Café', cast: { A: 'verk', B: 'elif', C: 'jonas' },
     lines: [
       ['A', 'Guten Tag! Was möchten Sie?', 'İyi günler! Ne arzu edersiniz?'],
       ['B', 'Ich möchte einen Tee und ein Stück Kuchen, bitte.', 'Bir çay ve bir dilim pasta istiyorum, lütfen.'],

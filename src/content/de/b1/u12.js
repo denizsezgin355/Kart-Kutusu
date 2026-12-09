@@ -123,7 +123,7 @@ export default {
   },
 
   listening: {
-    title: 'Ein peinlicher Moment', scene: 'cafe', cast: { A: 'elif', B: 'aylin' },
+    title: 'Ein peinlicher Moment', cast: { A: 'elif', B: 'aylin' },
     lines: [
       ['A', 'Aylin, mir ist gestern etwas Peinliches passiert. Mein Nachbar hatte Geburtstag und ich habe ihm am Vortag gratuliert.', 'Aylin, dün başıma utanç verici bir şey geldi. Komşumun doğum günüydü ve ona bir gün önceden kutladım.'],
       ['B', 'Oh nein! Das bringt in Deutschland Unglück. Man gratuliert nie vorher.', 'Eyvah! Almanya’da bu uğursuzluk getirir. Asla önceden kutlanmaz.'],

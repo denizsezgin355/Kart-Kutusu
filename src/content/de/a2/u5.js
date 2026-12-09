@@ -117,7 +117,7 @@ export default {
   },
 
   listening: {
-    title: 'In der Umkleidekabine', scene: 'shop', cast: { A: 'elif', B: 'verk' },
+    title: 'In der Umkleidekabine', cast: { A: 'elif', B: 'verk' },
     lines: [
       ['A', 'Entschuldigung, haben Sie diese Hose auch in Größe 38?', 'Affedersiniz, bu pantolonun 38 bedeni var mı?'],
       ['B', 'Ja, hier, bitte. Die Umkleidekabine ist dort hinten.', 'Evet, buyrun. Deneme kabini arkada.'],

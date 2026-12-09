@@ -104,7 +104,7 @@ export default {
   },
 
   listening: {
-    title: 'Straßenumfrage', scene: 'street', cast: { A: 'klein', B: 'becker', C: 'aylin' },
+    title: 'Straßenumfrage', cast: { A: 'klein', B: 'becker', C: 'aylin' },
     lines: [
       ['A', 'Guten Tag! Wir machen eine Umfrage: Sollte das Wahlalter auf 16 Jahre gesenkt werden?', 'İyi günler! Bir anket yapıyoruz: Oy verme yaşı 16’ya düşürülmeli mi?'],
       ['B', 'Nein, meiner Meinung nach sind Jugendliche mit 16 noch nicht reif genug.', 'Hayır, bence gençler 16 yaşında yeterince olgun değil.'],

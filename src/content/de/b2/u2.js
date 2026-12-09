@@ -101,7 +101,7 @@ export default {
   },
 
   listening: {
-    title: 'Im Labor', scene: 'office', cast: { A: 'klein', B: 'jonas' },
+    title: 'Im Labor', cast: { A: 'klein', B: 'jonas' },
     lines: [
       ['A', 'Jonas, haben Sie die Ergebnisse des gestrigen Experiments schon ausgewertet?', 'Jonas, dünkü deneyin sonuçlarını değerlendirdiniz mi?'],
       ['B', 'Ja. Nach der Analyse der Daten sieht man einen klaren Zusammenhang. Fast zu klar.', 'Evet. Verilerin analizinden sonra net bir bağlantı görülüyor. Neredeyse fazla net.'],

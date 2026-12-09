@@ -124,7 +124,7 @@ export default {
   },
 
   listening: {
-    title: 'Bei der Hausaufgabenhilfe', scene: 'kurs', cast: { A: 'klein', B: 'elif' },
+    title: 'Bei der Hausaufgabenhilfe', cast: { A: 'klein', B: 'elif' },
     lines: [
       ['A', 'Schön, dass du da bist, Elif. Heute kommen mehr Kinder als sonst.', 'İyi ki geldin, Elif. Bugün her zamankinden fazla çocuk geliyor.'],
       ['B', 'Kein Problem. Mit wem arbeite ich heute?', 'Sorun değil. Bugün kiminle çalışıyorum?'],

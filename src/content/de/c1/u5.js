@@ -102,7 +102,7 @@ export default {
   },
 
   listening: {
-    title: 'Radionachrichten', scene: 'office', cast: { A: 'klein', B: 'becker' },
+    title: 'Radionachrichten', cast: { A: 'klein', B: 'becker' },
     lines: [
       ['A', 'Hamburg. Wie die Hafenbehörde heute mitteilte, ist es in der Nacht zu einem Brand auf einem Containerschiff gekommen.', 'Hamburg. Liman idaresinin bugün bildirdiğine göre gece bir konteyner gemisinde yangın çıktı.'],
       ['A', 'Nach Angaben der Feuerwehr wurde niemand verletzt.', 'İtfaiyenin verdiği bilgiye göre yaralanan olmadı.'],

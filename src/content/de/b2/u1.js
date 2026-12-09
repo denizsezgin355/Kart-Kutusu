@@ -100,7 +100,7 @@ export default {
   },
 
   listening: {
-    title: 'Das Vorstellungsgespräch', scene: 'office', cast: { A: 'weber', B: 'selin' },
+    title: 'Das Vorstellungsgespräch', cast: { A: 'weber', B: 'selin' },
     lines: [
       ['A', 'Frau Kaya, warum haben Sie sich um diese Stelle beworben?', 'Bayan Kaya, bu pozisyona neden başvurdunuz?'],
       ['B', 'Ich möchte mehr Verantwortung übernehmen. In meiner jetzigen Firma ist eine Beförderung leider nicht machbar – mein Chef ist zweiunddreißig und geht nirgendwohin.', 'Daha fazla sorumluluk almak istiyorum. Şu anki şirketimde terfi maalesef mümkün değil – şefim otuz iki yaşında ve hiçbir yere gitmiyor.'],

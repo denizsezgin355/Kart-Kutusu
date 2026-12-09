@@ -113,7 +113,7 @@ export default {
   },
 
   listening: {
-    title: 'Die neue WG', scene: 'home', cast: { A: 'anna', B: 'elif' },
+    title: 'Die neue WG', cast: { A: 'anna', B: 'elif' },
     lines: [
       ['A', 'Willkommen, Elif! Das ist unsere WG. Hier ist die Küche.', 'Hoş geldin, Elif! Bu bizim ortak evimiz. Burası mutfak.'],
       ['B', 'Oh, die Küche ist schön! Aber sie hat kein Fenster, oder?', 'Aa, mutfak güzel! Ama penceresi yok, değil mi?'],

@@ -128,7 +128,7 @@ export default {
   },
 
   listening: {
-    title: 'Hast du Zeit?', scene: 'park', cast: { A: 'jonas', B: 'elif' },
+    title: 'Hast du Zeit?', cast: { A: 'jonas', B: 'elif' },
     lines: [
       ['A', 'Elif, hast du am Samstag Zeit? Wir spielen Fußball im Park.', 'Elif, cumartesi vaktin var mı? Parkta futbol oynuyoruz.'],
       ['B', 'Fußball? Ich spiele sehr schlecht.', 'Futbol mu? Çok kötü oynarım.'],

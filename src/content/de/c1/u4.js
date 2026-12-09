@@ -102,7 +102,7 @@ export default {
   },
 
   listening: {
-    title: 'Beratung bei der Verbraucherzentrale', scene: 'office', cast: { A: 'verk', B: 'anna' },
+    title: 'Beratung bei der Verbraucherzentrale', cast: { A: 'verk', B: 'anna' },
     lines: [
       ['A', 'Guten Tag. Wie kann ich Ihnen helfen?', 'İyi günler. Size nasıl yardımcı olabilirim?'],
       ['B', 'Ich habe eine Waschmaschine gekauft. Nach drei Monaten ist sie kaputt, und der Händler reagiert nicht.', 'Bir çamaşır makinesi aldım. Üç ay sonra bozuldu ve satıcı yanıt vermiyor.'],

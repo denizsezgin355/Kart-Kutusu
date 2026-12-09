@@ -112,7 +112,7 @@ export default {
   },
 
   listening: {
-    title: 'In der Ankunftshalle', scene: 'station', cast: { A: 'elif', B: 'deniz' },
+    title: 'In der Ankunftshalle', cast: { A: 'elif', B: 'deniz' },
     lines: [
       ['A', 'Moin, Deniz! Hoş geldin! Wie war der Flug?', 'Moin, Deniz! Hoş geldin! Uçuş nasıldı?'],
       ['B', 'Danke… äh… gut. Entschuldigung, mein Deutsch ist noch sehr schlecht.', 'Teşekkürler… şey… iyi. Kusura bakma, Almancam hâlâ çok kötü.'],

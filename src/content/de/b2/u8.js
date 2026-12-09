@@ -103,7 +103,7 @@ export default {
   },
 
   listening: {
-    title: 'Bürgerversammlung', scene: 'office', cast: { A: 'becker', B: 'aylin', C: 'wolf' },
+    title: 'Bürgerversammlung', cast: { A: 'becker', B: 'aylin', C: 'wolf' },
     lines: [
       ['A', 'Anlässlich der geplanten Schließung des Jugendzentrums haben wir Sie heute eingeladen.', 'Gençlik merkezinin planlanan kapatılması vesilesiyle sizi bugün davet ettik.'],
       ['B', 'Aufgrund der hohen Mieten haben viele Familien hier keinen Platz zu Hause. Das Zentrum ist für die Jugendlichen unverzichtbar.', 'Yüksek kiralar nedeniyle buradaki birçok ailenin evinde yer yok. Merkez gençler için vazgeçilmez.'],

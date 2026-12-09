@@ -141,7 +141,7 @@ export default {
   },
 
   listening: {
-    title: 'In der Apotheke', scene: 'doctor', cast: { A: 'klein', B: 'elif' },
+    title: 'In der Apotheke', cast: { A: 'klein', B: 'elif' },
     lines: [
       ['A', 'Guten Tag! Was kann ich für Sie tun?', 'İyi günler! Sizin için ne yapabilirim?'],
       ['B', 'Guten Tag. Hier ist mein Rezept. Ich habe eine Erkältung.', 'İyi günler. Reçetem burada. Soğuk algınlığım var.'],

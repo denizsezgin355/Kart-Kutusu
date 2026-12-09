@@ -104,7 +104,7 @@ export default {
   },
 
   listening: {
-    title: 'Das Vorstellungsgespräch', scene: 'office', cast: { A: 'klein', B: 'selin' },
+    title: 'Das Vorstellungsgespräch', cast: { A: 'klein', B: 'selin' },
     lines: [
       ['A', 'Frau Kaya, erzählen Sie doch kurz etwas über sich.', 'Bayan Kaya, bize kısaca kendinizden bahseder misiniz?'],
       ['B', 'Gern. Ich habe fünf Jahre als Englischlehrerin an einer Schule in Ankara gearbeitet, an der vor allem Erwachsene lernen.', 'Memnuniyetle. Ankara’da daha çok yetişkinlerin okuduğu bir okulda beş yıl İngilizce öğretmeni olarak çalıştım.'],

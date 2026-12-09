@@ -95,7 +95,7 @@ export default {
   },
 
   listening: {
-    title: 'Hast du das gelesen?', scene: 'cafe', cast: { A: 'anna', B: 'mehmet' },
+    title: 'Hast du das gelesen?', cast: { A: 'anna', B: 'mehmet' },
     lines: [
       ['A', 'Hast du das gelesen? Angeblich soll die Stadt den Park verkaufen – an eine Firma, die dort Luxuswohnungen bauen will.', 'Bunu okudun mu? Güya belediye parkı satacakmış – orada lüks konut yapmak isteyen bir şirkete.'],
       ['B', 'Wo stand das denn? In der Zeitung?', 'Nerede yazıyordu? Gazetede mi?'],

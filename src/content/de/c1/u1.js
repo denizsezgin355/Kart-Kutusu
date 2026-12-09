@@ -102,7 +102,7 @@ export default {
   },
 
   listening: {
-    title: 'Sprechstunde', scene: 'office', cast: { A: 'klein', B: 'selin' },
+    title: 'Sprechstunde', cast: { A: 'klein', B: 'selin' },
     lines: [
       ['A', 'Frau Kaya, Ihre Hausarbeit ist inhaltlich gut, aber der Stil ist zu mündlich.', 'Bayan Kaya, ödeviniz içerik olarak iyi ama üslup fazla konuşma dili.'],
       ['B', 'Was meinen Sie genau?', 'Tam olarak ne demek istiyorsunuz?'],

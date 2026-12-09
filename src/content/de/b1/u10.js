@@ -130,7 +130,7 @@ export default {
   },
 
   listening: {
-    title: 'Nach dem Training', scene: 'park', cast: { A: 'max', B: 'elif' },
+    title: 'Nach dem Training', cast: { A: 'max', B: 'elif' },
     lines: [
       ['A', 'Na, Elif, wie geht’s dir nach dem ersten richtigen Training?', 'Eee Elif, ilk gerçek antrenmandan sonra nasılsın?'],
       ['B', 'Ehrlich gesagt tut mir alles weh. Sogar Muskeln, von denen ich nichts wusste.', 'Açıkçası her yerim ağrıyor. Varlığından haberim olmayan kaslarım bile.'],

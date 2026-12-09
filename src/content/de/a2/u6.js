@@ -109,7 +109,7 @@ export default {
   },
 
   listening: {
-    title: 'Du siehst müde aus', scene: 'office', cast: { A: 'max', B: 'elif' },
+    title: 'Du siehst müde aus', cast: { A: 'max', B: 'elif' },
     lines: [
       ['A', 'Elif, du siehst müde aus. Fühlst du dich nicht gut?', 'Elif, yorgun görünüyorsun. İyi hissetmiyor musun?'],
       ['B', 'Ich schlafe seit Wochen schlecht. Ich habe so viel Stress mit dem Kurs und der Arbeit.', 'Haftalardır kötü uyuyorum. Kurs ve işle çok stresim var.'],

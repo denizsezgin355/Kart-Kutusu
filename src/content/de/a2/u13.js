@@ -124,7 +124,7 @@ export default {
   },
 
   listening: {
-    title: 'Aylin zeigt alles', scene: 'office', cast: { A: 'aylin', B: 'elif' },
+    title: 'Aylin zeigt alles', cast: { A: 'aylin', B: 'elif' },
     lines: [
       ['A', 'So, Elif, das ist dein Arbeitsplatz. Setz dich!', 'Evet Elif, burası senin çalışma yerin. Otur!'],
       ['B', 'Danke! Muss ich mich jeden Tag mit einem Passwort einloggen?', 'Teşekkürler! Her gün şifreyle giriş yapmam gerekiyor mu?'],

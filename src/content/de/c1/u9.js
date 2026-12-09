@@ -114,7 +114,7 @@ export default {
   },
 
   listening: {
-    title: 'Was bedeutet das Ende?', scene: 'cafe', cast: { A: 'lena', B: 'jonas', C: 'elif' },
+    title: 'Was bedeutet das Ende?', cast: { A: 'lena', B: 'jonas', C: 'elif' },
     lines: [
       ['A', 'Für mich ist das Ende eindeutig: Sie bleibt im Dorf. Sie hat ihre Wurzeln wiedergefunden.', 'Bana göre son çok net: Köyde kalıyor. Köklerini yeniden bulmuş.'],
       ['B', 'Das sehe ich anders. Im letzten Satz schließt sie die Tür hinter sich. Das ist doch ein Abschied.', 'Ben farklı görüyorum. Son cümlede kapıyı arkasından kapatıyor. Bu bir veda.'],

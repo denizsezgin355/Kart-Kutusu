@@ -112,7 +112,7 @@ export default {
   },
 
   listening: {
-    title: 'Am Ufer der Elbe', scene: 'park', cast: { A: 'klein', B: 'jonas', C: 'elif' },
+    title: 'Am Ufer der Elbe', cast: { A: 'klein', B: 'jonas', C: 'elif' },
     lines: [
       ['A', 'So, jeder nimmt eine Flasche. Wir entnehmen die Probe immer einen Meter vom Ufer entfernt.', 'Evet, herkes bir şişe alsın. Numuneyi her zaman kıyıdan bir metre uzaktan alıyoruz.'],
       ['B', 'Warum nicht direkt am Ufer? Da würden meine Schuhe trocken bleiben.', 'Neden doğrudan kıyıdan değil? Orada ayakkabılarım kuru kalırdı.'],

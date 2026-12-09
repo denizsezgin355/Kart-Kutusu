@@ -113,7 +113,7 @@ export default {
   },
 
   listening: {
-    title: 'Am Bahnhof', scene: 'station', cast: { A: 'elif', B: 'verk' },
+    title: 'Am Bahnhof', cast: { A: 'elif', B: 'verk' },
     lines: [
       ['A', 'Guten Tag. Ich möchte eine Fahrkarte nach Berlin, bitte.', 'İyi günler. Berlin’e bir bilet istiyorum, lütfen.'],
       ['B', 'Einfach oder hin und zurück?', 'Tek yön mü, gidiş dönüş mü?'],

@@ -103,7 +103,7 @@ export default {
   },
 
   listening: {
-    title: 'Ethikseminar', scene: 'kurs', cast: { A: 'klein', B: 'jonas', C: 'selin' },
+    title: 'Ethikseminar', cast: { A: 'klein', B: 'jonas', C: 'selin' },
     lines: [
       ['A', 'Heute diskutieren wir über Tierversuche in der Medizin. Wer möchte anfangen?', 'Bugün tıpta hayvan deneylerini tartışıyoruz. Kim başlamak ister?'],
       ['B', 'Ich halte sie für vertretbar, wenn es keine Alternative gibt und Leben gerettet werden.', 'Alternatif yoksa ve hayat kurtarılıyorsa savunulabilir buluyorum.'],

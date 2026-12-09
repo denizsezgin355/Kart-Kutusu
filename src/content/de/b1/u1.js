@@ -109,7 +109,7 @@ export default {
   },
 
   listening: {
-    title: 'Die Einstufung', scene: 'kurs', cast: { A: 'weber', B: 'elif' },
+    title: 'Die Einstufung', cast: { A: 'weber', B: 'elif' },
     lines: [
       ['A', 'Frau Yılmaz, Sie haben den A2-Kurs mit sehr guten Noten abgeschlossen. Herzlichen Glückwunsch!', 'Bayan Yılmaz, A2 kursunu çok iyi notlarla bitirdiniz. Tebrikler!'],
       ['B', 'Danke! Bevor ich nach Hamburg kam, hatte ich nur ein paar Monate Deutsch gelernt – mit einer App, die mich jeden Abend angeschrien hat.', 'Teşekkürler! Hamburg’a gelmeden önce sadece birkaç ay Almanca öğrenmiştim – her akşam bana bağıran bir uygulamayla.'],

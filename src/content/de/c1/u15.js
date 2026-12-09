@@ -114,7 +114,7 @@ export default {
   },
 
   listening: {
-    title: 'Live im Studio', scene: 'office', cast: { A: 'anna', B: 'elif' },
+    title: 'Live im Studio', cast: { A: 'anna', B: 'elif' },
     lines: [
       ['A', 'Wir sind live auf Sendung. Frau Yılmaz, Sie sprechen inzwischen fast akzentfrei. Wie haben Sie das geschafft?', 'Canlı yayındayız. Bayan Yılmaz, artık neredeyse aksansız konuşuyorsunuz. Bunu nasıl başardınız?'],
       ['B', 'Fast akzentfrei – das ist sehr freundlich, aber ein bisschen übertrieben! Mein „ch“ verrät mich bis heute.', 'Neredeyse aksansız – çok naziksiniz ama biraz abartı! “ch” sesim bugün bile beni ele veriyor.'],

@@ -122,7 +122,7 @@ export default {
   },
 
   listening: {
-    title: 'Ein wichtiger Anruf', scene: 'office', cast: { A: 'becker', B: 'elif' },
+    title: 'Ein wichtiger Anruf', cast: { A: 'becker', B: 'elif' },
     lines: [
       ['B', 'Hallo? Elif hier… äh, Elif Yılmaz, guten Tag!', 'Alo? Elif ben… şey, Elif Yılmaz, iyi günler!'],
       ['A', 'Guten Tag, Frau Yılmaz. Hier ist Becker von der Agentur Nordlicht. Danke für Ihre Bewerbung!', 'İyi günler, Bayan Yılmaz. Ben Nordlicht ajansından Becker. Başvurunuz için teşekkürler!'],

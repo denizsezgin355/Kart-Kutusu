@@ -138,7 +138,7 @@ export default {
   },
 
   listening: {
-    title: 'Im Kurs', scene: 'kurs', cast: { A: 'becker', B: 'selin' },
+    title: 'Im Kurs', cast: { A: 'becker', B: 'selin' },
     lines: [
       ['A', 'Guten Tag! Ist hier der Deutschkurs?', 'İyi günler! Almanca kursu burası mı?'],
       ['B', 'Ja, hier ist der Kurs. Sind Sie der Lehrer?', 'Evet, kurs burası. Öğretmen siz misiniz?'],

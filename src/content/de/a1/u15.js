@@ -140,7 +140,7 @@ export default {
   },
 
   listening: {
-    title: 'Telefonat mit Selin', scene: 'home', cast: { A: 'selin', B: 'elif' },
+    title: 'Telefonat mit Selin', cast: { A: 'selin', B: 'elif' },
     lines: [
       ['A', 'Hallo Elif! Wie geht’s? Was machst du heute?', 'Selam Elif! Nasılsın? Bugün ne yapıyorsun?'],
       ['B', 'Hallo Selin! Ich wollte joggen, aber es regnet schon wieder.', 'Selam Selin! Koşmak istiyordum ama yine yağmur yağıyor.'],

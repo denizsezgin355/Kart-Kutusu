@@ -103,7 +103,7 @@ export default {
   },
 
   listening: {
-    title: 'Ein Gespräch mit Frau Klein', scene: 'kurs', cast: { A: 'klein', B: 'elif' },
+    title: 'Ein Gespräch mit Frau Klein', cast: { A: 'klein', B: 'elif' },
     lines: [
       ['A', 'Elif, ich habe Ihren Text gelesen. Ich bin wirklich gerührt.', 'Elif, metninizi okudum. Gerçekten çok duygulandım.'],
       ['B', 'Danke. Ohne Sie hätte ich den Mut wahrscheinlich nicht gehabt.', 'Teşekkürler. Siz olmasaydınız muhtemelen bu cesareti bulamazdım.'],

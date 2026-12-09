@@ -132,7 +132,7 @@ export default {
   },
 
   listening: {
-    title: 'Karte weg!', scene: 'office', cast: { A: 'elif', B: 'lena' },
+    title: 'Karte weg!', cast: { A: 'elif', B: 'lena' },
     lines: [
       ['A', 'Guten Tag, ich habe ein Problem. Ich finde meine Bankkarte nicht mehr.', 'İyi günler, bir sorunum var. Banka kartımı bulamıyorum.'],
       ['B', 'Oh je. Seit wann vermissen Sie die Karte?', 'Eyvah. Kartınız ne zamandan beri kayıp?'],

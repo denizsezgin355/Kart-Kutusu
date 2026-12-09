@@ -99,7 +99,7 @@ export default {
   },
 
   listening: {
-    title: 'Podiumsdiskussion: Tempolimit', scene: 'kurs', cast: { A: 'becker', B: 'wolf', C: 'lena' },
+    title: 'Podiumsdiskussion: Tempolimit', cast: { A: 'becker', B: 'wolf', C: 'lena' },
     lines: [
       ['A', 'Herr Wolf, Sie sind gegen ein Tempolimit auf Autobahnen. Warum?', 'Bay Wolf, otoyollarda hız sınırına karşısınız. Neden?'],
       ['B', 'Ich räume ein, dass es etwas CO₂ spart. Gleichwohl ist der Effekt im Vergleich zum Gesamtverkehr gering.', 'Biraz CO₂ tasarrufu sağladığını kabul ediyorum. Bununla birlikte etkisi toplam trafiğe kıyasla küçük.'],

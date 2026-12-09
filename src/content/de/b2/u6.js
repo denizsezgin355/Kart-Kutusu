@@ -100,7 +100,7 @@ export default {
   },
 
   listening: {
-    title: 'Nach dem Theater', scene: 'street', cast: { A: 'lena', B: 'wolf' },
+    title: 'Nach dem Theater', cast: { A: 'lena', B: 'wolf' },
     lines: [
       ['A', 'Na, wie hat dir die Inszenierung gefallen?', 'Eee, sahneleme nasıldı?'],
       ['B', 'Die Schauspieler waren großartig, aber das moderne Bühnenbild hat mich nicht überzeugt.', 'Oyuncular harikaydı ama modern sahne tasarımı beni ikna etmedi.'],

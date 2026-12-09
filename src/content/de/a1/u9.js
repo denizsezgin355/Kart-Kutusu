@@ -160,7 +160,7 @@ export default {
   },
 
   listening: {
-    title: 'Die Besichtigung', scene: 'home', cast: { A: 'verk', B: 'elif' },
+    title: 'Die Besichtigung', cast: { A: 'verk', B: 'elif' },
     lines: [
       ['A', 'Hallo, du bist Elif, oder? Herzlich willkommen! Ich bin Paul.', 'Merhaba, sen Elif’sin, değil mi? Hoş geldin! Ben Paul.'],
       ['B', 'Hallo Paul! Die Wohnung ist schön hell.', 'Merhaba Paul! Daire çok aydınlık.'],

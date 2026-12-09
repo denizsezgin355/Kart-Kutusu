@@ -151,7 +151,7 @@ export default {
   },
 
   listening: {
-    title: 'Bei Mehmet', scene: 'shop', cast: { A: 'mehmet', B: 'elif' },
+    title: 'Bei Mehmet', cast: { A: 'mehmet', B: 'elif' },
     lines: [
       ['A', 'Guten Morgen, Elif! Was darf es sein?', 'Günaydın, Elif! Ne istersin?'],
       ['B', 'Guten Morgen! Ich hätte gern ein Kilo Tomaten und zwei Gurken.', 'Günaydın! Bir kilo domates ve iki salatalık istiyorum.'],

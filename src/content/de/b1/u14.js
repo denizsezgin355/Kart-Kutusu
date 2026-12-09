@@ -119,7 +119,7 @@ export default {
   },
 
   listening: {
-    title: 'Auf der Versammlung', scene: 'office', cast: { A: 'schmidt', B: 'elif', C: 'lena' },
+    title: 'Auf der Versammlung', cast: { A: 'schmidt', B: 'elif', C: 'lena' },
     lines: [
       ['A', 'Ich bin ganz klar dagegen. Seit die Straße autofrei ist, habe ich dreißig Prozent weniger Umsatz.', 'Kesinlikle karşıyım. Sokak araçlara kapandığından beri cirom yüzde otuz düştü.'],
       ['B', 'Das verstehe ich. Aber meiner Meinung nach kommen jetzt mehr Leute zu Fuß und mit dem Rad.', 'Anlıyorum. Ama bence şimdi daha fazla insan yürüyerek ve bisikletle geliyor.'],

@@ -138,7 +138,7 @@ export default {
   },
 
   listening: {
-    title: 'Familienfotos', scene: 'home', cast: { A: 'jonas', B: 'elif' },
+    title: 'Familienfotos', cast: { A: 'jonas', B: 'elif' },
     lines: [
       ['A', 'Elif, wer ist das auf dem Foto? Der Mann mit dem Hut?', 'Elif, fotoğraftaki kim? Şapkalı adam?'],
       ['B', 'Das ist mein Bruder Mehmet. Er ist vierundzwanzig.', 'Bu ağabeyim Mehmet. Yirmi dört yaşında.'],

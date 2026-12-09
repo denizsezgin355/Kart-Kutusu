@@ -132,7 +132,7 @@ export default {
   },
 
   listening: {
-    title: 'Der Umzugstag', scene: 'home', cast: { A: 'mehmet', B: 'elif', C: 'jonas' },
+    title: 'Der Umzugstag', cast: { A: 'mehmet', B: 'elif', C: 'jonas' },
     lines: [
       ['A', 'Elif, wohin kommt dieser schwere Karton? Was ist da drin – Steine?', 'Elif, bu ağır koli nereye gidiyor? İçinde ne var – taş mı?'],
       ['B', 'Bücher! Der kommt ins Wohnzimmer, bitte. Danke, Mehmet!', 'Kitap! Salona lütfen. Sağ ol, Mehmet!'],

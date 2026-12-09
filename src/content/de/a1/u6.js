@@ -114,7 +114,7 @@ export default {
   },
 
   listening: {
-    title: 'Kino oder Konzert?', scene: 'street', cast: { A: 'max', B: 'elif' },
+    title: 'Kino oder Konzert?', cast: { A: 'max', B: 'elif' },
     lines: [
       ['A', 'Hallo Elif! Hast du heute Abend Lust auf Kino?', 'Selam Elif! Bu akşam sinemaya gelmek ister misin?'],
       ['B', 'Heute kann ich leider nicht. Ich muss für den Test lernen.', 'Bugün maalesef olmaz. Sınava çalışmam lazım.'],

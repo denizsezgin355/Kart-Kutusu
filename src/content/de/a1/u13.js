@@ -139,7 +139,7 @@ export default {
   },
 
   listening: {
-    title: 'Wie war dein Wochenende?', scene: 'kurs', cast: { A: 'weber', B: 'elif' },
+    title: 'Wie war dein Wochenende?', cast: { A: 'weber', B: 'elif' },
     lines: [
       ['A', 'Guten Morgen, Elif! Wie war Ihr Wochenende?', 'Günaydın, Elif! Hafta sonunuz nasıldı?'],
       ['B', 'Sehr schön, danke! Ich bin mit einem Freund zum Fischmarkt gegangen.', 'Çok güzeldi, teşekkürler! Bir arkadaşla balık pazarına gittim.'],

@@ -1,5 +1,6 @@
 import '@fontsource/archivo/400.css';
 import '@fontsource/archivo/600.css';
 import '@fontsource/archivo/800.css';
+import '@fontsource/unbounded/800.css';
 import './style.css';
 import './app.js';

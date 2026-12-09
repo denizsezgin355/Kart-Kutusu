@@ -104,7 +104,7 @@ export default {
   },
 
   listening: {
-    title: 'Stadtführung in Lübeck', scene: 'street', cast: { A: 'schmidt', B: 'elif' },
+    title: 'Stadtführung in Lübeck', cast: { A: 'schmidt', B: 'elif' },
     lines: [
       ['A', 'Herzlich willkommen in Lübeck! Die Stadt wurde 1143 gegründet.', 'Lübeck’e hoş geldiniz! Şehir 1143’te kuruldu.'],
       ['A', 'Während des Mittelalters war Lübeck eine der wichtigsten Städte der Hanse.', 'Orta Çağ boyunca Lübeck, Hansa’nın en önemli şehirlerinden biriydi.'],

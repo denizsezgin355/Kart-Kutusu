@@ -116,7 +116,7 @@ export default {
   },
 
   listening: {
-    title: 'Was würdest du tun?', scene: 'cafe', cast: { A: 'elif', B: 'aylin' },
+    title: 'Was würdest du tun?', cast: { A: 'elif', B: 'aylin' },
     lines: [
       ['A', 'Aylin, ich muss bis Freitag antworten. Was würdest du an meiner Stelle tun?', 'Aylin, cumaya kadar cevap vermem lazım. Benim yerimde olsan ne yapardın?'],
       ['B', 'Schwierig. Wenn ich so ein Angebot aus München hätte, würde ich auch zögern.', 'Zor. Münih’ten böyle bir teklif alsam ben de tereddüt ederdim.'],

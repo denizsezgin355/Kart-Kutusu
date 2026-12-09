@@ -112,7 +112,7 @@ export default {
   },
 
   listening: {
-    title: 'Elifs Rede', scene: 'park', cast: { A: 'elif', B: 'mehmet', C: 'selin' },
+    title: 'Elifs Rede', cast: { A: 'elif', B: 'mehmet', C: 'selin' },
     lines: [
       ['A', 'Liebe Selin, lieber Mehmet, liebe Gäste! Als ich vor drei Jahren nach Hamburg kam, war Mehmets Laden mein erstes Zuhause.', 'Sevgili Selin, sevgili Mehmet, değerli konuklar! Üç yıl önce Hamburg’a geldiğimde Mehmet’in dükkânı benim ilk evim oldu.'],
       ['A', 'Dort habe ich nicht nur Tomaten gekauft, sondern auch Selin kennengelernt – genau wie Mehmet.', 'Orada sadece domates almadım, Selin’le de tanıştım – tıpkı Mehmet gibi.'],

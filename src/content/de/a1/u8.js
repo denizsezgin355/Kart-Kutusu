@@ -122,7 +122,7 @@ export default {
   },
 
   listening: {
-    title: 'Beim Arzt', scene: 'doctor', cast: { A: 'lena', B: 'elif' },
+    title: 'Beim Arzt', cast: { A: 'lena', B: 'elif' },
     lines: [
       ['A', 'Guten Morgen, Frau Yılmaz. Was fehlt Ihnen?', 'Günaydın, Bayan Yılmaz. Neyiniz var?'],
       ['B', 'Ich habe Kopfschmerzen und Fieber. Und mein Hals tut weh.', 'Başım ağrıyor ve ateşim var. Bir de boğazım ağrıyor.'],
