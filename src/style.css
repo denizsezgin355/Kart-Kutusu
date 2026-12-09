@@ -876,3 +876,8 @@ body[data-view=study] .setbar .sets{display:flex}
 @media(max-width:560px){.nrow{flex-wrap:wrap}.nrow>span{flex-basis:100%}}
 .tq.act{box-shadow:-4px 0 0 var(--blu);padding-left:14px;margin-left:-14px;border-radius:0 0 0 0}
 .tq .opt kbd,.opts .opt kbd{flex:none}
+/* Almanca harf düğmeleri (yazılı cevaplar) */
+.chars{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.chars button{min-width:40px;min-height:36px;padding:0 10px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;font:600 16px/1 inherit}
+.chars button:hover{border-color:var(--blu);color:var(--blu)}
+.chars button:active{transform:translateY(1px)}

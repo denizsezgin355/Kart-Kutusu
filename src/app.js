@@ -1,3 +1,4 @@
+import { chars } from './chars.js';
 import { loadState, saveState } from './storage.js';
 import { isNative, tap, scheduleReminders, remindPermission, initNative, setBarColor, goalText, remindText } from './native.js';
 import { initProg, addXP, streak, todayXP, doneToday, week, GOALS } from './progress.js';
@@ -301,7 +302,7 @@ function test(reset){
   }
   panel.innerHTML=`<div class="row"><h2>Test</h2><span class="sp"></span><span class="muted">${run.qs.length} soru · çoktan seçmeli ve yazılı<span class="keys"> · klavyede 1–4 ile şık seç</span></span></div>
   ${run.qs.map((q,i)=>q.type==='mc'?`<div class="tq ${run.cur===i?'act':''}" id="tq${i}"><p>${i+1}. ${esc(q.c.t)}</p><div class="opts">${q.o.map((x,k)=>`<button class="opt ${q.a===x.d?'sel':''}" data-q="${i}" data-k="${k}"><kbd>${k+1}</kbd>${esc(x.d)}</button>`).join('')}</div></div>`
-   :`<div class="tq ${run.cur===i?'act':''}" id="tq${i}"><p>${i+1}. ${esc(q.c.d)}</p><input class="inp" id="w${i}" data-q="${i}" placeholder="Terimi yaz" autocomplete="off" value="${esc(q.a||'')}"></div>`).join('')}
+   :`<div class="tq ${run.cur===i?'act':''}" id="tq${i}"><p>${i+1}. ${esc(q.c.d)}</p><input class="inp" id="w${i}" data-q="${i}" placeholder="Terimi yaz" autocomplete="off" autocapitalize="off" spellcheck="false" value="${esc(q.a||'')}">${chars('w'+i)}</div>`).join('')}
   <div class="row" style="margin-top:16px"><span class="sp"></span><button class="btn pri" id="finish">Testi bitir</button></div>`;
   panel.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{const qi=+b.dataset.q,q=run.qs[qi];q.a=q.o[+b.dataset.k].d;b.parentNode.querySelectorAll('.opt').forEach(x=>x.classList.toggle('sel',x===b));testNext(qi)});
   panel.querySelectorAll('input.inp').forEach(n=>n.oninput=()=>{run.qs[+n.dataset.q].a=n.value});

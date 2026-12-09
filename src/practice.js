@@ -1,3 +1,4 @@
+import { chars } from './chars.js';
 // Uygulama testleri (setlerden ya da hazır setlerden sınav) ve Kütüphane (kitap çözümleri, adım adım).
 import { SOLUTIONS, SUBJECTS, BOOKS } from './solutions.js';
 
@@ -88,7 +89,7 @@ export function initPractice(x) {
     <section class="panel tq1"><div class="prog"><b style="width:${T.i / n * 100}%"></b></div>
     ${q.type === 'mc' ? `<span class="qt">Tanımı seç</span><p class="qp">${esc(q.p.t)}</p><div class="opts">${q.o.map((o, k) => `<button class="opt ${q.a === o ? 'sel' : ''}" data-k="${k}"><kbd>${k + 1}</kbd>${esc(o)}</button>`).join('')}</div>`
       : q.type === 'tf' ? `<span class="qt">Doğru mu, yanlış mı?</span><p class="qp">${esc(q.p.t)}</p><p class="qtf">${esc(q.shown)}</p><div class="opts two"><button class="opt ${q.a === true ? 'sel' : ''}" data-tf="1"><kbd>1</kbd>Doğru</button><button class="opt ${q.a === false ? 'sel' : ''}" data-tf="0"><kbd>2</kbd>Yanlış</button></div>`
-      : `<span class="qt">Terimi yaz</span><p class="qp">${esc(q.p.d)}</p><form id="tW" class="trow"><input class="inp" id="tIn" autocomplete="off" autocapitalize="off" placeholder="Cevabın" value="${esc(q.a || '')}"><button class="btn pri">Cevapla</button></form>`}
+      : `<span class="qt">Terimi yaz</span><p class="qp">${esc(q.p.d)}</p><form id="tW" class="trow"><input class="inp" id="tIn" autocomplete="off" autocapitalize="off" placeholder="Cevabın" value="${esc(q.a || '')}"><button class="btn pri">Cevapla</button></form>${chars('tIn')}`}
     <div class="row ctl"><button class="btn" id="tPrev" ${T.i ? '' : 'disabled'}>← Önceki</button><span class="sp"></span>${T.i < n - 1 ? '<button class="btn" id="tNext">Atla →</button>' : ''}<button class="btn pri" id="tEnd">Testi bitir</button></div></section>`;
     const go = d => { T.i = Math.min(n - 1, Math.max(0, T.i + d)); runner(v, back); };
     const pick = a => { q.a = a; tap(true); sfx('flip'); if (T.i < n - 1) setTimeout(() => go(1), 180); else runner(v, back); };

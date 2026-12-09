@@ -1,3 +1,4 @@
+import { chars } from './chars.js';
 // Eğitimlerim: eğitim kataloğu + Almanca eğitimi (seviye testi, eksik haritası, ünite oynatıcı, hikâyeler, gramer).
 import { TOPICS, LEVELS } from './content/de/topics.js';
 import { PLACEMENT, PL_TR } from './content/de/placement.js';
@@ -75,7 +76,7 @@ export function initLessons(ctx) {
       } else if (type === 'tf') {
         body = `<div class="opts two"><button class="opt" data-tf="1"><kbd>1</kbd>Richtig · Doğru</button><button class="opt" data-tf="0"><kbd>2</kbd>Falsch · Yanlış</button></div>`;
       } else if (type === 'gap') {
-        body = `<form class="gapf" autocomplete="off"><input class="inp" id="gapI" lang="de" autocapitalize="off" spellcheck="false" placeholder="Boşluğa ne gelir?" aria-label="Cevap"><button class="btn pri">Kontrol et</button></form><div class="umls">${['ä', 'ö', 'ü', 'ß', 'Ä', 'Ö', 'Ü'].map(c => `<button type="button" data-ch="${c}">${c}</button>`).join('')}</div>`;
+        body = `<form class="gapf" autocomplete="off"><input class="inp" id="gapI" lang="de" autocapitalize="off" spellcheck="false" placeholder="Boşluğa ne gelir?" aria-label="Cevap"><button class="btn pri">Kontrol et</button></form>${chars('gapI')}<div class="umls">${['ä', 'ö', 'ü', 'ß', 'Ä', 'Ö', 'Ü'].map(c => `<button type="button" data-ch="${c}">${c}</button>`).join('')}</div>`;
       } else if (type === 'order') {
         it._pool = it._pool || shuf(it.a.map((w, k) => ({ w, k })));
         it._pick = [];
