@@ -1106,7 +1106,7 @@ const sources=()=>{const fc=ss=>ss.reduce((a,x)=>a+x.cards.filter(c=>c.t&&c.d).l
   {const ss=S.sets.filter(st=>!boxOf(st));if(fc(ss))all.push(['loose','Kutusuz setler',fc(ss),ss])}
   for(const st of S.sets)if(fc([st])>=4)all.push(['s:'+st.id,st.title||'Adsız set',fc([st]),[st]]);return all};
 const P=initPractice({$,esc,shuf,norm,fold,S,save,toast,tap,sfx,gain,grade,CATALOG,CATEGORIES,log,sources});
-const L=initLessons({$,esc,shuf,S,save,tap,openSet,go,gain,toast,plus:c=>plus(c),owned:id=>S.sets.find(s=>s.catalogId===id),
+const L=initLessons({$,esc,shuf,S,save,tap,openSet,go,gain,toast,openBox:t=>{const b=S.boxes.find(x=>x.auto==='de-'+t.split(' ')[1])||S.boxes.find(x=>x.title===t);if(b)openBox(b.id)},plus:c=>plus(c),owned:id=>S.sets.find(s=>s.catalogId===id),
   addSet:({catalogId,title,from,to,cards})=>{const st={id:uid(),catalogId,title,from,to,best:null,at:Date.now(),cards:cards.map(([t,d])=>({id:uid(),t,d,box:1}))};const k=courseBox(catalogId);if(k)st.kid=k;S.sets.push(st);save();sideSets();return st}});
 // Eğitim setlerini seviyeye göre kutulara yerleştir (kullanıcının kendi taşıdıkları dokunulmaz)
 for(const st of S.sets){if(!st.kid){const k=courseBox(st.catalogId,true);if(k)st.kid=k}}

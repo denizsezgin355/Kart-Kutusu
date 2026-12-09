@@ -214,7 +214,10 @@ export function initLessons(ctx) {
         const doneN = ks.filter(k => (D.units[`${lc}-${k + 1}`] || {}).done).length;
         const cur = ks.find(k => !(D.units[`${lc}-${k + 1}`] || {}).done);
         const isOpen = screen.lv ? L === screen.lv : L === (st || 'A1') && (cur !== undefined || g === 0) && (g === 0 ? doneN < ks.length || !UNITS[`${lc}-${SUB + 1}`] : true);
-        path += `<details class="lvl" data-lv="${L}" ${isOpen ? 'open' : ''}><summary><span class="lvb">${L}.${g + 1}</span><b>${LVNAME[L]}</b><span class="muted">${doneN} / ${ks.length}</span></summary><div class="ugrid">${ks.map(k => card(PATH[L][k], k)).join('')}</div></details>`;
+        const gids = ks.map(k => `${lc}-${k + 1}`).filter(id => UNITS[id] && canOpen(S, 'de', id));
+        const inBox = gids.length && gids.every(id => ctx.owned('unit:' + id));
+        const gbtn = gids.length ? `<button class="gadd${inBox ? ' ok' : ''}" data-gadd="${L}:${g}" title="${inBox ? 'Bu bölümün setleri kutunda' : `${gids.length} ünitenin kelime setlerini “Almanca ${L}” kutusuna ekle`}">${inBox ? '✓ Kutuda' : '📦 Kutuya ekle'}</button>` : '';
+        path += `<details class="lvl" data-lv="${L}" ${isOpen ? 'open' : ''}><summary><span class="lvb">${L}.${g + 1}</span><b>${LVNAME[L]}</b>${gbtn}<span class="muted">${doneN} / ${ks.length}</span></summary><div class="ugrid">${ks.map(k => card(PATH[L][k], k)).join('')}</div></details>`;
       }
     }
     el.innerHTML = head + `
@@ -230,6 +233,17 @@ export function initLessons(ctx) {
     if ($('plA1')) $('plA1').onclick = () => { D.level = 'A1'; save(); show(); };
     if ($('prGo')) $('prGo').onclick = () => goto({ name: 'practice' });
     el.querySelectorAll('[data-plus]').forEach(b => b.onclick = () => ctx.plus(course('de')));
+    el.querySelectorAll('[data-gadd]').forEach(b => b.onclick = async e => {
+      e.preventDefault(); e.stopPropagation();
+      const [L, g] = b.dataset.gadd.split(':'), lc = L.toLowerCase(), base = +g * SUB;
+      const ids = PATH[L].slice(base, base + SUB).map((_, i) => `${lc}-${base + i + 1}`).filter(id => UNITS[id] && canOpen(S, 'de', id));
+      if (ids.every(id => ctx.owned('unit:' + id))) { ctx.openBox?.('Almanca ' + L); return; }
+      b.disabled = true; b.textContent = 'Ekleniyor…';
+      let n = 0;
+      for (const id of ids) if (!ctx.owned('unit:' + id)) { try { unitSet(await load(id), true); n++; } catch { /* yüklenemedi */ } }
+      tap(true); ctx.toast(`${L}.${+g + 1}: ${n} set “Almanca ${L}” kutusuna eklendi`);
+      show();
+    });
     el.querySelectorAll('[data-unit]').forEach(b => b.onclick = () => goto({ name: 'unit', id: b.dataset.unit, step: (D.units[b.dataset.unit] || {}).last || 'words' }));
     if (screen.lv) { const t = el.querySelector(`details[data-lv="${screen.lv}"]`); if (t) setTimeout(() => t.scrollIntoView({ block: 'start', behavior: 'smooth' }), 60); screen.lv = null; }
   }

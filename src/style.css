@@ -1182,3 +1182,7 @@ details.lvl{scroll-margin-top:84px}
 .aisugg button span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .aisugg button:hover{border-color:var(--blu)}
 .aichips button:disabled{opacity:.55;cursor:default}
+.gadd{margin-left:auto;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:5px 12px;font-size:13px;font-weight:700;cursor:pointer;white-space:nowrap}
+.gadd:hover{border-color:var(--blu)}
+.gadd.ok{color:var(--ok,#2b8a3e);background:var(--soft)}
+.gadd:disabled{opacity:.6}
