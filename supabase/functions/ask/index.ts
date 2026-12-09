@@ -84,8 +84,8 @@ Deno.serve(async (req) => {
     const res = await client.beta.messages.create({
       model: MODEL,
       max_tokens: 16000,
-      betas: ["server-side-fallback-2026-07-01"],
-      fallbacks: "default", // güvenlik sınıflandırıcısı reddederse uygun modele otomatik geçer
+      // Güvenlik sınıflandırıcısı reddederse uygun modele otomatik geçer (Haiku'da bu özellik yok)
+      ...(MODEL.includes("haiku") ? {} : { betas: ["server-side-fallback-2026-07-01"], fallbacks: "default" }),
       output_config: { effort: "low" }, // sohbet için yeterli; daha derin cevap için "medium"
       cache_control: { type: "ephemeral" },
       system: SYSTEM,
