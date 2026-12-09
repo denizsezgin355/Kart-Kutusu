@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Flash Cards · Editör</title>
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+</head>
+<body>
+<aside class="side">
+  <h1>Flash Cards <span>Editör</span></h1>
+  <p class="hint">Sağdaki uygulamada <b>⠿</b> tutamacını sürükleyerek bölümleri ve kartları taşı, <b>⚙</b> ile stilini seç. Sayfa değiştirmek için uygulamanın alt menüsünü kullan.</p>
+  <section id="sel" class="card"><p class="muted">Stil için bir bloğun ⚙ düğmesine bas.</p></section>
+  <section class="card">
+    <div class="row"><button id="undo" disabled>↶ Geri al</button><button id="reset">Tümünü sıfırla</button></div>
+    <p id="state" class="muted">Değişiklik yok.</p>
+    <div class="row"><button id="dl" class="pri">site-config.json indir</button><button id="copy">Kopyala</button></div>
+    <p class="muted small">Kaydetmek için dosyayı indirip projede <code>public/site-config.json</code> yerine koy (ya da Claude'a gönder).</p>
+  </section>
+  <details class="card"><summary>Ayar dosyası</summary><pre id="json"></pre></details>
+</aside>
+<main class="stage"><iframe id="app" src="index.html" title="Uygulama önizlemesi"></iframe></main>
+<script type="module" src="/src/editor/editor.js"></script>
+</body>
+</html>

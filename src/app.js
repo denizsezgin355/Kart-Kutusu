@@ -1,7 +1,6 @@
-import {startEdit,editing} from './editmode.js';
-import {pageById,navButtons,pageHTML,pagesPanel,bindPages} from './pages.js';
+import {CFG,loadConfig,onConfig} from './siteconfig.js';
+import {pageById,navButtons,pageHTML} from './pages.js';
 import {initLayout,refreshLayout} from './layout.js';
-import {voicePanel,bindVoices} from './voices.js';
 import { loadState, saveState } from './storage.js';
 import { isNative, tap, scheduleReminders, remindPermission, initNative, setBarColor } from './native.js';
 import { initProg, addXP, streak, todayXP, doneToday, week, GOALS } from './progress.js';
@@ -38,8 +37,8 @@ if(!S.ui.v9){S.ui.v9=1;if(S.ui.pal==='sari')S.ui.pal='gumus';}
 setSfx(S.ui.sfx);
 initProg(S);
 S.rem=Object.assign({on:!!S.remind,h:20,m:0},S.rem);delete S.remind;
-const applyLogo=()=>{const l=S.ui.logo||{};const el=$('logoHome');el.dataset.mode=l.mode||'both';const sp=el.querySelector('span');const nm=(l.name||'').trim();sp.innerHTML=nm?esc(nm):'Flash <em>Cards</em>';el.setAttribute('aria-label',nm||'Ana sayfa')};
-const theme=()=>{const t=applyTheme(S.ui.theme,S.ui.pal,S.ui.color);setBarColor(t.bar,t.dark)};
+const applyLogo=()=>{const l=CFG.logo||{};const el=$('logoHome');el.dataset.mode=l.mode||'both';const sp=el.querySelector('span');const nm=(l.name||'').trim();sp.innerHTML=nm?esc(nm):'Flash <em>Cards</em>';el.setAttribute('aria-label',nm||'Ana sayfa')};
+const theme=()=>{const t=applyTheme(S.ui.theme,S.ui.pal);setBarColor(t.bar,t.dark)};
 matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change',()=>{if(S.ui.theme==='system')theme()});
 theme();
 const set=()=>S.sets.find(s=>s.id===S.cur);
@@ -87,22 +86,13 @@ function settings(msg=''){
   <div class="sec"><h3>Günlük hedef</h3><p class="muted" style="margin:0 0 8px">Her doğru cevap 2, her kart 1 puan. Hedefi tamamladığın günler serini uzatır.</p><div class="seg">${GOALS.map(([n,t])=>`<button data-goal="${n}" class="${S.prog.goal===n?'on':''}">${t}<small>${n} puan</small></button>`).join('')}</div></div>
   <div class="sec"><h3>Hatırlatma</h3>${isNative?`<div class="row"><span class="muted">Hedefini tamamlamadığın günlerde bildirim gönderir.</span><span class="sp"></span><input type="time" class="inp" id="remT" value="${String(S.rem.h).padStart(2,'0')}:${String(S.rem.m).padStart(2,'0')}" style="width:auto"><button class="btn ${S.rem.on?'yel':''}" id="remind">${S.rem.on?'Açık':'Kapalı'}</button></div>`:'<p class="muted" style="margin:0">Bildirimler telefon uygulamasında çalışır.</p>'}</div>
   <div class="sec"><h3>Görünüm</h3><div class="seg">${MODES.map(([k,n])=>`<button data-th="${k}" class="${S.ui.theme===k?'on':''}">${n}</button>`).join('')}</div></div>
-  <div class="sec"><h3>Renk teması</h3><div class="sw">${Object.entries(PALETTES).map(([k,p])=>`<button data-pal="${k}" class="${S.ui.pal===k?'on':''}"><i><s style="background:${p.field}"></s><s style="background:${p.act[0]}"></s><s style="background:${p.acc}"></s></i>${p.name}</button>`).join('')}${editing()?`<button data-pal="ozel" class="${S.ui.pal==='ozel'?'on':''}"><i><s style="background:${S.ui.color||'#7c8799'}"></s></i>Özel</button>`:''}</div>${editing()?`<div class="row" style="margin-top:10px"><label for="colP" class="muted">Özel renk seç</label><input type="color" id="colP" value="${S.ui.color||'#7c8799'}" style="width:52px;height:36px"></div>`:''}</div>
-  ${editing()?`<div class="sec"><h3>Logo</h3><div class="seg">${[['both','Simge + yazı'],['mark','Yalnız simge'],['text','Yalnız yazı']].map(([k,n])=>`<button data-lm="${k}" class="${(S.ui.logo&&S.ui.logo.mode||'both')===k?'on':''}">${n}</button>`).join('')}</div><div class="row" style="margin-top:10px"><input class="inp" id="logoN" maxlength="18" placeholder="Flash Cards" value="${esc((S.ui.logo&&S.ui.logo.name)||'')}" aria-label="Logo yazısı"></div><p class="muted" style="margin:6px 0 0">Yazıyı boş bırakırsan varsayılan "Flash Cards" kullanılır.</p></div>`:''}
+  <div class="sec"><h3>Renk teması</h3><div class="sw">${Object.entries(PALETTES).map(([k,p])=>`<button data-pal="${k}" class="${S.ui.pal===k?'on':''}"><i><s style="background:${p.field}"></s><s style="background:${p.act[0]}"></s><s style="background:${p.acc}"></s></i>${p.name}</button>`).join('')}</div></div>
   <div class="sec"><h3>Ses efektleri</h3><div class="row"><span class="muted">Doğru/yanlış ve tamamlama sesleri.</span><span class="sp"></span><button class="btn ${S.ui.sfx?'yel':''}" id="sfxT">${S.ui.sfx?'Açık':'Kapalı'}</button></div></div>
-  <div class="sec"><h3>Düzenleme modu</h3><div class="row"><span class="muted">Görünüm değişikliklerini canlı izle; beğenmezsen geri al.</span><span class="sp"></span><button class="btn ${editing()?'yel':''}" id="editT">${editing()?'Açık':'Kapalı'}</button></div></div>
-  ${editing()?pagesPanel(S.ui)+voicePanel(S.ui):''}
   <div class="sec"><h3>Yedek</h3><div class="muted">Tüm setlerini dosya olarak sakla ya da başka cihaza taşı.</div>
   <div class="row" style="margin-top:10px"><button class="btn" id="exp">Dışa aktar</button><label class="btn" for="impf" tabindex="0">Yedekten yükle</label><input type="file" id="impf" accept=".json,application/json" hidden></div><div id="bkmsg" class="muted" style="margin-top:8px">${esc(msg)}</div></div>
   <div class="sec muted">Flash Cards · sürüm 0.9<br><small>Almanca sesler: Piper (Thorsten, Kerstin — CC0); diyaloglardaki erkek sesleri: Kyutai Pocket TTS (CC BY 4.0).</small></div>`;
   if(C.enabled){$('setBody').querySelector('.sec').insertAdjacentHTML('beforebegin',`<div class="sec" id="acct" style="border:0;margin-top:8px;padding-top:0"></div>`);account()}
   $('setBody').querySelectorAll('[data-goal]').forEach(b=>b.onclick=()=>{S.prog.goal=+b.dataset.goal;save();fire();remind();settings()});
-  $('editT').onclick=()=>{if(editing())return;startEdit(S.ui,old=>{for(const k of Object.keys(S.ui))if(!(k in old))delete S.ui[k];Object.assign(S.ui,old);save();theme();applyLogo();refreshLayout();renderBox();setSfx(S.ui.sfx);if(!pageById(S.ui,S.view)&&!['home','learn','explore','study','notes','profile'].includes(S.view)){go('home')}else{renderNav();if(S.view==='profile')settings()}},()=>{if(S.view==='profile')settings()});save();settings()};
-  if(editing()){
-    const cp=$('colP');if(cp){cp.oninput=()=>{S.ui.color=cp.value;S.ui.pal='ozel';save();theme();renderBox()};cp.onchange=()=>settings()}
-    $('setBody').querySelectorAll('[data-lm]').forEach(b=>b.onclick=()=>{S.ui.logo=Object.assign({},S.ui.logo,{mode:b.dataset.lm});save();applyLogo();settings()});
-    const ln=$('logoN');ln.oninput=()=>{S.ui.logo=Object.assign({},S.ui.logo,{name:ln.value});save();applyLogo()};
-    bindPages($('setBody'),S.ui,save,()=>{renderNav();settings()},go,renderNav);bindVoices($('setBody'),S.ui,save,settings)}
   $('sfxT').onclick=()=>{S.ui.sfx=!S.ui.sfx;setSfx(S.ui.sfx);save();sfx('ok');settings()};
   $('setBody').querySelectorAll('[data-th]').forEach(b=>b.onclick=()=>{S.ui.theme=b.dataset.th;save();theme();settings()});
   $('setBody').querySelectorAll('[data-pal]').forEach(b=>b.onclick=()=>{S.ui.pal=b.dataset.pal;save();theme();renderBox();settings()});
@@ -314,12 +304,12 @@ const pair=x=>x.from&&x.to&&x.from!==x.to?`${langName(x.from)} → ${langName(x.
 const owned=id=>S.sets.find(s=>s.catalogId===id);
 let exQ='',exCat='all';
 
-function renderNav(){const n=$('bnav');n.querySelectorAll('[data-custom]').forEach(b=>b.remove());n.insertAdjacentHTML('beforeend',navButtons(S.ui));n.classList.toggle('many',n.children.length>5);for(const b of n.children)b.classList.toggle('on',b.dataset.v===S.view)}
+function renderNav(){const n=$('bnav');n.querySelectorAll('[data-custom]').forEach(b=>b.remove());n.insertAdjacentHTML('beforeend',navButtons(CFG));n.classList.toggle('many',n.children.length>5);for(const b of n.children)b.classList.toggle('on',b.dataset.v===S.view)}
 function go(v){
   stopSpeak();if(run)run.tok=null;
   S.view=v;save();document.body.dataset.view=v;renderNav();
   if(v!=='profile')S.prev=v;
-  const cp=pageById(S.ui,v);
+  const cp=pageById(CFG,v);
   for(const x of ['Home','Learn','Explore','Study','Notes','Profile','Page'])$('v'+x).hidden=cp?x!=='Page':('v'+x)!=='v'+v[0].toUpperCase()+v.slice(1);
   $('openSettings').classList.toggle('on',v==='profile');
   clearInterval(tick);
@@ -491,9 +481,12 @@ C.init(()=>{if(S.view==='profile')account();fire();refreshView()}).then(()=>{if(
 const N=initNotes({$,esc,S,save,uid,toast,gain});
 const L=initLessons({$,esc,shuf,S,save,tap,openSet,go,gain,owned:id=>S.sets.find(s=>s.catalogId===id),
   addSet:({catalogId,title,from,to,cards})=>{const st={id:uid(),catalogId,title,from,to,best:null,cards:cards.map(([t,d])=>({id:uid(),t,d,box:1}))};S.sets.push(st);save();return st}});
-if(!['home','learn','explore','study','notes'].includes(S.view)&&!pageById(S.ui,S.view))S.view='home';
+if(!['home','learn','explore','study','notes'].includes(S.view)&&!/^p_/.test(S.view))S.view='home';
 fire();remind();
-applyLogo();initLayout(()=>S.ui,save);go(S.view);
+applyLogo();initLayout(()=>CFG);go(S.view);
+// Site ayarı (site-config.json; editörden canlı da gelebilir)
+const cfgChanged=()=>{applyLogo();renderNav();refreshLayout();if(/^p_/.test(S.view))go(pageById(CFG,S.view)?S.view:'home')};
+onConfig(cfgChanged);loadConfig();
 const intro=$('intro');
 const endIntro=()=>{if(!intro.isConnected||intro.classList.contains('out'))return;intro.classList.add('out');setTimeout(()=>intro.remove(),700)};
 intro.addEventListener('click',endIntro);
