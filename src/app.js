@@ -1085,6 +1085,7 @@ const N=initNotes({$,esc,S,save,uid,toast,gain,
 const sources=()=>{const fc=ss=>ss.reduce((a,x)=>a+x.cards.filter(c=>c.t&&c.d).length,0);const all=[['all','Tüm setlerim',fc(S.sets),S.sets]];
   for(const b of S.boxes){const ss=inBox(b.id);if(fc(ss))all.push(['b:'+b.id,'📦 '+b.title,fc(ss),ss])}
   for(const c of S.classes){const ss=clsSets(c);if(fc(ss))all.push(['c:'+c.id,'🎓 '+c.title,fc(ss),ss])}
+  {const ss=S.sets.filter(st=>!boxOf(st));if(fc(ss))all.push(['loose','Kutusuz setler',fc(ss),ss])}
   for(const st of S.sets)if(fc([st])>=4)all.push(['s:'+st.id,st.title||'Adsız set',fc([st]),[st]]);return all};
 const P=initPractice({$,esc,shuf,norm,fold,S,save,toast,tap,sfx,gain,grade,CATALOG,CATEGORIES,log,sources});
 const L=initLessons({$,esc,shuf,S,save,tap,openSet,go,gain,toast,plus:c=>plus(c),owned:id=>S.sets.find(s=>s.catalogId===id),

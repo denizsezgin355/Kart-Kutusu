@@ -216,7 +216,7 @@ main{padding-bottom:calc(110px + env(safe-area-inset-bottom,0px))}
 .lvcard .big{font-size:46px;font-weight:800;line-height:1}
 .lvcard p{margin:4px 0 0}.lvcard .muted{color:#14161cb0}
 .lvcard h2{margin:0 0 6px}.lvcard.start>div:first-child{flex:1 1 320px}
-.lvcard .btn{border-color:#14161c;color:#14161c}.lvcard .btn.pri{background:#14161c;color:var(--yel)}
+.lvcard .btn{border-color:#14161c;color:#14161c;background:#fff}.lvcard .btn.pri{background:#14161c;color:var(--yel)}
 .sec2{margin-bottom:28px}.sec2 h2{font-size:22px;margin:0 0 12px}
 .wmap,.pbars{list-style:none;padding:0;margin:0 0 14px;display:grid;gap:10px}
 .wmap li{display:grid;grid-template-columns:minmax(0,1fr) 90px 40px;gap:10px;align-items:center}
@@ -1097,3 +1097,23 @@ details.lvl{scroll-margin-top:84px}
 .agrid button.on{border-color:var(--ink);box-shadow:0 0 0 2px var(--yel)}
 #avPick{padding-bottom:22px}
 #hesap{scroll-margin-top:84px}
+
+/* test kaynağı: kutular */
+.tsrc{margin:6px 0 14px}
+.tsh{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline;justify-content:space-between;margin-bottom:8px}
+.tsh .tcur{font-size:13px;color:var(--mut)}.tsh .tcur b{color:var(--ink)}
+.sgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(140px,45%),1fr));gap:8px}
+.stile{display:flex;gap:10px;align-items:center;text-align:left;border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:14px;padding:10px 12px;cursor:pointer;min-height:58px;position:relative}
+.stile:hover{border-color:var(--mut)}
+.stile .si{font-size:22px;flex:none}
+.stile b{display:block;font-size:14px;line-height:1.2;overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.stile .meta{font-size:12px;color:var(--mut)}
+.stile.on{border-color:var(--blu);box-shadow:0 0 0 2px color-mix(in srgb,var(--blu) 25%,transparent)}
+.stile.open{background:var(--soft);border-color:var(--ink)}
+.tsub{margin-top:8px;border:1px solid var(--line);border-radius:14px;padding:8px;background:var(--soft);display:grid;gap:4px;max-height:340px;overflow:auto;animation:popIn .16s ease-out}
+.tsub .chips{margin:2px 2px 6px}
+.srow2{display:flex;gap:10px;align-items:center;text-align:left;border:0;background:var(--card);color:var(--ink);border-radius:10px;padding:9px 12px;cursor:pointer}
+.srow2 b{display:block;font-size:14px}.srow2 .meta{font-size:12px;color:var(--mut)}
+.srow2 .rd{width:18px;height:18px;border-radius:50%;border:2px solid var(--mut);flex:none}
+.srow2.on .rd{border:5px solid var(--blu)}
+.srow2:hover{outline:1px solid var(--line)}

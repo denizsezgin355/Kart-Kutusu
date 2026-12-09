@@ -1,10 +1,13 @@
 import { chars } from './chars.js';
 // Uygulama testleri (setlerden ya da hazır setlerden sınav) ve Çözümler (kitap çözümleri, adım adım).
 import { SOLUTIONS, SUBJECTS, BOOKS } from './solutions.js';
+import { COURSES, hasAccess } from './courses.js';
+import { UNITS as DE_UNITS } from './content/de/path.js';
+const CRS_UNITS = { de: DE_UNITS };
 
 export function initPractice(x) {
   const { $, esc, shuf, norm, fold, S, save, toast, tap, sfx, gain, grade, CATALOG, CATEGORIES, log, sources } = x;
-  let T = null, timer = null, tCat = 'all', tMore = false, solId = null, solStep = 0, solSub = 'all', solQ = '';
+  let T = null, srcOpen = null, crsLv = {}, timer = null, tCat = 'all', tMore = false, solId = null, solStep = 0, solSub = 'all', solQ = '';
   S.tests = Array.isArray(S.tests) ? S.tests : [];
   S.solSeen = Array.isArray(S.solSeen) ? S.solSeen : [];
   S.solSaved = Array.isArray(S.solSaved) ? S.solSaved : [];
@@ -32,14 +35,61 @@ export function initPractice(x) {
   }
   function libPool(sets) { return sets.flatMap(st => st.cards.map(c => ({ t: c.t, d: c.d, c }))); }
 
+  /* Eğitim içerikleri (ör. Almanca üniteleri) test kaynağı olarak: kelimeler soru olur */
+  const uCache = {};
+  const myCourses = () => COURSES.filter(c => c.status === 'live' && CRS_UNITS[c.module] && hasAccess(S, c.id));
+  const crsLevels = c => [...new Set(Object.keys(CRS_UNITS[c.module]).map(id => id.split('-')[0].toUpperCase()))];
+  const lvUnits = (c, L) => Object.keys(CRS_UNITS[c.module]).filter(id => id.split('-')[0] === L.toLowerCase());
+  const loadU = async (c, ids) => Promise.all(ids.map(async id => uCache[id] || (uCache[id] = (await CRS_UNITS[c.module][id]()).default)));
+  // 'crs:de:A1' (seviyenin tamamı) ya da 'crs:de:a1-3' (tek ünite)
+  const crsIds = key => { const [, cid, x] = key.split(':'); const c = COURSES.find(z => z.id === cid); if (!c || !CRS_UNITS[c.module]) return null; return { c, ids: /^[A-Z]\d$/.test(x) ? lvUnits(c, x) : CRS_UNITS[c.module][x] ? [x] : [] }; };
+  function resolve(key, src) {
+    if (key.startsWith('crs:')) {
+      const r = crsIds(key); if (!r || !r.ids.length) return null;
+      const us = r.ids.map(id => uCache[id]); if (us.some(u => !u)) return { loading: r };
+      const x = key.split(':')[2], pool = us.flatMap(u => u.words.map(w => ({ t: w.de, d: w.tr })));
+      return { name: /^[A-Z]\d$/.test(x) ? `${r.c.title.split(' ')[0]} ${x} · tüm üniteler` : `${us[0].level}·${us[0].n}: ${us[0].title}`, count: pool.length, pool, kind: 'cat' };
+    }
+    const z = src.find(q => q[0] === key); if (!z) return null;
+    return { name: z[1].replace(/^📦 |^🎓 /, ''), count: z[2], pool: libPool(z[3]), kind: 'lib' };
+  }
+
+  function tiles(src) {
+    const on = k => TO.src === k || TO.src.startsWith(k + ':') || (k === 'loose' && TO.src.startsWith('s:') && !S.sets.find(z => 's:' + z.id === TO.src)?.kid) ? ' on' : '';
+    const boxOn = b => TO.src === 'b:' + b.id || S.sets.some(z => z.kid === b.id && TO.src === 's:' + z.id);
+    const t = (k, ico, name, meta, isOn) => `<button class="stile${isOn ? ' on' : ''}${srcOpen === k ? ' open' : ''}" data-tile="${esc(k)}" aria-expanded="${k === 'all' ? 'false' : srcOpen === k}"><span class="si" aria-hidden="true">${ico}</span><span><b>${esc(name)}</b><span class="meta">${meta}</span></span></button>`;
+    const all = src.find(z => z[0] === 'all');
+    let h = t('all', '🗂️', 'Tüm setlerim', `${S.sets.length} set · ${all ? all[2] : 0} soru`, TO.src === 'all');
+    for (const z of src.filter(z => z[0].startsWith('b:'))) { const b = S.boxes.find(x => 'b:' + x.id === z[0]); h += t(z[0], '📦', b.title, `${z[3].length} set · ${z[2]} soru`, boxOn(b)); }
+    for (const z of src.filter(z => z[0].startsWith('c:'))) h += t(z[0], '🎓', z[1].slice(3), `Sınıf · ${z[3].length} set`, TO.src === z[0]);
+    const lo = src.find(z => z[0] === 'loose'); if (lo) h += t('loose', '🧺', 'Kutusuz setler', `${lo[3].length} set · ${lo[2]} soru`, on('loose'));
+    for (const c of myCourses()) h += t('crs:' + c.id, '🎓', c.title, `Ders içeriği · ${Object.keys(CRS_UNITS[c.module]).length} ünite`, TO.src.startsWith('crs:' + c.id + ':'));
+    return h;
+  }
+  function sub(k, src) {
+    const row = (key, name, meta) => `<button class="srow2${TO.src === key ? ' on' : ''}" data-src="${esc(key)}"><span class="rd" aria-hidden="true"></span><span><b>${esc(name)}</b><span class="meta">${meta}</span></span></button>`;
+    const fc = st => st.cards.filter(c => c.t && c.d).length;
+    if (k.startsWith('crs:')) {
+      const c = COURSES.find(z => z.id === k.slice(4)); if (!c) return '';
+      const L = crsLv[c.id] || crsLevels(c)[0], ids = lvUnits(c, L), ready = ids.every(id => uCache[id]);
+      return `<div class="tsub"><div class="chips">${crsLevels(c).map(l => `<button data-crs="${c.id}" data-clv="${l}" class="${l === L ? 'on' : ''}">${l}</button>`).join('')}</div>
+        ${ready ? row(`crs:${c.id}:${L}`, `${L} seviyesinin tamamı`, `${ids.length} ünite · ${ids.reduce((a, id) => a + uCache[id].words.length, 0)} kelime`) + ids.map(id => row(`crs:${c.id}:${id}`, `${uCache[id].n}. ${uCache[id].title}`, `${uCache[id].words.length} kelime`)).join('') : '<p class="muted">Üniteler yükleniyor…</p>'}</div>`;
+    }
+    const z = src.find(q => q[0] === k); if (!z) return '';
+    const sets = z[3].filter(st => fc(st) >= 4);
+    return `<div class="tsub">${row(k, k === 'loose' ? 'Kutusuz setlerin tamamı' : k.startsWith('c:') ? 'Sınıfın tüm setleri' : 'Kutudaki tüm setler', `${z[3].length} set · ${z[2]} soru`)}${sets.map(st => row('s:' + st.id, st.title || 'Adsız set', `${fc(st)} soru`)).join('')}${!sets.length ? '' : ''}</div>`;
+  }
   function builder(el, redraw) {
     const src = sources();
-    if (!src.some(s => s[0] === TO.src)) TO.src = 'all';
+    let cur = resolve(TO.src, src);
+    if (!cur) { TO.src = 'all'; cur = resolve('all', src); }
+    if (cur.loading) { loadU(cur.loading.c, cur.loading.ids).then(() => builder(el, redraw)).catch(() => { TO.src = 'all'; builder(el, redraw); }); cur = { name: 'Yükleniyor…', count: 0, pool: [] }; }
     const cats = CATALOG.filter(c => c.cards.length >= 8 && (tCat === 'all' || c.cat === tCat));
     const hist = S.tests.slice(0, 5);
     el.innerHTML = `<section class="tbuild panel">
       <h2>Kendi testini oluştur</h2><p class="muted">Setlerinden karışık bir sınav hazırla. Doğru bildiklerin bir sonraki bölmeye geçer.</p>
-      <label class="fld"><span>Kaynak</span><select id="tSrc">${src.map(([k, n, c]) => `<option value="${esc(k)}" ${TO.src === k ? 'selected' : ''}>${esc(n)} · ${c} soru</option>`).join('')}</select></label>
+      <div class="tsrc"><div class="tsh"><span class="lbl">Kaynak</span><span class="tcur">Seçili: <b>${esc(cur.name)}</b> · ${cur.count} soru</span></div>
+        <div class="sgrid">${tiles(src)}</div><div id="tSub">${srcOpen ? sub(srcOpen, src) : ''}</div></div>
       <div class="tgrid">
         <div><span class="lbl">Soru sayısı</span><div class="seg">${[10, 20, 30].map(n => `<button data-n="${n}" class="${TO.n === n ? 'on' : ''}">${n}</button>`).join('')}</div>
           <div class="nrange"><input type="range" id="tN" min="1" step="1" aria-label="Soru sayısını ayarla"><output id="tNo" for="tN"></output></div></div>
@@ -57,7 +107,7 @@ export function initPractice(x) {
     <div class="tlist">${(tMore ? cats : cats.slice(0, 6)).map(c => `<button class="tcard" data-cat="${esc(c.id)}"><span class="ico" aria-hidden="true">📝</span><span><b>${esc(c.title)}</b><span class="meta">${Math.min(TO.n, c.cards.length)} soru · ${esc(c.level)}</span></span><span class="go">Başla</span></button>`).join('')}</div>
     ${cats.length > 6 ? `<div class="tmore"><button class="btn soft" id="tMore">${tMore ? 'Daha az göster' : `Daha fazla gör (${cats.length - 6})`}</button></div>` : ''}`;
     // Soru sayısı: hazır düğmeler (10/20/30) + kaydırıcı; kaydırıcının sonu seçili kaynaktaki tüm kartlar
-    const maxN = () => { const z = src.find(x => x[0] === TO.src); return Math.max(1, z ? z[3].reduce((a, st) => a + st.cards.filter(c => c.t && c.d).length, 0) : 1); };
+    const maxN = () => Math.max(1, cur.pool.filter(p => p.t && p.d).length);
     const syncN = () => {
       const r = $('tN'), mx = maxN(), v = Math.min(TO.n, mx);
       r.max = mx; r.value = v; r.disabled = mx < 2;
@@ -67,13 +117,22 @@ export function initPractice(x) {
     };
     $('tN').oninput = e => { TO.n = +e.target.value; syncN(); };
     $('tN').onchange = () => save();
-    $('tSrc').onchange = e => { TO.src = e.target.value; save(); syncN(); };
+    const pick = k => { TO.src = k; save(); builder(el, redraw); };
+    el.querySelectorAll('[data-tile]').forEach(b => b.onclick = () => {
+      const k = b.dataset.tile;
+      if (k === 'all') { srcOpen = null; pick('all'); return; }
+      srcOpen = srcOpen === k ? null : k;
+      if (srcOpen && k.startsWith('crs:')) { const c = COURSES.find(z => z.id === k.slice(4)); const L = crsLv[c.id] || crsLevels(c)[0]; crsLv[c.id] = L; loadU(c, lvUnits(c, L)).then(() => { if (srcOpen === k) builder(el, redraw); }); }
+      builder(el, redraw); $('tSub')?.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+    });
+    el.querySelectorAll('[data-src]').forEach(b => b.onclick = () => pick(b.dataset.src));
+    el.querySelectorAll('[data-clv]').forEach(b => b.onclick = () => { const c = COURSES.find(z => z.id === b.dataset.crs); crsLv[c.id] = b.dataset.clv; builder(el, redraw); loadU(c, lvUnits(c, b.dataset.clv)).then(() => builder(el, redraw)); });
     el.querySelectorAll('[data-n]').forEach(b => b.onclick = () => { TO.n = +b.dataset.n; save(); syncN(); });
     syncN();
     el.querySelectorAll('[data-t]').forEach(b => b.onchange = () => { TO[b.dataset.t] = b.checked; save(); });
     el.querySelectorAll('[data-tc]').forEach(b => b.onclick = () => { tCat = b.dataset.tc; tMore = false; builder(el, redraw); });
     if ($('tMore')) $('tMore').onclick = () => { tMore = !tMore; builder(el, redraw); if (!tMore) el.querySelector('.tlist')?.scrollIntoView({ block: 'nearest' }); };
-    $('tGo').onclick = () => { const s = src.find(z => z[0] === TO.src); if (s && start(s[1], libPool(s[3]), Math.min(TO.n, maxN()), 'lib')) redraw(); };
+    $('tGo').onclick = () => { if (cur.pool.length && start(cur.name, cur.pool, Math.min(TO.n, maxN()), cur.kind)) redraw(); };
     el.querySelectorAll('[data-cat]').forEach(b => b.onclick = () => { const c = CATALOG.find(z => z.id === b.dataset.cat); if (c && start(c.title, c.cards.map(([t, d]) => ({ t, d })), TO.n, 'cat')) redraw(); });
   }
   const fmtT = s => s >= 60 ? `${Math.floor(s / 60)} dk ${s % 60} sn` : `${s} sn`;
