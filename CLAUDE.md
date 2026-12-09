@@ -27,3 +27,18 @@ Kullanıcı onayı beklemeden, bir görev için gereken skill'i GitHub'dan bulup
 Notlar: HyperFrames/media-use telemetrisi `.claude/settings.json` ile kapalı. Ücretli servisler
 (HeyGen, ElevenLabs, Gemini, kie.ai) yalnızca kullanıcı API anahtarı verirse çalışır; anahtar yoksa
 ücretsiz yerel yollar (Kokoro TTS, Openverse SFX) kullanılır.
+
+## Kota ve maliyet kuralları (aşım olmaması için)
+
+Hedef: yalnızca ücretsiz kotalarla üretmek; kota bitince durmak.
+
+1. **Varsayılan ücretsiz yol:** ses → Kokoro (yerel), efekt → Openverse/paketli kütüphane,
+   altyazı → yerel transkript. Ücretli servise ancak kullanıcı anahtar verdiyse geç.
+2. **Kota hatasında dur:** `429`, `402`, `quota`, `insufficient_credit`, `hf_usage_exhausted`,
+   `RESOURCE_EXHAUSTED` görülürse o servisi o gün için tekrar deneme; başka **ücretli** servise
+   geçme. Ücretsiz yerel yola düş, yoksa işi durdur ve kullanıcıya bildir.
+3. **HyperFrames projeleri:** her yeni projede `.hyperframes/credit-limit.json` dosyasını
+   `{"credits": 0}` ile oluştur (kullanıcı bütçe söylemedikçe HeyGen harcaması imkânsız olur).
+4. **kie.ai:** üretimden önce `kie.mjs probe` ile bakiyeyi kontrol et; bakiye işi karşılamıyorsa başlama.
+5. **Ticari kullanım:** ElevenLabs ücretsiz planı ticari lisans vermez — para kazanılan içerikte
+   kullanma. Openverse'te CC BY sesler için açıklamaya atıf ekle; CC0 tercih et.
