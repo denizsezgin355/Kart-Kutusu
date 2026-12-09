@@ -485,13 +485,17 @@ function bindCards(root){
 const BOXI='<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h18v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M5 8V5a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3"/><path d="M10 12h4"/></svg>';
 const SETI='<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="6" width="13" height="15" rx="2" transform="rotate(-8 10 13)"/><path d="M9 3.5h9a2 2 0 0 1 2 2V17"/></svg>';
 const boxOf=st=>st&&st.kid?S.boxes.find(b=>b.id===st.kid):null;
-// 'unit:a1-3' → "Almanca A1" kutusunun id'si (yoksa oluşturur). Kutu, adı değişse de b.auto ile bulunur.
-function courseBox(catalogId){
-  const m=/^unit:([a-z]\d)-\d+$/.exec(catalogId||'');if(!m)return null;
-  const key='de-'+m[1].toUpperCase();
-  let b=S.boxes.find(x=>x.auto===key);
-  if(!b){b={id:uid(),title:'Almanca '+m[1].toUpperCase(),at:Date.now(),auto:key};S.boxes.push(b)}
-  return b.id;
+// Eğitimden kutu ekleme: kullanıcı "Kutu ekle"ye basınca bölümün ünite setleriyle bir kutu oluşur (b.src ile tanınır)
+const courseBoxOf=key=>S.boxes.find(b=>b.src===key);
+function addCourseBox(key,title,sets){
+  let b=courseBoxOf(key);
+  if(!b){b={id:uid(),title,at:Date.now(),src:key};S.boxes.push(b)}
+  for(const x of sets){
+    const ex=S.sets.find(s=>s.catalogId===x.catalogId);
+    if(ex){if(!boxOf(ex))ex.kid=b.id;continue}
+    S.sets.push({id:uid(),catalogId:x.catalogId,title:x.title,from:x.from,to:x.to,best:null,at:Date.now(),kid:b.id,cards:x.cards.map(([t,d])=>({id:uid(),t,d,box:1}))});
+  }
+  save();sideSets();return b;
 }
 const inBox=id=>S.sets.filter(st=>st.kid===id);
 let libBox=null,rev=null;
@@ -1106,11 +1110,18 @@ const sources=()=>{const fc=ss=>ss.reduce((a,x)=>a+x.cards.filter(c=>c.t&&c.d).l
   {const ss=S.sets.filter(st=>!boxOf(st));if(fc(ss))all.push(['loose','Kutusuz setler',fc(ss),ss])}
   for(const st of S.sets)if(fc([st])>=4)all.push(['s:'+st.id,st.title||'Adsız set',fc([st]),[st]]);return all};
 const P=initPractice({$,esc,shuf,norm,fold,S,save,toast,tap,sfx,gain,grade,CATALOG,CATEGORIES,log,sources});
-const L=initLessons({$,esc,shuf,S,save,tap,openSet,go,gain,toast,openBox:t=>{const b=S.boxes.find(x=>x.auto==='de-'+t.split(' ')[1])||S.boxes.find(x=>x.title===t);if(b)openBox(b.id)},plus:c=>plus(c),owned:id=>S.sets.find(s=>s.catalogId===id),
-  addSet:({catalogId,title,from,to,cards})=>{const st={id:uid(),catalogId,title,from,to,best:null,at:Date.now(),cards:cards.map(([t,d])=>({id:uid(),t,d,box:1}))};const k=courseBox(catalogId);if(k)st.kid=k;S.sets.push(st);save();sideSets();return st}});
-// Eğitim setlerini seviyeye göre kutulara yerleştir (kullanıcının kendi taşıdıkları dokunulmaz)
-for(const st of S.sets){if(!st.kid){const k=courseBox(st.catalogId,true);if(k)st.kid=k}}
-save();
+const L=initLessons({$,esc,shuf,S,save,tap,openSet,go,gain,toast,openBox,courseBoxOf,addCourseBox,plus:c=>plus(c),owned:id=>S.sets.find(s=>s.catalogId===id),
+  addSet:({catalogId,title,from,to,cards})=>{const st={id:uid(),catalogId,title,from,to,best:null,at:Date.now(),cards:cards.map(([t,d])=>({id:uid(),t,d,box:1}))};S.sets.push(st);save();sideSets();return st}});
+// Bir önceki sürümün kendiliğinden oluşturduğu seviye kutularını kaldır: üzerinde çalışılmamış setler silinir,
+// çalışılanlar kutusuz setler olarak kalır. Kutular yalnızca kullanıcının eklediklerinden oluşur.
+if(S.boxes.some(b=>b.auto)){
+  const auto=new Set(S.boxes.filter(b=>b.auto).map(b=>b.id));
+  const untouched=st=>/^unit:/.test(st.catalogId||'')&&st.best==null&&st.cards.every(c=>c.box===1&&!c.next&&!c.miss&&!c.ok);
+  S.sets=S.sets.filter(st=>{if(!auto.has(st.kid))return true;if(untouched(st))return false;delete st.kid;return true});
+  S.boxes=S.boxes.filter(b=>!b.auto);
+  if(S.cur&&!S.sets.some(s=>s.id===S.cur))S.cur=S.sets[0]?.id;
+  save();
+}
 const AI=initAI({$,esc,S,save,uid,toast,tap,go,libTab,openSet,openBox,startReview,P,L,C,CATALOG,mastery,due,streak,fold,refreshView,needLogin,inBox,setExQ:v=>{exQ=v}});
 $('aiBtn').onclick=()=>AI.toggle();
 document.addEventListener('click',e=>{if(e.target.closest('[data-ai]'))AI.open()});
