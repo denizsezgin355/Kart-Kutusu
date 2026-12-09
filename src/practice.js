@@ -41,7 +41,8 @@ export function initPractice(x) {
       <h2>Kendi testini oluştur</h2><p class="muted">Setlerinden karışık bir sınav hazırla. Doğru bildiklerin bir sonraki bölmeye geçer.</p>
       <label class="fld"><span>Kaynak</span><select id="tSrc">${src.map(([k, n, c]) => `<option value="${esc(k)}" ${TO.src === k ? 'selected' : ''}>${esc(n)} · ${c} kart</option>`).join('')}</select></label>
       <div class="tgrid">
-        <div><span class="lbl">Soru sayısı</span><div class="seg">${[10, 20, 30].map(n => `<button data-n="${n}" class="${TO.n === n ? 'on' : ''}">${n}</button>`).join('')}</div></div>
+        <div><span class="lbl">Soru sayısı</span><div class="seg">${[10, 20, 30].map(n => `<button data-n="${n}" class="${TO.n === n ? 'on' : ''}">${n}</button>`).join('')}</div>
+          <div class="nrange"><input type="range" id="tN" min="1" step="1" aria-label="Soru sayısını ayarla"><output id="tNo" for="tN"></output></div></div>
         <div><span class="lbl">Soru türleri</span><div class="ttypes">
           <label class="tgl"><span>Çoktan seçmeli</span><input type="checkbox" data-t="mc" ${TO.mc ? 'checked' : ''}><i aria-hidden="true"></i></label>
           <label class="tgl"><span>Yazılı</span><input type="checkbox" data-t="wr" ${TO.wr ? 'checked' : ''}><i aria-hidden="true"></i></label>
@@ -54,11 +55,23 @@ export function initPractice(x) {
     <div class="chips">${CATEGORIES.map(([k, n]) => `<button data-tc="${k}" class="${tCat === k ? 'on' : ''}">${n}</button>`).join('')}</div>
     <div class="tlist">${cats.map(c => `<button class="tcard" data-cat="${esc(c.id)}"><span class="ico" aria-hidden="true">📝</span><span><b>${esc(c.title)}</b><span class="meta">${Math.min(TO.n, c.cards.length)} soru · ${esc(c.level)}</span></span><span class="go">Başla</span></button>`).join('')}</div>
     ${hist.length ? `<div class="shead"><h2>Son testlerin</h2></div><div class="rlist">${hist.map(h => `<div class="tres"><b class="sc ${h.ok / h.n >= .7 ? 'ok' : h.ok / h.n >= .4 ? 'mid' : 'no'}">%${Math.round(h.ok / h.n * 100)}</b><span><b>${esc(h.title)}</b><span class="meta">${h.ok}/${h.n} doğru · ${fmtT(h.sec)} · ${new Date(h.at).toLocaleDateString('tr-TR', { day: 'numeric', month: 'short' })}</span></span></div>`).join('')}</div>` : ''}`;
-    $('tSrc').onchange = e => { TO.src = e.target.value; save(); };
-    el.querySelectorAll('[data-n]').forEach(b => b.onclick = () => { TO.n = +b.dataset.n; save(); el.querySelectorAll('[data-n]').forEach(z => z.classList.toggle('on', z === b)); });
+    // Soru sayısı: hazır düğmeler (10/20/30) + kaydırıcı; kaydırıcının sonu seçili kaynaktaki tüm kartlar
+    const maxN = () => { const z = src.find(x => x[0] === TO.src); return Math.max(1, z ? z[3].reduce((a, st) => a + st.cards.filter(c => c.t && c.d).length, 0) : 1); };
+    const syncN = () => {
+      const r = $('tN'), mx = maxN(), v = Math.min(TO.n, mx);
+      r.max = mx; r.value = v; r.disabled = mx < 2;
+      r.style.setProperty('--fill', mx > 1 ? ((v - 1) / (mx - 1)) * 100 + '%' : '100%');
+      $('tNo').innerHTML = `<b>${v}</b> soru${v === mx ? ' · tümü' : ''}<em>en fazla ${mx}</em>`;
+      el.querySelectorAll('[data-n]').forEach(z => { z.classList.toggle('on', +z.dataset.n === v); z.disabled = +z.dataset.n > mx; });
+    };
+    $('tN').oninput = e => { TO.n = +e.target.value; syncN(); };
+    $('tN').onchange = () => save();
+    $('tSrc').onchange = e => { TO.src = e.target.value; save(); syncN(); };
+    el.querySelectorAll('[data-n]').forEach(b => b.onclick = () => { TO.n = +b.dataset.n; save(); syncN(); });
+    syncN();
     el.querySelectorAll('[data-t]').forEach(b => b.onchange = () => { TO[b.dataset.t] = b.checked; save(); });
     el.querySelectorAll('[data-tc]').forEach(b => b.onclick = () => { tCat = b.dataset.tc; builder(el, redraw); });
-    $('tGo').onclick = () => { const s = src.find(z => z[0] === TO.src); if (s && start(s[1], libPool(s[3]), TO.n, 'lib')) redraw(); };
+    $('tGo').onclick = () => { const s = src.find(z => z[0] === TO.src); if (s && start(s[1], libPool(s[3]), Math.min(TO.n, maxN()), 'lib')) redraw(); };
     el.querySelectorAll('[data-cat]').forEach(b => b.onclick = () => { const c = CATALOG.find(z => z.id === b.dataset.cat); if (c && start(c.title, c.cards.map(([t, d]) => ({ t, d })), TO.n, 'cat')) redraw(); });
   }
   const fmtT = s => s >= 60 ? `${Math.floor(s / 60)} dk ${s % 60} sn` : `${s} sn`;

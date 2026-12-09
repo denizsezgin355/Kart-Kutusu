@@ -881,3 +881,12 @@ body[data-view=study] .setbar .sets{display:flex}
 .chars button{min-width:40px;min-height:36px;padding:0 10px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;font:600 16px/1 inherit}
 .chars button:hover{border-color:var(--blu);color:var(--blu)}
 .chars button:active{transform:translateY(1px)}
+/* Uygulama testi: soru sayısı kaydırıcısı */
+.nrange{display:flex;align-items:center;gap:14px;margin-top:12px}
+.nrange input{flex:1;-webkit-appearance:none;appearance:none;height:8px;border-radius:99px;background:linear-gradient(to right,var(--blu) var(--fill,0%),var(--line) var(--fill,0%));outline-offset:6px}
+.nrange input::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;border-radius:50%;background:var(--card);border:3px solid var(--blu);box-shadow:0 1px 4px #0003;cursor:pointer}
+.nrange input::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:var(--card);border:3px solid var(--blu);cursor:pointer}
+.nrange input:disabled{opacity:.5}
+.nrange output{min-width:92px;display:grid;text-align:right;font-size:14px}.nrange output b{font-size:18px}.nrange output em{font-style:normal;color:var(--mut);font-size:12px}
+.seg button:disabled{opacity:.35;cursor:not-allowed}
+.nrange input[type=range]{background:linear-gradient(to right,var(--blu) var(--fill,0%),var(--line) var(--fill,0%))!important;border:0!important;padding:0!important;min-height:0!important}
