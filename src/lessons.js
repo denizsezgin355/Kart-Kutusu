@@ -321,9 +321,20 @@ export function initLessons(ctx) {
   }
 
   /* ── ÜNİTE ── */
+  // Ünite kelimelerini kart setine çevirir; set, seviyenin kutusuna ("Almanca A1") otomatik girer
+  const unitSet = (u, quiet) => {
+    const ex = ctx.owned('unit:' + u.id); if (ex) return ex;
+    const st = ctx.addSet({ catalogId: 'unit:' + u.id, title: `Almanca ${u.level}·${u.n}: ${u.title}`, from: 'de', to: 'tr', cards: u.words.map(w => [w.pl ? `${w.de} · ${w.pl}` : w.de, w.tr]) });
+    if (!quiet) ctx.toast(`Ünitenin ${u.words.length} kelimesi “Almanca ${u.level}” kutuna eklendi`);
+    return st;
+  };
+  // Önceden başlanmış ama seti olmayan üniteler için setleri sessizce tamamla
+  setTimeout(async () => { for (const id of Object.keys(D.units)) if (UNITS[id] && !ctx.owned('unit:' + id)) { try { unitSet(await load(id), true); } catch { /* yüklenemedi */ } } }, 1500);
+
   async function unit(id, step) {
     const el = root();
     const u = await load(id);
+    unitSet(u);
     const P = D.units[id] || (D.units[id] = {});
     P.steps = P.steps || {}; P.last = step; save();
     const mark = s => { if (!P.steps[s]) { P.steps[s] = true; save(); } };
@@ -348,7 +359,7 @@ export function initLessons(ctx) {
       $('wAdd').onclick = () => {
         const ex = ctx.owned('unit:' + u.id);
         if (ex) return ctx.openSet(ex.id);
-        const st = ctx.addSet({ catalogId: 'unit:' + u.id, title: `Almanca ${u.level}·${u.n}: ${u.title}`, from: 'de', to: 'tr', cards: u.words.map(w => [w.pl ? `${w.de} · ${w.pl}` : w.de, w.tr]) });
+        const st = unitSet(u, true);
         tap(true); $('wAdd').textContent = 'Eklendi ✓ Kartlarını aç'; $('wAdd').classList.remove('yel'); $('wAdd').onclick = () => ctx.openSet(st.id);
       };
       mark('words');
