@@ -771,8 +771,9 @@ function explore(){
     $('res').innerHTML=`${mine.length?`<div class="shead"><h2>Setlerinde (${mine.length})</h2></div><div class="hscroll">${mine.map(mineCard).join('')}</div>`:''}
     <div class="shead"><h2>Hazır setler (${cats.length})</h2></div>
     ${cats.length?`<div class="cgrid">${cats.map(c=>catCard(c,q)).join('')}</div>`:`<div class="empty"><h2>Sonuç yok</h2><p class="muted">Başka bir kelime dene ya da kendi setini oluştur.</p><button class="btn pri" id="exNew">+ Yeni set</button></div>`}
-    ${C.enabled?`<div class="shead"><h2>Topluluk setleri</h2></div><div id="comm" class="cgrid"><p class="muted">Yükleniyor…</p></div>`:`<div class="soon"><b>Topluluk setleri yakında</b><span>Diğer kullanıcıların paylaştığı setler burada görünecek.</span></div>`}`;
+    ${C.enabled?`<div class="shead"><h2>Topluluk setleri</h2></div><div id="comm" class="cgrid"><p class="muted">Yükleniyor…</p></div>${C.isAdmin()?`<div class="shead"><h2>🛡️ Denetim</h2></div><div id="mod" class="modq"><p class="muted">Yükleniyor…</p></div>`:''}`:`<div class="soon"><b>Topluluk setleri yakında</b><span>Diğer kullanıcıların paylaştığı setler burada görünecek.</span></div>`}`;
     if(C.enabled)loadComm($('comm'),exQ);
+    if(C.enabled&&C.isAdmin())loadMod();
     bindCards($('res'));$('exNew')&&($('exNew').onclick=()=>$('newSet').click());
   };
   draw();
@@ -799,19 +800,40 @@ async function loadComm(el,q,limit=24){
     el.querySelectorAll('[data-cpv]').forEach(b=>b.onclick=()=>commPreview(b.dataset.cpv));
   }catch(e){el.innerHTML=`<p class="muted">${esc(e.message)}</p>`}
 }
+// Yönetici: bildirilen ve gizlenen setler
+async function loadMod(){
+  const el=$('mod');if(!el)return;
+  let q;try{q=await C.modQueue()}catch(e){el.innerHTML=`<p class="muted">${esc(e.message)}</p>`;return}
+  el.innerHTML=q.length?q.map(x=>`<div class="mrow${x.hidden?' hid':''}"><div class="mi2"><b>${esc(x.title)}</b><span class="meta">@${esc(x.author_name||'anonim')} · ${x.card_count} kart · ${x.hidden?`gizli (${esc(x.hidden_reason||'')})`:'yayında'}${x.report_count?` · ${x.report_count} bildirim`:''}</span>${x.reasons?`<small>${esc(x.reasons)}</small>`:''}</div>
+    <span class="sqb"><button class="btn sm" data-mv="${esc(x.id)}">İncele</button><button class="btn sm" data-mh="${esc(x.id)}" data-on="${x.hidden?0:1}">${x.hidden?'Yeniden aç':'Gizle'}</button><button class="btn sm dang" data-md="${esc(x.id)}" data-t="${esc(x.title)}">Sil</button></span></div>`).join('')
+    :'<p class="muted">Bildirilen ya da gizlenen set yok. 🎉</p>';
+  el.querySelectorAll('[data-mv]').forEach(b=>b.onclick=()=>commPreview(b.dataset.mv));
+  el.querySelectorAll('[data-mh]').forEach(b=>b.onclick=async()=>{try{await C.modHide(b.dataset.mh,b.dataset.on==='1');toast(b.dataset.on==='1'?'🙈 Set gizlendi':'✅ Set yeniden yayında');explore()}catch(e){toast(e.message)}});
+  el.querySelectorAll('[data-md]').forEach(b=>b.onclick=async()=>{
+    if(b.dataset.ask!=='1'){b.dataset.ask='1';b.textContent='Emin misin? Sil';return}
+    try{await C.modDelete(b.dataset.md);toast('🗑️ “'+b.dataset.t+'” silindi');explore()}catch(e){toast(e.message)}});
+}
 async function commPreview(id){
   $('pvBody').innerHTML='<p class="muted" style="padding:20px 0">Yükleniyor…</p>';pv.showModal();
   let x;try{x=await C.getSet(id)}catch(e){$('pvBody').innerHTML=`<div class="pvh"><span></span><button class="btn" id="pvX">Kapat</button></div><p>${esc(e.message)}</p>`;$('pvX').onclick=()=>pv.close();return}
-  const local=S.sets.find(s=>s.communityId===id);
+  const local=S.sets.find(s=>s.communityId===id),mine=!!C.user()&&x.owner===C.user().id;
   const cards=Array.isArray(x.cards)?x.cards.filter(c=>Array.isArray(c)):[];
   $('pvBody').innerHTML=`<div class="pvh"><span class="lv">Topluluk</span><button class="btn" id="pvX">Kapat</button></div>
   <h2 id="pvH">${esc(x.title)}</h2><p class="meta">${esc(['@'+(x.author_name||'anonim'),pair({from:x.from_lang,to:x.to_lang}),cards.length+' kart',x.copies?x.copies+' kez eklendi':''].filter(Boolean).join(' · '))}</p>
   ${x.description?`<p>${esc(x.description)}</p>`:''}
   <ol class="pvl">${cards.map(([t,d])=>`<li><b>${esc(t)}</b><span>${esc(d)}</span></li>`).join('')}</ol>
-  <div class="pvf"><button class="lnk" id="pvRep">Bildir</button><span class="sp"></span>${local?`<button class="btn pri" id="pvGo">Çalışmaya başla</button>`:`<button class="btn pri" id="pvAdd">Kütüphaneme ekle</button>`}</div>`;
+  <div class="pvf"><button class="lnk" id="pvRep">Bildir</button>${mine||C.isAdmin()?`<button class="lnk dangl" id="pvDel">${mine?'Topluluktan kaldır':'Kaldır (yönetici)'}</button>`:''}<span class="sp"></span>${local?`<button class="btn pri" id="pvGo">Çalışmaya başla</button>`:`<button class="btn pri" id="pvAdd">Kütüphaneme ekle</button>`}</div>`;
   $('pvX').onclick=()=>pv.close();
   $('pvRep').onclick=async()=>{if(!C.user()){pv.close();needLogin();return}
     const b=$('pvRep');try{await C.report(id,'uygunsuz içerik');b.textContent='Bildirildi, teşekkürler';b.disabled=true}catch(e){b.textContent=e.message}};
+  if($('pvDel'))$('pvDel').onclick=()=>{
+    const f=$('pvBody').querySelector('.pvf');
+    f.innerHTML=`<div class="pvask"><span>“${esc(x.title)}” ${mine?'topluluktan kaldırılsın mı? Kendi kütüphanendeki set silinmez.':'topluluktan kalıcı olarak silinsin mi?'}</span><span class="sqb"><button class="btn sm" id="pvNo">Vazgeç</button>${mine?'':'<button class="btn sm" id="pvHide">Sadece gizle</button>'}<button class="btn sm dang" id="pvYes">Kaldır</button></span></div>`;
+    const done=t=>{toast(t);pv.close();const s2=S.sets.find(z=>z.sharedId===id);if(s2){delete s2.sharedId;save()}if(S.view==='explore')explore();};
+    $('pvNo').onclick=()=>commPreview(id);
+    $('pvYes').onclick=async()=>{try{mine?await C.removeOwn(id):await C.modDelete(id);done('🗑️ Set topluluktan kaldırıldı')}catch(e){toast(e.message)}};
+    if($('pvHide'))$('pvHide').onclick=async()=>{try{await C.modHide(id,true);done('🙈 Set gizlendi')}catch(e){toast(e.message)}};
+  };
   if($('pvGo'))$('pvGo').onclick=()=>{pv.close();openSet(local.id)};
   if($('pvAdd'))$('pvAdd').onclick=()=>{
     const st={id:uid(),communityId:id,title:String(x.title),from:x.from_lang||'',to:x.to_lang||'',best:null,cards:cards.map(([t,d])=>({id:uid(),t:String(t??''),d:String(d??''),box:1}))};

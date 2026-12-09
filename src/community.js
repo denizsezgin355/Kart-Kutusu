@@ -34,7 +34,8 @@ export const user = () => me;
 async function loadProfile(u) {
   if (!u) { me = null; return null; }
   const { data } = await sb.from('profiles').select('username').eq('id', u.id).maybeSingle();
-  me = { id: u.id, email: u.email, username: data?.username || null };
+  me = { id: u.id, email: u.email, username: data?.username || null, admin: false };
+  try { const r = await sb.rpc('kk_is_admin'); me.admin = r.data === true; } catch { /* admin.sql kurulmamış olabilir */ }
   return me;
 }
 
@@ -80,7 +81,8 @@ export async function signOut() { await sb.auth.signOut(); me = null; }
 const LIST = 'id,title,description,from_lang,to_lang,card_count,copies,author_name,created_at,owner';
 
 export async function search(q = '', limit = 24) {
-  let r = sb.from('public_sets').select(LIST).limit(limit);
+  // Gizlenen setler (otomatik filtre, bildirim, yönetici) sahibine de Keşfet'te gösterilmez
+  let r = sb.from('public_sets').select(LIST).eq('hidden', false).limit(limit);
   q = q.trim().replace(/[%,()*]/g, ' ').trim();
   if (q) r = r.or(`title.ilike.%${q}%,description.ilike.%${q}%,author_name.ilike.%${q}%`).order('copies', { ascending: false });
   else r = r.order('created_at', { ascending: false });
@@ -88,7 +90,7 @@ export async function search(q = '', limit = 24) {
 }
 
 export async function getSet(id) {
-  return must(await sb.from('public_sets').select(LIST + ',cards').eq('id', id).single());
+  return must(await sb.from('public_sets').select(LIST + ',cards,local_id,hidden').eq('id', id).single());
 }
 
 export async function myShares() {
@@ -114,3 +116,14 @@ export async function countCopy(id) { await sb.rpc('count_copy', { set_id: id })
 export async function report(id, reason) {
   must(await sb.from('reports').insert({ set_id: id, reason }));
 }
+
+// Sahip kendi setini topluluktan kaldırır
+export async function removeOwn(id) {
+  must(await sb.from('public_sets').delete().eq('id', id).eq('owner', me.id));
+}
+
+// Yönetici araçları (supabase/admin.sql)
+export const isAdmin = () => !!me?.admin;
+export async function modQueue() { return must(await sb.rpc('kk_mod_queue')); }
+export async function modHide(id, hide) { must(await sb.rpc('kk_mod_hide', { set_id: id, hide })); }
+export async function modDelete(id) { must(await sb.rpc('kk_mod_delete', { set_id: id })); }
