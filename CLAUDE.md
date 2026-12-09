@@ -13,6 +13,8 @@ Kullanıcı onayı beklemeden, bir görev için gereken skill'i GitHub'dan bulup
 3. **Kurulum yeri:** `.claude/skills/<skill-adı>/` — commit'le ki sonraki oturumlarda da olsun.
 4. **Kayıt:** aşağıdaki tabloya kaynak depo, commit SHA ve tarih ekle.
 5. Kurduktan sonra kullanıcıya tek satırla ne kurulduğunu söyle ve işe devam et.
+6. Kayıt/not ekleme gibi küçük işleri teklif etme, doğrudan yap. Yararlı her aracı
+   (kurulmasa bile) aşağıdaki "Hatırlanacak araçlar" listesine kendiliğinden ekle.
 
 ### Kurulu skill'ler
 
@@ -42,3 +44,11 @@ Hedef: yalnızca ücretsiz kotalarla üretmek; kota bitince durmak.
 4. **kie.ai:** üretimden önce `kie.mjs probe` ile bakiyeyi kontrol et; bakiye işi karşılamıyorsa başlama.
 5. **Ticari kullanım:** ElevenLabs ücretsiz planı ticari lisans vermez — para kazanılan içerikte
    kullanma. Openverse'te CC BY sesler için açıklamaya atıf ekle; CC0 tercih et.
+
+## Hatırlanacak araçlar (henüz kurulmadı)
+
+| Araç | Ne işe yarar | Ne zaman / nasıl kullanılır |
+|------|--------------|-----------------------------|
+| cheaper-inference/OmniRoute (★93k, MIT) | Ücretsiz LLM kotalarını tek uç noktada toplar, kota dolunca sıradakine geçer, harcama limiti ve "sadece ücretsiz" modu var | Claude'dan bağımsız otomatik içerik hattı kurulunca, kalıcı bir sunucuda. Sınırlar: yalnızca resmi API anahtarları, free-only modu açık, abonelik OAuth bağlantıları ve MITM özellikleri KAPALI (sağlayıcı kurallarına aykırı, hesap kapatma riski) |
+| apify/apify-mcp-server (★20k) | Sosyal medya, arama, e-ticaret verisi çekme (trend, rakip analizi) | Kullanıcı Apify anahtarı verince; anahtar güvenli formla alınır |
+| sindresorhus/awesome | Konu bazlı araç listeleri | Yeni araç ararken kaynak olarak |
