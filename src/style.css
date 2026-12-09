@@ -535,3 +535,7 @@ dialog::backdrop{background:#05060899;-webkit-backdrop-filter:blur(4px);backdrop
 @media(prefers-reduced-motion:reduce){#intro *{animation-duration:.01s!important;animation-delay:0s!important}}
 
 .logo{cursor:pointer;-webkit-tap-highlight-color:transparent}
+
+.editbar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(76px + env(safe-area-inset-bottom));z-index:60;display:flex;gap:8px;align-items:center;width:min(94vw,520px);padding:10px 12px;border-radius:16px;background:var(--card,#fff);color:inherit;border:2px solid var(--acc);box-shadow:0 8px 28px #0004}
+.editbar .sp{flex:1}
+body.editing main{outline:2px dashed var(--acc);outline-offset:-4px}
