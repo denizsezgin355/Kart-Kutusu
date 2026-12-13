@@ -30,3 +30,7 @@ Hesap, ödeme, mağaza ve resmi süreçler projenin **sonuna** bırakıldı.
 - Google Play için uygulama içinden hesap silme yolu
 - Mağaza görselleri, açıklamalar, yaş derecelendirmesi, veri güvenliği formları
 - Çözümlü soruların bir öğretmen tarafından kontrolü (sonra "uzman onaylı" ifadesi kullanılabilir)
+
+## Son doğrulama
+
+- 2026-12-13 — Web derlemesi geçici klasörde tamamlandı. Android ve iOS bu kontrolde denenmedi. İçerik öncelikleri yukarıdaki açık maddelerde izleniyor.
